@@ -1,0 +1,109 @@
+{
+  "subjectId": "polity",
+  "subjectName": "Governance & Constitution of India",
+  "shortName": "Polity",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "PO001",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Provisions for Labour",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding constitutional provisions relating to labour in India:\n1. Under Article 23, the Supreme Court held (PUDR v. Union of India) that paying less than minimum wages amounts to 'forced labour'.\n2. Article 43A, inserted by the 42nd Constitutional Amendment Act, 1976, directs the State to secure workers' participation in industry management.\n3. Under the Seventh Schedule, 'Regulation of labour and safety in mines and oilfields' falls in the Concurrent List.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Statements 1 and 2 are landmark labour-constitutional facts.",
+        "Incorrect: Regulation of labour & safety in mines and oilfields (Entry 55) and Union employee disputes (Entry 61) are exclusively in the UNION List (List I).",
+        "Incorrect: Statement 3 puts a Union List entry into the Concurrent List.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Union List (List I): Mines/oilfields labour (Entry 55) & Union staff disputes (Entry 61). Concurrent List (List III): Trade unions (22), Social security (23), Labour welfare/PF (24).",
+      "trapAlert": "Assuming ALL labour subjects are in the Concurrent List—mines/oilfields & central staff disputes are Union List!",
+      "memoryTrick": "Mines + Union Staff = Union List; Trade Union + SS + PF (22,23,24) = Concurrent."
+    },
+    {
+      "id": "PO002",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Supreme Court & High Court Writs",
+      "difficulty": "Hard",
+      "question": "With reference to judicial jurisdiction under the Constitution of India, consider the following statements:\n1. The writ jurisdiction of a High Court (Article 226) is wider than that of the Supreme Court (Article 32) because High Courts can issue writs for ordinary legal rights too.\n2. Under Article 131, the Supreme Court's exclusive original jurisdiction covers inter-State river water disputes.\n3. An advisory opinion tendered by the Supreme Court to the President under Article 143 is NOT constitutionally binding on the President.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Inter-State river water disputes are explicitly excluded from Article 131 (governed by Article 262).",
+        "Incorrect: Statement 2 is false; river disputes go to tribunals under Art 262.",
+        "Correct: Art 226 is wider in subject matter (FR + legal rights) and Art 143 opinions are purely advisory, not binding.",
+        "Incorrect: Statement 2 is incorrect."
+      ],
+      "keyTakeaway": "Art 226 > Art 32 in scope (FR + legal rights); Art 131 excludes inter-State river disputes (Art 262); Art 143 is advisory only.",
+      "trapAlert": "Forgetting that Article 32 is itself a Fundamental Right (so SC cannot refuse), whereas Article 226 is discretionary.",
+      "memoryTrick": "Art 32 = FR only (Guaranteed); Art 226 = FR + Legal (Wider); Art 262 = Rivers."
+    },
+    {
+      "id": "PO003",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Bodies & Finance Commission",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding Constitutional Bodies in India:\n1. The Comptroller and Auditor General (CAG) holds office for 6 years or until attaining the age of 65 years, whichever is earlier, and is ineligible for further office under the Union or any State.\n2. Recommendations of the Finance Commission constituted under Article 280 are strictly binding on the Union Government.\n3. The Election Commission of India is responsible for conducting elections to Panchayats and Municipalities.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Article 148 guarantees CAG's tenure (6 yrs / 65 yrs) and post-retirement bar.",
+        "Incorrect: Finance Commission recommendations are advisory in nature, not legally binding.",
+        "Incorrect: Panchayat & Municipality elections are conducted by State Election Commissions (Art 243K / 243ZA), NOT ECI.",
+        "Incorrect: Statements 2 and 3 are both false."
+      ],
+      "keyTakeaway": "CAG (Art 148): 6/65 yrs, no further govt office. Finance Commission (Art 280): Advisory. Local body polls: State Election Commission.",
+      "trapAlert": "Crediting ECI with Panchayat/Municipal polls or calling Finance Commission recommendations binding.",
+      "memoryTrick": "CAG = 6/65 + Barred | FC = Advisory | Local Polls = SEC."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_PO01",
+      "subjectId": "polity",
+      "subject": "Polity",
+      "front": "Labour Rights in Constitution: FRs, DPSPs & 7th Schedule",
+      "back": "FR: Art 19(1)(c) Unions, Art 23 Forced Labour, Art 24 Child Labour (<14). DPSP: Art 39(d) Equal Pay, Art 42 Maternity/Humane work, Art 43 Living Wage, Art 43A Workers in Mgmt (42nd Amend).",
+      "hint": "42nd Amendment (1976) added 39(f), 39A, 43A, 48A.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Essential cross-cutting link between Polity and Labour Law for APFC.",
+        "keyProvisions": [
+          "Union List: Entry 55 (Mines/Oilfields labour), Entry 61 (Union employee disputes).",
+          "Concurrent List: Entry 22 (Trade Unions), Entry 23 (Social Security), Entry 24 (Labour Welfare & PF).",
+          "Art 43B (97th Amendment, 2011): Promotion of Cooperative Societies.",
+          "PUDR v. UOI (1982 Asiad Workers case): Paying below minimum wage violates Art 23."
+        ],
+        "apfcRelevance": "Direct favourite because APFC sits at the intersection of Constitution and Labour Administration.",
+        "examTrap": "Confusing Art 43 (Living Wage), Art 43A (Workers in Management, 42nd Amend), and Art 43B (Cooperatives, 97th Amend)."
+      }
+    }
+  ]
+}
