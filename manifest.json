@@ -1,9 +1,38 @@
 {
-  "name": "APFC 2026 Pro — UPSC Exam Arena",
+  "id": "/APFC-2026/",
+  "name": "APFC 2026 Pro",
   "short_name": "APFC 2026",
-  "start_url": "./index.html",
+  "description": "UPSC EPFO APFC 2026 Mock Test, 3D Flashcards & Live P2P Arena",
+  "start_url": "/APFC-2026/",
+  "scope": "/APFC-2026/",
   "display": "standalone",
-  "background_color": "#0b1120",
-  "theme_color": "#0b1120",
-  "orientation": "portrait-primary"
+  "orientation": "portrait",
+  "background_color": "#090e17",
+  "theme_color": "#0d9488",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
