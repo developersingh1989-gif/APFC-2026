@@ -1,0 +1,3214 @@
+```html
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>APFC 2026 Pro — UPSC Exam Arena, P2P Video/Audio & AI Mentor</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+  <meta name="theme-color" content="#0d9488" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="APFC 2026" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & ADAPTIVE THEME
+       ========================================================================= */
+    :root {
+      --app-vh: 1vh;
+      --bg: #080d16;
+      --surface: #111827;
+      --surface-2: #172033;
+      --stmt-bg: rgba(255, 255, 255, 0.032);
+      --border: #243047;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --primary: #0d9488;
+      --primary-soft: rgba(13, 148, 136, 0.16);
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.16);
+      --ok: #10b981;
+      --ok-soft: rgba(16, 185, 129, 0.14);
+      --bad: #f43f5e;
+      --bad-soft: rgba(244, 63, 94, 0.14);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.14);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.34);
+    }
+
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --stmt-bg: #f8fafc;
+      --border: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text: #0f172a;
+      --text-soft: #334155;
+      --muted: #64748b;
+      --primary: #0d9488;
+      --primary-soft: rgba(13, 148, 136, 0.12);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.11);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.11);
+      --bad: #e11d48;
+      --bad-soft: rgba(225, 29, 72, 0.1);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.11);
+      --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      min-height: 100vh; min-height: 100dvh; min-height: calc(var(--app-vh) * 100);
+      overflow-x: hidden; touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    html.is-ios { -webkit-overflow-scrolling: touch; }
+    html.is-pwa { overscroll-behavior-y: none; }
+
+    body {
+      display: flex; flex-direction: column;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 12px; }
+
+    /* =========================================================================
+       2. KEYFRAME ANIMATIONS (FAB FLOAT, GLOW, ACTIVITY TOAST, XP POP, CONFETTI)
+       ========================================================================= */
+    @keyframes fabFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes fabPulseGlow {
+      0%, 100% { box-shadow: 0 8px 24px rgba(13, 148, 136, 0.45), 0 0 0 0 rgba(13, 148, 136, 0.5); }
+      50% { box-shadow: 0 12px 32px rgba(13, 148, 136, 0.65), 0 0 0 10px rgba(13, 148, 136, 0); }
+    }
+    @keyframes fabUrgentGlow {
+      0%, 100% { box-shadow: 0 8px 26px rgba(245, 158, 11, 0.55), 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 14px 36px rgba(16, 185, 129, 0.75), 0 0 0 12px rgba(245, 158, 11, 0); }
+    }
+    @keyframes slideUpIn {
+      from { opacity: 0; transform: translateY(24px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideDownToast {
+      from { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    @keyframes xpFloatUp {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.85); }
+      20% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(0.96); }
+    }
+    @keyframes cardMasterOut {
+      0% { opacity: 1; transform: scale(1) translateX(0); }
+      100% { opacity: 0; transform: scale(0.92) translateX(48px); }
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); }
+    }
+
+    /* =========================================================================
+       3. BANNERS & CLEAN SINGLE-ROW HEADER
+       ========================================================================= */
+    #err-banner {
+      background: #7f1d1d; color: #fecaca; padding: 10px 14px; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-bottom: 1px solid #ef4444; z-index: 999;
+    }
+    .ios-banner {
+      background: linear-gradient(135deg, #0f766e, #1e1b4b);
+      color: #fff; padding: 9px 14px; font-size: 12px; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .header-inner {
+      max-width: 1280px; margin: 0 auto; padding: 8px 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; flex-wrap: nowrap;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 1; }
+    .brand-logo {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0d9488, #0284c7); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 10.5px; letter-spacing: 0.02em;
+    }
+    .brand-text { min-width: 0; line-height: 1.15; }
+    .brand-title {
+      font-size: 14px; font-weight: 800; margin: 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-sub {
+      font-size: 10px; color: var(--muted); margin: 2px 0 0;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-wrap: nowrap; flex-shrink: 0; }
+    .cd-pill {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: var(--warn-soft); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--warn); white-space: nowrap;
+    }
+    .xp-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: var(--accent-soft); border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #a5b4fc; white-space: nowrap; cursor: pointer; transition: 0.15s;
+    }
+    [data-theme="light"] .xp-pill { color: #4338ca; }
+    .xp-pill:hover { filter: brightness(1.12); }
+    @media (max-width: 420px) { .cd-pill { display: none; } }
+
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 13.5px; transition: 0.15s;
+    }
+    .icon-btn:hover { border-color: var(--primary); }
+
+    /* Tablet Nav (640px - 1023px) */
+    .tablet-nav { display: none; gap: 5px; flex-wrap: nowrap; }
+    @media (min-width: 640px) and (max-width: 1023px) {
+      .tablet-nav { display: flex; }
+      .container { max-width: 900px; padding: 18px; }
+      body { padding-bottom: 84px; }
+      .mobile-nav { display: none !important; }
+    }
+
+    /* Desktop Persistent Left Sidebar (>= 1024px) */
+    .desktop-sidebar { display: none; }
+    @media (min-width: 1024px) {
+      body:not(.guest-mode) { padding-bottom: 84px; padding-left: 240px; }
+      body:not(.guest-mode) .desktop-sidebar {
+        display: flex; flex-direction: column; justify-content: space-between;
+        position: fixed; top: 0; left: 0; bottom: 0; width: 240px; z-index: 50;
+        background: var(--surface); border-right: 1px solid var(--border);
+        padding: 18px 14px; gap: 16px;
+      }
+      body:not(.guest-mode) .tablet-nav,
+      body:not(.guest-mode) .mobile-nav { display: none !important; }
+      body:not(.guest-mode) .app-header .brand { display: none; }
+      .container { max-width: 1280px; padding: 20px 26px; }
+    }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; }
+    .snav-btn {
+      width: 100%; text-align: left; border: 1px solid transparent; background: transparent;
+      color: var(--muted); padding: 11px 13px; border-radius: 12px; font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; gap: 10px; cursor: pointer; transition: 0.15s;
+    }
+    .snav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .snav-btn.active { background: var(--primary); color: #fff; }
+    .kbd-hint {
+      font-size: 11px; color: var(--muted); padding: 11px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); line-height: 1.6;
+    }
+
+    /* =========================================================================
+       4. LAYOUT, CARDS, BUTTONS & INPUTS
+       ========================================================================= */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-nowrap { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 15px; box-shadow: var(--shadow);
+    }
+    .hero-card {
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.17), rgba(99, 102, 241, 0.12));
+      border-color: rgba(13, 148, 136, 0.38);
+    }
+    .milestone-card {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(16, 185, 129, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      text-align: center; padding: 24px 18px;
+    }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    #syllabus-bars { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { #syllabus-bars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { #syllabus-bars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .solo-split { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 1024px) { .solo-split { grid-template-columns: 1.12fr 0.88fr; } }
+    .arena-grid { display: grid; grid-template-columns: 1fr; gap: 14px; align-items: start; }
+    @media (min-width: 900px) { .arena-grid { grid-template-columns: 1.75fr 1fr; } }
+
+    .title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -0.01em; }
+    .muted { font-size: 12.5px; color: var(--muted); margin: 0; line-height: 1.5; }
+    .kpi-val { font-size: 22px; font-weight: 900; margin: 4px 0 2px; color: var(--primary); }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+      white-space: nowrap;
+    }
+    .pill-teal { background: var(--primary-soft); border-color: rgba(13,148,136,0.35); color: #2dd4bf; }
+    .pill-indigo { background: var(--accent-soft); border-color: rgba(99,102,241,0.35); color: #a5b4fc; }
+    .pill-ok { background: var(--ok-soft); border-color: rgba(16,185,129,0.35); color: #34d399; }
+    .pill-bad { background: var(--bad-soft); border-color: rgba(244,63,94,0.35); color: #fb7185; }
+    .pill-warn { background: var(--warn-soft); border-color: rgba(245,158,11,0.35); color: #fbbf24; }
+    [data-theme="light"] .pill-teal { color: #0f766e; }
+    [data-theme="light"] .pill-indigo { color: #4338ca; }
+    [data-theme="light"] .pill-ok { color: #047857; }
+    [data-theme="light"] .pill-bad { color: #be123c; }
+    [data-theme="light"] .pill-warn { color: #b45309; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: 0.15s;
+      min-height: 44px; text-decoration: none; white-space: nowrap;
+    }
+    html.is-mobile .btn:not(.btn-sm) { min-height: 48px; }
+    .btn-sm { padding: 6px 11px; font-size: 11.5px; min-height: 34px; border-radius: 10px; }
+    .btn:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn-warn { background: var(--warn); border-color: var(--warn); color: #0f172a; }
+    .btn-danger { background: var(--bad-soft); border-color: rgba(244,63,94,0.45); color: var(--bad); }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 16px; font-family: inherit; outline: none;
+    }
+    @media (min-width: 768px) { .input, .select, .textarea { font-size: 13.5px; } }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+
+    .chip {
+      padding: 6px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--muted);
+      cursor: pointer; user-select: none; transition: 0.15s;
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 7px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+
+    /* =========================================================================
+       5. FLOATING ANIMATED NEXT / READY ACTION BUTTON (FAB)
+       ========================================================================= */
+    #floating-next-fab {
+      position: fixed;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      right: 16px;
+      z-index: 88;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 20px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #0d9488, #0284c7);
+      color: #ffffff; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; letter-spacing: 0.01em;
+      animation: slideUpIn 0.28s ease-out, fabFloat 2.6s ease-in-out infinite 0.3s, fabPulseGlow 2.2s ease-in-out infinite;
+      transition: transform 0.15s, background 0.25s;
+      max-width: calc(100vw - 32px);
+    }
+    @media (min-width: 640px) {
+      #floating-next-fab { bottom: 24px; right: 24px; }
+    }
+    #floating-next-fab:hover:not(:disabled) { transform: scale(1.04); }
+    #floating-next-fab:disabled { opacity: 0.88; cursor: default; animation: none; box-shadow: var(--shadow); }
+    #floating-next-fab.fab-waiting {
+      background: linear-gradient(135deg, #475569, #334155);
+      animation: none; box-shadow: var(--shadow);
+    }
+    #floating-next-fab.fab-urgent {
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #08121e;
+      animation: slideUpIn 0.25s ease-out, fabFloat 1.8s ease-in-out infinite, fabUrgentGlow 1.4s ease-in-out infinite;
+    }
+    #floating-next-fab.fab-both {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      animation: slideUpIn 0.2s ease-out;
+    }
+
+    /* =========================================================================
+       6. TOP-CENTER LIVE ARENA ACTIVITY TOASTS & FLOATING XP POP
+       ========================================================================= */
+    #arena-activity-toasts {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%);
+      z-index: 96; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      pointer-events: none; width: min(92vw, 380px);
+    }
+    .activity-toast {
+      position: relative; left: 50%; transform: translateX(-50%);
+      background: rgba(15, 23, 42, 0.95); color: #f8fafc;
+      border: 1px solid var(--primary); border-radius: 999px;
+      padding: 9px 16px; font-size: 12.5px; font-weight: 800;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      animation: slideDownToast 0.28s ease-out forwards;
+      text-align: center; white-space: nowrap;
+    }
+    .activity-toast.is-ready { border-color: var(--ok); background: rgba(6, 78, 59, 0.96); color: #ecfdf5; }
+    .activity-toast.is-lock { border-color: var(--warn); background: rgba(69, 26, 3, 0.95); color: #fef3c7; }
+
+    .xp-pop {
+      position: fixed; top: 108px; left: 50%; z-index: 98; pointer-events: none;
+      background: linear-gradient(135deg, #6366f1, #0d9488); color: #fff;
+      padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 900;
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.45);
+      animation: xpFloatUp 1.3s ease-out forwards;
+    }
+    .confetti-bit {
+      position: fixed; z-index: 99; pointer-events: none;
+      width: 8px; height: 8px; border-radius: 2px;
+      animation: confettiFall 1.05s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+    }
+
+    /* =========================================================================
+       7. QUESTION STATEMENTS, OPTIONS, ANALYSIS & AI MENTOR
+       ========================================================================= */
+    .session-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 10px 13px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .session-summary {
+      font-size: 12.5px; font-weight: 700; color: var(--text-soft);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+
+    .q-wrap { margin: 12px 0 16px; }
+    .q-lead { font-size: 14px; font-weight: 600; color: var(--text-soft); line-height: 1.55; margin: 0 0 12px; }
+    .q-stmt {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 11px 13px; margin-bottom: 10px; border-radius: 12px;
+      background: var(--stmt-bg); border: 1px solid var(--border-subtle);
+      font-size: 14px; line-height: 1.62; color: var(--text);
+    }
+    .q-stmt-num {
+      width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+      background: var(--primary-soft); border: 1px solid rgba(13, 148, 136, 0.4);
+      color: var(--primary); font-size: 11.5px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    [data-theme="dark"] .q-stmt-num { color: #2dd4bf; }
+    .q-closing { font-size: 14.5px; font-weight: 700; color: var(--text); line-height: 1.5; margin: 14px 0 0; }
+    sup, sub { font-size: 0.72em; line-height: 0; font-weight: 700; }
+
+    .opt-btn {
+      width: 100%; text-align: left; padding: 12px 14px; border-radius: 13px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-size: 13.5px; font-weight: 600; cursor: pointer;
+      display: flex; gap: 11px; align-items: center; min-height: 48px; transition: 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); }
+    .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-soft); }
+    .opt-btn.wrong { border-color: var(--bad); background: var(--bad-soft); }
+    .opt-key {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;
+    }
+
+    .verdict-banner {
+      padding: 12px 14px; border-radius: 13px; font-size: 13px; font-weight: 800;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .verdict-ok { background: var(--ok-soft); border: 1px solid rgba(16,185,129,0.4); color: var(--ok); }
+    .verdict-bad { background: var(--bad-soft); border: 1px solid rgba(244,63,94,0.4); color: var(--bad); }
+    .verdict-skip { background: var(--warn-soft); border: 1px solid rgba(245,158,11,0.4); color: var(--warn); }
+
+    .takeaway-line {
+      font-size: 13px; line-height: 1.55; color: var(--text-soft);
+      padding: 10px 13px; border-radius: 11px; background: var(--stmt-bg);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .opt-rat-card {
+      padding: 12px 14px; border-radius: 13px;
+      border: 1px solid var(--border-subtle); background: var(--surface-2);
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .opt-rat-card.is-correct { border-color: rgba(16, 185, 129, 0.45); background: var(--ok-soft); }
+    .opt-rat-card.is-wrong-pick { border-color: rgba(244, 63, 94, 0.4); background: var(--bad-soft); }
+    .opt-rat-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .opt-rat-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .opt-rat-letter {
+      width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+    }
+    .opt-rat-text { font-size: 13px; font-weight: 700; color: var(--text); }
+    .opt-rat-body { font-size: 12.8px; line-height: 1.62; color: var(--text-soft); margin: 0; }
+
+    .highlight-box { padding: 11px 14px; border-radius: 12px; font-size: 12.8px; line-height: 1.58; border: 1px solid var(--border-subtle); }
+    .highlight-trap { background: var(--warn-soft); border-left: 3px solid var(--warn); color: var(--text); }
+    .highlight-trick { background: var(--primary-soft); border-left: 3px solid var(--primary); color: var(--text); }
+
+    .mentor-section {
+      margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .quick-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .qchip {
+      padding: 6px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-soft);
+      cursor: pointer; transition: 0.15s;
+    }
+    .qchip:hover { border-color: var(--primary); color: var(--primary); }
+
+    .ask-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+      padding: 5px 6px 5px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .ask-bar:focus-within { border-color: var(--primary); }
+    .ask-bar input {
+      flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
+      font-size: 15px; outline: none; padding: 6px 0;
+    }
+    @media (min-width: 768px) { .ask-bar input { font-size: 13.5px; } }
+    .ask-bar button { flex-shrink: 0; border-radius: 999px; min-height: 36px; padding: 6px 14px; }
+
+    .mentor-reply {
+      padding: 13px 15px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid rgba(99, 102, 241, 0.35);
+      font-size: 13.2px; line-height: 1.65; color: var(--text);
+    }
+    .mentor-reply h4 { margin: 10px 0 6px; font-size: 13.5px; font-weight: 800; color: var(--primary); }
+    .mentor-reply h4:first-child { margin-top: 0; }
+    .mentor-reply p { margin: 0 0 9px; }
+    .mentor-reply p:last-child { margin-bottom: 0; }
+    .mentor-reply ul, .mentor-reply ol { margin: 6px 0 10px; padding-left: 19px; }
+    .mentor-reply li { margin-bottom: 5px; }
+    .mentor-reply strong { color: var(--text); font-weight: 800; }
+
+    /* =========================================================================
+       8. 3D FLASHCARDS & INTERACTIVE MASTERED VAULT
+       ========================================================================= */
+    .fc-scene { perspective: 1000px; width: 100%; max-width: 640px; margin: 0 auto; }
+    .fc-card {
+      position: relative; width: 100%; min-height: 270px; cursor: pointer;
+      transform-style: preserve-3d; transition: transform 0.5s ease;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-card.master-out { animation: cardMasterOut 0.38s ease-in forwards; }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      padding: 20px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow);
+    }
+    .fc-back { transform: rotateY(180deg); border-color: var(--primary); }
+
+    .vault-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .vault-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .vault-item {
+      padding: 13px; border-radius: 13px; border: 1px solid rgba(16, 185, 129, 0.35);
+      background: var(--surface-2); cursor: pointer; transition: 0.15s;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .vault-item:hover { border-color: var(--ok); }
+    .vault-ans {
+      padding: 9px 11px; border-radius: 10px; background: var(--ok-soft);
+      font-size: 12.5px; line-height: 1.55; color: var(--text);
+    }
+
+    /* =========================================================================
+       9. MOBILE NAV, PIP DOCK & STANDARD TOASTS
+       ========================================================================= */
+    .mobile-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 40;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+      padding: 6px 8px max(8px, env(safe-area-inset-bottom, 0px)) 8px;
+    }
+    @media (min-width: 640px) { .mobile-nav { display: none; } }
+    .mnav-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 2px; border-radius: 10px; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer;
+      min-height: 48px; justify-content: center;
+    }
+    .mnav-btn.active { background: var(--primary-soft); color: var(--primary); }
+
+    #pip-dock {
+      position: fixed; bottom: 146px; right: 12px; z-index: 80;
+      background: var(--surface); border: 1px solid var(--primary); border-radius: 14px;
+      padding: 8px; box-shadow: var(--shadow); width: 210px; touch-action: none;
+    }
+    .pip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .pip-tile { position: relative; background: #000; border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; }
+    .pip-tile video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pip-label {
+      position: absolute; bottom: 3px; left: 4px; background: rgba(0,0,0,0.65);
+      color: #fff; font-size: 9px; padding: 1px 5px; border-radius: 4px; font-weight: 700;
+    }
+
+    #toast-box {
+      position: fixed; top: 64px; right: 12px; z-index: 95;
+      display: flex; flex-direction: column; gap: 6px; max-width: 310px; pointer-events: none;
+    }
+    .toast {
+      background: var(--surface); border: 1px solid var(--primary); color: var(--text);
+      padding: 10px 14px; border-radius: 12px; font-size: 12px; font-weight: 700;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div id="err-banner" class="hidden">
+    <span id="err-text">Runtime notice</span>
+    <button type="button" class="btn btn-sm" onclick="document.getElementById('err-banner').classList.add('hidden')">Dismiss</button>
+  </div>
+  <div id="toast-box"></div>
+  <div id="arena-activity-toasts"></div>
+  <div id="remote-audio-box" class="hidden" aria-hidden="true"></div>
+
+  <!-- FLOATING ANIMATED NEXT / READY ACTION BUTTON (SOLO & ARENA) -->
+  <button type="button" id="floating-next-fab" class="hidden" onclick="handleFloatingFabClick()">
+    <span id="fab-label">Next Question →</span>
+  </button>
+
+  <!-- iOS Safari Install Banner -->
+  <div id="ios-install-banner" class="ios-banner hidden">
+    <span>📲 <strong>Install on iOS:</strong> Tap <strong>Share (↑)</strong> → <strong>Add to Home Screen</strong>.</span>
+    <button type="button" class="btn btn-sm" style="min-height:28px;padding:4px 9px;" onclick="dismissIOSBanner()">✕</button>
+  </div>
+
+  <!-- Desktop Left Sidebar (>=1024px) -->
+  <aside id="desktop-sidebar" class="desktop-sidebar">
+    <div>
+      <div class="brand">
+        <div class="brand-logo">APFC</div>
+        <div class="brand-text">
+          <h1 class="brand-title">APFC 2026 Pro</h1>
+          <p class="brand-sub">20 Dec 2026 • UPSC EPFO</p>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button type="button" id="stab-home" class="snav-btn active" onclick="switchTab('home')">🏠 Dashboard</button>
+        <button type="button" id="stab-solo" class="snav-btn" onclick="switchTab('solo')">🎓 Solo &amp; AI Mentor</button>
+        <button type="button" id="stab-cards" class="snav-btn" onclick="switchTab('cards')">🗂️ 3D Flashcards</button>
+        <button type="button" id="stab-arena" class="snav-btn" onclick="switchTab('arena')">⚔️ Live P2P Arena</button>
+        <button type="button" id="stab-bank" class="snav-btn" onclick="switchTab('bank')">📦 Bank &amp; Settings</button>
+      </nav>
+    </div>
+    <div class="kbd-hint">
+      <strong>⌨️ Shortcuts</strong><br />
+      <span class="mono">A/B/C/D</span> or <span class="mono">1–4</span>: Pick<br />
+      <span class="mono">Enter / N</span>: Next / Ready<br />
+      <span class="mono">Space</span>: Flip Card
+    </div>
+  </aside>
+
+  <!-- Floating Draggable PiP Video Dock -->
+  <div id="pip-dock" class="hidden">
+    <div id="pip-drag-handle" class="row-between" style="cursor:move;">
+      <span class="pill pill-teal" style="font-size:10px;">📹 Live Squad</span>
+      <button type="button" class="btn btn-sm" style="min-height:24px;padding:2px 7px;" onclick="togglePipMin()">—</button>
+    </div>
+    <div id="pip-grid" class="pip-grid"></div>
+  </div>
+
+  <!-- CLEAN SINGLE-ROW HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">APFC</div>
+        <div class="brand-text">
+          <h1 id="header-title" class="brand-title">APFC 2026 Pro</h1>
+          <p id="header-sub" class="brand-sub">20 Dec 2026</p>
+        </div>
+      </div>
+
+      <nav id="tablet-nav" class="tablet-nav">
+        <button type="button" id="ttab-home" class="btn btn-sm btn-primary" onclick="switchTab('home')">Home</button>
+        <button type="button" id="ttab-solo" class="btn btn-sm" onclick="switchTab('solo')">Solo</button>
+        <button type="button" id="ttab-cards" class="btn btn-sm" onclick="switchTab('cards')">Cards</button>
+        <button type="button" id="ttab-arena" class="btn btn-sm" onclick="switchTab('arena')">Arena</button>
+        <button type="button" id="ttab-bank" class="btn btn-sm" onclick="switchTab('bank')">Bank</button>
+      </nav>
+
+      <div class="header-actions">
+        <span id="header-cd-pill" class="cd-pill mono">⏳ --d --h</span>
+        <span id="header-xp-pill" class="xp-pill" onclick="switchTab('home')" title="Your UPSC Rank & XP">⚡ 0 XP • Aspirant</span>
+        <button type="button" id="btn-pwa-install" class="btn btn-primary btn-sm hidden" onclick="triggerPWAInstall()">📲</button>
+        <span id="guest-badge" class="pill pill-indigo hidden">🎯 Candidate</span>
+        <button type="button" id="theme-btn" class="icon-btn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container stack">
+    <!-- ==================== TAB 1: HOME DASHBOARD ==================== -->
+    <section id="view-home" class="stack">
+      <div class="card hero-card row-between">
+        <div class="stack" style="gap:5px;">
+          <div class="row">
+            <span class="pill pill-teal">UPSC EPFO APFC 2026</span>
+            <span id="home-rank-pill" class="pill pill-indigo">🏅 Aspirant • 🔥 1d Streak</span>
+          </div>
+          <h2 class="title" style="font-size:18px;">20 December 2026 Mission</h2>
+          <p class="muted">+2.50 Correct • −0.833 Wrong • 0 Skipped • 120 Qs (300 Marks)</p>
+          <div style="max-width:320px;">
+            <div class="row-between" style="font-size:11px;color:var(--text-soft);margin-top:2px;">
+              <span id="rank-prog-label">0 / 150 XP to Inspector</span>
+              <span id="rank-prog-pct" class="mono">0%</span>
+            </div>
+            <div class="bar-track"><div id="rank-prog-fill" class="bar-fill" style="width:0%;background:var(--accent);"></div></div>
+          </div>
+        </div>
+        <div class="card mono" style="padding:10px 15px;text-align:center;min-width:170px;">
+          <div id="cd-full" style="font-size:16px;font-weight:900;color:var(--primary);">--d : --h : --m</div>
+          <div class="muted" style="font-size:10.5px;">09:30 AM IST</div>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="muted">Unseen Pool</div>
+          <div id="kpi-unseen" class="kpi-val">20 / 20</div>
+          <div class="muted">Zero-Repeat Queue</div>
+        </div>
+        <div class="card">
+          <div class="muted">Accuracy</div>
+          <div id="kpi-acc" class="kpi-val">0%</div>
+          <div id="kpi-acc-sub" class="muted">0✓ / 0✗</div>
+        </div>
+        <div class="card">
+          <div class="muted">Net UPSC Score</div>
+          <div id="kpi-score" class="kpi-val">0.00</div>
+          <div class="muted">+2.50 / −0.833</div>
+        </div>
+        <div class="card">
+          <div class="muted">Cards Mastered</div>
+          <div id="kpi-cards" class="kpi-val">0 / 27</div>
+          <div class="muted">Mastered Vault</div>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h3 class="title">9-Section APFC 2026 Mastery</h3>
+            <p class="muted">Accuracy and remaining unseen questions per subject</p>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="resetSeenHistory()">🔄 Reset Seen</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="exportProgress()">⬇️ Export</button>
+          </div>
+        </div>
+        <div id="syllabus-bars"></div>
+      </div>
+
+      <div class="card stack">
+        <div class="row-between">
+          <h3 class="title">🧠 Weak-Area Diagnostic</h3>
+          <button type="button" class="btn btn-sm btn-accent" onclick="startWeakSolo()">🎯 Practice Weak Areas</button>
+        </div>
+        <p id="weak-diag-text" class="muted">Attempt questions in Solo or Arena mode to unlock weak-area diagnostics.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SOLO & AI MENTOR ==================== -->
+    <section id="view-solo" class="stack hidden">
+      <div class="session-bar">
+        <span id="solo-session-summary" class="session-summary">Teacher Mode · All 9 Sections · 10 Qs</span>
+        <div class="row-nowrap">
+          <button type="button" id="btn-toggle-solo-cfg" class="btn btn-sm" onclick="toggleSoloConfig()">⚙️ Customize</button>
+          <button type="button" class="btn btn-sm btn-primary" onclick="startSoloSession()">↻ New Set</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Filter Panel -->
+      <div id="solo-config-panel" class="card stack hidden">
+        <div class="row-between">
+          <strong style="font-size:13.5px;">Customize Practice Session</strong>
+          <div class="row">
+            <button type="button" id="btn-mode-teacher" class="btn btn-sm btn-primary" onclick="setSoloMode('teacher')">👨‍🏫 Teacher</button>
+            <button type="button" id="btn-mode-timed" class="btn btn-sm" onclick="setSoloMode('timed')">⏱️ Timed</button>
+          </div>
+        </div>
+        <div class="row" id="solo-subject-chips"></div>
+        <div id="solo-time-row" class="row-between hidden" style="padding:9px 11px;border-radius:11px;background:var(--surface-2);border:1px solid var(--border-subtle);">
+          <span class="muted" style="font-weight:700;">Seconds per Question</span>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="setSoloTime(60)">60s</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="setSoloTime(120)">120s</button>
+            <input id="solo-sec-input" type="number" min="15" max="600" value="120" class="input mono" style="width:74px;padding:5px;text-align:center;" onchange="setSoloTime(this.value)" />
+          </div>
+        </div>
+        <div class="row-between">
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="selectAllSoloSubs()">All 9</button>
+            <button type="button" class="btn btn-sm" onclick="selectWeakSoloSubs()">Weak Only</button>
+            <button type="button" id="btn-solo-unseen-only" class="chip active" onclick="toggleSoloUnseenOnly()">✨ Unseen Only</button>
+            <select id="solo-count" class="select" style="width:auto;padding:6px 10px;">
+              <option value="5">5 Qs</option>
+              <option value="10" selected>10 Qs</option>
+              <option value="20">20 Qs</option>
+              <option value="30">30 Qs</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-sm btn-primary" onclick="applySoloConfig()">▶️ Start Session</button>
+        </div>
+      </div>
+
+      <!-- Distraction-Free Split Exam View -->
+      <div class="solo-split">
+        <div id="solo-q-card" class="card stack"></div>
+        <div id="solo-explain-card" class="card stack hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 3D FLASHCARDS & MASTERED VAULT ==================== -->
+    <section id="view-cards" class="stack hidden">
+      <div class="card stack">
+        <div class="row-between">
+          <div>
+            <h2 class="title">🗂️ 3D Active Recall Deck</h2>
+            <p class="muted">Mastered cards are filtered out by default so you focus on active recall.</p>
+          </div>
+          <div class="row">
+            <button type="button" id="btn-toggle-mastered" class="chip" onclick="toggleIncludeMastered()">🏆 Include Mastered (0)</button>
+            <button type="button" id="btn-toggle-vault" class="btn btn-sm" onclick="toggleMasteredVault()">🔓 Vault (0)</button>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-primary" onclick="toggleAddCardForm()">➕ Add Custom Card</button>
+          <button type="button" class="btn btn-sm btn-accent" onclick="convertWrongQsToCards()">📥 Turn Wrong Qs into Cards</button>
+          <button type="button" id="btn-gen-cards" class="btn btn-sm" onclick="generateMoreCards()">✨ Generate New Cards</button>
+        </div>
+      </div>
+
+      <!-- Collapsible Add Custom Card Form -->
+      <div id="add-card-form" class="card stack hidden">
+        <h3 class="title">➕ Add Custom Flashcard</h3>
+        <div class="grid grid-2">
+          <div>
+            <label class="muted">Subject</label>
+            <select id="new-card-sec" class="select"></select>
+          </div>
+          <div>
+            <label class="muted">Short Hint (Optional)</label>
+            <input id="new-card-hint" class="input" placeholder="e.g., Remember BDR + 50%" />
+          </div>
+        </div>
+        <div>
+          <label class="muted">Front (Question / Concept)</label>
+          <input id="new-card-front" class="input" placeholder="e.g., Overtime wage multiplier under Code on Wages, 2019" />
+        </div>
+        <div>
+          <label class="muted">Back (Answer / Rule)</label>
+          <textarea id="new-card-back" class="textarea" rows="2" placeholder="At least twice (2x) the normal rate of wages."></textarea>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveCustomCard()">💾 Save to Study Deck</button>
+          <button type="button" class="btn btn-sm" onclick="toggleAddCardForm()">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Active 3D Study Deck OR All-Mastered Milestone Card -->
+      <div id="fc-study-area" class="stack">
+        <div class="fc-scene">
+          <div id="fc-card" class="fc-card" onclick="flipCard()">
+            <div class="fc-face">
+              <div class="row-between">
+                <span id="fc-sec" class="pill pill-teal">Section</span>
+                <span id="fc-status" class="pill">Active Study</span>
+              </div>
+              <div id="fc-front" style="font-size:15.5px;font-weight:800;line-height:1.55;text-align:center;margin:16px 0;"></div>
+              <div class="row-between">
+                <span id="fc-hint" class="muted" style="font-style:italic;"></span>
+                <span class="pill">Flip ↻</span>
+              </div>
+            </div>
+            <div class="fc-face fc-back">
+              <div class="row-between">
+                <span class="pill pill-indigo">Key Rule</span>
+                <span id="fc-idx" class="pill mono">1 / 27</span>
+              </div>
+              <div id="fc-back" style="font-size:14px;line-height:1.62;text-align:center;margin:16px 0;font-weight:600;"></div>
+              <div class="row-between">
+                <button type="button" class="btn btn-sm" onclick="event.stopPropagation();markCard(false)">📌 Keep Studying</button>
+                <button type="button" class="btn btn-sm btn-ok" onclick="event.stopPropagation();markCard(true)">✅ Mark Mastered (+15 XP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row" style="justify-content:center;">
+          <button type="button" class="btn" onclick="navCard(-1)">← Prev</button>
+          <button type="button" class="btn btn-primary" onclick="flipCard()">↻ Flip</button>
+          <button type="button" class="btn" onclick="navCard(1)">Next →</button>
+        </div>
+      </div>
+
+      <!-- All-Mastered Milestone Card -->
+      <div id="fc-milestone-card" class="card milestone-card stack hidden"></div>
+
+      <!-- Interactive Mastered Vault -->
+      <div id="mastered-vault-panel" class="card stack hidden">
+        <div class="row-between">
+          <div>
+            <h3 class="title">🏆 Interactive Mastered Vault</h3>
+            <p class="muted">Tap any card to flip &amp; reveal answer, or move it back to your active study deck.</p>
+          </div>
+          <button type="button" class="btn btn-sm" onclick="toggleMasteredVault()">Close ✕</button>
+        </div>
+        <div id="vault-grid" class="vault-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: LIVE P2P ARENA ==================== -->
+    <section id="view-arena" class="stack hidden">
+      <!-- Voice / Video Squad HUD -->
+      <div id="voice-hud" class="card row-between hidden" style="border-color:var(--primary);">
+        <div class="row">
+          <span class="pill pill-teal">🎙️ Squad Comms</span>
+          <span id="voice-status" class="muted">Not connected</span>
+        </div>
+        <div class="row">
+          <button type="button" id="btn-join-voice" class="btn btn-sm btn-primary" onclick="joinMedia(false)">🎙️ Voice</button>
+          <button type="button" id="btn-join-video" class="btn btn-sm btn-accent" onclick="joinMedia(true)">📹 Video</button>
+          <button type="button" id="btn-mute" class="btn btn-sm hidden" onclick="toggleMute()">🎤 Mic On</button>
+          <button type="button" id="btn-deafen" class="btn btn-sm hidden" onclick="toggleDeafen()">🔊 Sound</button>
+          <button type="button" id="btn-cam" class="btn btn-sm hidden" onclick="toggleCam()">📷 Cam</button>
+          <button type="button" id="btn-flip-cam" class="btn btn-sm hidden" onclick="flipCamera()">🔄</button>
+          <button type="button" id="btn-unlock-audio" class="btn btn-sm btn-primary hidden" onclick="unlockMobileAudio()">🔊 Enable Sound</button>
+          <button type="button" class="btn btn-sm" onclick="reconnectVoice()">↻</button>
+        </div>
+      </div>
+
+      <!-- Admin Host Setup -->
+      <div id="arena-host-setup" class="card stack">
+        <div>
+          <h2 class="title">⚔️ Create Live P2P Arena</h2>
+          <p class="muted">Strict Guest Mode • Mid-Session Lock • Live Activity Toasts • Synced Freeze &amp; Floating Ready</p>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label class="muted">Host Name</label>
+            <input id="host-name" class="input" value="Admin Host" />
+          </div>
+          <div>
+            <label class="muted">Questions</label>
+            <select id="arena-count" class="select">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="muted">Subjects (Multi-Select)</label>
+          <div id="arena-sub-chips" class="row" style="margin-top:6px;"></div>
+        </div>
+        <div class="stack" style="gap:6px;">
+          <label class="muted">Time Per Question (Default: 120s)</label>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="setArenaSec(30)">30s</button>
+            <button type="button" class="btn btn-sm" onclick="setArenaSec(50)">50s</button>
+            <button type="button" class="btn btn-sm" onclick="setArenaSec(60)">60s</button>
+            <button type="button" class="btn btn-sm" onclick="setArenaSec(100)">100s</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="setArenaSec(120)">120s</button>
+            <button type="button" class="btn btn-sm" onclick="setArenaSec(180)">180s</button>
+            <input id="arena-sec-input" type="number" min="15" max="600" value="120" class="input mono" style="width:78px;padding:6px;text-align:center;" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" onclick="createArenaRoom()">🚀 Create Room</button>
+          <button type="button" class="btn" onclick="showGuestJoinManual()">🔗 Join Room</button>
+        </div>
+      </div>
+
+      <!-- Guest Join Screen -->
+      <div id="guest-join-screen" class="card stack hidden">
+        <h2 class="title">🎯 Join APFC 2026 Live Arena</h2>
+        <p class="muted">Enter your name and room code to join the synchronized UPSC mock test.</p>
+        <div class="grid grid-2">
+          <div>
+            <label class="muted">Candidate Name</label>
+            <input id="guest-name" class="input" placeholder="Your Name" />
+          </div>
+          <div>
+            <label class="muted">Room Code</label>
+            <input id="guest-room-code" class="input mono" placeholder="APFC-XXXX" />
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" onclick="joinArenaRoom()">✓ Join Room</button>
+          <button type="button" id="btn-back-host" class="btn" onclick="cancelGuestManual()">← Back</button>
+        </div>
+        <p id="guest-join-err" class="muted" style="color:var(--bad);"></p>
+      </div>
+
+      <!-- Lobby -->
+      <div id="arena-lobby" class="card stack hidden">
+        <div class="row-between">
+          <div>
+            <span class="pill pill-teal mono" id="lobby-code-pill">APFC-XXXX</span>
+            <h3 class="title" style="margin-top:6px;">Waiting Lobby</h3>
+          </div>
+          <div class="row">
+            <button type="button" class="btn btn-sm" onclick="copyInviteLink()">📋 Copy</button>
+            <button type="button" class="btn btn-sm btn-primary" onclick="shareWhatsApp()">💬 WhatsApp</button>
+            <button type="button" id="btn-host-end-lobby" class="btn btn-sm btn-danger hidden" onclick="endHosting()">🛑 End</button>
+          </div>
+        </div>
+        <div id="lobby-players" class="row"></div>
+        <div id="lobby-host-controls" class="row hidden">
+          <button type="button" class="btn btn-primary" onclick="startArenaMatch()">▶️ Start Synced Mock</button>
+        </div>
+        <p id="lobby-guest-wait" class="muted hidden">Waiting for Admin Host to start...</p>
+      </div>
+
+      <!-- Live Synced Mock -->
+      <div id="arena-live" class="arena-grid hidden">
+        <div class="stack">
+          <div class="card row-between">
+            <div class="row">
+              <span id="arena-q-num" class="pill pill-indigo mono">Q 1/10</span>
+              <span id="arena-phase-pill" class="pill pill-teal">✍️ Answering</span>
+            </div>
+            <div class="row">
+              <span id="arena-timer" class="pill pill-warn mono" style="font-size:13.5px;">02:00</span>
+              <button type="button" id="btn-host-end-live" class="btn btn-sm btn-danger hidden" onclick="endHosting()">🛑 End</button>
+            </div>
+          </div>
+          <div id="arena-q-card" class="card stack"></div>
+          <div id="arena-explain-card" class="card stack hidden"></div>
+        </div>
+        <div class="card stack">
+          <h3 class="title">🏆 Live Squad Status</h3>
+          <div id="arena-scoreboard" class="stack" style="gap:8px;"></div>
+        </div>
+      </div>
+
+      <!-- Ended Hosting / Post-Match Review -->
+      <div id="arena-ended" class="card stack hidden" style="border-color:var(--warn);">
+        <h2 id="ended-title" class="title">🛑 Hosting Ended by Admin</h2>
+        <p id="ended-sub" class="muted">Review your score and full 4-option explanations below.</p>
+        <div id="ended-scores" class="stack" style="gap:8px;"></div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" onclick="toggleEndedReview()">📖 Review Solutions</button>
+          <button type="button" id="btn-ended-home" class="btn" onclick="resetArenaUI()">🏠 Back to Setup</button>
+        </div>
+        <div id="ended-review-list" class="stack hidden"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: BANK & SETTINGS ==================== -->
+    <section id="view-bank" class="stack hidden">
+      <div class="card stack">
+        <div class="row-between">
+          <h2 class="title">🔑 Gemini AI Settings</h2>
+          <span id="bank-device-badge" class="pill pill-teal">Adaptive</span>
+        </div>
+        <p class="muted">Stored locally in your browser. Supports both <code>AQ.</code> and <code>AIza</code> keys via <code>x-goog-api-key</code>.</p>
+        <div class="grid grid-2">
+          <div>
+            <label class="muted">API Key</label>
+            <input id="api-key-input" type="password" class="input" placeholder="Paste AQ. or AIza... key" />
+          </div>
+          <div>
+            <label class="muted">Model</label>
+            <select id="api-model-select" class="select">
+              <option value="auto">Auto-Discover Best Free Model</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+              <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-primary" onclick="saveApiSettings()">💾 Save Key</button>
+          <button type="button" class="btn btn-accent" onclick="testApiKey()">🧪 Test API Key</button>
+        </div>
+        <div id="api-test-out" class="takeaway-line hidden"></div>
+      </div>
+
+      <div class="card stack">
+        <h3 class="title">✨ AI UPSC Question Generator</h3>
+        <p class="muted">Generate fresh multi-statement APFC 2026 questions with clean 4-option rationales directly into your bank.</p>
+        <div class="row">
+          <select id="ai-gen-sec" class="select" style="flex:1;min-width:180px;"></select>
+          <select id="ai-gen-cnt" class="select" style="width:auto;">
+            <option value="3">3 Qs</option>
+            <option value="5" selected>5 Qs</option>
+            <option value="10">10 Qs</option>
+          </select>
+          <button type="button" id="btn-ai-gen" class="btn btn-primary" onclick="generateAIQuestions()">⚡ Generate</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3 class="title">📦 Question Bank (<span id="bank-total-cnt">20</span> Questions)</h3>
+        <p class="muted">Auto-loads <code>./questions.json</code> on GitHub Pages. Upload or paste JSON batches to merge.</p>
+        <div class="row">
+          <input id="json-file-in" type="file" accept=".json" class="hidden" onchange="uploadJsonFile(event)" />
+          <input id="prog-file-in" type="file" accept=".json" class="hidden" onchange="importProgressFile(event)" />
+          <button type="button" class="btn" onclick="document.getElementById('json-file-in').click()">📂 Upload questions.json</button>
+          <button type="button" class="btn btn-primary" onclick="exportBankJson()">⬇️ Export questions.json</button>
+          <button type="button" class="btn" onclick="document.getElementById('prog-file-in').click()">📥 Import Progress</button>
+        </div>
+        <textarea id="json-paste-box" class="textarea mono" rows="3" placeholder="Paste JSON array of questions..."></textarea>
+        <button type="button" class="btn" onclick="mergePastedJson()">➕ Merge Pasted JSON</button>
+      </div>
+
+      <div class="card stack">
+        <h3 class="title">📱 PWA Setup Pack (/APFC-2026/)</h3>
+        <p class="muted">Upload alongside <code>index.html</code>, <code>icon-192.png</code>, and <code>icon-512.png</code> on GitHub Pages.</p>
+        <div class="row">
+          <button type="button" class="btn" onclick="downloadPWAFile('manifest.json')">⬇️ manifest.json</button>
+          <button type="button" class="btn" onclick="downloadPWAFile('sw.js')">⬇️ sw.js (v8)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation (<640px) -->
+  <nav id="mobile-nav" class="mobile-nav">
+    <button type="button" id="mtab-home" class="mnav-btn active" onclick="switchTab('home')"><span>🏠</span><span>Home</span></button>
+    <button type="button" id="mtab-solo" class="mnav-btn" onclick="switchTab('solo')"><span>🎓</span><span>Solo</span></button>
+    <button type="button" id="mtab-cards" class="mnav-btn" onclick="switchTab('cards')"><span>🗂️</span><span>Cards</span></button>
+    <button type="button" id="mtab-arena" class="mnav-btn" onclick="switchTab('arena')"><span>⚔️</span><span>Arena</span></button>
+    <button type="button" id="mtab-bank" class="mnav-btn" onclick="switchTab('bank')"><span>📦</span><span>Bank</span></button>
+  </nav>
+
+  <script>
+    window.onerror = function (msg) {
+      try {
+        const b = document.getElementById('err-banner');
+        const t = document.getElementById('err-text');
+        if (b && t) { t.textContent = 'Notice: ' + msg; b.classList.remove('hidden'); }
+      } catch (e) {}
+      return false;
+    };
+
+    // =========================================================================
+    // 1. CONSTANTS, STORAGE & SAFE MIGRATION
+    // =========================================================================
+    const SECTIONS = [
+      'IR, Labour Codes & Social Security',
+      'Accountancy, Auditing & Insurance',
+      'General English',
+      'Maths, Statistics & Mental Ability',
+      'General Science & Computer',
+      'Economy & Developmental Issues',
+      'Governance & Constitution',
+      'Culture, Heritage & Freedom Movements',
+      'Current Events (2025-26)'
+    ];
+    const SEC_SHORT = ['IR & Labour', 'Accounts & Ins', 'English', 'Maths & Stats', 'Sci & Comp', 'Economy', 'Polity', 'History', 'Current'];
+    const LS = {
+      BANK: 'apfc26_v7_bank',
+      SEEN: 'apfc26_v7_seen',
+      CARDS: 'apfc26_v7_cards_mastered',
+      CUSTOM_CARDS: 'apfc26_v7_custom_cards',
+      ATTEMPTS: 'apfc26_v7_attempts',
+      GAMIFY: 'apfc26_v7_gamify',
+      APIKEY: 'apfc26_v7_apikey',
+      MODEL: 'apfc26_v7_model',
+      THEME: 'apfc26_v7_theme',
+      IOS_DISMISS: 'apfc26_v7_ios_dismiss'
+    };
+
+    const RANKS = [
+      { name: 'Aspirant', min: 0 },
+      { name: 'Inspector', min: 150 },
+      { name: 'EO/AO', min: 400 },
+      { name: 'APFC Officer', min: 800 },
+      { name: 'UPSC Topper', min: 1500 }
+    ];
+
+    function lsGet(k, fallback) {
+      try {
+        const v = localStorage.getItem(k);
+        if (v !== null) return JSON.parse(v);
+        // Migrate from v6 if present
+        const oldK = k.replace('apfc26_v7_', 'apfc26_v6_').replace('_cards_mastered', '_cards');
+        const oldV = localStorage.getItem(oldK);
+        if (oldV !== null) { localStorage.setItem(k, oldV); return JSON.parse(oldV); }
+        return fallback;
+      } catch (e) { return fallback; }
+    }
+    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    function toast(msg) {
+      const box = document.getElementById('toast-box');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'toast'; el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function showActivityToast(msg, variant) {
+      const box = document.getElementById('arena-activity-toasts');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'activity-toast' + (variant ? ' ' + variant : '');
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 3400);
+    }
+
+    function spawnXPPop(text) {
+      const el = document.createElement('div');
+      el.className = 'xp-pop';
+      el.textContent = text;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 1350);
+    }
+
+    function launchConfetti() {
+      const colors = ['#10b981', '#0d9488', '#6366f1', '#f59e0b', '#ec4899', '#38bdf8'];
+      const cx = window.innerWidth / 2, cy = window.innerHeight * 0.42;
+      for (let i = 0; i < 28; i++) {
+        const bit = document.createElement('div');
+        bit.className = 'confetti-bit';
+        bit.style.left = cx + 'px'; bit.style.top = cy + 'px';
+        bit.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 28 + (Math.random() * 0.3);
+        const dist = 60 + Math.random() * 140;
+        bit.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+        bit.style.setProperty('--dy', Math.round(Math.sin(angle) * dist + 40) + 'px');
+        bit.style.setProperty('--rot', Math.round(Math.random() * 540 - 270) + 'deg');
+        document.body.appendChild(bit);
+        setTimeout(() => bit.remove(), 1100);
+      }
+    }
+
+    // =========================================================================
+    // 2. CLEAN MATH, QUESTION STATEMENT & RICH MARKDOWN RENDERERS
+    // =========================================================================
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function formatMathAndInline(raw) {
+      let s = esc(raw);
+      s = s.replace(/\$\$([\s\S]*?)\$\$/g, '$1').replace(/\$([^$\n]+?)\$/g, '$1');
+      s = s.replace(/\\mathbf\{([^}]+)\}/g, '<strong>$1</strong>');
+      s = s.replace(/\\text\{([^}]+)\}/g, '$1');
+      s = s.replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1/$2)');
+      s = s.replace(/\\pmod\{([^}]+)\}/g, ' (mod $1)');
+      s = s.replace(/\\sqrt\{([^}]+)\}/g, '√($1)');
+      s = s.replace(/\\times/g, '×').replace(/\\div/g, '÷').replace(/\\equiv/g, '≡');
+      s = s.replace(/\\cdot/g, '·').replace(/\\pm/g, '±').replace(/\\%/g, '%');
+      s = s.replace(/\\leq/g, '≤').replace(/\\geq/g, '≥').replace(/\\neq/g, '≠');
+      s = s.replace(/&lt;=/g, '≤').replace(/&gt;=/g, '≥').replace(/!=/g, '≠').replace(/-&gt;/g, '→');
+      // Common chemical subscripts (H2O, Na2CO3, CO2, O2, CaCO3)
+      s = s.replace(/\b(H|O|N|C|Na|Ca|Mg|CO|SO|NO)(\d)/g, '$1<sub>$2</sub>');
+      s = s.replace(/([A-Za-z])(\d)(?=[A-Z\s.,;)]|$)/g, '$1<sub>$2</sub>');
+      // Exponents: 7^86 -> 7<sup>86</sup>, k^2 -> k<sup>2</sup>
+      s = s.replace(/\^\{([^}]+)\}/g, '<sup>$1</sup>');
+      s = s.replace(/\^\(([^)]+)\)/g, '<sup>$1</sup>');
+      s = s.replace(/\^([0-9a-zA-Z+\-]+)/g, '<sup>$1</sup>');
+      // Clean standalone * between numbers/variables
+      s = s.replace(/(\w)\s\*\s(\w)/g, '$1 × $2');
+      return s;
+    }
+
+    function renderQuestionHTML(rawText) {
+      const lines = String(rawText || '').split('\n').map((l) => l.trim()).filter(Boolean);
+      const lead = [], stmts = [], closing = [];
+      let seenStmt = false;
+
+      lines.forEach((line) => {
+        const m = line.match(/^(\d+)\.\s+(.*)$/);
+        if (m) { seenStmt = true; stmts.push({ num: m[1], text: m[2] }); }
+        else if (!seenStmt) lead.push(line);
+        else closing.push(line);
+      });
+
+      if (!stmts.length) {
+        return `<div class="q-wrap"><p class="q-closing" style="margin-top:0;">${formatMathAndInline(rawText).replace(/\n/g, '<br/>')}</p></div>`;
+      }
+
+      return `<div class="q-wrap">
+        ${lead.length ? `<p class="q-lead">${formatMathAndInline(lead.join(' '))}</p>` : ''}
+        <div>
+          ${stmts.map((st) => `
+            <div class="q-stmt">
+              <span class="q-stmt-num">${st.num}</span>
+              <div>${formatMathAndInline(st.text)}</div>
+            </div>`).join('')}
+        </div>
+        ${closing.length ? `<p class="q-closing">${formatMathAndInline(closing.join(' '))}</p>` : ''}
+      </div>`;
+    }
+
+    function renderMentorMarkdown(md) {
+      const lines = String(md || '').replace(/\r/g, '').split('\n');
+      let html = '', listType = null;
+      const closeList = () => { if (listType) { html += `</${listType}>`; listType = null; } };
+      const fmtInline = (txt) => {
+        let s = formatMathAndInline(txt);
+        s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+        s = s.replace(/`([^`]+)`/g, '<code class="mono">$1</code>');
+        return s;
+      };
+      lines.forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line) { closeList(); return; }
+        const hMatch = line.match(/^#{1,4}\s+(.*)$/);
+        if (hMatch) { closeList(); html += `<h4>${fmtInline(hMatch[1])}</h4>`; return; }
+        const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+        if (ulMatch) { if (listType !== 'ul') { closeList(); html += '<ul>'; listType = 'ul'; } html += `<li>${fmtInline(ulMatch[1])}</li>`; return; }
+        const olMatch = line.match(/^\d+\.\s+(.*)$/);
+        if (olMatch) { if (listType !== 'ol') { closeList(); html += '<ol>'; listType = 'ol'; } html += `<li>${fmtInline(olMatch[1])}</li>`; return; }
+        closeList(); html += `<p>${fmtInline(line)}</p>`;
+      });
+      closeList();
+      return html || '<p>No response generated.</p>';
+    }
+
+    // =========================================================================
+    // 3. BUILT-IN 20 UPSC APFC 2026 QUESTIONS + 27 CARDS + 12 RESERVE CARDS
+    // =========================================================================
+    const STARTER_QS = [
+      {
+        id: 'q1', sec: 0,
+        q: 'With reference to the Code on Wages, 2019, consider the following statements:\n1. Basic Pay, Dearness Allowance, and Retaining Allowance form the core components of "wages".\n2. If excluded allowances (HRA, conveyance, overtime) exceed 50% of total remuneration, the excess is added back to "wages".\n3. Overtime wage is mandated to be at least 1.5 times the normal rate of wages.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'Statements 1 and 2 accurately reflect Section 2(y) and the 50% exclusion cap rule.',
+          'Statement 3 is false: Section 14 mandates overtime at least twice (2x) the normal rate, not 1.5x.',
+          'Statement 3 is wrong while Statement 2 is correct.',
+          'Statement 3 fails the statutory 2x overtime multiplier rule.'
+        ],
+        trap: 'UPSC frequently swaps 2x overtime with 1.5x in Labour Code questions.',
+        trick: 'Wage Core = BDR (Basic + DA + Retaining); Cap = 50%; Overtime = 2x.'
+      },
+      {
+        id: 'q2', sec: 0,
+        q: 'With reference to the Code on Social Security, 2020 and IR Code, 2020, consider the following statements:\n1. Fixed-term employees are eligible for pro-rata gratuity without completing 5 years of continuous service.\n2. Prior government permission for layoff, retrenchment, or closure applies to industrial establishments employing 300 or more workers.\n3. Under the OSH Code, 2020, the factory threshold is 20 workers with power or 40 workers without power.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also correct under the OSH Code, 2020.',
+          'Statement 1 is also correct under Section 53 of the Social Security Code.',
+          'Statement 2 is also correct under Chapter X of the IR Code.',
+          'All three thresholds and rules are hallmark reforms of the 2020 Labour Codes.'
+        ],
+        trap: 'Confusing old thresholds (100 for retrenchment; 10/20 for factories) with the new 2020 limits.',
+        trick: 'Old 100 -> New 300 (tripled); Old 10/20 -> New 20/40 (doubled).'
+      },
+      {
+        id: 'q3', sec: 0,
+        q: 'With reference to the Industrial Relations Code, 2020, consider the following statements:\n1. A registered trade union having at least 51% of workers on the muster roll as members is recognized as the sole Negotiating Union.\n2. If no single union has 51% membership, a Negotiating Council is formed from unions having at least 20% of total workers as members.\n3. A 14-day prior notice for strike or lock-out is mandatory across all industrial establishments.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also correct: the 14-day notice now applies to all establishments, not just public utilities.',
+          'Statement 1 is also correct: 51% threshold grants sole Negotiating Union status.',
+          'Statement 2 is also correct: 20% minimum membership is needed for Negotiating Council seats.',
+          'All three statements accurately capture the IR Code, 2020 framework.'
+        ],
+        trap: 'Candidates often think Negotiating Council threshold is 10% instead of 20%.',
+        trick: 'Sole Union = 51%; Council = 20%; Strike/Lockout Notice = 14 days (All).'
+      },
+      {
+        id: 'q4', sec: 1,
+        q: 'Consider the following pairs regarding Accounting Concepts and Practices:\n1. Valuing closing stock at cost or net realizable value, whichever is lower — Prudence (Conservatism)\n2. Charging depreciation over useful life of machinery — Going Concern Concept\n3. Excluding skilled human resources from the Balance Sheet — Money Measurement Concept\n\nHow many of the pairs given above are correctly matched?',
+        opts: ['Only one pair', 'Only two pairs', 'All three pairs', 'None of the pairs'], ans: 2,
+        rat: [
+          'All three practices match their exact GAAP concepts.',
+          'Pair 3 is also correctly matched because non-monetary items are excluded under Money Measurement.',
+          'Prudence prevents overstating assets, Going Concern justifies depreciation, and Money Measurement excludes HR.',
+          'Every pair is a standard GAAP application.'
+        ],
+        trap: 'Candidates often mistake Pair 3 for Materiality instead of Money Measurement.',
+        trick: 'Lower of Cost/NRV = Prudence; Depreciation = Going Concern; No HR = Money Measurement.'
+      },
+      {
+        id: 'q5', sec: 1,
+        q: 'With reference to Auditing and Insurance Principles, consider the following statements:\n1. Under SA 705, a Disclaimer of Opinion is issued when the auditor cannot obtain sufficient appropriate evidence and possible effects are material and pervasive.\n2. Under the Principle of Subrogation, an insurer steps into the insured\'s shoes after paying a claim to recover from a negligent third party.\n3. In life insurance, insurable interest must exist both at policy inception and at the time of claim.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'SA 705 Disclaimer and Subrogation are accurately stated; Statement 3 is false.',
+          'In life insurance, insurable interest is required ONLY at the time of taking the policy.',
+          'Statement 3 is false and Statement 2 is true.',
+          'Statement 3 wrongly applies fire insurance rules to life insurance.'
+        ],
+        trap: 'Insurable Interest timing: Life = inception only; Marine = loss only; Fire = both.',
+        trick: 'L-I (Life-Inception), M-L (Marine-Loss), F-B (Fire-Both).'
+      },
+      {
+        id: 'q6', sec: 1,
+        q: 'With reference to Trial Balance and Accounting Errors, consider the following statements:\n1. Undercasting the total of the Purchases Book by ₹5,000 will cause the Trial Balance to disagree.\n2. Complete omission of a credit sale from the Sales Book will NOT affect the agreement of the Trial Balance.\n3. Treating purchase of new machinery as Repairs Expense (Error of Principle) is automatically disclosed by the Trial Balance.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'Undercasting is a one-sided error (breaks TB), while complete omission is two-sided (TB still tallies).',
+          'Statement 3 is false: Error of Principle still keeps Debits = Credits, so TB tallies.',
+          'Statement 3 is wrong and Statement 2 is correct.',
+          'Trial Balance only catches one-sided arithmetic/posting errors.'
+        ],
+        trap: 'Thinking serious errors like Error of Principle must break the Trial Balance.',
+        trick: 'TB catches ONLY one-sided errors; Omission, Principle & Compensating errors stay hidden.'
+      },
+      {
+        id: 'q7', sec: 2,
+        q: '(General English) Consider the following sentences:\n1. No sooner had the labour inspector arrived than the contractor produced the wage register.\n2. Hardly had the conciliator adjourned the hearing when both parties sought a settlement.\n3. The newly constituted wage board comprises of five independent members.\n\nWhich of the sentences given above is/are grammatically correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'Both 1 (No sooner... than + inversion) and 2 (Hardly... when + inversion) are flawless.',
+          '"Comprises" never takes "of" in active voice (use "comprises" or "consists of").',
+          'Sentence 3 contains the redundant preposition "of".',
+          'Sentence 3 is grammatically flawed.'
+        ],
+        trap: '"Comprises of" and "Despite of" are classic UPSC English error-spotting traps.',
+        trick: 'No sooner... than | Hardly/Scarcely... when | Comprise = NO "of".'
+      },
+      {
+        id: 'q8', sec: 2,
+        q: '(General English) Consider the following sentences:\n1. Scarcely the new code took effect when establishments restructured allowances.\n2. The regional office looks forward to receiving the revised compliance returns.\n3. Neither the employer nor the union representatives was present at the tribunal.\n\nWhich of the sentences given above is/are grammatically correct?',
+        opts: ['1 only', '2 only', '2 and 3 only', '1 and 2 only'], ans: 1,
+        rat: [
+          'Sentence 1 misses subject-verb inversion ("Scarcely had the new code taken effect...").',
+          '"Look forward to" takes a gerund ("receiving"). Sentence 3 fails the proximity rule ("were present").',
+          'With "Neither... nor", the verb agrees with the nearer plural subject "representatives" -> "were".',
+          'Sentence 1 lacks mandatory negative-adverb inversion.'
+        ],
+        trap: 'After "look forward to", "with a view to", and "accustomed to", use V-ing (gerund), not V1.',
+        trick: 'Opening negative adverb = Auxiliary before Subject; Neither-Nor = Match nearest subject.'
+      },
+      {
+        id: 'q9', sec: 3,
+        q: 'Consider the following mathematical statements:\n1. When 7^86 is divided by 342, the remainder is 49.\n2. If every observation in a data set is increased by 5, the mean increases by 5 while the standard deviation remains unchanged.\n3. If every observation is multiplied by 3, the variance becomes 3 times the original variance.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          '7^3 = 343 ≡ 1 (mod 342), so 7^86 = (7^3)^28 × 7^2 ≡ 49. Adding a constant shifts mean only.',
+          'Multiplying by k multiplies SD by |k| and Variance by k^2 (so 3^2 = 9 times, not 3).',
+          'Statement 3 is false and Statement 2 is true.',
+          'Variance scales with the square of the multiplier (k^2).'
+        ],
+        trap: 'Forgetting that Variance is in squared units, so scaling by k multiplies Variance by k^2.',
+        trick: 'Add c -> SD/Var unchanged; Multiply k -> SD × k, Variance × k^2.'
+      },
+      {
+        id: 'q10', sec: 3,
+        q: 'Consider the following statements from Statistics and Probability:\n1. For a moderately skewed distribution, Mode = 3 * Median − 2 * Mean.\n2. A lower Coefficient of Variation (CV) indicates greater consistency in a data set.\n3. When two fair six-sided dice are rolled simultaneously, the probability of getting a sum of 8 is 5/36.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also true: favorable pairs for sum 8 are (2,6),(3,5),(4,4),(5,3),(6,2) = 5/36.',
+          'Statement 1 is the exact Karl Pearson empirical formula.',
+          'Statement 2 is also true: lower CV means lower relative dispersion.',
+          'All three statements are mathematically exact.'
+        ],
+        trap: 'Reversing the meaning of CV: higher CV means more variability (less consistent).',
+        trick: 'Mode = 3M − 2Mean; Low CV = High Consistency.'
+      },
+      {
+        id: 'q11', sec: 4,
+        q: 'With reference to Chemistry and Computer Applications, consider the following statements:\n1. Permanent hardness of water (H2O) is caused by dissolved chlorides and sulphates of calcium and magnesium and can be removed by washing soda (Na2CO3).\n2. Static RAM (SRAM) is faster than DRAM and is used in CPU cache memory.\n3. SMTP is the primary protocol used by email clients to retrieve incoming emails from a remote server.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'Permanent hardness (chlorides/sulphates) is removed by Na2CO3; SRAM powers CPU cache.',
+          'SMTP sends/relays mail; IMAP/POP3 retrieve incoming emails.',
+          'Statement 3 is wrong and Statement 2 is correct.',
+          'Statement 3 reverses SMTP and IMAP/POP3.'
+        ],
+        trap: 'Mixing temporary hardness (bicarbonates, removed by boiling) with permanent hardness.',
+        trick: 'SMTP = Send Mail; POP/IMAP = Pull/In Mail; SRAM = Speed/Cache.'
+      },
+      {
+        id: 'q12', sec: 4,
+        q: 'Consider the following pairs regarding Computer Fundamentals:\n1. Primary Key (RDBMS) — Uniquely identifies every row and cannot contain NULL values\n2. Phishing — Fraudulent attempt to obtain sensitive credentials by disguising as a trustworthy entity\n3. BIOS / UEFI — Volatile memory that loses all instructions immediately on power off\n\nHow many of the pairs given above are correctly matched?',
+        opts: ['Only one pair', 'Only two pairs', 'All three pairs', 'None of the pairs'], ans: 1,
+        rat: [
+          'Both Pair 1 and Pair 2 are correctly matched.',
+          'Pairs 1 and 2 are exact; Pair 3 is wrong because BIOS/UEFI firmware is stored in non-volatile ROM/Flash.',
+          'Pair 3 is false—if BIOS were volatile, computers could not boot.',
+          'Pairs 1 and 2 are standard computer science definitions.'
+        ],
+        trap: 'Confusing non-volatile ROM/Flash (BIOS) with volatile RAM.',
+        trick: 'Primary Key = Unique + NOT NULL; BIOS = Non-volatile boot firmware.'
+      },
+      {
+        id: 'q13', sec: 5,
+        q: 'With reference to India\'s Periodic Labour Force Survey (PLFS) and Macroeconomic Policy, consider the following statements:\n1. Unemployment Rate (UR) is the percentage of unemployed persons among those in the labour force.\n2. Primary Deficit equals Fiscal Deficit minus Interest Payments.\n3. Selling government securities via Open Market Operations (OMO) injects liquidity into the banking system.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'UR divides by Labour Force (Employed + Unemployed), and Primary Deficit = FD − Interest.',
+          'Statement 3 is wrong: selling G-Secs absorbs (sucks out) liquidity from banks.',
+          'Statement 3 is false and Statement 2 is true.',
+          'OMO Sale = Liquidity Absorption; OMO Purchase = Liquidity Injection.'
+        ],
+        trap: 'Using Total Population as denominator for Unemployment Rate instead of Labour Force.',
+        trick: 'UR = Unemployed / Labour Force; OMO Sell = Suck liquidity.'
+      },
+      {
+        id: 'q14', sec: 5,
+        q: 'With reference to Monetary Policy in India, consider the following statements:\n1. Raising the Cash Reserve Ratio (CRR) reduces the lendable resources of commercial banks.\n2. Headline retail inflation targeted by the Monetary Policy Committee is measured by CPI (Combined) published by NSO.\n3. A hike in the Repo Rate lowers borrowing costs for commercial banks and expands credit.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'Higher CRR locks more cash with RBI; MPC targets 4% (±2%) CPI-Combined.',
+          'Raising Repo Rate makes RBI borrowing costlier, curbing credit expansion.',
+          'Statement 3 is inverted and Statement 2 is correct.',
+          'Statement 3 describes a Repo Rate cut, not a hike.'
+        ],
+        trap: 'Confusing WPI (Commerce Ministry) with CPI-Combined (NSO) for MPC inflation targeting.',
+        trick: 'Repo UP = Cost UP = Credit DOWN; MPC = CPI-Combined (4% ± 2%).'
+      },
+      {
+        id: 'q15', sec: 6,
+        q: 'Consider the following statements regarding Constitutional Provisions on Labour:\n1. Under Article 23, the Supreme Court has held that paying wages below statutory minimum wage constitutes "forced labour".\n2. Article 43A, inserted by the 42nd Amendment Act, 1976, directs workers\' participation in management of industries.\n3. Under the Seventh Schedule, "Regulation of labour and safety in mines and oilfields" is in the Union List.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also correct (Entry 55, Union List).',
+          'Statement 1 is also correct (PUDR v. Union of India, 1982 — Asiad Workers Case).',
+          'Statement 2 is also correct (42nd Amendment added 39(f), 39A, 43A, 48A).',
+          'All three statements are high-yield constitutional pillars for APFC.'
+        ],
+        trap: 'Assuming all labour subjects are in the Concurrent List—Mines/Oilfields & Union employees are Union List.',
+        trick: '42nd Amend DPSPs = 39(f), 39A, 43A, 48A; Mines/Oilfields = Union List.'
+      },
+      {
+        id: 'q16', sec: 6,
+        q: 'With reference to the Supreme Court and High Courts under the Constitution of India, consider the following statements:\n1. High Court writ jurisdiction under Article 226 is wider than Supreme Court writ jurisdiction under Article 32.\n2. Advisory opinion rendered by the Supreme Court under Article 143 is constitutionally binding on the President.\n3. Under Article 131, the Supreme Court\'s original jurisdiction excludes inter-State river water disputes.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '1 and 3 only', '2 and 3 only', '1, 2, and 3'], ans: 1,
+        rat: [
+          'Statement 2 is false: Article 143 advisory opinion is not binding.',
+          'Art. 226 covers Fundamental + legal rights; Art. 262 bars SC original jurisdiction in river water disputes.',
+          'Statement 2 is false and Statement 1 is true.',
+          'Statement 2 misstates the nature of advisory jurisdiction.'
+        ],
+        trap: 'Believing Supreme Court writ power (Art 32) is wider than High Court writ power (Art 226).',
+        trick: 'Art 226 > Art 32 in scope; Art 143 = Advisory (Not Binding).'
+      },
+      {
+        id: 'q17', sec: 7,
+        q: 'Consider the following pairs of Landmark Indian Labour Organizations and their Leaders:\n1. Bombay Mill Hands Association (1890) — Narayan Meghaji Lokhande\n2. Madras Labour Union (1918) — B. P. Wadia\n3. All India Trade Union Congress (1920), First President — Lala Lajpat Rai\n\nHow many of the pairs given above are correctly matched?',
+        opts: ['Only one pair', 'Only two pairs', 'All three pairs', 'None of the pairs'], ans: 2,
+        rat: [
+          'All three organizations are matched with their authentic pioneers.',
+          'Pair 3 is also correctly matched (AITUC founded Oct 1920, Bombay).',
+          'N.M. Lokhande (1890), B.P. Wadia (1918, first organized trade union), and Lala Lajpat Rai (1920 AITUC).',
+          'Every single pair is historically accurate.'
+        ],
+        trap: 'Confusing AITUC First President (Lala Lajpat Rai) with First General Secretary (Diwan Chaman Lall).',
+        trick: '1890 Lokhande -> 1918 Wadia -> 1920 Lala Lajpat Rai (AITUC).'
+      },
+      {
+        id: 'q18', sec: 7,
+        q: 'With reference to the Indian Freedom Struggle, consider the following statements:\n1. The Ahmedabad Mill Strike (1918) was Mahatma Gandhi\'s first hunger strike in India.\n2. The Whitley Commission (Royal Commission on Labour) was appointed in 1929 to report on existing conditions of labour in India.\n3. The Trade Unions Act, 1926 provided legal recognition and immunity from civil/criminal conspiracy for legitimate trade union activities.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also correct: the 1926 Act gave registered unions legal status.',
+          'Statement 1 is also correct (Champaran = 1st Civil Disobedience; Ahmedabad = 1st Hunger Strike).',
+          'Statement 2 is also correct (Whitley Commission, 1929).',
+          'All three are foundational facts of India\'s labour and freedom movement.'
+        ],
+        trap: 'Swapping Champaran (1917, Civil Disobedience) with Ahmedabad (1918, Hunger Strike).',
+        trick: 'CAK = Champaran (1917 CD), Ahmedabad (1918 Hunger Strike), Kheda (1918 Non-Cooperation).'
+      },
+      {
+        id: 'q19', sec: 8,
+        q: 'With reference to India\'s Social Security Architecture (2025–26), consider the following statements:\n1. The e-Shram portal serves as a national database for unorganized workers, including gig and platform workers.\n2. Under EPF, the employee\'s entire 12% goes to EPF, while only the employer contributes to EPS (8.33% up to wage ceiling) and EDLI (0.5%).\n3. Aggregators under the Social Security Code contribute 1%–2% of annual turnover, capped at 5% of payouts to gig/platform workers.\n\nWhich of the statements given above are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 3,
+        rat: [
+          'Statement 3 is also an exact statutory provision for gig/platform worker social security.',
+          'Statement 1 is also correct: e-Shram issues the 12-digit UAN to unorganized workers.',
+          'Statement 2 is also correct: employees never contribute to EPS or EDLI.',
+          'All three statements accurately capture India\'s modern social security framework.'
+        ],
+        trap: 'Thinking employees also split their 12% contribution into EPS.',
+        trick: 'Employee 12% = 100% EPF; Employer = 8.33% EPS + 3.67% EPF + 0.5% EDLI.'
+      },
+      {
+        id: 'q20', sec: 8,
+        q: 'With reference to Social Security & Pension Schemes in India, consider the following statements:\n1. Atal Pension Yojana (APY) is open to Indian citizens aged 18–40 years, excluding income-tax payers (since October 2022).\n2. Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) provides an assured minimum monthly pension of ₹3,000 after attaining age 60 for eligible unorganized workers.\n3. PM-SYM is administered by EPFO as the sole pension fund manager.\n\nWhich of the statements given above is/are correct?',
+        opts: ['1 and 2 only', '2 and 3 only', '1 and 3 only', '1, 2, and 3'], ans: 0,
+        rat: [
+          'APY excludes IT payers (since Oct 2022) and PM-SYM assures ₹3,000/month at age 60.',
+          'Statement 3 is false: PM-SYM is administered by Ministry of Labour & Employment with LIC as Pension Fund Manager.',
+          'Statement 3 is wrong and Statement 2 is right.',
+          'LIC (not EPFO) manages the PM-SYM fund.'
+        ],
+        trap: 'Assuming EPFO manages PM-SYM because it is a labour ministry pension scheme.',
+        trick: 'PM-SYM = Age 18–40, Income <= ₹15,000, ₹3,000 pension at 60, Fund Manager = LIC.'
+      }
+    ];
+
+    const STARTER_CARDS = [
+      { id: 'c1', sec: 0, f: 'Core components of "Wages" & 50% Rule (Code on Wages, 2019)', b: 'Basic Pay + DA + Retaining Allowance. If excluded allowances (HRA, conveyance, overtime) exceed 50% of total pay, excess is added back to wages.', h: 'Remember BDR + 50% cap.' },
+      { id: 'c2', sec: 0, f: 'Revised Thresholds: Factory (OSH Code) & Retrenchment (IR Code)', b: 'Factory: 20 (with power) / 40 (without power). Retrenchment & Standing Orders: 300 workers (up from 100). Contract Labour: 50 workers.', h: 'Old limits doubled or tripled.' },
+      { id: 'c3', sec: 0, f: 'Negotiating Union vs Negotiating Council (IR Code, 2020)', b: 'Sole Negotiating Union requires >=51% worker membership. If none reaches 51%, Negotiating Council includes unions with >=20% membership.', h: '51% Sole, 20% Council.' },
+      { id: 'c4', sec: 1, f: 'Errors Disclosed vs NOT Disclosed by a Trial Balance', b: 'Disclosed: One-sided errors (undercasting/overcasting subsidiary books, wrong-side posting). Not Disclosed: Complete omission, Principle, Compensating.', h: 'One-sided breaks balance.' },
+      { id: 'c5', sec: 1, f: 'Insurable Interest Timing: Life vs Fire vs Marine', b: 'Life: At inception only. Marine: At time of loss only. Fire: Both at inception AND at time of loss.', h: 'L-I, M-L, F-B.' },
+      { id: 'c6', sec: 1, f: 'Three Modified Audit Opinions under SA 705', b: '1. Qualified (material, not pervasive). 2. Adverse (material & pervasive with evidence). 3. Disclaimer (material & pervasive, insufficient evidence).', h: 'Pervasiveness + Evidence.' },
+      { id: 'c7', sec: 2, f: 'Correlative Pairs & Inversion: No sooner / Hardly / Scarcely', b: 'No sooner + Aux + Sub + ... THAN. Hardly/Scarcely + Aux + Sub + ... WHEN. Always invert auxiliary before subject.', h: 'Sooner -> Than; Hardly -> When.' },
+      { id: 'c8', sec: 2, f: 'High-Frequency Preposition Traps in UPSC English', b: 'Comprises (NO "of"), Despite (NO "of"), Look forward to + V-ing (gerund), Prefer A to B (not "than").', h: 'Watch redundant "of".' },
+      { id: 'c9', sec: 2, f: 'Subject-Verb Agreement: Neither... nor / Either... or', b: 'The verb agrees with the NEARER subject (Proximity Rule). E.g., "Neither the manager nor the workers WERE present."', h: 'Match the closest noun.' },
+      { id: 'c10', sec: 3, f: 'Effect of Adding c or Multiplying k on Mean, SD & Variance', b: 'Add c: Mean + c; SD & Variance unchanged. Multiply k: Mean × k; SD × |k|; Variance × k^2.', h: 'Variance is squared.' },
+      { id: 'c11', sec: 3, f: 'Modular Remainder Shortcut & Fermat\'s Little Theorem', b: 'If a^m ≡ 1 (mod d), write n = mq + r -> a^n ≡ a^r (mod d). For prime p coprime to a: a^(p-1) ≡ 1 (mod p).', h: 'Find power giving remainder 1.' },
+      { id: 'c12', sec: 3, f: 'Empirical Relation & Coefficient of Variation (CV)', b: 'Mode = 3 × Median − 2 × Mean. CV = (SD / Mean) × 100. Lower CV means greater consistency.', h: 'Low CV = High Consistency.' },
+      { id: 'c13', sec: 4, f: 'Temporary vs Permanent Hardness of Water (H2O)', b: 'Temporary: Ca/Mg Bicarbonates (removed by boiling/Clark\'s). Permanent: Ca/Mg Chlorides & Sulphates (removed by washing soda Na2CO3/Calgon).', h: 'Boiling kills bicarbonates only.' },
+      { id: 'c14', sec: 4, f: 'SRAM vs DRAM & SMTP vs IMAP/POP3', b: 'SRAM: Faster, no refresh, CPU Cache. DRAM: Main RAM. SMTP: Sends email. IMAP/POP3: Retrieves incoming email.', h: 'S = Speed/Send.' },
+      { id: 'c15', sec: 4, f: 'Primary Key vs Foreign Key & BIOS/UEFI', b: 'Primary Key: Unique + NOT NULL. Foreign Key: References Primary Key of another table. BIOS/UEFI: Non-volatile ROM/Flash boot firmware.', h: 'BIOS is non-volatile.' },
+      { id: 'c16', sec: 5, f: 'PLFS Formulas: UR, LFPR, and WPR', b: 'UR = Unemployed / Labour Force × 100. LFPR = Labour Force / Working-Age Pop × 100. WPR = Employed / Working-Age Pop × 100.', h: 'UR uses Labour Force.' },
+      { id: 'c17', sec: 5, f: 'Fiscal Deficit vs Primary Deficit & OMO', b: 'Primary Deficit = Fiscal Deficit − Interest Payments. OMO Sale = Absorbs liquidity; OMO Purchase = Injects liquidity.', h: 'Sell G-Secs = Suck cash.' },
+      { id: 'c18', sec: 5, f: 'RBI Monetary Policy Committee (MPC) Inflation Target', b: 'MPC targets 4% (±2% band, i.e., 2%–6%) headline retail inflation measured by CPI (Combined) published by NSO.', h: 'CPI-Combined, not WPI.' },
+      { id: 'c19', sec: 6, f: '4 Directive Principles Added by 42nd Amendment (1976)', b: 'Art 39(f) child development, Art 39A free legal aid, Art 43A workers\' participation in management, Art 48A environment.', h: 'Children, Legal Aid, Workers, Forests.' },
+      { id: 'c20', sec: 6, f: 'Seventh Schedule: Union List vs Concurrent List Labour Entries', b: 'Union List: Mines/oilfields safety (Entry 55) & Union employee disputes (Entry 61). Concurrent List: Trade unions (22), Social security (23), Labour welfare/PF (24).', h: 'Mines & Union staff = Union List.' },
+      { id: 'c21', sec: 6, f: 'Supreme Court Art 32 vs High Court Art 226 & Art 143', b: 'Art 226 is wider than Art 32 (covers Fundamental + legal rights). Art 143 advisory opinion by SC is NOT binding on the President.', h: '226 > 32; 143 not binding.' },
+      { id: 'c22', sec: 7, f: 'AITUC (1920) Founding Facts', b: 'Founded 31 Oct 1920 in Bombay. First President: Lala Lajpat Rai. First General Secretary: Diwan Chaman Lall. Co-founders: N.M. Joshi, Joseph Baptista.', h: 'Created to send ILO delegates.' },
+      { id: 'c23', sec: 7, f: 'Early Indian Labour Milestones (1890–1929)', b: '1890: Bombay Mill Hands Assoc. (N.M. Lokhande). 1918: Madras Labour Union (B.P. Wadia). 1926: Trade Unions Act. 1929: Whitley Commission.', h: 'Chronology is UPSC favorite.' },
+      { id: 'c24', sec: 7, f: 'Gandhi\'s Early Satyagrahas (CAK Sequence)', b: '1917 Champaran (1st Civil Disobedience), 1918 Ahmedabad Mill Strike (1st Hunger Strike), 1918 Kheda (1st Non-Cooperation).', h: 'CAK: CD -> Hunger -> NC.' },
+      { id: 'c25', sec: 8, f: 'EPF / EPS / EDLI Statutory Contribution Split', b: 'Employee 12% -> 100% EPF. Employer 12% -> 8.33% EPS (up to ₹15k ceiling) + 3.67% EPF. Employer extra 0.5% -> EDLI.', h: 'Only employer funds EPS & EDLI.' },
+      { id: 'c26', sec: 8, f: 'PM-SYM & Atal Pension Yojana Key Rules', b: 'PM-SYM: Age 18–40, unorganized workers (<=₹15k/mo), ₹3,000/mo at 60, LIC fund manager. APY: Age 18–40, IT payers excluded since Oct 2022.', h: 'LIC manages PM-SYM.' },
+      { id: 'c27', sec: 8, f: 'Gig & Platform Workers Aggregator Contribution (SS Code 2020)', b: 'Aggregators contribute 1%–2% of annual turnover to the Social Security Fund, capped at 5% of total amount paid/payable to gig & platform workers.', h: '1–2% turnover, max 5% payout.' }
+    ];
+
+    const RESERVE_CARDS = [
+      { id: 'r1', sec: 0, f: 'Gratuity Formula & Seasonal Rate (Social Security Code 2020)', b: '(15/26) × Last Drawn Wages × Completed Years. Seasonal establishments: 7 days\' wages per season. Working journalists: 3 years service.', h: '15/26 regular; 7 days seasonal.' },
+      { id: 'r2', sec: 0, f: 'Maternity Benefit Eligibility & Creche Threshold (SS Code 2020)', b: '26 weeks paid leave for first 2 surviving children (worked >=80 days in past 12 months). Mandatory creche for establishments with >=50 employees.', h: '26 wks, 80 days, 50 staff.' },
+      { id: 'r3', sec: 0, f: 'Worker Re-skilling Fund (IR Code, 2020)', b: 'Employer contributes 15 days\' last drawn wages of a retrenched worker, credited directly to the worker\'s account within 45 days of retrenchment.', h: '15 days wages within 45 days.' },
+      { id: 'r4', sec: 1, f: 'Capital vs Revenue vs Deferred Revenue Expenditure', b: 'Machinery overhaul on purchase = Capital. Annual whitewashing = Revenue. Heavy multi-year launch ad campaign = Deferred Revenue.', h: 'One-time asset boost = Capital.' },
+      { id: 'r5', sec: 1, f: 'Vouching vs Verification in Auditing', b: 'Vouching checks documentary evidence of routine transactions (P&L); Verification confirms existence, ownership & valuation of Balance Sheet assets/liabilities.', h: 'Vouching = P&L; Verification = B/S.' },
+      { id: 'r6', sec: 1, f: 'Principle of Contribution vs Subrogation in Insurance', b: 'Contribution splits a single loss proportionally among multiple insurers covering the same risk. Subrogation lets insurer sue negligent third party.', h: 'Both uphold Indemnity.' },
+      { id: 'r7', sec: 2, f: 'Gerund after Prepositional Phrases', b: 'Use V-ing after: look forward to, accustomed to, with a view to, addicted to, in addition to. E.g., "look forward to meeting".', h: 'To + V-ing here!' },
+      { id: 'r8', sec: 3, f: 'Written Down Value (WDV) vs Straight Line Depreciation', b: 'SLM charges fixed annual depreciation (book value can hit 0). WDV charges declining depreciation on reducing balance (book value never hits exact 0).', h: 'WDV never reaches 0.' },
+      { id: 'r9', sec: 4, f: 'OSI Model 7 Layers (Bottom to Top)', b: 'Physical, Data Link, Network, Transport, Session, Presentation, Application. (Mnemonic: Please Do Not Throw Sausage Pizza Away).', h: 'PDNTSPA.' },
+      { id: 'r10', sec: 5, f: 'Effective Revenue Deficit Formula', b: 'Effective Revenue Deficit = Revenue Deficit − Grants for Creation of Capital Assets.', h: 'Subtracts capital-asset grants.' },
+      { id: 'r11', sec: 6, f: 'Article 23 & Asiad Workers Case (1982)', b: 'In PUDR v. Union of India (1982), SC ruled paying wages below statutory minimum wage amounts to "forced labour" prohibited under Article 23.', h: 'Minimum wage = Art 23.' },
+      { id: 'r12', sec: 8, f: 'Statutory Bonus Eligibility & Limits (Code on Wages, 2019)', b: 'Applies to establishments with >=20 persons; employee must work >=30 days in accounting year. Min bonus = 8.33%, Max bonus = 20% of wages.', h: '20 staff, 30 days, 8.33%–20%.' }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & GAMIFICATION ENGINE
+    // =========================================================================
+    let bank = [];
+    let seenSet = new Set();
+    let cardMastered = {};
+    let customCards = [];
+    let attempts = {};
+    let gamify = { xp: 0, streak: 1, qStreak: 0, lastDay: '', claimedSoloMilestone: false, claimedCardMilestone: false };
+    let isStrictGuest = false;
+    let deferredPWA = null;
+    let activeTab = 'home';
+
+    let solo = {
+      mode: 'teacher', subs: new Set([0,1,2,3,4,5,6,7,8]), secPerQ: 120, unseenOnly: true,
+      qs: [], idx: 0, answers: {}, timer: null, rem: 120
+    };
+    let fcIdx = 0;
+    let includeMastered = false;
+    let vaultOpen = false;
+    let vaultRevealed = {};
+
+    function getAllCards() {
+      const ids = new Set();
+      const out = [];
+      STARTER_CARDS.concat(customCards).forEach((c) => {
+        if (!ids.has(c.id)) { ids.add(c.id); out.push(c); }
+      });
+      return out;
+    }
+
+    function getRankInfo(xp) {
+      let cur = RANKS[0], next = RANKS[1];
+      for (let i = 0; i < RANKS.length; i++) {
+        if (xp >= RANKS[i].min) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+      }
+      const pct = next ? Math.min(100, Math.round(((xp - cur.min) / (next.min - cur.min)) * 100)) : 100;
+      return { cur, next, pct };
+    }
+
+    function addXP(amount, label) {
+      gamify.xp = (gamify.xp || 0) + amount;
+      lsSet(LS.GAMIFY, gamify);
+      updateGamifyUI();
+      spawnXPPop(`+${amount} XP${label ? ' · ' + label : ''}`);
+    }
+
+    function updateGamifyUI() {
+      const r = getRankInfo(gamify.xp || 0);
+      const hp = document.getElementById('header-xp-pill');
+      if (hp) hp.textContent = `⚡ ${gamify.xp} XP • ${r.cur.name}`;
+      const hrp = document.getElementById('home-rank-pill');
+      if (hrp) hrp.textContent = `🏅 ${r.cur.name} • 🔥 ${gamify.streak || 1}d Streak`;
+      const rpl = document.getElementById('rank-prog-label');
+      const rpp = document.getElementById('rank-prog-pct');
+      const rpf = document.getElementById('rank-prog-fill');
+      if (rpl) rpl.textContent = r.next ? `${gamify.xp} / ${r.next.min} XP to ${r.next.name}` : `Max Rank Reached: ${r.cur.name}!`;
+      if (rpp) rpp.textContent = r.pct + '%';
+      if (rpf) rpf.style.width = r.pct + '%';
+    }
+
+    function checkDailyStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (gamify.lastDay !== today) {
+        if (gamify.lastDay) {
+          const diff = (new Date(today) - new Date(gamify.lastDay)) / 86400000;
+          gamify.streak = diff === 1 ? (gamify.streak || 1) + 1 : 1;
+        } else gamify.streak = 1;
+        gamify.lastDay = today;
+        lsSet(LS.GAMIFY, gamify);
+      }
+    }
+
+    // =========================================================================
+    // 5. FLOATING ANIMATED NEXT / READY FAB CONTROLLER
+    // =========================================================================
+    function updateFloatingFab() {
+      const fab = document.getElementById('floating-next-fab');
+      const lbl = document.getElementById('fab-label');
+      if (!fab || !lbl) return;
+
+      fab.classList.remove('fab-waiting', 'fab-urgent', 'fab-both');
+      fab.disabled = false;
+
+      // SOLO MODE FAB
+      if (activeTab === 'solo' && solo.qs.length > 0 && solo.answers[solo.idx] !== undefined) {
+        fab.classList.remove('hidden');
+        lbl.textContent = solo.idx < solo.qs.length - 1 ? 'Next Question →' : '🏆 Finish Session →';
+        return;
+      }
+
+      // ARENA MODE FAB
+      if (activeTab === 'arena' && arena.status === 'IN_PROGRESS' && arena.qPhase === 'REVEALED') {
+        const myId = arena.peer ? arena.peer.id : '';
+        const me = arena.players[myId] || { ready: false };
+        const others = Object.entries(arena.players).filter(([id]) => id !== myId).map(([, p]) => p);
+        const allReady = Object.values(arena.players).every((p) => p.ready);
+        const oppReady = others.find((p) => p.ready);
+        const oppNotReady = others.find((p) => !p.ready);
+
+        fab.classList.remove('hidden');
+        if (allReady) {
+          fab.classList.add('fab-both');
+          fab.disabled = true;
+          lbl.textContent = '🚀 Both Ready! Next Question...';
+        } else if (me.ready) {
+          fab.classList.add('fab-waiting');
+          fab.disabled = true;
+          lbl.textContent = `⏳ Ready! Waiting for ${oppNotReady ? oppNotReady.name : 'Opponent'}...`;
+        } else if (oppReady) {
+          fab.classList.add('fab-urgent');
+          lbl.textContent = `⚡ ${oppReady.name} is Ready! Tap to Advance →`;
+        } else {
+          lbl.textContent = '✋ Ready for Next →';
+        }
+        return;
+      }
+
+      fab.classList.add('hidden');
+    }
+
+    function handleFloatingFabClick() {
+      if (activeTab === 'solo') navSolo(1);
+      else if (activeTab === 'arena') clickArenaReady();
+    }
+
+    // =========================================================================
+    // 6. THEME, DEVICE DETECTION & NAVIGATION
+    // =========================================================================
+    function applyTheme(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      const btn = document.getElementById('theme-btn');
+      if (btn) btn.textContent = t === 'dark' ? '☀️' : '🌙';
+      lsSet(LS.THEME, t);
+    }
+    function toggleTheme() { applyTheme((document.documentElement.getAttribute('data-theme') || 'dark') === 'dark' ? 'light' : 'dark'); }
+
+    function detectDeviceAndMode() {
+      const root = document.documentElement;
+      const w = window.innerWidth, h = window.innerHeight;
+      root.style.setProperty('--app-vh', (h * 0.01) + 'px');
+      const ua = navigator.userAgent || '';
+      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const isAndroid = /Android/i.test(ua);
+      const isPWA = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+      root.classList.toggle('is-mobile', w < 640);
+      root.classList.toggle('is-tablet', w >= 640 && w < 1024);
+      root.classList.toggle('is-desktop', w >= 1024);
+      root.classList.toggle('is-ios', isIOS);
+      root.classList.toggle('is-pwa', isPWA);
+
+      const form = w >= 1024 ? 'Desktop' : (w >= 640 ? 'Tablet' : 'Mobile');
+      const osTag = isIOS ? 'iOS' : (isAndroid ? 'Android' : '');
+      const bb = document.getElementById('bank-device-badge');
+      if (bb) bb.textContent = isPWA ? `PWA · ${form}` : (osTag ? `${osTag} · ${form}` : form);
+
+      const iosBanner = document.getElementById('ios-install-banner');
+      if (iosBanner) {
+        const dismissed = lsGet(LS.IOS_DISMISS, false);
+        iosBanner.classList.toggle('hidden', !(isIOS && !isPWA && !isStrictGuest && !dismissed));
+      }
+    }
+    function dismissIOSBanner() { document.getElementById('ios-install-banner').classList.add('hidden'); lsSet(LS.IOS_DISMISS, true); }
+    window.addEventListener('resize', detectDeviceAndMode);
+    window.addEventListener('orientationchange', () => setTimeout(detectDeviceAndMode, 150));
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault(); deferredPWA = e;
+      if (!isStrictGuest) document.getElementById('btn-pwa-install').classList.remove('hidden');
+    });
+    async function triggerPWAInstall() {
+      if (!deferredPWA) return;
+      deferredPWA.prompt(); await deferredPWA.userChoice; deferredPWA = null;
+      document.getElementById('btn-pwa-install').classList.add('hidden');
+    }
+
+    function updateCountdown() {
+      const target = new Date('2026-12-20T09:30:00+05:30').getTime();
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const full = document.getElementById('cd-full');
+      const pill = document.getElementById('header-cd-pill');
+      if (full) full.textContent = `${d}d : ${String(h).padStart(2,'0')}h : ${String(m).padStart(2,'0')}m`;
+      if (pill) pill.textContent = `⏳ ${d}d ${h}h`;
+    }
+
+    function switchTab(tab) {
+      if (isStrictGuest) return;
+      activeTab = tab;
+      ['home', 'solo', 'cards', 'arena', 'bank'].forEach((t) => {
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
+        const st = document.getElementById('stab-' + t);
+        const mt = document.getElementById('mtab-' + t);
+        const tt = document.getElementById('ttab-' + t);
+        if (st) st.classList.toggle('active', t === tab);
+        if (mt) mt.classList.toggle('active', t === tab);
+        if (tt) tt.classList.toggle('btn-primary', t === tab);
+      });
+      if (tab === 'home') renderDashboard();
+      if (tab === 'cards') renderCardView();
+      if (tab === 'arena') ensurePeerJS().catch(() => {});
+      updateFloatingFab();
+    }
+
+    // =========================================================================
+    // 7. DASHBOARD
+    // =========================================================================
+    function getWeakSections() {
+      const stats = SECTIONS.map((_, i) => ({ i, ok: 0, tot: 0 }));
+      Object.values(attempts).forEach((a) => {
+        if (stats[a.sec]) { stats[a.sec].tot++; if (a.ok) stats[a.sec].ok++; }
+      });
+      return stats.filter((s) => s.tot > 0 && (s.ok / s.tot) < 0.65)
+        .sort((a, b) => (a.ok / a.tot) - (b.ok / b.tot)).map((w) => w.i);
+    }
+
+    function renderDashboard() {
+      const totalQ = bank.length;
+      const unseen = bank.filter((q) => !seenSet.has(q.id)).length;
+      const attArr = Object.values(attempts);
+      const okCnt = attArr.filter((a) => a.ok).length;
+      const badCnt = attArr.length - okCnt;
+      const acc = attArr.length ? Math.round((okCnt / attArr.length) * 100) : 0;
+      const net = (okCnt * 2.5 - badCnt * 0.833).toFixed(2);
+      const allC = getAllCards();
+      const mCards = allC.filter((c) => cardMastered[c.id]).length;
+
+      document.getElementById('kpi-unseen').textContent = `${unseen} / ${totalQ}`;
+      document.getElementById('kpi-acc').textContent = `${acc}%`;
+      document.getElementById('kpi-acc-sub').textContent = `${okCnt}✓ / ${badCnt}✗`;
+      document.getElementById('kpi-score').textContent = net;
+      document.getElementById('kpi-cards').textContent = `${mCards} / ${allC.length}`;
+      document.getElementById('bank-total-cnt').textContent = totalQ;
+      updateGamifyUI();
+
+      document.getElementById('syllabus-bars').innerHTML = SECTIONS.map((name, i) => {
+        const sQs = bank.filter((q) => q.sec === i);
+        const sUnseen = sQs.filter((q) => !seenSet.has(q.id)).length;
+        const sAtt = attArr.filter((a) => a.sec === i);
+        const sOk = sAtt.filter((a) => a.ok).length;
+        const sAcc = sAtt.length ? Math.round((sOk / sAtt.length) * 100) : 0;
+        const barCol = !sAtt.length ? 'var(--primary)' : (sAcc >= 70 ? 'var(--ok)' : (sAcc >= 45 ? 'var(--warn)' : 'var(--bad)'));
+        return `<div class="opt-rat-card">
+          <div class="row-between">
+            <strong style="font-size:12.5px;">${i+1}. ${SEC_SHORT[i]}</strong>
+            <span class="pill" style="font-size:10.5px;">${sAcc}% • ${sUnseen}/${sQs.length} new</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${sAcc}%;background:${barCol};"></div></div>
+        </div>`;
+      }).join('');
+
+      const weak = getWeakSections();
+      const diag = document.getElementById('weak-diag-text');
+      if (!attArr.length) diag.textContent = 'Attempt questions in Solo or Arena mode to unlock weak-area diagnostics.';
+      else if (!weak.length) diag.textContent = 'Strong consistency! All attempted sections are above 65% accuracy.';
+      else diag.textContent = 'Focus Revision: ' + weak.map((i) => SECTIONS[i]).join(' • ');
+    }
+
+    function resetSeenHistory() {
+      seenSet.clear(); lsSet(LS.SEEN, []);
+      gamify.claimedSoloMilestone = false; lsSet(LS.GAMIFY, gamify);
+      renderDashboard();
+      if (activeTab === 'solo') startSoloSession();
+      toast('Unseen queue reset! All questions are fresh again.');
+    }
+    function exportProgress() {
+      downloadBlob(JSON.stringify({ exportedAt: new Date().toISOString(), seen: [...seenSet], attempts, cardMastered, customCards, gamify }, null, 2), 'apfc_2026_progress.json', 'application/json');
+      toast('Progress exported!');
+    }
+    function importProgressFile(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const d = JSON.parse(r.result);
+          if (Array.isArray(d.seen)) { seenSet = new Set(d.seen); lsSet(LS.SEEN, d.seen); }
+          if (d.attempts) { attempts = d.attempts; lsSet(LS.ATTEMPTS, attempts); }
+          if (d.cardMastered) { cardMastered = d.cardMastered; lsSet(LS.CARDS, cardMastered); }
+          if (Array.isArray(d.customCards)) { customCards = d.customCards; lsSet(LS.CUSTOM_CARDS, customCards); }
+          if (d.gamify) { gamify = d.gamify; lsSet(LS.GAMIFY, gamify); }
+          renderDashboard(); renderCardView(); toast('Progress imported successfully!');
+        } catch (e) { toast('Invalid progress JSON.'); }
+      };
+      r.readAsText(f);
+    }
+
+    // =========================================================================
+    // 8. SOLO MODE + ZERO-QUESTION REWARDABLE MILESTONE
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickSmartQuestions(subSet, count, strictUnseen) {
+      const pool = bank.filter((q) => subSet.has(q.sec));
+      const unseen = shuffle(pool.filter((q) => !seenSet.has(q.id)));
+      if (strictUnseen) return unseen.slice(0, count);
+      const seen = shuffle(pool.filter((q) => seenSet.has(q.id)));
+      return unseen.concat(seen).slice(0, Math.min(count, pool.length));
+    }
+
+    function renderSubjectChips(containerId, selectedSet, onChange) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = SEC_SHORT.map((s, i) =>
+        `<button type="button" class="chip ${selectedSet.has(i) ? 'active' : ''}" data-i="${i}">${s}</button>`
+      ).join('');
+      el.querySelectorAll('.chip').forEach((btn) => {
+        btn.onclick = () => {
+          const idx = Number(btn.dataset.i);
+          if (selectedSet.has(idx) && selectedSet.size > 1) selectedSet.delete(idx);
+          else selectedSet.add(idx);
+          renderSubjectChips(containerId, selectedSet, onChange);
+          if (onChange) onChange();
+        };
+      });
+    }
+
+    function toggleSoloConfig() { document.getElementById('solo-config-panel').classList.toggle('hidden'); }
+    function toggleSoloUnseenOnly() {
+      solo.unseenOnly = !solo.unseenOnly;
+      document.getElementById('btn-solo-unseen-only').classList.toggle('active', solo.unseenOnly);
+    }
+    function updateSoloSummaryBar() {
+      const modeLbl = solo.mode === 'timed' ? `Timed (${solo.secPerQ}s)` : 'Teacher Mode';
+      const subLbl = solo.subs.size === 9 ? 'All 9 Sections' : (solo.subs.size === 1 ? SEC_SHORT[[...solo.subs][0]] : `${solo.subs.size} Sections`);
+      document.getElementById('solo-session-summary').textContent = `${modeLbl} · ${subLbl} · ${solo.qs.length} Qs`;
+    }
+    function setSoloMode(m) {
+      solo.mode = m;
+      document.getElementById('btn-mode-teacher').classList.toggle('btn-primary', m === 'teacher');
+      document.getElementById('btn-mode-timed').classList.toggle('btn-primary', m === 'timed');
+      document.getElementById('solo-time-row').classList.toggle('hidden', m !== 'timed');
+    }
+    function setSoloTime(s) { solo.secPerQ = Math.max(15, Math.min(600, Number(s) || 120)); document.getElementById('solo-sec-input').value = solo.secPerQ; }
+    function selectAllSoloSubs() { solo.subs = new Set([0,1,2,3,4,5,6,7,8]); renderSubjectChips('solo-subject-chips', solo.subs); }
+    function selectWeakSoloSubs() {
+      const w = getWeakSections();
+      solo.subs = new Set(w.length ? w : [0,1,2,3,4,5,6,7,8]);
+      renderSubjectChips('solo-subject-chips', solo.subs);
+      toast(w.length ? 'Weak sections selected!' : 'No weak sections yet — selected all.');
+    }
+    function startWeakSolo() { selectWeakSoloSubs(); switchTab('solo'); startSoloSession(); }
+    function applySoloConfig() { document.getElementById('solo-config-panel').classList.add('hidden'); startSoloSession(); }
+
+    function startSoloSession() {
+      clearInterval(solo.timer);
+      const cnt = Number(document.getElementById('solo-count').value) || 10;
+      solo.qs = pickSmartQuestions(solo.subs, cnt, solo.unseenOnly);
+      solo.idx = 0; solo.answers = {};
+      updateSoloSummaryBar();
+      renderSoloQ();
+    }
+
+    function startSoloTimer() {
+      clearInterval(solo.timer);
+      if (solo.mode !== 'timed' || solo.answers[solo.idx] !== undefined) return;
+      solo.rem = solo.secPerQ;
+      solo.timer = setInterval(() => {
+        solo.rem--;
+        const tEl = document.getElementById('solo-timer-pill');
+        if (tEl) tEl.textContent = `⏱️ ${fmtTime(solo.rem)}`;
+        if (solo.rem <= 0) { clearInterval(solo.timer); pickSolo(-1); }
+      }, 1000);
+    }
+    function fmtTime(s) {
+      const m = Math.floor(Math.max(0, s) / 60), r = Math.max(0, s) % 60;
+      return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+    }
+
+    function claimMilestoneBonus(kind) {
+      if (kind === 'solo' && !gamify.claimedSoloMilestone) {
+        gamify.claimedSoloMilestone = true;
+        addXP(100, 'Milestone Cleared!');
+        launchConfetti();
+        renderSoloQ();
+      } else if (kind === 'cards' && !gamify.claimedCardMilestone) {
+        gamify.claimedCardMilestone = true;
+        addXP(100, 'Deck Mastered!');
+        launchConfetti();
+        renderCardView();
+      }
+    }
+
+    function renderSoloQ() {
+      const qCard = document.getElementById('solo-q-card');
+      const eCard = document.getElementById('solo-explain-card');
+
+      // ZERO-QUESTION / ALL-CLEARED REWARDABLE MILESTONE STATE
+      if (!solo.qs.length) {
+        const r = getRankInfo(gamify.xp || 0);
+        qCard.innerHTML = `
+          <div class="milestone-card stack" style="border:none;background:transparent;padding:12px 4px;">
+            <div style="font-size:40px;">🏆</div>
+            <h2 class="title" style="font-size:19px;">Milestone Cleared! Zero Unseen Qs Left</h2>
+            <p class="muted">You have conquered every unseen question in the selected APFC 2026 sections!</p>
+            <div style="max-width:340px;margin:4px auto;width:100%;">
+              <div class="row-between" style="font-size:11.5px;">
+                <strong>🏅 ${r.cur.name} (${gamify.xp} XP)</strong>
+                <span class="mono">${r.pct}%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%;background:var(--ok);"></div></div>
+            </div>
+            <div class="row" style="justify-content:center;margin-top:6px;">
+              ${!gamify.claimedSoloMilestone
+                ? `<button type="button" class="btn btn-warn" onclick="claimMilestoneBonus('solo')">🎁 Claim +100 Bonus XP</button>`
+                : `<span class="pill pill-ok">✓ +100 Bonus XP Claimed!</span>`}
+            </div>
+            <div class="row" style="justify-content:center;margin-top:8px;">
+              <button type="button" class="btn btn-sm btn-primary" onclick="switchTab('bank')">✨ AI Generate Fresh Qs</button>
+              <button type="button" class="btn btn-sm" onclick="switchTab('bank')">📥 Load / Import JSON</button>
+              <button type="button" class="btn btn-sm btn-accent" onclick="resetSeenHistory()">🔄 Reset Unseen Queue</button>
+            </div>
+          </div>`;
+        eCard.classList.add('hidden');
+        updateFloatingFab();
+        return;
+      }
+
+      const q = solo.qs[solo.idx];
+      const chosen = solo.answers[solo.idx];
+      const answered = chosen !== undefined;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      qCard.innerHTML = `
+        <div class="row-between">
+          <div class="row">
+            <span class="pill pill-indigo mono">Q ${solo.idx + 1} / ${solo.qs.length}</span>
+            <span class="pill pill-teal">${SEC_SHORT[q.sec]}</span>
+          </div>
+          <span id="solo-timer-pill" class="pill ${answered ? 'pill-teal' : 'pill-warn'} mono">
+            ${answered ? '⏸️ Frozen' : (solo.mode === 'timed' ? '⏱️ ' + fmtTime(solo.secPerQ) : '👨‍🏫 Untimed')}
+          </span>
+        </div>
+        ${renderQuestionHTML(q.q)}
+        <div class="stack" style="gap:9px;">
+          ${q.opts.map((o, i) => {
+            let cls = 'opt-btn';
+            if (answered) {
+              if (i === q.ans) cls += ' correct';
+              else if (i === chosen) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="pickSolo(${i})">
+              <span class="opt-key">${letters[i]}</span><span>${formatMathAndInline(o)}</span>
+            </button>`;
+          }).join('')}
+        </div>
+        <div class="row-between" style="margin-top:6px;">
+          <button type="button" class="btn btn-sm" ${solo.idx === 0 ? 'disabled' : ''} onclick="navSolo(-1)">← Prev</button>
+          <div class="row">
+            ${!answered ? `<button type="button" class="btn btn-sm" onclick="pickSolo(-1)">Skip (+5 XP Review)</button>` : ''}
+            <button type="button" class="btn btn-sm btn-primary" onclick="navSolo(1)">${solo.idx < solo.qs.length - 1 ? 'Next →' : 'Finish Set'}</button>
+          </div>
+        </div>`;
+
+      if (answered) {
+        eCard.classList.remove('hidden');
+        eCard.innerHTML = buildExplanationHTML(q, chosen, true);
+      } else {
+        eCard.classList.add('hidden');
+        startSoloTimer();
+      }
+      updateFloatingFab();
+    }
+
+    function pickSolo(optIdx) {
+      if (solo.answers[solo.idx] !== undefined) return;
+      clearInterval(solo.timer);
+      const q = solo.qs[solo.idx];
+      solo.answers[solo.idx] = optIdx;
+      seenSet.add(q.id);
+      lsSet(LS.SEEN, [...seenSet]);
+
+      if (optIdx === q.ans) {
+        gamify.qStreak = (gamify.qStreak || 0) + 1;
+        const bonus = gamify.qStreak >= 3 ? 10 : 0;
+        addXP(25 + bonus, bonus ? `🔥 ${gamify.qStreak} Streak!` : 'Correct');
+        attempts[q.id] = { sec: q.sec, ok: true };
+      } else if (optIdx >= 0) {
+        gamify.qStreak = 0;
+        addXP(10, 'Concept Learned');
+        attempts[q.id] = { sec: q.sec, ok: false };
+      } else {
+        gamify.qStreak = 0;
+        addXP(5, 'Review Reward');
+      }
+      lsSet(LS.ATTEMPTS, attempts);
+      lsSet(LS.GAMIFY, gamify);
+      renderSoloQ();
+      renderDashboard();
+    }
+
+    function navSolo(dir) {
+      clearInterval(solo.timer);
+      const next = solo.idx + dir;
+      if (next < 0) return;
+      if (next >= solo.qs.length) {
+        toast('Session complete! Check your updated Dashboard.');
+        switchTab('home');
+        return;
+      }
+      solo.idx = next;
+      renderSoloQ();
+    }
+
+    function buildExplanationHTML(q, chosen, allowAI) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const isOk = chosen === q.ans;
+      const isSkip = chosen === -1 || chosen === null || chosen === undefined;
+      const vCls = isOk ? 'verdict-ok' : (isSkip ? 'verdict-skip' : 'verdict-bad');
+      const xpTag = isOk ? '+25 XP' : (isSkip ? '+5 XP Review' : '+10 XP Learned');
+      const vText = isOk
+        ? `✓ Correct! +2.50 Marks`
+        : (isSkip ? `⏭ Skipped · 0.00 Marks · Correct: (${letters[q.ans]})` : `✕ Incorrect · −0.833 Marks · Correct: (${letters[q.ans]})`);
+
+      const takeaway = q.rat[q.ans] || 'Review the verified option breakdown below.';
+
+      return `
+        <div class="verdict-banner ${vCls}">
+          <span>${vText}</span>
+          <span class="pill pill-indigo">⚡ ${xpTag}</span>
+        </div>
+        <div class="takeaway-line">
+          <strong>Key Takeaway:</strong> ${formatMathAndInline(takeaway)}
+        </div>
+        <div class="stack" style="gap:10px;">
+          ${q.opts.map((o, i) => {
+            const isC = i === q.ans;
+            const isWrongPick = !isC && i === chosen;
+            const cardCls = isC ? 'opt-rat-card is-correct' : (isWrongPick ? 'opt-rat-card is-wrong-pick' : 'opt-rat-card');
+            const badge = isC
+              ? '<span class="pill pill-ok">✓ Correct</span>'
+              : (isWrongPick ? '<span class="pill pill-bad">✕ Your Pick</span>' : '<span class="pill">Incorrect</span>');
+            return `<div class="${cardCls}">
+              <div class="opt-rat-head">
+                <div class="opt-rat-left">
+                  <span class="opt-rat-letter">${letters[i]}</span>
+                  <span class="opt-rat-text">${formatMathAndInline(o)}</span>
+                </div>
+                ${badge}
+              </div>
+              <p class="opt-rat-body">${formatMathAndInline(q.rat[i] || '')}</p>
+            </div>`;
+          }).join('')}
+        </div>
+        ${q.trap ? `<div class="highlight-box highlight-trap"><strong>⚠️ UPSC Trap Alert:</strong> ${formatMathAndInline(q.trap)}</div>` : ''}
+        ${q.trick ? `<div class="highlight-box highlight-trick"><strong>💡 Memory Trick:</strong> ${formatMathAndInline(q.trick)}</div>` : ''}
+        ${allowAI ? `
+          <div class="mentor-section">
+            <strong style="font-size:13px;">🤖 Ask AI Mentor</strong>
+            <div class="quick-chips">
+              <button type="button" class="qchip" onclick="askAIDoubt('हिंदी में सरल समझाओ')">हिंदी में सरल समझाओ</button>
+              <button type="button" class="qchip" onclick="askAIDoubt('Short Trick दो')">Short Trick दो</button>
+              <button type="button" class="qchip" onclick="askAIDoubt('बाकी ऑप्शन क्यों गलत?')">बाकी ऑप्शन क्यों गलत?</button>
+              <button type="button" class="qchip" onclick="askAIDoubt('Exam Trap बताओ')">Exam Trap बताओ</button>
+            </div>
+            <div class="ask-bar">
+              <input id="ai-doubt-in" type="text" placeholder="Ask AI Mentor in English or Hinglish..." onkeydown="if(event.key==='Enter')askAIDoubt()" />
+              <button type="button" class="btn btn-sm btn-accent" onclick="askAIDoubt()">Ask →</button>
+            </div>
+            <div id="ai-doubt-out" class="mentor-reply hidden"></div>
+          </div>` : ''}`;
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE 3D FLASHCARDS, MASTERED VAULT & KEEP ADDING NEW CARDS
+    // =========================================================================
+    function getActiveDeck() {
+      const all = getAllCards();
+      return includeMastered ? all : all.filter((c) => !cardMastered[c.id]);
+    }
+
+    function toggleIncludeMastered() {
+      includeMastered = !includeMastered;
+      fcIdx = 0;
+      renderCardView();
+    }
+
+    function toggleMasteredVault() {
+      vaultOpen = !vaultOpen;
+      document.getElementById('mastered-vault-panel').classList.toggle('hidden', !vaultOpen);
+      if (vaultOpen) renderMasteredVault();
+    }
+
+    function toggleAddCardForm() {
+      document.getElementById('add-card-form').classList.toggle('hidden');
+    }
+
+    function saveCustomCard() {
+      const sec = Number(document.getElementById('new-card-sec').value) || 0;
+      const f = document.getElementById('new-card-front').value.trim();
+      const b = document.getElementById('new-card-back').value.trim();
+      const h = document.getElementById('new-card-hint').value.trim() || 'Custom revision card';
+      if (!f || !b) { toast('Please enter both Front and Back text.'); return; }
+      customCards.unshift({ id: 'cust_' + Date.now(), sec, f, b, h });
+      lsSet(LS.CUSTOM_CARDS, customCards);
+      document.getElementById('new-card-front').value = '';
+      document.getElementById('new-card-back').value = '';
+      document.getElementById('new-card-hint').value = '';
+      toggleAddCardForm();
+      gamify.claimedCardMilestone = false; lsSet(LS.GAMIFY, gamify);
+      fcIdx = 0;
+      addXP(10, 'Card Created');
+      renderCardView(); renderDashboard();
+      toast('Custom card added to your active deck!');
+    }
+
+    function convertWrongQsToCards() {
+      const existingIds = new Set(getAllCards().map((c) => c.id));
+      let added = 0;
+      Object.entries(attempts).forEach(([qid, info]) => {
+        if (!info.ok) {
+          const cid = 'wrong_' + qid;
+          if (!existingIds.has(cid)) {
+            const q = bank.find((x) => x.id === qid);
+            if (q) {
+              const letters = ['A', 'B', 'C', 'D'];
+              customCards.unshift({
+                id: cid, sec: q.sec,
+                f: q.q.split('\n')[0].slice(0, 120) + ' (Review Wrong Q)',
+                b: `Correct: (${letters[q.ans]}) ${q.opts[q.ans]} — ${q.rat[q.ans] || q.trick}`,
+                h: q.trap || q.trick || 'From your wrong attempts'
+              });
+              added++;
+            }
+          }
+        }
+      });
+      if (added) {
+        lsSet(LS.CUSTOM_CARDS, customCards);
+        gamify.claimedCardMilestone = false; lsSet(LS.GAMIFY, gamify);
+        fcIdx = 0; renderCardView(); renderDashboard();
+        toast(`Converted ${added} wrong question(s) into active flashcards!`);
+      } else {
+        toast('No new wrong questions to convert yet.');
+      }
+    }
+
+    async function generateMoreCards() {
+      const btn = document.getElementById('btn-gen-cards');
+      const key = lsGet(LS.APIKEY, '');
+      // 1. Try Gemini AI if API key is configured
+      if (key) {
+        btn.disabled = true; btn.textContent = '⏳ Generating...';
+        try {
+          const prompt = `Generate 3 high-yield UPSC EPFO APFC 2026 revision flashcards as a JSON array ONLY: [{"id":"aic_${Date.now()}_1","sec":0,"f":"Short front prompt","b":"Concise rule/answer","h":"Short hint"}]. No raw LaTeX.`;
+          const r = await callGemini(prompt);
+          const m = r.text.match(/\[[\s\S]*\]/);
+          if (m) {
+            const arr = JSON.parse(m[0]);
+            if (Array.isArray(arr) && arr.length) {
+              arr.forEach((c) => { if (c.f && c.b) customCards.unshift({ id: c.id || ('aic_' + Math.random().toString(36).slice(2,8)), sec: Number(c.sec)||0, f: c.f, b: c.b, h: c.h || 'AI Card' }); });
+              lsSet(LS.CUSTOM_CARDS, customCards);
+              gamify.claimedCardMilestone = false; lsSet(LS.GAMIFY, gamify);
+              fcIdx = 0; renderCardView(); renderDashboard();
+              toast(`Added ${arr.length} fresh AI flashcards!`);
+              btn.disabled = false; btn.textContent = '✨ Generate New Cards';
+              return;
+            }
+          }
+        } catch (e) {}
+        btn.disabled = false; btn.textContent = '✨ Generate New Cards';
+      }
+
+      // 2. Offline Reserve Bank Fallback (12 extra APFC 2026 cards)
+      const existingIds = new Set(getAllCards().map((c) => c.id));
+      const fresh = RESERVE_CARDS.filter((c) => !existingIds.has(c.id)).slice(0, 3);
+      if (fresh.length) {
+        fresh.forEach((c) => customCards.unshift(c));
+        lsSet(LS.CUSTOM_CARDS, customCards);
+        gamify.claimedCardMilestone = false; lsSet(LS.GAMIFY, gamify);
+        fcIdx = 0; renderCardView(); renderDashboard();
+        toast(`Added ${fresh.length} fresh reserve APFC flashcards!`);
+      } else {
+        toast('All 12 reserve cards added! Add a Gemini API key in Bank for unlimited AI cards.');
+      }
+    }
+
+    function renderCardView() {
+      const all = getAllCards();
+      const masteredList = all.filter((c) => cardMastered[c.id]);
+      const deck = getActiveDeck();
+
+      const tBtn = document.getElementById('btn-toggle-mastered');
+      tBtn.textContent = `🏆 Include Mastered (${masteredList.length})`;
+      tBtn.classList.toggle('active', includeMastered);
+      document.getElementById('btn-toggle-vault').textContent = `🔓 Vault (${masteredList.length})`;
+
+      if (vaultOpen) renderMasteredVault();
+
+      const studyArea = document.getElementById('fc-study-area');
+      const msCard = document.getElementById('fc-milestone-card');
+
+      if (!deck.length) {
+        studyArea.classList.add('hidden');
+        msCard.classList.remove('hidden');
+        const r = getRankInfo(gamify.xp || 0);
+        msCard.innerHTML = `
+          <div style="font-size:40px;">🏆</div>
+          <h2 class="title" style="font-size:19px;">All Active Cards Mastered!</h2>
+          <p class="muted">Zero unmastered cards remaining. Your active recall is on fire!</p>
+          <div style="max-width:340px;margin:4px auto;width:100%;">
+            <div class="row-between" style="font-size:11.5px;">
+              <strong>🏅 ${r.cur.name} (${gamify.xp} XP)</strong>
+              <span class="mono">${r.pct}%</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${r.pct}%;background:var(--ok);"></div></div>
+          </div>
+          <div class="row" style="justify-content:center;margin-top:6px;">
+            ${!gamify.claimedCardMilestone
+              ? `<button type="button" class="btn btn-warn" onclick="claimMilestoneBonus('cards')">🎁 Claim +100 Bonus XP</button>`
+              : `<span class="pill pill-ok">✓ +100 Bonus XP Claimed!</span>`}
+          </div>
+          <div class="row" style="justify-content:center;margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-primary" onclick="generateMoreCards()">✨ Generate New Cards</button>
+            <button type="button" class="btn btn-sm" onclick="toggleIncludeMastered()">🏆 Include Mastered</button>
+            <button type="button" class="btn btn-sm btn-accent" onclick="toggleMasteredVault()">🔓 Open Vault</button>
+          </div>`;
+        return;
+      }
+
+      studyArea.classList.remove('hidden');
+      msCard.classList.add('hidden');
+      if (fcIdx >= deck.length) fcIdx = 0;
+      if (fcIdx < 0) fcIdx = deck.length - 1;
+      const c = deck[fcIdx];
+      const fcEl = document.getElementById('fc-card');
+      fcEl.classList.remove('flipped', 'master-out');
+      document.getElementById('fc-sec').textContent = SEC_SHORT[c.sec] || 'APFC';
+      document.getElementById('fc-status').textContent = cardMastered[c.id] ? '✓ Mastered' : '📌 Active Study';
+      document.getElementById('fc-front').innerHTML = formatMathAndInline(c.f);
+      document.getElementById('fc-hint').innerHTML = 'Hint: ' + formatMathAndInline(c.h || '');
+      document.getElementById('fc-back').innerHTML = formatMathAndInline(c.b);
+      document.getElementById('fc-idx').textContent = `${fcIdx + 1} / ${deck.length}`;
+    }
+
+    function renderMasteredVault() {
+      const grid = document.getElementById('vault-grid');
+      const mastered = getAllCards().filter((c) => cardMastered[c.id]);
+      if (!mastered.length) {
+        grid.innerHTML = '<p class="muted">No mastered cards yet. Mark cards as Mastered to collect them here!</p>';
+        return;
+      }
+      grid.innerHTML = mastered.map((c) => {
+        const rev = !!vaultRevealed[c.id];
+        return `<div class="vault-item" onclick="toggleVaultCard('${c.id}')">
+          <div class="row-between">
+            <span class="pill pill-teal">${SEC_SHORT[c.sec] || 'APFC'}</span>
+            <span class="pill pill-ok">🏆 +15 XP</span>
+          </div>
+          <strong style="font-size:13px;line-height:1.45;">${formatMathAndInline(c.f)}</strong>
+          ${rev
+            ? `<div class="vault-ans">${formatMathAndInline(c.b)}</div>`
+            : `<span class="muted" style="font-size:11.5px;">Tap to reveal answer ↻</span>`}
+          <div class="row-between" style="margin-top:2px;">
+            <span class="muted" style="font-size:11px;">${rev ? 'Tap to hide' : 'Mastered'}</span>
+            <button type="button" class="btn btn-sm" onclick="event.stopPropagation();unmasterCard('${c.id}')">🔄 Move Back to Study Deck</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleVaultCard(id) { vaultRevealed[id] = !vaultRevealed[id]; renderMasteredVault(); }
+    function unmasterCard(id) {
+      delete cardMastered[id];
+      lsSet(LS.CARDS, cardMastered);
+      renderCardView(); renderDashboard();
+      toast('Card moved back to active study deck!');
+    }
+
+    function flipCard() { document.getElementById('fc-card').classList.toggle('flipped'); }
+    function navCard(d) { fcIdx += d; renderCardView(); }
+
+    function markCard(isM) {
+      const deck = getActiveDeck();
+      if (!deck.length) return;
+      const c = deck[fcIdx];
+      if (isM) {
+        const already = !!cardMastered[c.id];
+        cardMastered[c.id] = true;
+        lsSet(LS.CARDS, cardMastered);
+        if (!already) { addXP(15, 'Card Mastered ✨'); launchConfetti(); }
+        const el = document.getElementById('fc-card');
+        el.classList.add('master-out');
+        setTimeout(() => { renderCardView(); renderDashboard(); }, 360);
+      } else {
+        delete cardMastered[c.id];
+        lsSet(LS.CARDS, cardMastered);
+        fcIdx++;
+        renderCardView(); renderDashboard();
+      }
+    }
+
+    // =========================================================================
+    // 10. P2P MULTIPLAYER ARENA + LIVE OPPONENT NOTIFICATIONS + VOICE/VIDEO
+    // =========================================================================
+    const ICE_CFG = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' },
+        { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+        { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+      ]
+    };
+
+    let peerScriptLoaded = false;
+    function ensurePeerJS() {
+      if (window.Peer || peerScriptLoaded) return Promise.resolve();
+      return new Promise((res, rej) => {
+        const s = document.createElement('script');
+        s.src = 'https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js';
+        s.onload = () => { peerScriptLoaded = true; res(); };
+        s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+
+    let arena = {
+      isHost: false, roomCode: '', peer: null, conns: {}, hostConn: null,
+      status: 'IDLE', subs: new Set([0,1,2,3,4,5,6,7,8]), secPerQ: 120,
+      players: {}, qs: [], qIdx: 0, qPhase: 'ANSWERING', timer: null, rem: 120,
+      hbTimer: null, lastHb: 0, localStream: null, mediaCalls: {}, remoteStreams: {},
+      muted: false, deafened: false, camOn: false, facing: 'user', pipMin: false
+    };
+
+    function setArenaSec(s) {
+      arena.secPerQ = Math.max(15, Math.min(600, Number(s) || 120));
+      document.getElementById('arena-sec-input').value = arena.secPerQ;
+    }
+    function showGuestJoinManual() {
+      document.getElementById('arena-host-setup').classList.add('hidden');
+      document.getElementById('guest-join-screen').classList.remove('hidden');
+    }
+    function cancelGuestManual() {
+      document.getElementById('guest-join-screen').classList.add('hidden');
+      document.getElementById('arena-host-setup').classList.remove('hidden');
+    }
+
+    function broadcastEvent(ev, excludePeerId) {
+      if (!arena.isHost) return;
+      Object.entries(arena.conns).forEach(([pid, c]) => {
+        if (pid !== excludePeerId) { try { c.send(ev); } catch (e) {} }
+      });
+    }
+
+    async function createArenaRoom() {
+      try {
+        await ensurePeerJS();
+        arena.secPerQ = Math.max(15, Math.min(600, Number(document.getElementById('arena-sec-input').value) || 120));
+        const code = 'APFC-' + Math.random().toString(36).substring(2, 6).toUpperCase();
+        arena.isHost = true; arena.roomCode = code; arena.status = 'LOBBY';
+        arena.conns = {}; arena.players = {};
+        const myName = document.getElementById('host-name').value.trim() || 'Admin Host';
+
+        arena.peer = new Peer(code, { config: ICE_CFG });
+        arena.peer.on('open', (id) => {
+          arena.players[id] = { name: myName, score: 0, ans: null, ready: false };
+          openLobbyUI();
+          startHostHeartbeat();
+          toast('Room created: ' + code);
+        });
+        arena.peer.on('connection', (conn) => handleHostIncomingConn(conn));
+        arena.peer.on('call', (call) => handleIncomingMediaCall(call));
+        arena.peer.on('error', (e) => toast('Arena notice: ' + e.type));
+      } catch (e) { toast('Could not load PeerJS.'); }
+    }
+
+    function handleHostIncomingConn(conn) {
+      conn.on('data', (msg) => {
+        if (msg.type === 'JOIN') {
+          if (arena.status === 'IN_PROGRESS') {
+            conn.send({ type: 'REJECT', reason: 'Session Already In Progress — mid-session entry locked.' });
+            setTimeout(() => conn.close(), 300);
+            return;
+          }
+          arena.conns[conn.peer] = conn;
+          arena.players[conn.peer] = { name: msg.name || 'Candidate', score: 0, ans: null, ready: false };
+          broadcastState(); renderLobbyPlayers();
+          showActivityToast(`👋 ${msg.name || 'Candidate'} joined the room!`);
+        } else if (msg.type === 'ANSWER' && arena.qPhase === 'ANSWERING') {
+          const p = arena.players[conn.peer];
+          if (p && p.ans === null) {
+            p.ans = msg.opt;
+            showActivityToast(`⚡ ${p.name} has picked an answer!`, 'is-lock');
+            broadcastEvent({ type: 'ANSWER_LOCKED', playerName: p.name, peerId: conn.peer }, conn.peer);
+            checkAllAnswered();
+          }
+        } else if (msg.type === 'READY' && arena.qPhase === 'REVEALED') {
+          const p = arena.players[conn.peer];
+          if (p && !p.ready) {
+            p.ready = true;
+            showActivityToast(`✅ ${p.name} is ready to move to the next question!`, 'is-ready');
+            broadcastEvent({ type: 'PLAYER_READY', playerName: p.name, peerId: conn.peer }, conn.peer);
+            checkAllReady();
+          }
+        }
+      });
+      conn.on('close', () => {
+        delete arena.conns[conn.peer]; delete arena.players[conn.peer];
+        broadcastState(); renderLobbyPlayers(); renderArenaLive();
+      });
+    }
+
+    async function joinArenaRoom() {
+      const code = document.getElementById('guest-room-code').value.trim().toUpperCase();
+      const name = document.getElementById('guest-name').value.trim() || 'Candidate';
+      const errEl = document.getElementById('guest-join-err');
+      errEl.textContent = '';
+      if (!code) { errEl.textContent = 'Please enter a valid Room Code.'; return; }
+      try {
+        await ensurePeerJS();
+        arena.isHost = false; arena.roomCode = code;
+        arena.peer = new Peer(undefined, { config: ICE_CFG });
+        arena.peer.on('open', () => {
+          const conn = arena.peer.connect(code, { reliable: true });
+          arena.hostConn = conn;
+          conn.on('open', () => {
+            conn.send({ type: 'JOIN', name });
+            arena.lastHb = Date.now();
+            startGuestHeartbeatWatch();
+            openLobbyUI();
+          });
+          conn.on('data', (msg) => handleGuestMsg(msg));
+          conn.on('close', () => showEndedScreen('🛑 Hosting Ended by Admin', 'Host disconnected from the session.'));
+        });
+        arena.peer.on('call', (call) => handleIncomingMediaCall(call));
+        arena.peer.on('error', () => { errEl.textContent = 'Room not found or Host offline.'; });
+      } catch (e) { errEl.textContent = 'Connection error.'; }
+    }
+
+    function handleGuestMsg(msg) {
+      if (msg.type === 'HB') { arena.lastHb = Date.now(); return; }
+      if (msg.type === 'ANSWER_LOCKED') {
+        showActivityToast(`⚡ ${msg.playerName} has picked an answer!`, 'is-lock');
+        return;
+      }
+      if (msg.type === 'PLAYER_READY') {
+        showActivityToast(`✅ ${msg.playerName} is ready to move to the next question!`, 'is-ready');
+        return;
+      }
+      if (msg.type === 'REJECT') {
+        document.getElementById('arena-lobby').classList.add('hidden');
+        document.getElementById('guest-join-screen').classList.remove('hidden');
+        document.getElementById('guest-join-err').textContent = msg.reason;
+        return;
+      }
+      if (msg.type === 'HOST_ENDED') {
+        showEndedScreen('🛑 Hosting Ended by Admin', 'The Admin Host closed the room. Review your score and solutions below.');
+        return;
+      }
+      if (msg.type === 'STATE') {
+        arena.status = msg.status; arena.players = msg.players;
+        arena.qs = msg.qs || arena.qs; arena.qIdx = msg.qIdx;
+        arena.qPhase = msg.qPhase; arena.rem = msg.rem;
+        if (arena.status === 'LOBBY') renderLobbyPlayers();
+        else if (arena.status === 'IN_PROGRESS') {
+          document.getElementById('arena-lobby').classList.add('hidden');
+          document.getElementById('arena-live').classList.remove('hidden');
+          renderArenaLive();
+        } else if (arena.status === 'ENDED') {
+          showEndedScreen('🏁 Mock Test Completed!', 'Review standings and full 4-option explanations.');
+        }
+      }
+    }
+
+    function startHostHeartbeat() {
+      clearInterval(arena.hbTimer);
+      arena.hbTimer = setInterval(() => {
+        Object.values(arena.conns).forEach((c) => { try { c.send({ type: 'HB' }); } catch (e) {} });
+      }, 3000);
+    }
+    function startGuestHeartbeatWatch() {
+      clearInterval(arena.hbTimer);
+      arena.hbTimer = setInterval(() => {
+        if (arena.status !== 'ENDED' && Date.now() - arena.lastHb > 9500) {
+          showEndedScreen('🛑 Hosting Ended by Admin', 'Lost connection to Admin Host.');
+        }
+      }, 3000);
+    }
+
+    function openLobbyUI() {
+      document.getElementById('arena-host-setup').classList.add('hidden');
+      document.getElementById('guest-join-screen').classList.add('hidden');
+      document.getElementById('arena-ended').classList.add('hidden');
+      document.getElementById('arena-lobby').classList.remove('hidden');
+      document.getElementById('voice-hud').classList.remove('hidden');
+      document.getElementById('lobby-code-pill').textContent = arena.roomCode;
+      document.getElementById('lobby-host-controls').classList.toggle('hidden', !arena.isHost);
+      document.getElementById('btn-host-end-lobby').classList.toggle('hidden', !arena.isHost);
+      document.getElementById('btn-host-end-live').classList.toggle('hidden', !arena.isHost);
+      document.getElementById('lobby-guest-wait').classList.toggle('hidden', arena.isHost);
+      renderLobbyPlayers();
+    }
+
+    function renderLobbyPlayers() {
+      document.getElementById('lobby-players').innerHTML = Object.entries(arena.players).map(([id, p]) =>
+        `<span class="pill pill-indigo">👤 ${esc(p.name)}${id === arena.roomCode ? ' (Host)' : ''}</span>`
+      ).join('');
+    }
+    function getInviteURL() { return `${window.location.href.split('?')[0]}?room=${arena.roomCode}`; }
+    function copyInviteLink() {
+      const ta = document.createElement('textarea');
+      ta.value = getInviteURL(); document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Invite link copied!'); } catch (e) {}
+      ta.remove();
+    }
+    function shareWhatsApp() {
+      const txt = encodeURIComponent(`Join my UPSC APFC 2026 Live Mock Arena!\nRoom: ${arena.roomCode}\nLink: ${getInviteURL()}`);
+      window.open(`https://wa.me/?text=${txt}`, '_blank');
+    }
+
+    function startArenaMatch() {
+      if (!arena.isHost) return;
+      const cnt = Number(document.getElementById('arena-count').value) || 10;
+      arena.qs = pickSmartQuestions(arena.subs, cnt, false);
+      arena.status = 'IN_PROGRESS'; arena.qIdx = 0;
+      startArenaQuestion();
+    }
+
+    function startArenaQuestion() {
+      clearInterval(arena.timer);
+      arena.qPhase = 'ANSWERING'; arena.rem = arena.secPerQ;
+      Object.values(arena.players).forEach((p) => { p.ans = null; p.ready = false; });
+      document.getElementById('arena-lobby').classList.add('hidden');
+      document.getElementById('arena-live').classList.remove('hidden');
+      broadcastState(); renderArenaLive();
+
+      arena.timer = setInterval(() => {
+        if (arena.qPhase !== 'ANSWERING') { clearInterval(arena.timer); return; }
+        arena.rem--;
+        if (arena.rem <= 0) revealArenaQuestion();
+        else {
+          broadcastState();
+          const tEl = document.getElementById('arena-timer');
+          if (tEl) tEl.textContent = fmtTime(arena.rem);
+        }
+      }, 1000);
+    }
+
+    function pickArenaOption(optIdx) {
+      if (arena.qPhase !== 'ANSWERING') return;
+      const myId = arena.peer ? arena.peer.id : '';
+      if (arena.isHost) {
+        const me = arena.players[myId];
+        if (me && me.ans === null) {
+          me.ans = optIdx;
+          broadcastEvent({ type: 'ANSWER_LOCKED', playerName: me.name, peerId: myId });
+          checkAllAnswered();
+        }
+      } else if (arena.hostConn) {
+        if (arena.players[myId]) arena.players[myId].ans = optIdx;
+        arena.hostConn.send({ type: 'ANSWER', opt: optIdx });
+        renderArenaLive();
+      }
+    }
+
+    function checkAllAnswered() {
+      if (Object.values(arena.players).every((p) => p.ans !== null)) revealArenaQuestion();
+      else { broadcastState(); renderArenaLive(); }
+    }
+
+    function revealArenaQuestion() {
+      clearInterval(arena.timer);
+      arena.qPhase = 'REVEALED';
+      const q = arena.qs[arena.qIdx];
+      seenSet.add(q.id); lsSet(LS.SEEN, [...seenSet]);
+      const myId = arena.peer ? arena.peer.id : '';
+
+      Object.entries(arena.players).forEach(([pid, p]) => {
+        if (p.ans === q.ans) p.score = +(p.score + 2.5).toFixed(2);
+        else if (p.ans !== null && p.ans >= 0) p.score = +(p.score - 0.833).toFixed(2);
+        if (pid === myId) {
+          if (p.ans === q.ans) { addXP(25, 'Arena Correct'); attempts[q.id] = { sec: q.sec, ok: true }; }
+          else if (p.ans !== null && p.ans >= 0) { addXP(10, 'Concept Learned'); attempts[q.id] = { sec: q.sec, ok: false }; }
+          else addXP(5, 'Review Reward');
+          lsSet(LS.ATTEMPTS, attempts);
+        }
+      });
+      broadcastState(); renderArenaLive();
+    }
+
+    function clickArenaReady() {
+      if (arena.qPhase !== 'REVEALED') return;
+      const myId = arena.peer ? arena.peer.id : '';
+      if (arena.isHost) {
+        const me = arena.players[myId];
+        if (me && !me.ready) {
+          me.ready = true;
+          broadcastEvent({ type: 'PLAYER_READY', playerName: me.name, peerId: myId });
+          checkAllReady();
+        }
+      } else if (arena.hostConn) {
+        if (arena.players[myId]) arena.players[myId].ready = true;
+        arena.hostConn.send({ type: 'READY' });
+        renderArenaLive();
+      }
+    }
+
+    function checkAllReady() {
+      if (Object.values(arena.players).every((p) => p.ready)) {
+        broadcastState(); renderArenaLive();
+        setTimeout(() => {
+          if (arena.status !== 'IN_PROGRESS') return;
+          if (arena.qIdx + 1 < arena.qs.length) { arena.qIdx++; startArenaQuestion(); }
+          else {
+            arena.status = 'ENDED'; broadcastState();
+            showEndedScreen('🏁 Mock Test Completed!', 'Review standings and full 4-option explanations.');
+          }
+        }, 650);
+      } else { broadcastState(); renderArenaLive(); }
+    }
+
+    function broadcastState() {
+      if (!arena.isHost) return;
+      const payload = { type: 'STATE', status: arena.status, players: arena.players, qs: arena.qs, qIdx: arena.qIdx, qPhase: arena.qPhase, rem: arena.rem };
+      Object.values(arena.conns).forEach((c) => { try { c.send(payload); } catch (e) {} });
+    }
+
+    function renderArenaLive() {
+      if (arena.status !== 'IN_PROGRESS' || !arena.qs.length) return;
+      const q = arena.qs[arena.qIdx];
+      const myId = arena.peer ? arena.peer.id : '';
+      const me = arena.players[myId] || { ans: null, ready: false };
+      const letters = ['A', 'B', 'C', 'D'];
+      const revealed = arena.qPhase === 'REVEALED';
+
+      document.getElementById('arena-q-num').textContent = `Q ${arena.qIdx + 1}/${arena.qs.length}`;
+      document.getElementById('arena-phase-pill').textContent = revealed ? '⏸️ Timer Frozen' : (me.ans !== null ? '🔒 Answer Locked' : '✍️ Answering');
+      document.getElementById('arena-timer').textContent = revealed ? '⏸️ FROZEN' : fmtTime(arena.rem);
+
+      document.getElementById('arena-q-card').innerHTML = `
+        <span class="pill pill-teal" style="width:fit-content;">${SEC_SHORT[q.sec]}</span>
+        ${renderQuestionHTML(q.q)}
+        <div class="stack" style="gap:9px;">
+          ${q.opts.map((o, i) => {
+            let cls = 'opt-btn';
+            if (revealed) {
+              if (i === q.ans) cls += ' correct';
+              else if (i === me.ans) cls += ' wrong';
+            } else if (i === me.ans) cls += ' selected';
+            return `<button type="button" class="${cls}" ${me.ans !== null || revealed ? 'disabled' : ''} onclick="pickArenaOption(${i})">
+              <span class="opt-key">${letters[i]}</span><span>${formatMathAndInline(o)}</span>
+            </button>`;
+          }).join('')}
+        </div>`;
+
+      const eCard = document.getElementById('arena-explain-card');
+      if (revealed) {
+        eCard.classList.remove('hidden');
+        const picks = Object.values(arena.players).map((p) => `${esc(p.name)}: ${p.ans !== null && p.ans >= 0 ? letters[p.ans] : 'Skip'}`).join('  |  ');
+        eCard.innerHTML = `<div class="pill pill-indigo" style="width:fit-content;">Squad Picks: ${picks}</div>` + buildExplanationHTML(q, me.ans === null ? -1 : me.ans, false);
+      } else eCard.classList.add('hidden');
+
+      document.getElementById('arena-scoreboard').innerHTML = Object.values(arena.players)
+        .sort((a, b) => b.score - a.score)
+        .map((p) => {
+          const badge = revealed
+            ? (p.ready ? '<span class="pill pill-ok">✅ Ready for Next</span>' : '<span class="pill pill-warn">📖 Reviewing</span>')
+            : (p.ans !== null ? '<span class="pill pill-teal">🔒 Answered</span>' : '<span class="pill">🤔 Thinking</span>');
+          return `<div class="opt-rat-card" style="gap:5px;">
+            <div class="row-between"><strong>${esc(p.name)}</strong><span class="pill pill-indigo mono">${p.score.toFixed(2)} pts</span></div>
+            <div>${badge}</div>
+          </div>`;
+        }).join('');
+
+      updateFloatingFab();
+    }
+
+    function endHosting() {
+      if (!arena.isHost) return;
+      clearInterval(arena.timer); clearInterval(arena.hbTimer);
+      Object.values(arena.conns).forEach((c) => { try { c.send({ type: 'HOST_ENDED' }); } catch (e) {} });
+      showEndedScreen('🛑 Hosting Ended by Admin', 'You closed the room. All guests have been notified.');
+    }
+
+    function showEndedScreen(title, sub) {
+      clearInterval(arena.timer); clearInterval(arena.hbTimer);
+      arena.status = 'ENDED';
+      document.getElementById('arena-lobby').classList.add('hidden');
+      document.getElementById('arena-live').classList.add('hidden');
+      document.getElementById('arena-ended').classList.remove('hidden');
+      document.getElementById('ended-title').textContent = title;
+      document.getElementById('ended-sub').textContent = sub;
+      document.getElementById('btn-ended-home').classList.toggle('hidden', isStrictGuest);
+      document.getElementById('ended-scores').innerHTML = Object.values(arena.players)
+        .sort((a, b) => b.score - a.score)
+        .map((p, i) => `<div class="opt-rat-card row-between" style="flex-direction:row;"><strong>#${i+1} ${esc(p.name)}</strong><span class="pill pill-teal mono">${p.score.toFixed(2)} pts</span></div>`).join('');
+      updateFloatingFab();
+    }
+
+    function toggleEndedReview() {
+      const box = document.getElementById('ended-review-list');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        const solved = arena.qs.slice(0, arena.qIdx + 1);
+        box.innerHTML = solved.length ? solved.map((q, idx) => `
+          <div class="card stack">
+            <span class="pill pill-indigo" style="width:fit-content;">Q${idx+1}</span>
+            ${renderQuestionHTML(q.q)}
+            ${buildExplanationHTML(q, q.ans, false)}
+          </div>`).join('') : '<p class="muted">No questions were attempted.</p>';
+      }
+    }
+
+    function resetArenaUI() {
+      try { if (arena.peer) arena.peer.destroy(); } catch (e) {}
+      if (arena.localStream) arena.localStream.getTracks().forEach((t) => t.stop());
+      arena.localStream = null; arena.status = 'IDLE';
+      document.getElementById('arena-ended').classList.add('hidden');
+      document.getElementById('voice-hud').classList.add('hidden');
+      document.getElementById('pip-dock').classList.add('hidden');
+      document.getElementById('arena-host-setup').classList.remove('hidden');
+      updateFloatingFab();
+    }
+
+    // Voice & Video Comms
+    async function joinMedia(withVideo) {
+      try {
+        if (arena.localStream) arena.localStream.getTracks().forEach((t) => t.stop());
+        arena.localStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true },
+          video: withVideo ? { width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 15 }, facingMode: arena.facing } : false
+        });
+        arena.camOn = withVideo;
+        document.getElementById('voice-status').textContent = withVideo ? '📹 Video Live' : '🎙️ Voice Live';
+        ['btn-mute', 'btn-deafen', 'btn-cam', 'btn-flip-cam'].forEach((id) => document.getElementById(id).classList.remove('hidden'));
+        callAllPeers(); renderPipVideos();
+        toast(withVideo ? 'Voice + Video connected!' : 'Voice connected!');
+      } catch (e) { toast('Mic/Camera permission denied.'); }
+    }
+    function callAllPeers() {
+      if (!arena.peer || !arena.localStream) return;
+      const targets = arena.isHost ? Object.keys(arena.conns) : [arena.roomCode];
+      targets.forEach((pid) => { if (pid && pid !== arena.peer.id) bindMediaCall(arena.peer.call(pid, arena.localStream)); });
+    }
+    function handleIncomingMediaCall(call) { call.answer(arena.localStream || undefined); bindMediaCall(call); }
+    function bindMediaCall(call) {
+      arena.mediaCalls[call.peer] = call;
+      call.on('stream', (rs) => {
+        arena.remoteStreams[call.peer] = rs;
+        let a = document.getElementById('ra-' + call.peer);
+        if (!a) {
+          a = document.createElement('audio'); a.id = 'ra-' + call.peer;
+          a.autoplay = true; a.playsInline = true;
+          a.setAttribute('playsinline', ''); a.setAttribute('webkit-playsinline', '');
+          document.getElementById('remote-audio-box').appendChild(a);
+        }
+        a.srcObject = rs; a.muted = arena.deafened;
+        a.play().catch(() => document.getElementById('btn-unlock-audio').classList.remove('hidden'));
+        renderPipVideos();
+      });
+    }
+    function unlockMobileAudio() {
+      document.querySelectorAll('#remote-audio-box audio').forEach((a) => a.play().catch(() => {}));
+      document.getElementById('btn-unlock-audio').classList.add('hidden');
+      toast('Audio unlocked!');
+    }
+    function toggleMute() {
+      if (!arena.localStream) return;
+      arena.muted = !arena.muted;
+      arena.localStream.getAudioTracks().forEach((t) => t.enabled = !arena.muted);
+      document.getElementById('btn-mute').textContent = arena.muted ? '🔇 Muted' : '🎤 Mic On';
+    }
+    function toggleDeafen() {
+      arena.deafened = !arena.deafened;
+      document.querySelectorAll('#remote-audio-box audio').forEach((a) => a.muted = arena.deafened);
+      document.getElementById('btn-deafen').textContent = arena.deafened ? '🔕 Deafened' : '🔊 Sound';
+    }
+    function toggleCam() {
+      if (!arena.localStream || !arena.localStream.getVideoTracks().length) { joinMedia(true); return; }
+      arena.camOn = !arena.camOn;
+      arena.localStream.getVideoTracks().forEach((t) => t.enabled = arena.camOn);
+      renderPipVideos();
+    }
+    function flipCamera() { arena.facing = arena.facing === 'user' ? 'environment' : 'user'; joinMedia(true); }
+    function reconnectVoice() { callAllPeers(); toast('Reconnecting comms...'); }
+
+    function renderPipVideos() {
+      const dock = document.getElementById('pip-dock');
+      const grid = document.getElementById('pip-grid');
+      const tiles = [];
+      if (arena.localStream && arena.localStream.getVideoTracks().length && arena.camOn) tiles.push({ label: 'You', stream: arena.localStream });
+      Object.entries(arena.remoteStreams).forEach(([pid, st]) => {
+        if (st.getVideoTracks().length) tiles.push({ label: (arena.players[pid]?.name || 'Peer'), stream: st });
+      });
+      if (!tiles.length) { dock.classList.add('hidden'); return; }
+      dock.classList.remove('hidden');
+      grid.classList.toggle('hidden', arena.pipMin);
+      grid.innerHTML = '';
+      tiles.forEach((t) => {
+        const d = document.createElement('div'); d.className = 'pip-tile';
+        const v = document.createElement('video');
+        v.autoplay = true; v.playsInline = true; v.muted = true;
+        v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+        v.srcObject = t.stream;
+        const l = document.createElement('span'); l.className = 'pip-label'; l.textContent = t.label;
+        d.appendChild(v); d.appendChild(l); grid.appendChild(d);
+      });
+    }
+    function togglePipMin() { arena.pipMin = !arena.pipMin; renderPipVideos(); }
+
+    (function initPipDrag() {
+      const dock = document.getElementById('pip-dock');
+      const handle = document.getElementById('pip-drag-handle');
+      let sx = 0, sy = 0, ox = 0, oy = 0, drag = false;
+      const start = (x, y) => { drag = true; sx = x; sy = y; const r = dock.getBoundingClientRect(); ox = r.left; oy = r.top; };
+      const move = (x, y) => { if (!drag) return; dock.style.left = Math.max(4, ox + x - sx) + 'px'; dock.style.top = Math.max(4, oy + y - sy) + 'px'; dock.style.right = 'auto'; dock.style.bottom = 'auto'; };
+      handle.addEventListener('mousedown', (e) => start(e.clientX, e.clientY));
+      window.addEventListener('mousemove', (e) => move(e.clientX, e.clientY));
+      window.addEventListener('mouseup', () => drag = false);
+      handle.addEventListener('touchstart', (e) => start(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      window.addEventListener('touchmove', (e) => { if (drag) move(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      window.addEventListener('touchend', () => drag = false);
+    })();
+
+    // =========================================================================
+    // 11. DUAL-ENDPOINT GEMINI AI ENGINE + GROUNDED MENTOR
+    // =========================================================================
+    function saveApiSettings() {
+      lsSet(LS.APIKEY, document.getElementById('api-key-input').value.trim());
+      lsSet(LS.MODEL, document.getElementById('api-model-select').value);
+      toast('Gemini AI settings saved!');
+    }
+
+    async function resolveGeminiModel(key, pref) {
+      if (pref && pref !== 'auto') return pref;
+      try {
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': key } });
+        if (r.ok) {
+          const data = await r.json();
+          const names = (data.models || []).map((m) => (m.name || '').replace('models/', ''));
+          for (const cand of ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash']) {
+            if (names.includes(cand)) return cand;
+          }
+        }
+      } catch (e) {}
+      return 'gemini-2.5-flash-lite';
+    }
+
+    async function callGemini(prompt) {
+      const key = lsGet(LS.APIKEY, '');
+      if (!key) throw new Error('NO_KEY');
+      const model = await resolveGeminiModel(key, lsGet(LS.MODEL, 'auto'));
+      const body = JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] });
+      const t0 = performance.now();
+      let res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body
+      });
+      if (!res.ok && key.startsWith('AQ.')) {
+        res = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body
+        });
+      }
+      const ms = Math.round(performance.now() - t0);
+      if (!res.ok) {
+        let hint = '';
+        if (res.status === 401 || res.status === 403) hint = ' Fix: Enable "Generative Language API" in Google Cloud Credentials or create a fresh key at aistudio.google.com/apikey.';
+        if (res.status === 429) hint = ' Fix: Free-tier limit reached. Wait 60 seconds.';
+        throw new Error(`HTTP ${res.status} (${model}).${hint}`);
+      }
+      const json = await res.json();
+      return { text: json.candidates?.[0]?.content?.parts?.[0]?.text || '', model, ms };
+    }
+
+    async function testApiKey() {
+      saveApiSettings();
+      const out = document.getElementById('api-test-out');
+      out.classList.remove('hidden');
+      out.textContent = 'Testing Gemini API...';
+      try {
+        const r = await callGemini('Reply with exactly: APFC_OK');
+        out.innerHTML = `<strong style="color:var(--ok);">✓ Connected!</strong> Model: <code>${r.model}</code> • Latency: ${r.ms}ms`;
+      } catch (e) {
+        out.innerHTML = `<strong style="color:var(--bad);">✕ Failed:</strong> ${esc(e.message)}`;
+      }
+    }
+
+    function buildOfflineMentorReply(q, chosen) {
+      const letters = ['A', 'B', 'C', 'D'];
+      const pickTxt = chosen >= 0 ? `(${letters[chosen]}) ${q.opts[chosen]}` : 'Skipped';
+      return `### Instant Mentor Breakdown (Offline Mode)
+- **Verified Answer:** (${letters[q.ans]}) ${q.opts[q.ans]}
+- **Why it is correct:** ${q.rat[q.ans]}
+- **Your Selection (${pickTxt}):** ${chosen >= 0 ? q.rat[chosen] : 'You skipped this question to avoid −0.833 negative marking.'}
+- **UPSC Trap to Avoid:** ${q.trap || 'Watch statutory thresholds and exact wording.'}
+- **Memory Trick:** ${q.trick || 'Revise this rule in 3D Flashcards.'}
+
+*Tip: Add your free Gemini API key in the **Bank** tab for live interactive Hinglish/English explanations.*`;
+    }
+
+    async function askAIDoubt(presetText) {
+      const inp = document.getElementById('ai-doubt-in');
+      const out = document.getElementById('ai-doubt-out');
+      const doubt = (presetText || inp.value || '').trim();
+      if (!doubt) return;
+      if (presetText && inp) inp.value = presetText;
+
+      const q = solo.qs[solo.idx];
+      const chosen = solo.answers[solo.idx];
+      const letters = ['A', 'B', 'C', 'D'];
+      out.classList.remove('hidden');
+      out.innerHTML = '<p class="muted">🤖 AI Mentor is preparing a clear explanation...</p>';
+
+      const key = lsGet(LS.APIKEY, '');
+      if (!key) { out.innerHTML = renderMentorMarkdown(buildOfflineMentorReply(q, chosen)); return; }
+
+      const prompt = `You are a warm, expert UPSC EPFO APFC teacher.
+Trust the VERIFIED correct answer below completely — never contradict it or write self-correcting monologue.
+Formatting rules:
+- Use short headings (###) and concise bullet points (- ).
+- Use simple plain math symbols (×, ÷, ≡, ², ³, superscripts like 7^86) — NEVER use raw LaTeX backslashes or $ signs.
+- If the student asks in Hindi or Hinglish, reply in clear, friendly Hinglish/Hindi.
+
+Question:
+${q.q}
+Options: A) ${q.opts[0]} | B) ${q.opts[1]} | C) ${q.opts[2]} | D) ${q.opts[3]}
+VERIFIED Correct Answer: (${letters[q.ans]}) ${q.opts[q.ans]}
+Verified Rationale: ${q.rat[q.ans]}
+Student's Pick: ${chosen >= 0 ? '(' + letters[chosen] + ') ' + q.opts[chosen] : 'Skipped'}
+Student's Doubt: ${doubt}`;
+
+      try {
+        const r = await callGemini(prompt);
+        out.innerHTML = renderMentorMarkdown(r.text);
+      } catch (e) {
+        out.innerHTML = renderMentorMarkdown(`### Offline Fallback (${e.message})\n` + buildOfflineMentorReply(q, chosen));
+      }
+    }
+
+    async function generateAIQuestions() {
+      const btn = document.getElementById('btn-ai-gen');
+      const sec = Number(document.getElementById('ai-gen-sec').value);
+      const cnt = Number(document.getElementById('ai-gen-cnt').value);
+      btn.disabled = true; btn.textContent = '⏳ Generating...';
+      try {
+        const prompt = `Generate ${cnt} hard UPSC EPFO APFC 2026 multi-statement MCQ questions in English for section "${SECTIONS[sec]}". Use clean plain math (no raw LaTeX or $ signs). Return ONLY a valid JSON array: [{"id":"ai_${Date.now()}_1","sec":${sec},"q":"Consider the following statements:\\n1. ...\\n2. ...\\n\\nWhich of the statements given above is/are correct?","opts":["1 only","2 only","Both 1 and 2","Neither 1 nor 2"],"ans":0,"rat":["rA","rB","rC","rD"],"trap":"...","trick":"..."}]`;
+        const r = await callGemini(prompt);
+        const match = r.text.match(/\[[\s\S]*\]/);
+        if (!match) throw new Error('Model did not return valid JSON array.');
+        const added = mergeQuestions(JSON.parse(match[0]));
+        toast(`Added ${added} fresh UPSC questions via ${r.model}!`);
+      } catch (e) {
+        toast('AI Error: ' + e.message);
+      } finally {
+        btn.disabled = false; btn.textContent = '⚡ Generate';
+      }
+    }
+
+    // =========================================================================
+    // 12. BANK JSON MERGE, EXPORT & PWA PACK (v8)
+    // =========================================================================
+    function mergeQuestions(arr) {
+      if (!Array.isArray(arr)) return 0;
+      const ids = new Set(bank.map((q) => q.id));
+      let added = 0;
+      arr.forEach((q) => {
+        if (q && q.q && Array.isArray(q.opts) && q.opts.length === 4) {
+          const id = q.id || ('q_' + Math.random().toString(36).slice(2, 9));
+          if (!ids.has(id)) {
+            ids.add(id);
+            bank.push({
+              id, sec: Number(q.sec) >= 0 && Number(q.sec) < 9 ? Number(q.sec) : 0,
+              q: q.q, opts: q.opts, ans: Number(q.ans) || 0,
+              rat: Array.isArray(q.rat) ? q.rat : ['', '', '', ''],
+              trap: q.trap || '', trick: q.trick || ''
+            });
+            added++;
+          }
+        }
+      });
+      if (added) {
+        lsSet(LS.BANK, bank);
+        gamify.claimedSoloMilestone = false; lsSet(LS.GAMIFY, gamify);
+        renderDashboard();
+      }
+      return added;
+    }
+
+    function uploadJsonFile(ev) {
+      const f = ev.target.files[0]; if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { toast(`Merged ${mergeQuestions(JSON.parse(reader.result))} questions!`); }
+        catch (e) { toast('Invalid JSON file.'); }
+      };
+      reader.readAsText(f);
+    }
+    function mergePastedJson() {
+      const box = document.getElementById('json-paste-box');
+      try { toast(`Merged ${mergeQuestions(JSON.parse(box.value))} questions!`); box.value = ''; }
+      catch (e) { toast('Invalid JSON syntax.'); }
+    }
+    function exportBankJson() {
+      downloadBlob(JSON.stringify(bank, null, 2), 'questions.json', 'application/json');
+      toast('Exported questions.json!');
+    }
+    function downloadPWAFile(name) {
+      if (name === 'manifest.json') {
+        const m = {
+          id: '/APFC-2026/', name: 'APFC 2026 Pro', short_name: 'APFC 2026',
+          start_url: '/APFC-2026/', scope: '/APFC-2026/', display: 'standalone',
+          background_color: '#080d16', theme_color: '#0d9488',
+          icons: [
+            { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+            { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+        downloadBlob(JSON.stringify(m, null, 2), 'manifest.json', 'application/json');
+      } else {
+        const sw = `const C='apfc-2026-v8';self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.json']).catch(()=>{})))});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))});`;
+        downloadBlob(sw, 'sw.js', 'application/javascript');
+      }
+      toast('Downloaded ' + name);
+    }
+    function downloadBlob(content, filename, type) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type }));
+      a.download = filename; a.click();
+    }
+
+    // Desktop Keyboard Shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      const k = e.key.toLowerCase();
+      const map = { a:0, b:1, c:2, d:3, '1':0, '2':1, '3':2, '4':3 };
+      if (activeTab === 'solo' && solo.qs.length) {
+        if (map[k] !== undefined && solo.answers[solo.idx] === undefined) pickSolo(map[k]);
+        else if ((k === 'enter' || k === 'n') && solo.answers[solo.idx] !== undefined) navSolo(1);
+      } else if (activeTab === 'arena' && arena.status === 'IN_PROGRESS') {
+        if (map[k] !== undefined && arena.qPhase === 'ANSWERING') pickArenaOption(map[k]);
+        else if ((k === 'enter' || k === 'n') && arena.qPhase === 'REVEALED') clickArenaReady();
+      } else if (activeTab === 'cards' && k === ' ') {
+        e.preventDefault(); flipCard();
+      }
+    });
+
+    // =========================================================================
+    // 13. BOOTSTRAP
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(lsGet(LS.THEME, 'dark'));
+      detectDeviceAndMode();
+      updateCountdown();
+      setInterval(updateCountdown, 60000);
+
+      try {
+        if ('serviceWorker' in navigator && /^https?:$/.test(window.location.protocol)) {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+      } catch (e) {}
+
+      bank = lsGet(LS.BANK, []);
+      mergeQuestions(STARTER_QS);
+      seenSet = new Set(lsGet(LS.SEEN, []));
+      cardMastered = lsGet(LS.CARDS, {});
+      customCards = lsGet(LS.CUSTOM_CARDS, []);
+      attempts = lsGet(LS.ATTEMPTS, {});
+      gamify = Object.assign({ xp: 0, streak: 1, qStreak: 0, lastDay: '', claimedSoloMilestone: false, claimedCardMilestone: false }, lsGet(LS.GAMIFY, {}));
+      checkDailyStreak();
+
+      try {
+        if (/^https?:$/.test(window.location.protocol)) {
+          fetch('./questions.json').then((r) => r.ok ? r.json() : null).then((d) => {
+            if (d) mergeQuestions(d);
+          }).catch(() => {});
+        }
+      } catch (e) {}
+
+      const secOpts = SECTIONS.map((s, i) => `<option value="${i}">${i+1}. ${s}</option>`).join('');
+      document.getElementById('ai-gen-sec').innerHTML = secOpts;
+      document.getElementById('new-card-sec').innerHTML = secOpts;
+      document.getElementById('api-key-input').value = lsGet(LS.APIKEY, '');
+      document.getElementById('api-model-select').value = lsGet(LS.MODEL, 'auto');
+
+      renderSubjectChips('solo-subject-chips', solo.subs);
+      renderSubjectChips('arena-sub-chips', arena.subs);
+      renderDashboard();
+      startSoloSession();
+      renderCardView();
+
+      const params = new URLSearchParams(window.location.search);
+      const roomParam = params.get('room');
+      if (roomParam) {
+        isStrictGuest = true;
+        activeTab = 'arena';
+        document.body.classList.add('guest-mode');
+        ['tablet-nav', 'mobile-nav', 'header-cd-pill', 'header-xp-pill', 'btn-pwa-install', 'btn-back-host'].forEach((id) => {
+          const el = document.getElementById(id); if (el) el.classList.add('hidden');
+        });
+        document.getElementById('guest-badge').classList.remove('hidden');
+        document.getElementById('header-title').textContent = 'APFC 2026 Arena';
+        document.getElementById('header-sub').textContent = 'Candidate Portal';
+        document.getElementById('view-home').classList.add('hidden');
+        document.getElementById('view-arena').classList.remove('hidden');
+        document.getElementById('arena-host-setup').classList.add('hidden');
+        document.getElementById('guest-join-screen').classList.remove('hidden');
+        document.getElementById('guest-room-code').value = roomParam.toUpperCase();
+        detectDeviceAndMode();
+        ensurePeerJS().catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
+```
