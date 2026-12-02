@@ -108,6 +108,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1796235294600",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "India Expands Social Security Coverage to Over 1 Billion",
+      "back": "Extends social safety nets to unorganized/gig workers. Targets universal coverage via e-Shram & labor codes. Min: Ministry of Labour; UPSC: Critical for EPFO APFC Labour Laws.",
+      "hint": "Billions covered, gig workers included, e-Shram linked.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "This expansion represents a massive policy push to bring India's vast informal and gig economy workforce under formal social security frameworks. It bridges historical gaps in India's welfare architecture by integrating digital registries like e-Shram with traditional social safety nets.",
+        "keyProvisions": [
+          "Targeting over 1 billion citizens under formal social security umbrella",
+          "Integration of e-Shram database with welfare schemes for real-time tracking",
+          "Inclusion of gig and platform workers alongside unorganized sector laborers",
+          "Harmonization with the Code on Social Security, 2020 provisions"
+        ],
+        "apfcRelevance": "Directly hits the UPSC EPFO APFC syllabus under 'Social Security in India', 'Labour Laws', and 'Current Labour Reforms', testing the candidate's understanding of statutory vs. non-statutory welfare measures.",
+        "examTrap": "Confusing voluntary registration portals (e-Shram) with mandatory contributory schemes like EPF/ESIC, or assuming gig workers are fully covered under the 1948/1952 Acts without the new Labour Codes."
+      }
+    },
+    {
       "id": "FC_CA_1796235222189",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
