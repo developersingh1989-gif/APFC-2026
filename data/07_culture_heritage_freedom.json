@@ -1,0 +1,109 @@
+{
+  "subjectId": "history",
+  "subjectName": "Culture, Heritage & Freedom Movement",
+  "shortName": "History",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "HI001",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Labour Movement History",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of landmark Indian labour organisations and their founding leaders:\n1. Bombay Mill Hands Association (1890) — Narayan Meghaji Lokhande\n2. Madras Labour Union (1918) — B. P. Wadia\n3. All India Trade Union Congress (AITUC, 1920) — First President Lala Lajpat Rai\n\nWhich of the pairs given above are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Pair 3 is exact—AITUC was founded in Bombay in Oct 1920 with Lala Lajpat Rai as first President and Diwan Chaman Lall as General Secretary.",
+        "Incorrect: Pair 1 is exact—N. M. Lokhande is hailed as the Father of the Indian Trade Union Movement.",
+        "Incorrect: Pair 2 is exact—Madras Labour Union (1918) was India's first properly organised modern trade union.",
+        "Correct: All three landmark labour history pairs are accurately matched."
+      ],
+      "keyTakeaway": "1890 Bombay Mill Hands (N.M. Lokhande) -> 1918 Madras Labour Union (B.P. Wadia) -> 1920 AITUC (Lala Lajpat Rai) -> 1929 ITUF split (N.M. Joshi).",
+      "trapAlert": "Mixing up Ahmedabad Textile Labour Association (1918/1920 — Anasuya Sarabhai & Mahatma Gandhi) with Madras Labour Union (B.P. Wadia).",
+      "memoryTrick": "Lokhande 1890 -> Wadia 1918 -> Lajpat Rai AITUC 1920 -> Joshi ITUF 1929."
+    },
+    {
+      "id": "HI002",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Colonial Factory Acts & Commissions",
+      "difficulty": "Hard",
+      "question": "With reference to labour legislation in British India, consider the following statements:\n1. The First Factories Act, 1881 primarily prohibited employment of children below 7 years and was passed during Lord Ripon's tenure.\n2. The Royal Commission on Labour (1929), which led to the Payment of Wages Act, 1936, was chaired by J. H. Whitley.\n3. The Trade Unions Act, 1926 gave registered trade unions legal status and civil/criminal immunity for legitimate trade disputes.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—the 1926 Act came after the Buckingham & Carnatic Mills (Wadia) injunction case.",
+        "Incorrect: Statement 1 is exact—1881 Act (Lord Ripon) focused on child labour; 1891 Act (Lord Lansdowne) added women workers & weekly holiday.",
+        "Incorrect: Statement 2 is exact—Whitley Commission (1929-31) shaped modern Indian labour statutes.",
+        "Correct: All three colonial labour history milestones are accurate."
+      ],
+      "keyTakeaway": "1881 Act (Ripon, child <7); 1891 Act (Lansdowne, women + Sunday off); 1926 Trade Unions Act; 1929 Whitley Commission.",
+      "trapAlert": "Confusing 1881 Act (child labour only) with 1891 Act (women + weekly off).",
+      "memoryTrick": "1881 Ripon (Kids) -> 1891 Lansdowne (Women) -> 1926 TU Act -> 1929 Whitley."
+    },
+    {
+      "id": "HI003",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Culture & Bhakti/Architecture",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Indian heritage traditions and their distinctive features:\n1. Nagara Temple Architecture — Curvilinear Shikhara (Rekha-Prasada) without elaborate boundary walls or gopurams\n2. Pietra Dura — Inlay of semi-precious stones into marble, prominent in Mughal monuments like Itimad-ud-Daulah and Taj Mahal\n3. Sattriya Classical Dance — Originated in Kerala temples under patronage of Travancore rulers\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Nagara temples (North India) feature curvilinear shikharas; Pietra Dura (Parchin Kari) flourished under Jahangir and Shah Jahan.",
+        "Incorrect: Sattriya originated in the Vaishnava monasteries (Sattras) of ASSAM, introduced by Srimanta Sankardev in the 15th century—not Kerala.",
+        "Incorrect: Pair 3 is wrongly matched (Kerala = Kathakali & Mohiniyattam).",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Nagara = North (curvilinear shikhara); Dravida = South (pyramidal vimana + gopuram); Sattriya = Assam (Sankardev).",
+      "trapAlert": "Confusing Sattriya (Assam) with South Indian classical dances.",
+      "memoryTrick": "Sattriya = Sattra = Sankardev = Assam."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_HI01",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Timeline of Indian Labour Movement (1875–1947)",
+      "back": "1875 S.S. Bengalee | 1881 First Factories Act (Ripon) | 1890 Bombay Mill Hands (N.M. Lokhande) | 1918 Madras Labour Union (B.P. Wadia) | 1920 AITUC (Lala Lajpat Rai) | 1926 TU Act | 1929 Whitley Commission | 1947 INTUC.",
+      "hint": "Remember: Lokhande -> Wadia -> Lajpat Rai -> Whitley -> INTUC.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Because APFC is an EPFO exam, Freedom Movement questions heavily favour labour unions, factory acts, and social reformers.",
+        "keyProvisions": [
+          "N.M. Lokhande published 'Deenbandhu' newspaper and secured Sunday weekly holiday in Bombay mills.",
+          "Anasuya Sarabhai & Gandhi founded Ahmedabad Textile Labour Association (Majoor Mahajan Sangh) — Trusteeship model.",
+          "1929 Meerut Conspiracy Case targeted communist trade union leaders (Dange, Muzaffar Ahmad, Philip Spratt).",
+          "INTUC was founded in May 1947 (associated with Congress, led by Vallabhbhai Patel & Gulzarilal Nanda)."
+        ],
+        "apfcRelevance": "Guaranteed 2–3 questions bridging History & Industrial Relations.",
+        "examTrap": "Confusing AITUC (1920, Lala Lajpat Rai) with INTUC (1947, Congress) or ITUF (1929, N.M. Joshi)."
+      }
+    }
+  ]
+}
