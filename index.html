@@ -856,23 +856,6 @@ body.guest-mode .main-col { margin-left: 0 !important; }
               <div class="rationale-list" id="arenaRationales"></div>
               <div class="trap-box" id="arenaTrap"></div>
               <div class="trick-box" id="arenaTrick"></div>
-            <div class="mentor-box" id="arenaMentorBox">
-              <div class="section-head" style="margin-bottom:7px;">
-                <span class="h3">🤖 Shared Room AI Mentor</span>
-                <span class="pill accent" id="arenaMentorBadge" style="font-size:11px;padding:3px 9px;">Host API • Live for All</span>
-              </div>
-              <div class="tiny" id="arenaMentorSub" style="margin-bottom:8px;">Any player can ask doubts without an API key — answered via Host's key &amp; shown live to everyone in this room.</div>
-              <div class="chip-wrap" style="margin-bottom:9px;">
-                <button class="chip" onclick="askArenaMentor('Detail mein Hinglish me simple tareeke se samjhao')">🇮🇳 Hinglish me samjhao</button>
-                <button class="chip" onclick="askArenaMentor('Isme UPSC ka exact trap aur yaad rakhne ka shortcut batao')">⚠️ UPSC Trap &amp; Trick</button>
-                <button class="chip" onclick="askArenaMentor('Is topic par 1 aur similar UPSC APFC multi-statement practice question do with answer')">📝 Similar Practice Q</button>
-              </div>
-              <div style="display:flex;gap:8px;">
-                <input class="field" id="arenaMentorInput" placeholder="Ask doubt in Hindi / Hinglish / English (shared with room)..." onkeydown="if(event.key==='Enter')askArenaMentor()">
-                <button class="btn btn-indigo" id="btnArenaMentorAsk" onclick="askArenaMentor()">Ask →</button>
-              </div>
-              <div id="arenaMentorFeed" style="display:none;margin-top:10px;flex-direction:column;gap:10px;"></div>
-            </div>
             </div>
           </div>
         </div>
@@ -1045,8 +1028,7 @@ const state = {
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, timer: 120, timerInt: null, frozen: false, myAnswer: null, myReady: false,
     history: [], heartbeatInt: null, lastHostBeat: 0,
-    localStream: null, calls: {}, micOn: true, camOn: false,
-    mentorBusy: false, mentorThread: []
+    localStream: null, calls: {}, micOn: true, camOn: false
   },
   deferredPrompt: null,
   activeTab: 'home'
@@ -2518,16 +2500,6 @@ function handleHostData(conn, msg) {
     renderArenaScoreboard();
     updateFabNext();
     checkAllReadyHost();
-  } else if (msg.type === 'MENTOR_ASK') {
-    const p = state.arena.players[conn.peer];
-    const askerName = p ? p.name : 'Guest';
-    const qText = String(msg.query || '').trim();
-    if (!qText) return;
-    if (state.arena.mentorBusy) {
-      conn.send({ type: 'ACTIVITY', text: '⏳ Room AI Mentor is already answering a doubt, please wait...', tone: 'amber' });
-      return;
-    }
-    processHostArenaMentor(askerName, qText, msg.qId);
   }
 }
 
@@ -2606,8 +2578,6 @@ function handleGuestData(msg) {
   } else if (msg.type === 'MATCH_END') {
     state.arena.players = msg.players;
     finishArenaMatch();
-  } else if (msg.type === 'MENTOR_LOADING' || msg.type === 'MENTOR_RESPONSE' || msg.type === 'MENTOR_ERROR') {
-    handleArenaMentorEvent(msg);
   } else if (msg.type === 'HOST_ENDED') {
     showHostEndedModal('Hosting Ended by Admin.');
   }
@@ -2650,7 +2620,6 @@ function startArenaQuestion(idx) {
   document.getElementById('arenaAnalysisCard').style.display = 'none';
   document.getElementById('arenaExamSplit').classList.remove('has-analysis');
   document.getElementById('arenaWaitNotice').style.display = 'none';
-  resetArenaMentorUI();
 
   const letters = ['A', 'B', 'C', 'D'];
   document.getElementById('arenaOpts').innerHTML = q.options.map((op, i) =>
@@ -2737,132 +2706,6 @@ function freezeAndRevealArena() {
   document.getElementById('arenaExamSplit').classList.add('has-analysis');
   renderArenaScoreboard();
   updateFabNext();
-}
-
-function resetArenaMentorUI() {
-  state.arena.mentorBusy = false;
-  state.arena.mentorThread = [];
-  const feed = document.getElementById('arenaMentorFeed');
-  if (feed) { feed.innerHTML = ''; feed.style.display = 'none'; }
-  setVal('arenaMentorInput', '');
-  updateArenaMentorControls();
-}
-
-function updateArenaMentorControls() {
-  const btn = document.getElementById('btnArenaMentorAsk');
-  const inp = document.getElementById('arenaMentorInput');
-  if (btn) {
-    btn.disabled = !!state.arena.mentorBusy;
-    btn.textContent = state.arena.mentorBusy ? '⏳...' : 'Ask →';
-  }
-  if (inp) inp.disabled = !!state.arena.mentorBusy;
-}
-
-function askArenaMentor(preset) {
-  const q = state.arena.queue[state.arena.idx];
-  if (!q || !state.arena.frozen) return;
-  const inp = document.getElementById('arenaMentorInput');
-  const query = (preset || (inp ? inp.value : '')).trim();
-  if (!query) return;
-  if (state.arena.mentorBusy) {
-    toast('⏳ Room AI Mentor is already answering a doubt, please wait...', 'amber');
-    return;
-  }
-  if (!preset && inp) inp.value = '';
-
-  if (state.arena.isGuest) {
-    if (!state.arena.hostConn || !state.arena.hostConn.open) {
-      toast('Not connected to Host room.', 'amber');
-      return;
-    }
-    state.arena.hostConn.send({ type: 'MENTOR_ASK', query, qId: q.id });
-    toast('📤 Sent your doubt to Host AI Mentor...', 'amber');
-  } else {
-    processHostArenaMentor(state.arena.myName || 'Host', query, q.id);
-  }
-}
-
-async function processHostArenaMentor(askerName, query, qId) {
-  const q = state.arena.queue[state.arena.idx];
-  if (!q || (qId && qId !== q.id)) return;
-  const reqId = 'M_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-  const loadEv = { type: 'MENTOR_LOADING', reqId, asker: askerName, query, qId: q.id };
-  broadcastArena(loadEv);
-  handleArenaMentorEvent(loadEv);
-
-  const prompt = `You are an expert UPSC EPFO APFC 2026 mentor in a live multiplayer study room. Keep your answer clean, structured, concise, warm, and easy to read on mobile. Do NOT use raw LaTeX dollar signs—use clean Unicode/plain text.\n\nQuestion:\n${q.question}\nOptions: ${q.options.join(' | ')}\nCorrect Option: ${q.options[q.answer]}\n\nStudent (${askerName}) asks: ${query}`;
-  try {
-    const res = await callGemini(prompt, false);
-    const doneEv = { type: 'MENTOR_RESPONSE', reqId, asker: askerName, query, text: res.text, model: res.model, qId: q.id };
-    broadcastArena(doneEv);
-    handleArenaMentorEvent(doneEv);
-  } catch (e) {
-    const errEv = { type: 'MENTOR_ERROR', reqId, asker: askerName, query, error: e.message || 'Host Gemini API failed', qId: q.id };
-    broadcastArena(errEv);
-    handleArenaMentorEvent(errEv);
-  } finally {
-    state.arena.mentorBusy = false;
-    updateArenaMentorControls();
-  }
-}
-
-function handleArenaMentorEvent(ev) {
-  const curQ = state.arena.queue[state.arena.idx];
-  if (!curQ || (ev.qId && ev.qId !== curQ.id)) return;
-
-  let item = state.arena.mentorThread.find(x => x.id === ev.reqId);
-  if (ev.type === 'MENTOR_LOADING') {
-    state.arena.mentorBusy = true;
-    if (!item) {
-      item = { id: ev.reqId, asker: ev.asker, query: ev.query, status: 'loading', text: '', model: '' };
-      state.arena.mentorThread.push(item);
-    }
-    if (ev.asker !== state.arena.myName) {
-      toast(`🤖 ${ev.asker} asked Room AI Mentor...`, 'amber');
-    }
-  } else if (ev.type === 'MENTOR_RESPONSE') {
-    state.arena.mentorBusy = false;
-    if (!item) {
-      item = { id: ev.reqId, asker: ev.asker, query: ev.query, status: 'done', text: ev.text, model: ev.model };
-      state.arena.mentorThread.push(item);
-    } else {
-      item.status = 'done'; item.text = ev.text; item.model = ev.model;
-    }
-    toast(`✨ Shared AI Mentor replied for ${ev.asker}!`, 'green');
-  } else if (ev.type === 'MENTOR_ERROR') {
-    state.arena.mentorBusy = false;
-    if (!item) {
-      item = { id: ev.reqId, asker: ev.asker, query: ev.query, status: 'error', text: ev.error, model: '' };
-      state.arena.mentorThread.push(item);
-    } else {
-      item.status = 'error'; item.text = ev.error;
-    }
-  }
-  renderArenaMentorFeed();
-  updateArenaMentorControls();
-}
-
-function renderArenaMentorFeed() {
-  const feed = document.getElementById('arenaMentorFeed');
-  if (!feed) return;
-  if (!state.arena.mentorThread.length) {
-    feed.style.display = 'none';
-    feed.innerHTML = '';
-    return;
-  }
-  feed.style.display = 'flex';
-  feed.innerHTML = state.arena.mentorThread.map(item => {
-    let bodyHtml = '<i>🤖 Host AI Mentor is thinking...</i>';
-    if (item.status === 'done') bodyHtml = renderMentorMarkdown(item.text);
-    else if (item.status === 'error') bodyHtml = `<span style="color:var(--red)">❌ ${esc(item.text)}</span>`;
-    return `<div class="mentor-out" style="margin-top:0;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--border);">
-        <span style="font-size:12.5px;font-weight:800;color:var(--accent-2);">🙋 ${esc(item.asker)}: "${esc(item.query)}"</span>
-        ${item.model ? `<span class="tiny">${esc(item.model)}</span>` : ''}
-      </div>
-      <div>${bodyHtml}</div>
-    </div>`;
-  }).join('');
 }
 
 function markArenaReady() {
