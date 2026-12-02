@@ -1,0 +1,157 @@
+{
+  "subjectId": "english",
+  "subjectName": "General English & Comprehension",
+  "shortName": "English",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "EN001",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Inversion & Correlative Conjunctions",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. No sooner had the labour inspector entered the premises than the contractor produced the wage register.\n2. Scarcely had the revised code taken effect when establishments began restructuring pay.\n3. Hardly the tribunal had adjourned the hearing than both parties requested a settlement.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 'No sooner... than' and 'Scarcely... when' both use proper auxiliary-before-subject inversion.",
+        "Incorrect: Sentence 3 has two errors—missing inversion ('had the tribunal') and wrong conjunction ('than' instead of 'when').",
+        "Incorrect: Sentence 3 is grammatically flawed.",
+        "Incorrect: Sentence 3 violates both inversion and correlative pairing."
+      ],
+      "keyTakeaway": "No sooner + Aux + Subject ... than | Hardly/Scarcely + Aux + Subject ... when/before.",
+      "trapAlert": "Using 'when' with 'No sooner' or forgetting to invert 'had/did' before the subject.",
+      "memoryTrick": "Sooner -> Than (comparative); Hardly/Scarcely -> When."
+    },
+    {
+      "id": "EN002",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Prepositions & Verb Usage",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. Despite of repeated notices, the establishment failed to remit the provident fund dues.\n2. The advisory board comprises seven independent members nominated by the Central Government.\n3. The regional office looks forward to receiving the revised annual returns before Friday.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Sentence 1 is wrong—never use 'of' after 'Despite' (use 'Despite' OR 'In spite of').",
+        "Correct: 'Comprise' in active voice takes no 'of', and 'look forward to' correctly takes a gerund ('receiving').",
+        "Incorrect: Sentence 1 contains the classic 'despite of' redundancy error.",
+        "Incorrect: Sentence 1 is incorrect."
+      ],
+      "keyTakeaway": "Despite (no 'of') = In spite of; Comprises (active, no 'of') = Consists of; Look forward to + Verb-ing.",
+      "trapAlert": "Writing 'comprises of' in active voice or 'look forward to receive' instead of 'receiving'.",
+      "memoryTrick": "Despite X (no of) | Comprises X (active) | Look forward to + V-ing."
+    },
+    {
+      "id": "EN003",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Subject-Verb Agreement & Conditionals",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences:\n1. Neither the chief accountant nor his two assistants were present during the surprise audit.\n2. One of the senior commissioners who has overseen the digital rollout is retiring next month.\n3. Had the employer deposited the contribution on time, the penalty would have been avoided.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: In Sentence 2, the relative pronoun 'who' refers to plural 'senior commissioners', so it must take 'have overseen', not 'has overseen'.",
+        "Incorrect: Sentence 2 has a relative-clause verb agreement error.",
+        "Correct: Sentence 1 follows proximity rule ('assistants were'); Sentence 3 is a valid inverted Type-3 conditional.",
+        "Incorrect: Sentence 2 is incorrect unless preceded by 'the only one of...'."
+      ],
+      "keyTakeaway": "With 'Neither...nor', verb agrees with nearer subject. In 'One of the [plural] who...', verb after 'who' is plural.",
+      "trapAlert": "Treating 'One of the officers who...' as singular—it becomes singular ONLY with 'The ONLY one of the officers who...'.",
+      "memoryTrick": "One of plural + who + PLURAL verb; ONLY one of plural + who + SINGULAR verb."
+    },
+    {
+      "id": "EN004",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Vocabulary & Idioms in Context",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of English words and their accurate contextual meanings:\n1. Equivocal — Open to more than one interpretation; deliberately ambiguous\n2. Enervate — To fill someone with sudden energy and enthusiasm\n3. Laconic — Using very few words; concise to the point of seeming terse\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: 'Enervate' means to DRAIN or weaken energy, the exact opposite of energise!",
+        "Incorrect: Pair 2 is a famous UPSC vocabulary false-friend trap.",
+        "Correct: Equivocal (ambiguous) and Laconic (brief/concise) are accurately matched.",
+        "Incorrect: Pair 2 gives the antonym instead of the meaning."
+      ],
+      "keyTakeaway": "Enervate = weaken/drain energy (NOT energise). Equivocal = ambiguous. Laconic = brief.",
+      "trapAlert": "False friends like Enervate (weaken), Restive (restless/impatient, NOT restful), and Peruse (read carefully, NOT skim).",
+      "memoryTrick": "E-nervate = Exit of nerves/energy (weaken)."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_EN01",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "Top 5 UPSC Grammar Traps (Inversion, Prepositions, Gerunds)",
+      "back": "1. No sooner...than / Hardly...when (invert aux). 2. Despite (no 'of'). 3. Comprise (no 'of' in active). 4. Look forward to / Accustomed to + V-ing. 5. Lest...should (never 'not').",
+      "hint": "Check aux inversion, redundant 'of', and gerunds after 'to'.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "UPSC APFC General English has 20 high-scoring questions where grammar rules repeat predictably every cycle.",
+        "keyProvisions": [
+          "'Seldom, Never, Rarely, Little, Not only' at sentence start trigger Auxiliary + Subject inversion.",
+          "'Prefer X to Y' (never 'than'); 'Senior/Junior/Superior to' (never 'than').",
+          "'Since' = point of time; 'For' = duration of time.",
+          "With 'as well as / along with / together with', verb agrees with the FIRST subject."
+        ],
+        "apfcRelevance": "Direct 10–12 marks guaranteed in General English error spotting.",
+        "examTrap": "Using 'should not' after 'Lest' (Lest already carries negative sense: 'Work hard lest you should fail')."
+      }
+    },
+    {
+      "id": "FC_EN02",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "High-Yield UPSC Vocabulary False Friends",
+      "back": "Enervate = weaken (not energise) | Restive = restless (not restful) | Peruse = read thoroughly (not skim) | Bemused = puzzled (not amused) | Disinterested = impartial (not bored).",
+      "hint": "These words mean almost the opposite of what they sound like.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "UPSC loves testing precise dictionary meanings where casual spoken English misleads candidates.",
+        "keyProvisions": [
+          "Disinterested = unbiased/impartial; Uninterested = bored/lacking interest.",
+          "Ingenious = clever/inventive; Ingenuous = innocent/naive.",
+          "Mitigate = make less severe; Militate (against) = work against/hinder.",
+          "Venal = corrupt/bribable; Venial = minor/forgivable (sin/error)."
+        ],
+        "apfcRelevance": "Frequently tested in Synonyms, Antonyms, and Cloze / Sentence Completion.",
+        "examTrap": "Confusing Disinterested (impartial judge) with Uninterested (bored audience)."
+      }
+    }
+  ]
+}
