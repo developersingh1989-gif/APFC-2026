@@ -1,0 +1,109 @@
+{
+  "subjectId": "science_comp",
+  "subjectName": "General Science & Computer Applications",
+  "shortName": "Sci & Comp",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "SC001",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Chemistry: Hardness of Water",
+      "difficulty": "Medium",
+      "question": "With reference to the hardness of water, consider the following statements:\n1. Temporary hardness is caused by dissolved bicarbonates of calcium and magnesium and can be removed by boiling or Clark's method.\n2. Permanent hardness is caused by dissolved chlorides and sulphates of calcium and magnesium and cannot be removed by simple boiling.\n3. Washing soda (sodium carbonate) and Calgon's method are used to remove permanent hardness of water.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also exact—washing soda precipitates Ca/Mg as insoluble carbonates.",
+        "Incorrect: Statement 1 is exact—boiling converts soluble bicarbonates into insoluble carbonates.",
+        "Incorrect: Statement 2 is exact—chlorides and sulphates remain dissolved on boiling.",
+        "Correct: All three statements are textbook NCERT Chemistry facts frequently tested by UPSC."
+      ],
+      "keyTakeaway": "Temporary = Bicarbonates (Boiling / Clark's slaked lime). Permanent = Chlorides & Sulphates (Washing Soda / Calgon / Ion-Exchange).",
+      "trapAlert": "Swapping bicarbonates (temporary) with chlorides/sulphates (permanent).",
+      "memoryTrick": "Temp = Bi-Boil (Bicarbonates -> Boiling); Perm = CS-Wash (Chlorides/Sulphates -> Washing soda)."
+    },
+    {
+      "id": "SC002",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: Memory, Protocols & DBMS",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs regarding Computer Applications:\n1. Static RAM (SRAM) — Used in CPU cache memory; faster than DRAM and needs no periodic refreshing\n2. SMTP (Simple Mail Transfer Protocol) — Used primarily to SEND/route outgoing emails between servers\n3. Primary Key (RDBMS) — Uniquely identifies every row in a table and cannot contain NULL or duplicate values\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is correctly matched.",
+        "Incorrect: All three pairs are accurate!",
+        "Correct: SRAM = CPU cache (flip-flops, no refresh); SMTP = sending mail (POP3/IMAP = receiving); Primary Key = Unique + NOT NULL.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "SRAM = Cache (fast, no refresh); DRAM = Main RAM (needs refresh); SMTP = Send Mail; IMAP/POP3 = Retrieve Mail; Primary Key = Unique + Not Null.",
+      "trapAlert": "Confusing SMTP (sending) with POP3/IMAP (receiving), or thinking Primary Key allows one NULL value (Unique Key allows NULL, Primary Key NEVER does).",
+      "memoryTrick": "SMTP = Send Mail To People | IMAP/POP = Pull Mail | PK = Unique + No NULL."
+    },
+    {
+      "id": "SC003",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Physics & Biology Essentials",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of scientific phenomena / vitamins and their correct associations:\n1. Total Internal Reflection (TIR) — Optical fibre communication and mirage formation\n2. Vitamin K — Essential for blood clotting (coagulation)\n3. Concave Mirror — Used as rear-view mirror in vehicles to obtain a wider field of view\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Optical fibres work on TIR, and Vitamin K (Phylloquinone) synthesises clotting factors like prothrombin.",
+        "Incorrect: Vehicle rear-view mirrors use CONVEX mirrors (always erect, diminished, wider field of view)—concave mirrors are used in headlights/dentist mirrors.",
+        "Incorrect: Pair 3 swaps Convex and Concave.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Optical fibre = TIR; Vitamin K = Clotting; Rear-view = Convex Mirror; Headlights/Shaving/Dentist = Concave Mirror.",
+      "trapAlert": "Confusing Convex (diverging, rear-view) with Concave (converging, headlights/dentist).",
+      "memoryTrick": "ConVex = View (Rear-View); ConCave = Cave/Headlight focus."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_SC01",
+      "subjectId": "science_comp",
+      "subject": "Sci & Comp",
+      "front": "Computer Applications High-Yield Cheat Sheet (APFC)",
+      "back": "Memory: Register > L1/L2/L3 Cache (SRAM) > RAM (DRAM) > SSD > HDD. Protocols: HTTP(80), HTTPS(443), SMTP(send), IMAP/POP3(receive), DNS(name->IP), DHCP(auto IP).",
+      "hint": "Speed decreases & capacity increases from Register to HDD.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "APFC asks 5–8 direct scoring questions on Computer Applications (Memory, OSI/Protocols, DBMS, Number Systems, Cyber Security).",
+        "keyProvisions": [
+          "Volatile: Registers, Cache (SRAM), Main RAM (DRAM). Non-volatile: ROM, EEPROM, Flash/SSD, HDD.",
+          "Primary Key: Unique + NOT NULL; Foreign Key: Links two tables (referential integrity).",
+          "Symmetric encryption (AES) uses 1 shared key; Asymmetric (RSA) uses Public + Private key pair.",
+          "Binary to Hex shortcut: Group 4 bits from right (e.g., 1010 = A = 10, 1111 = F = 15)."
+        ],
+        "apfcRelevance": "One of the easiest 100%-accuracy sections in APFC if core concepts are revised.",
+        "examTrap": "Confusing Compiler (translates whole program at once) with Interpreter (line-by-line), or SRAM with DRAM."
+      }
+    }
+  ]
+}
