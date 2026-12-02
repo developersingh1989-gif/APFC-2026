@@ -1,0 +1,304 @@
+{
+  "subjectId": "ir_labour",
+  "subjectName": "Industrial Relations, Labour Codes & Social Security",
+  "shortName": "IR & Labour",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "IR001",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages 2019",
+      "difficulty": "Hard",
+      "question": "With reference to the uniform definition of 'wages' under Section 2(y) of the Code on Wages, 2019, consider the following statements:\n1. Basic Pay, Dearness Allowance, and Retaining Allowance form the three core inclusions of 'wages'.\n2. If specified excluded allowances exceed 50% of total remuneration, the excess amount is added back to 'wages'.\n3. Value of remuneration paid in kind by the employer up to 25% of total wages is deemed to be part of 'wages'.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Statements 1 and 2 accurately reflect Section 2(y) and its 50% exclusion cap rule.",
+        "Incorrect: Statement 3 is wrong; remuneration in kind is capped at 15% of total wages, not 25%.",
+        "Incorrect: Statement 2 is correct and Statement 3 has the wrong percentage cap.",
+        "Incorrect: Statement 3 inflates the 15% cap on remuneration in kind to 25%."
+      ],
+      "keyTakeaway": "Core wages = Basic + DA + Retaining Allowance; excluded allowances capped at 50%; remuneration in kind capped at 15%.",
+      "trapAlert": "UPSC frequently swaps the 15% in-kind cap with 20% or 25%, or puts HRA inside core wages.",
+      "memoryTrick": "BDR = Core (Basic, DA, Retaining); 50% Allowance Cap; 15% In-Kind Cap."
+    },
+    {
+      "id": "IR002",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security 2020",
+      "difficulty": "Hard",
+      "question": "With reference to Gratuity under Section 53 of the Code on Social Security, 2020, consider the following statements:\n1. Regular employees require 5 years of continuous service, whereas working journalists qualify after 3 years.\n2. Fixed-term employees are eligible for pro-rata gratuity even if their contract is shorter than 5 years.\n3. Employees in seasonal establishments receive gratuity at the rate of 15 days' wages for each season worked.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Regular = 5 yrs, Working Journalists = 3 yrs, and Fixed-Term employees get pro-rata gratuity without the 5-year bar.",
+        "Incorrect: Seasonal establishment employees get 7 days' wages per season, not 15 days'.",
+        "Incorrect: Statement 2 is true and Statement 3 is false.",
+        "Incorrect: Statement 3 confuses the regular annual rate (15 days) with the seasonal rate (7 days)."
+      ],
+      "keyTakeaway": "Gratuity = 15/26 x Last Wages x Years (7 days/season for seasonal); Fixed-term employees exempt from 5-year threshold.",
+      "trapAlert": "Confusing seasonal gratuity (7 days per season) with regular gratuity (15 days per year).",
+      "memoryTrick": "5-3-0 Rule: Regular 5 yrs, Journalists 3 yrs, Fixed-Term/Death/Disablement 0-yr wait; Seasonal = 7 days."
+    },
+    {
+      "id": "IR003",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Industrial Relations Code 2020",
+      "difficulty": "Hard",
+      "question": "With reference to the Industrial Relations Code, 2020, consider the following statements:\n1. Prior government permission for layoff, retrenchment, or closure is mandatory for establishments employing 300 or more workers.\n2. Where no single registered union has 51% membership, a Negotiating Council is constituted from unions having at least 20% of workers on the muster roll.\n3. A 14-day prior notice before strike or lock-out applies only to notified Public Utility Services.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Both thresholds (300 workers for Chapter X & Standing Orders; 51% Negotiating Union / 20% Negotiating Council) are exact.",
+        "Incorrect: Under the IR Code 2020, the 14-day prior notice for strike/lock-out was extended to ALL industrial establishments, not just public utility services.",
+        "Incorrect: Statement 3 reflects the repealed Industrial Disputes Act, 1947, not the IR Code 2020.",
+        "Incorrect: Statement 3 is false under the 2020 Code."
+      ],
+      "keyTakeaway": "IR Code 2020 raised retrenchment/Standing Orders threshold from 100 to 300, set 51%/20% union recognition, and universalised 14-day strike notice.",
+      "trapAlert": "Old IDA 1947 vs New IR Code 2020: 14-day notice now applies to ALL establishments, and Council threshold is 20% (not 10%).",
+      "memoryTrick": "300-51-20-14: 300 workers, 51% Union, 20% Council, 14-day universal notice."
+    },
+    {
+      "id": "IR004",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "OSH Code 2020",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of statutory thresholds under the Occupational Safety, Health and Working Conditions (OSH) Code, 2020:\n1. Factory with power — 20 or more workers\n2. Factory without power — 40 or more workers\n3. Contract labour regulation applicability — 50 or more contract workers\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is correct.",
+        "Incorrect: All three pairs match the revised OSH Code, 2020 thresholds.",
+        "Correct: Factory thresholds doubled from 10/20 to 20/40, and contract labour threshold rose from 20 to 50.",
+        "Incorrect: All three pairs are accurate."
+      ],
+      "keyTakeaway": "OSH Code 2020 doubled Factory limits (20 with power, 40 without power) and raised Contract Labour threshold from 20 to 50.",
+      "trapAlert": "Students often recall the old Factories Act 1948 limits (10/20) or pick 50 for without-power factories.",
+      "memoryTrick": "OSH 20-40-50: 20 Power, 40 No Power, 50 Contract Labour."
+    },
+    {
+      "id": "IR005",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "EPF, EPS & EDLI",
+      "difficulty": "Medium",
+      "question": "With reference to statutory contributions under the EPF, EPS, and EDLI schemes for a covered establishment (12% rate), consider the following statements:\n1. The employee's entire 12% contribution is credited to the EPF account.\n2. The employer contributes 8.33% (capped at the ₹15,000 wage ceiling) to EPS and the balance 3.67% to EPF.\n3. Both employer and employee contribute 0.5% each to the EDLI insurance scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Employee's full 12% goes to EPF; employer splits 12% into 8.33% EPS (on ceiling) + 3.67% EPF.",
+        "Incorrect: Employees NEVER contribute to EPS or EDLI; EDLI (0.5%) is paid solely by the employer.",
+        "Incorrect: Statement 3 is incorrect because EDLI is an employer-only contribution.",
+        "Incorrect: Statement 3 falsely makes EDLI a joint contribution."
+      ],
+      "keyTakeaway": "Employee pays ONLY to EPF (12%). Employer pays EPF (3.67%) + EPS (8.33% up to ₹15,000) + EDLI (0.5% up to ₹15,000).",
+      "trapAlert": "Checking whether employee contributes to EPS or EDLI—the answer is always NO.",
+      "memoryTrick": "Employee = 100% EPF; Employer carries EPS (8.33%) + EDLI (0.5%)."
+    },
+    {
+      "id": "IR006",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Social Security & Gig Workers",
+      "difficulty": "Hard",
+      "question": "With reference to the Code on Social Security, 2020, consider the following statements:\n1. Aggregators engaging gig and platform workers must contribute 1% to 2% of their annual turnover, capped at 5% of the amount paid or payable to such workers.\n2. Every establishment employing 50 or more employees must provide a creche facility permitting four daily visits by the mother.\n3. Employees' State Insurance (ESI) applies to hazardous occupations even if only 1 person is employed.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also correct—hazardous/life-threatening occupations have a 1-employee threshold for ESI.",
+        "Incorrect: Statement 1 is also exact under Section 114 of the Code.",
+        "Incorrect: Statement 2 is also exact (50+ employees creche mandate with 4 visits/day).",
+        "Correct: All three statements accurately capture key provisions of the Code on Social Security, 2020."
+      ],
+      "keyTakeaway": "Gig aggregator levy: 1–2% turnover (max 5% of worker payouts); Creche: 50+ employees (4 visits); Hazardous ESI: 1+ worker.",
+      "trapAlert": "Assuming the general 10-employee ESI limit applies to hazardous industries too—it drops to 1 employee.",
+      "memoryTrick": "Gig 1-2/5 | Creche 50/4 | Hazardous ESI = 1."
+    },
+    {
+      "id": "IR007",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: Bonus & Revision",
+      "difficulty": "Medium",
+      "question": "With reference to the Code on Wages, 2019, consider the following statements:\n1. Statutory bonus applies to establishments employing 20 or more persons, and an eligible employee must work at least 30 days in an accounting year.\n2. Minimum statutory bonus is 8.33% of wages and maximum bonus is capped at 20%.\n3. The appropriate government must review or revise minimum wages at intervals not exceeding 5 years.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also correct; the statutory review interval is at most 5 years.",
+        "Incorrect: Statement 1 is also correct (20+ employees, 30+ days worked).",
+        "Incorrect: Statement 2 is also correct (8.33% min, 20% max).",
+        "Correct: All three statutory parameters under the Code on Wages, 2019 are exact."
+      ],
+      "keyTakeaway": "Bonus: 20+ establishment, 30+ days worked, 8.33% to 20% rate; Minimum wage revision: max 5-year interval.",
+      "trapAlert": "UPSC often changes 30 days to 60 days or 5 years to 3 years.",
+      "memoryTrick": "Bonus = 20 staff, 30 days, 8.33%-20%; Wage Review = 5 yrs."
+    },
+    {
+      "id": "IR008",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Worker Re-skilling & GRC",
+      "difficulty": "Hard",
+      "question": "With reference to dispute resolution and worker welfare under the Industrial Relations Code, 2020, consider the following statements:\n1. Every industrial establishment employing 20 or more workers must constitute one or more Grievance Redressal Committees (GRCs) with a maximum of 10 members.\n2. Under the Worker Re-skilling Fund, the employer must contribute an amount equal to 15 days' last drawn wages of a retrenched worker.\n3. The re-skilling amount must be credited directly to the retrenched worker's account within 45 days of retrenchment.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also correct (45-day credit window).",
+        "Incorrect: Statement 1 is also correct (20+ workers, max 10 members, equal representation).",
+        "Incorrect: Statement 2 is also correct (15 days' last drawn wages).",
+        "Correct: All three provisions under the IR Code, 2020 are accurately stated."
+      ],
+      "keyTakeaway": "GRC mandatory at 20+ workers (max 10 members); Re-skilling Fund = 15 days' wages credited within 45 days.",
+      "trapAlert": "Mixing up GRC max size (10 members, up from 6 earlier) or confusing 45 days with 30/60 days.",
+      "memoryTrick": "GRC 20/10 | Re-skill 15 days in 45 days."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_IR01",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Uniform 'Wages' Definition & 50% Cap (Code on Wages, 2019)",
+      "back": "Core = Basic Pay + DA + Retaining Allowance. If excluded allowances (HRA, conveyance, bonus, OT) exceed 50% of total pay, excess is added back. In-kind value capped at 15%.",
+      "hint": "Think BDR + 50% cap + 15% in-kind.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Section 2(y) harmonises the definition of wages across all four Labour Codes to stop employers from structuring 70-80% pay as allowances to shrink PF and gratuity liability.",
+        "keyProvisions": [
+          "Included: Basic Pay, Dearness Allowance (DA), Retaining Allowance.",
+          "Excluded (subject to 50% cap): HRA, conveyance, statutory bonus, overtime, commission, employer PF.",
+          "Special Equal Remuneration Rule: HRA, conveyance, OT & commission ARE included to prevent gender pay bias.",
+          "In-kind remuneration (food/housing): up to 15% of total wages counts as wages."
+        ],
+        "apfcRelevance": "Highest-frequency numerical & multi-statement topic in UPSC APFC & EO/AO.",
+        "examTrap": "Forgetting Retaining Allowance is IN core wages, or applying 50% cap to total Basic instead of total remuneration."
+      }
+    },
+    {
+      "id": "FC_IR02",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Gratuity Rules & Formula (Code on Social Security, 2020 — Sec 53)",
+      "back": "Regular: 5 yrs (15/26 x Wages x Years). Working Journalists: 3 yrs. Fixed-Term / Death / Disablement: No 5-yr limit. Seasonal: 7 days/season. Threshold: 10+ employees.",
+      "hint": "5-3-0 years rule; 15/26 regular vs 7 days seasonal.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Section 53 extends pro-rata gratuity to fixed-term employees for the first time, closing a major loophole where short-term contract staff received zero gratuity.",
+        "keyProvisions": [
+          "Applicability: Factories, mines, shops/establishments with 10+ employees.",
+          "Formula: (15/26) x Last Drawn Monthly Wages x Completed Years (>6 months rounded up).",
+          "Fixed-Term Employees: Pro-rata gratuity on contract expiry regardless of tenure.",
+          "Tax-free statutory ceiling enhanced to ₹20 lakh (₹25 lakh for Central Govt post-50% DA)."
+        ],
+        "apfcRelevance": "Direct APFC favourite—both conceptual statements and quick numerical calculations.",
+        "examTrap": "Mixing up 15/26 vs 15/30 in formula, or thinking fixed-term workers need 1 year minimum service."
+      }
+    },
+    {
+      "id": "FC_IR03",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Key Worker Thresholds Across All 4 Labour Codes",
+      "back": "Factory: 20 (power) / 40 (no power). Contract Labour: 50. Standing Orders & Retrenchment Permission: 300. GRC: 20. Creche: 50. EPF: 20. ESI & Gratuity: 10 (Hazardous ESI: 1).",
+      "hint": "Group them: 10, 20, 40, 50, 300.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "The 4 Labour Codes consolidated 29 central labour laws and revised key employee thresholds to balance ease of doing business with universal social security.",
+        "keyProvisions": [
+          "10+ employees: Gratuity, ESI (1+ for hazardous), Maternity Benefit.",
+          "20+ employees: EPF, Statutory Bonus, Factory with power (OSH), GRC (IR).",
+          "40+ workers: Factory without power (OSH).",
+          "50+ employees: Contract Labour regulation (OSH), Creche facility (SS).",
+          "300+ workers: Standing Orders & Prior permission for layoff/retrenchment/closure (IR)."
+        ],
+        "apfcRelevance": "Guaranteed 2–3 direct matching or multi-statement questions in APFC 2026.",
+        "examTrap": "Quoting pre-2020 Act numbers (10/20 factories, 20 contract labour, 100 retrenchment) instead of the new Code thresholds."
+      }
+    },
+    {
+      "id": "FC_IR04",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "EPF, EPS & EDLI Statutory Contribution Split",
+      "back": "Employee: 12% -> 100% EPF. Employer: 12% = 8.33% EPS (max ₹1,250 on ₹15k ceiling) + 3.67% EPF. Employer also pays 0.5% EDLI + 0.5% Admin.",
+      "hint": "Employee contributes zero to EPS and EDLI.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "EPFO administers three distinct schemes under the EPF & MP Act (now subsumed into the Code on Social Security, 2020): Provident Fund, Pension, and Deposit Linked Insurance.",
+        "keyProvisions": [
+          "Wage ceiling for mandatory coverage & EPS/EDLI cap: ₹15,000/month.",
+          "Employer EPS cap: 8.33% of ₹15,000 = ₹1,250/month; excess goes to EPF.",
+          "EDLI maximum assurance benefit: up to ₹7 lakh (minimum ₹2.5 lakh).",
+          "10% reduced rate applies to notified sick industries / <20 employee units / jute, beedi, brick, coir, guar gum."
+        ],
+        "apfcRelevance": "Core institutional knowledge specifically tested for Assistant Provident Fund Commissioner (APFC).",
+        "examTrap": "Incorrectly assuming employee pays 0.5% to EDLI or that EPS gets 8.33% on unlimited actual basic salary."
+      }
+    }
+  ]
+}
