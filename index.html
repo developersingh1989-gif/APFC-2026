@@ -1,24 +1,24 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>APFC 2026 Pro — UPSC Exam Arena, Live P2P Video/Audio & AI Mentor</title>
+  <title>APFC 2026 Pro — UPSC Exam Arena, P2P Video/Audio & AI Mentor</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0b1120" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <meta name="theme-color" content="#0d9488" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="APFC 2026 Pro" />
   <style>
     :root {
-      --bg: #0b1120;
+      --bg: #090e17;
       --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #283548;
+      --surface-2: #1a2333;
+      --border: #263348;
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --primary: #6366f1;
-      --primary-hover: #4f46e5;
+      --primary: #0d9488;
+      --primary-hover: #0f766e;
       --emerald: #10b981;
       --amber: #f59e0b;
       --rose: #f43f5e;
@@ -662,13 +662,32 @@
         <!-- Right: Dual-Endpoint Gemini AI + PWA Pack -->
         <div class="stack">
           <div class="card stack">
-            <div>
-              <h3 style="margin:0;font-size:15px;font-weight:800;">🔑 Gemini AI Settings (Dual-Endpoint: AIza &amp; AQ.)</h3>
-              <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Stored ONLY in your browser <span class="mono">localStorage</span>. Supports both Google AI Studio (<span class="mono">AIza...</span>) and Vertex AI Express (<span class="mono">AQ....</span>) keys.</div>
+            <div class="row-between">
+              <div>
+                <h3 style="margin:0;font-size:15px;font-weight:800;">🔑 Gemini AI Settings (AQ. &amp; AIza)</h3>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:3px;">Stored ONLY in your browser <span class="mono">localStorage</span>. Uses <span class="mono">x-goog-api-key</span> header + Auto-Model-Discovery for modern <span class="mono">AQ.</span> &amp; legacy <span class="mono">AIza</span> keys.</div>
+              </div>
+              <span id="api-status-badge" class="pill">Not Tested</span>
             </div>
             <div class="row">
-              <input id="api-key-input" type="password" class="input mono" style="flex:1;" placeholder="Paste AIza... or AQ.... key" />
+              <input id="api-key-input" type="password" class="input mono" style="flex:1;" placeholder="Paste AQ.... or AIza... key" />
               <button type="button" class="btn btn-primary btn-sm" onclick="saveApiKey()">Save</button>
+            </div>
+            <div class="grid grid-2">
+              <div>
+                <label class="label">Model Selection</label>
+                <select id="api-model-select" class="select" onchange="onModelSelectChange()">
+                  <option value="auto" selected>Auto-Detect Best Free Model</option>
+                  <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Free Tier)</option>
+                  <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Free Tier)</option>
+                  <option value="gemini-2.5-flash">gemini-2.5-flash</option>
+                  <option value="custom">Custom Model ID...</option>
+                </select>
+              </div>
+              <div id="api-custom-model-wrap" class="hidden">
+                <label class="label">Custom Model ID</label>
+                <input id="api-custom-model" class="input mono" placeholder="e.g. gemini-3.5-flash" onchange="saveApiConfig()" />
+              </div>
             </div>
             <button type="button" id="btn-test-api" class="btn btn-emerald btn-block" onclick="testApiKey()">🧪 Test API Key</button>
             <div id="api-test-result" class="hidden" style="padding:11px;border-radius:12px;font-size:12px;line-height:1.5;border:1px solid var(--border);background:var(--surface-2);"></div>
@@ -738,6 +757,7 @@
       CARDS: 'apfc26_v5_cards',
       ATTEMPTS: 'apfc26_v5_attempts',
       APIKEY: 'apfc26_v5_apikey',
+      APICFG: 'apfc26_v5_api_cfg',
       THEME: 'apfc26_v5_theme'
     };
 
@@ -872,6 +892,7 @@
     if (!Array.isArray(attempts)) attempts = [];
     let apiKey = '';
     try { apiKey = localStorage.getItem(LS.APIKEY) || ''; } catch (e) {}
+    let apiCfg = readLS(LS.APICFG, { mode: 'auto', customModel: '', activeEndpoint: '', activeModel: '' });
     let deferredPWA = null;
     let peerJsPromise = null;
 
@@ -1003,136 +1024,273 @@
     }
     function downloadManifest() {
       const m = {
-        name: 'APFC 2026 Pro — UPSC Exam Arena',
+        id: '/APFC-2026/',
+        name: 'APFC 2026 Pro',
         short_name: 'APFC 2026',
-        start_url: './index.html',
+        description: 'UPSC EPFO APFC 2026 Mock Test, 3D Flashcards & Live P2P Arena',
+        start_url: '/APFC-2026/',
+        scope: '/APFC-2026/',
         display: 'standalone',
-        background_color: '#0b1120',
-        theme_color: '#0b1120',
-        orientation: 'portrait-primary'
+        orientation: 'portrait',
+        background_color: '#090e17',
+        theme_color: '#0d9488',
+        icons: [
+          { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+          { src: './icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+          { src: './icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+        ]
       };
       downloadBlob('manifest.json', JSON.stringify(m, null, 2), 'application/manifest+json');
-      toast('Downloaded manifest.json! Upload beside index.html on GitHub.', 'success');
+      toast('Downloaded manifest.json for /APFC-2026/!', 'success');
     }
     function downloadSW() {
-      const code = `const CACHE = 'apfc26-v5-netfirst';
-self.addEventListener('install', (e) => { self.skipWaiting(); });
+      const code = `const CACHE_NAME = 'apfc-2026-pro-v6';
+const CORE_ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
+self.addEventListener('install', (e) => {
+  self.skipWaiting();
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(CORE_ASSETS).catch(() => {})));
+});
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
-  self.clients.claim();
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  if (url.origin !== self.location.origin) return;
   e.respondWith(
     fetch(e.request).then((res) => {
-      const clone = res.clone();
-      caches.open(CACHE).then((c) => c.put(e.request, clone)).catch(() => {});
+      if (res && res.status === 200) {
+        const clone = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+      }
       return res;
-    }).catch(() => caches.match(e.request))
+    }).catch(() => caches.match(e.request).then((c) => c || caches.match('./index.html')))
   );
 });`;
       downloadBlob('sw.js', code, 'application/javascript');
-      toast('Downloaded Network-First sw.js! Upload beside index.html on GitHub.', 'success');
+      toast('Downloaded Network-First v6 sw.js!', 'success');
     }
 
     // =========================================================================
-    // 6. SMART DUAL-ENDPOINT GEMINI API CLIENT (AIza & AQ.)
+    // 6. SMART MULTI-ENDPOINT + AUTO-MODEL-DISCOVERY GEMINI API CLIENT (AQ. & AIza)
     // =========================================================================
+    const FLASH_PRIORITY = [
+      'gemini-3.5-flash-lite',
+      'gemini-2.5-flash-lite',
+      'gemini-2.5-flash',
+      'gemini-3.5-flash',
+      'gemini-3-flash-preview'
+    ];
+
     function extractJsonSafe(text) {
       let cleaned = String(text || '').trim();
       cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
       const firstArr = cleaned.indexOf('[');
       const lastArr = cleaned.lastIndexOf(']');
-      if (firstArr !== -1 && lastArr > firstArr) {
-        return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
-      }
+      if (firstArr !== -1 && lastArr > firstArr) return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
       const firstObj = cleaned.indexOf('{');
       const lastObj = cleaned.lastIndexOf('}');
-      if (firstObj !== -1 && lastObj > firstObj) {
-        return JSON.parse(cleaned.slice(firstObj, lastObj + 1));
-      }
+      if (firstObj !== -1 && lastObj > firstObj) return JSON.parse(cleaned.slice(firstObj, lastObj + 1));
       return JSON.parse(cleaned);
     }
 
-    async function callGeminiAPI(prompt, expectJson) {
+    function saveApiConfig() {
+      const sel = document.getElementById('api-model-select');
+      const cust = document.getElementById('api-custom-model');
+      if (sel) apiCfg.mode = sel.value;
+      if (cust) apiCfg.customModel = cust.value.trim();
+      writeLS(LS.APICFG, apiCfg);
+      updateApiStatusBadge();
+    }
+
+    function onModelSelectChange() {
+      const sel = document.getElementById('api-model-select');
+      const wrap = document.getElementById('api-custom-model-wrap');
+      if (sel && wrap) wrap.classList.toggle('hidden', sel.value !== 'custom');
+      saveApiConfig();
+    }
+
+    function updateApiStatusBadge() {
+      const b = document.getElementById('api-status-badge');
+      if (!b) return;
+      if (apiCfg.activeModel && apiCfg.activeEndpoint) {
+        b.className = 'pill pill-emerald';
+        b.textContent = `✓ ${apiCfg.activeModel}`;
+      } else if (apiKey) {
+        b.className = 'pill pill-amber';
+        b.textContent = 'Key Saved';
+      } else {
+        b.className = 'pill';
+        b.textContent = 'Not Tested';
+      }
+    }
+
+    async function discoverAIStudioModel(key, onStatus) {
+      if (onStatus) onStatus('Step A: Discovering available models at generativelanguage.googleapis.com with x-goog-api-key...');
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models', {
+          method: 'GET',
+          headers: { 'x-goog-api-key': key }
+        });
+        if (!res.ok) return null;
+        const data = await res.json();
+        const models = (data.models || [])
+          .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+          .map((m) => String(m.name || '').replace(/^models\//, ''));
+        for (const pref of FLASH_PRIORITY) {
+          if (models.includes(pref)) return pref;
+        }
+        const anyFlash = models.find((m) => /^gemini-.*flash/i.test(m));
+        return anyFlash || models[0] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function probeEndpoint(plan, body) {
+      const t0 = performance.now();
+      const res = await fetch(plan.url, {
+        method: 'POST',
+        headers: plan.headers,
+        body: JSON.stringify(body)
+      });
+      const ms = Math.round(performance.now() - t0);
+      if (res.ok) {
+        const data = await res.json();
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        if (!txt) return { ok: false, status: 200, err: `${plan.type} (${plan.model}): Empty response` };
+        return { ok: true, text: txt, endpoint: plan.type, model: plan.model, ms };
+      }
+      let errMsg = res.statusText;
+      try {
+        const ej = await res.json();
+        errMsg = ej?.error?.message || JSON.stringify(ej);
+      } catch (e) {}
+      return { ok: false, status: res.status, err: `HTTP ${res.status} (${plan.type} / ${plan.model}): ${errMsg}` };
+    }
+
+    async function callGeminiAPI(prompt, expectJson, onStatus) {
       const key = (apiKey || '').trim();
-      if (!key) throw new Error('NO_KEY: Please paste and save your Gemini API key in Bank -> AI Settings.');
-
-      const isVertex = key.startsWith('AQ.');
-      const vertexModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
-      const studioModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
-
-      const attemptsPlan = isVertex
-        ? [
-            ...vertexModels.map((m) => ({ type: 'Vertex AI Express', model: m, url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${m}:generateContent?key=${encodeURIComponent(key)}` })),
-            ...studioModels.map((m) => ({ type: 'Google AI Studio', model: m, url: `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}` }))
-          ]
-        : [
-            ...studioModels.map((m) => ({ type: 'Google AI Studio', model: m, url: `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}` })),
-            ...vertexModels.map((m) => ({ type: 'Vertex AI Express', model: m, url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${m}:generateContent?key=${encodeURIComponent(key)}` }))
-          ];
+      if (!key) throw new Error('NO_KEY: Please paste and save your Gemini API key in Bank -> Gemini AI Settings.');
 
       const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }] };
       if (expectJson) body.generationConfig = { responseMimeType: 'application/json' };
 
-      let lastErr = 'Unknown network error';
-      for (const plan of attemptsPlan) {
-        try {
-          const res = await fetch(plan.url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
+      const manualModel = apiCfg.mode === 'custom'
+        ? (apiCfg.customModel || '').trim()
+        : (apiCfg.mode && apiCfg.mode !== 'auto' ? apiCfg.mode : '');
+
+      const studioModels = [];
+      if (manualModel) {
+        studioModels.push(manualModel);
+      } else {
+        if (apiCfg.activeModel && apiCfg.activeEndpoint === 'Google AI Studio') studioModels.push(apiCfg.activeModel);
+        const discovered = await discoverAIStudioModel(key, onStatus);
+        if (discovered && !studioModels.includes(discovered)) studioModels.unshift(discovered);
+        ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'].forEach((m) => {
+          if (!studioModels.includes(m)) studioModels.push(m);
+        });
+      }
+
+      const plans = studioModels.map((m) => ({
+        type: 'Google AI Studio',
+        model: m,
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }
+      }));
+
+      // Step C: Vertex AI Express Fallback for AQ. keys
+      if (key.startsWith('AQ.')) {
+        const vModels = manualModel ? [manualModel] : ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-3.5-flash-lite'];
+        vModels.forEach((m) => {
+          plans.push({
+            type: 'Vertex AI Express',
+            model: m,
+            url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`,
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }
           });
-          if (res.ok) {
-            const data = await res.json();
-            const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-            if (!txt) { lastErr = `${plan.type} (${plan.model}): Empty response`; continue; }
+        });
+      }
+
+      let lastErr = 'Unknown network error';
+      let lastStatus = 0;
+      for (const plan of plans) {
+        if (onStatus) onStatus(`Probing ${plan.type} → ${plan.model} (x-goog-api-key)...`);
+        try {
+          const r = await probeEndpoint(plan, body);
+          if (r.ok) {
+            apiCfg.activeEndpoint = r.endpoint;
+            apiCfg.activeModel = r.model;
+            writeLS(LS.APICFG, apiCfg);
+            updateApiStatusBadge();
             return {
-              text: txt,
-              json: expectJson ? extractJsonSafe(txt) : null,
-              endpoint: plan.type,
-              model: plan.model
+              text: r.text,
+              json: expectJson ? extractJsonSafe(r.text) : null,
+              endpoint: r.endpoint,
+              model: r.model,
+              ms: r.ms
             };
           }
-          let errMsg = '';
-          try {
-            const errJson = await res.json();
-            errMsg = errJson?.error?.message || JSON.stringify(errJson);
-          } catch (e) { errMsg = res.statusText; }
-          lastErr = `HTTP ${res.status} (${plan.type} / ${plan.model}): ${errMsg}`;
-          if (![400, 401, 403, 404].includes(res.status)) break;
+          lastStatus = r.status;
+          lastErr = r.err;
+          if (r.status === 429) break;
         } catch (netErr) {
           lastErr = `Network/CORS Error (${plan.type} / ${plan.model}): ${netErr.message}`;
         }
       }
-      throw new Error(lastErr);
+      const err = new Error(lastErr);
+      err.httpStatus = lastStatus;
+      throw err;
     }
 
     function saveApiKey() {
-      const val = document.getElementById('api-key-input').value.trim();
+      const inp = document.getElementById('api-key-input');
+      const val = (inp ? inp.value : '').trim();
+      if (inp) inp.value = val;
       apiKey = val;
+      apiCfg.activeEndpoint = '';
+      apiCfg.activeModel = '';
       try { localStorage.setItem(LS.APIKEY, val); } catch (e) {}
-      toast(val ? 'API Key saved in browser localStorage!' : 'API Key cleared.', 'success');
+      writeLS(LS.APICFG, apiCfg);
+      updateApiStatusBadge();
+      toast(val ? 'API Key trimmed & saved in browser localStorage!' : 'API Key cleared.', 'success');
     }
 
     async function testApiKey() {
       saveApiKey();
+      saveApiConfig();
       const btn = document.getElementById('btn-test-api');
       const out = document.getElementById('api-test-result');
       out.classList.remove('hidden');
       btn.disabled = true;
       btn.textContent = '⏳ Testing API Key...';
-      out.innerHTML = 'Testing dual endpoints (AI Studio & Vertex AI Express)...';
+      out.style.borderColor = 'var(--border)';
+      out.textContent = 'Testing generativelanguage.googleapis.com with x-goog-api-key...';
 
       try {
-        const res = await callGeminiAPI('Reply with exactly: OK', false);
-        out.style.borderColor = 'rgba(16,185,129,0.6)';
-        out.innerHTML = `<strong style="color:var(--emerald);">✅ Connected!</strong><br>Endpoint: <strong>${escHtml(res.endpoint)}</strong><br>Working Model: <strong class="mono">${escHtml(res.model)}</strong>`;
+        const res = await callGeminiAPI('Reply with exactly: OK', false, (msg) => {
+          out.textContent = msg;
+        });
+        out.style.borderColor = 'rgba(16,185,129,0.65)';
+        out.innerHTML = `<strong style="color:var(--emerald);">✅ Connected Successfully!</strong><br>Active Endpoint: <strong>${escHtml(res.endpoint)}</strong><br>Active Model: <strong class="mono">${escHtml(res.model)}</strong><br>Latency: <strong>${res.ms} ms</strong>`;
       } catch (err) {
-        out.style.borderColor = 'rgba(244,63,94,0.6)';
-        const isAQ = (apiKey || '').startsWith('AQ.');
-        out.innerHTML = `<strong style="color:var(--rose);">❌ Connection Failed</strong><br><div style="margin-top:4px;word-break:break-word;">${escHtml(err.message)}</div>` +
-          (isAQ ? `<div style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);"><strong>Tip for AQ. keys:</strong> Google Cloud Vertex AI keys often block direct browser CORS requests on GitHub Pages. Create a 100% free browser-compatible <span class="mono">AIza...</span> key in 10 seconds at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#818cf8;font-weight:800;">aistudio.google.com/apikey</a>.</div>` : '');
+        out.style.borderColor = 'rgba(244,63,94,0.65)';
+        const st = err.httpStatus || 0;
+        let fixHtml = '';
+        if (st === 429) {
+          fixHtml = `<div style="margin-top:8px;padding:9px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);"><strong>Rate Limit Reached (HTTP 429):</strong> Wait 30 seconds and retry, or select <span class="mono">gemini-3.5-flash-lite</span> / <span class="mono">gemini-2.5-flash-lite</span> in the Model Selection dropdown above.</div>`;
+        } else {
+          fixHtml = `<div style="margin-top:8px;padding:9px;border-radius:9px;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.35);">
+            <strong>How to fix HTTP ${st || '401/403'} (for AQ. &amp; AIza keys):</strong>
+            <ol style="margin:6px 0 0 18px;padding:0;line-height:1.55;">
+              <li>Key was auto-trimmed for extra spaces. Ensure you copied the full key.</li>
+              <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" style="color:#2dd4bf;font-weight:800;">Google Cloud Console → Credentials</a> → Edit your key → under <strong>API restrictions</strong>, select <strong>"Generative Language API"</strong> (<span class="mono">generativelanguage.googleapis.com</span>) or set to <em>"Don't restrict key"</em> → click <strong>Save</strong> and wait 60 seconds.</li>
+              <li>Or generate a fresh <span class="mono">AQ.</span> key in a <strong>New Project</strong> at <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#2dd4bf;font-weight:800;">aistudio.google.com/apikey</a>.</li>
+            </ol>
+          </div>`;
+        }
+        out.innerHTML = `<strong style="color:var(--rose);">❌ Connection Failed</strong><br><div style="margin-top:4px;word-break:break-word;">${escHtml(err.message)}</div>${fixHtml}`;
       } finally {
         btn.disabled = false;
         btn.textContent = '🧪 Test API Key';
@@ -2283,6 +2441,12 @@ Return ONLY a valid JSON array where each object has:
             ag.innerHTML += `<option value="${escHtml(s)}">${escHtml(s)}</option>`;
           });
           if (apiKey) document.getElementById('api-key-input').value = apiKey;
+          const msel = document.getElementById('api-model-select');
+          const mcus = document.getElementById('api-custom-model');
+          if (msel && apiCfg.mode) msel.value = apiCfg.mode;
+          if (mcus && apiCfg.customModel) mcus.value = apiCfg.customModel;
+          onModelSelectChange();
+          updateApiStatusBadge();
           syncHostTimePresets(120);
           switchTab('home');
           renderDashboard();
