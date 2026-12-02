@@ -1,0 +1,108 @@
+{
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "examDate": "2026-12-20",
+  "description": "Modular UPSC EPFO APFC 2026 Subject-Wise Database (10 Subject Files + Index)",
+  "files": [
+    {
+      "id": "ir_labour",
+      "file": "data/01_ir_labour_codes.json",
+      "name": "Industrial Relations, Labour Codes & Social Security",
+      "short": "IR & Labour",
+      "weight": 22,
+      "color": "#14b8a6",
+      "questionCount": 8,
+      "flashcardCount": 4
+    },
+    {
+      "id": "accounts_audit",
+      "file": "data/02_accounting_auditing_insurance.json",
+      "name": "Accounting, Auditing & Insurance",
+      "short": "Accounts & Ins",
+      "weight": 18,
+      "color": "#0ea5e9",
+      "questionCount": 6,
+      "flashcardCount": 3
+    },
+    {
+      "id": "english",
+      "file": "data/03_general_english.json",
+      "name": "General English & Comprehension",
+      "short": "English",
+      "weight": 15,
+      "color": "#8b5cf6",
+      "questionCount": 4,
+      "flashcardCount": 2
+    },
+    {
+      "id": "maths_stats",
+      "file": "data/04_maths_statistics.json",
+      "name": "Quant, Statistics & Mental Ability",
+      "short": "Maths & Stats",
+      "weight": 15,
+      "color": "#f59e0b",
+      "questionCount": 4,
+      "flashcardCount": 2
+    },
+    {
+      "id": "polity",
+      "file": "data/05_polity_governance.json",
+      "name": "Governance & Constitution of India",
+      "short": "Polity",
+      "weight": 10,
+      "color": "#ef4444",
+      "questionCount": 3,
+      "flashcardCount": 1
+    },
+    {
+      "id": "economy",
+      "file": "data/06_indian_economy.json",
+      "name": "Indian Economy & Fiscal Policy",
+      "short": "Economy",
+      "weight": 10,
+      "color": "#10b981",
+      "questionCount": 3,
+      "flashcardCount": 1
+    },
+    {
+      "id": "history",
+      "file": "data/07_culture_heritage_freedom.json",
+      "name": "Culture, Heritage & Freedom Movement",
+      "short": "History",
+      "weight": 10,
+      "color": "#ec4899",
+      "questionCount": 3,
+      "flashcardCount": 1
+    },
+    {
+      "id": "science_comp",
+      "file": "data/08_science_computer.json",
+      "name": "General Science & Computer Applications",
+      "short": "Sci & Comp",
+      "weight": 10,
+      "color": "#06b6d4",
+      "questionCount": 3,
+      "flashcardCount": 1
+    },
+    {
+      "id": "pop_dev",
+      "file": "data/09_population_globalisation_dev.json",
+      "name": "Population, Development & Globalisation",
+      "short": "Pop & Dev",
+      "weight": 5,
+      "color": "#a855f7",
+      "questionCount": 2,
+      "flashcardCount": 1
+    },
+    {
+      "id": "current_schemes",
+      "file": "data/10_current_affairs_schemes.json",
+      "name": "Current Events & Govt Policies / Schemes",
+      "short": "Schemes & CA",
+      "weight": 15,
+      "color": "#f97316",
+      "questionCount": 4,
+      "flashcardCount": 6
+    }
+  ]
+}
