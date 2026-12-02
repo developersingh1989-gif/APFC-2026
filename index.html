@@ -502,6 +502,17 @@
     .mentor-reply ul, .mentor-reply ol { margin: 6px 0 10px; padding-left: 19px; }
     .mentor-reply li { margin-bottom: 5px; }
     .mentor-reply strong { color: var(--text); font-weight: 800; }
+    .arena-ai-item {
+      padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid rgba(99, 102, 241, 0.35);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .arena-ai-q {
+      font-size: 12.5px; font-weight: 700; color: var(--text);
+      padding: 8px 11px; border-radius: 10px;
+      background: var(--accent-soft); border-left: 3px solid var(--accent);
+      line-height: 1.5;
+    }
 
     /* =========================================================================
        8. 3D FLASHCARDS & INTERACTIVE MASTERED VAULT
@@ -2428,7 +2439,8 @@
       status: 'IDLE', subs: new Set([0,1,2,3,4,5,6,7,8]), secPerQ: 120,
       players: {}, qs: [], qIdx: 0, qPhase: 'ANSWERING', timer: null, rem: 120,
       hbTimer: null, lastHb: 0, localStream: null, mediaCalls: {}, remoteStreams: {},
-      muted: false, deafened: false, camOn: false, facing: 'user', pipMin: false
+      muted: false, deafened: false, camOn: false, facing: 'user', pipMin: false,
+      aiThread: [], renderedExplainKey: ''
     };
 
     function setArenaSec(s) {
@@ -2501,6 +2513,11 @@
             broadcastEvent({ type: 'PLAYER_READY', playerName: p.name, peerId: conn.peer }, conn.peer);
             checkAllReady();
           }
+        } else if (msg.type === 'AI_ASK' && arena.qPhase === 'REVEALED') {
+          const doubt = String(msg.doubt || '').trim();
+          if (doubt && (msg.qIdx === undefined || msg.qIdx === arena.qIdx)) {
+            hostProcessArenaAIDoubt(conn.peer, doubt);
+          }
         }
       });
       conn.on('close', () => {
@@ -2546,6 +2563,17 @@
         showActivityToast(`✅ ${msg.playerName} is ready to move to the next question!`, 'is-ready');
         return;
       }
+      if (msg.type === 'AI_ACTIVITY') {
+        showActivityToast(msg.text || `🤖 ${msg.playerName || 'Player'} asked AI Mentor...`, msg.variant || '');
+        return;
+      }
+      if (msg.type === 'AI_THREAD') {
+        if (msg.qIdx === arena.qIdx) {
+          arena.aiThread = Array.isArray(msg.thread) ? msg.thread : [];
+          renderArenaAIThread();
+        }
+        return;
+      }
       if (msg.type === 'REJECT') {
         document.getElementById('arena-lobby').classList.add('hidden');
         document.getElementById('guest-join-screen').classList.remove('hidden');
@@ -2557,9 +2585,13 @@
         return;
       }
       if (msg.type === 'STATE') {
+        const qChanged = arena.qIdx !== msg.qIdx || arena.qPhase !== msg.qPhase;
         arena.status = msg.status; arena.players = msg.players;
         arena.qs = msg.qs || arena.qs; arena.qIdx = msg.qIdx;
         arena.qPhase = msg.qPhase; arena.rem = msg.rem;
+        if (Array.isArray(msg.aiThread)) arena.aiThread = msg.aiThread;
+        else if (qChanged && msg.qPhase === 'ANSWERING') arena.aiThread = [];
+        if (qChanged && msg.qPhase === 'ANSWERING') arena.renderedExplainKey = '';
         if (arena.status === 'LOBBY') renderLobbyPlayers();
         else if (arena.status === 'IN_PROGRESS') {
           document.getElementById('arena-lobby').classList.add('hidden');
@@ -2628,6 +2660,7 @@
     function startArenaQuestion() {
       clearInterval(arena.timer);
       arena.qPhase = 'ANSWERING'; arena.rem = arena.secPerQ;
+      arena.aiThread = []; arena.renderedExplainKey = '';
       Object.values(arena.players).forEach((p) => { p.ans = null; p.ready = false; });
       document.getElementById('arena-lobby').classList.add('hidden');
       document.getElementById('arena-live').classList.remove('hidden');
@@ -2720,7 +2753,13 @@
 
     function broadcastState() {
       if (!arena.isHost) return;
-      const payload = { type: 'STATE', status: arena.status, players: arena.players, qs: arena.qs, qIdx: arena.qIdx, qPhase: arena.qPhase, rem: arena.rem };
+      const payload = { type: 'STATE', status: arena.status, players: arena.players, qs: arena.qs, qIdx: arena.qIdx, qPhase: arena.qPhase, rem: arena.rem, aiThread: arena.aiThread };
+      Object.values(arena.conns).forEach((c) => { try { c.send(payload); } catch (e) {} });
+    }
+
+    function broadcastAIThread() {
+      if (!arena.isHost) return;
+      const payload = { type: 'AI_THREAD', qIdx: arena.qIdx, thread: arena.aiThread };
       Object.values(arena.conns).forEach((c) => { try { c.send(payload); } catch (e) {} });
     }
 
@@ -2756,8 +2795,19 @@
       if (revealed) {
         eCard.classList.remove('hidden');
         const picks = Object.values(arena.players).map((p) => `${esc(p.name)}: ${p.ans !== null && p.ans >= 0 ? letters[p.ans] : 'Skip'}`).join('  |  ');
-        eCard.innerHTML = `<div class="pill pill-indigo" style="width:fit-content;">Squad Picks: ${picks}</div>` + buildExplanationHTML(q, me.ans === null ? -1 : me.ans, false);
-      } else eCard.classList.add('hidden');
+        const expKey = `${arena.qIdx}_${arena.qPhase}`;
+        if (arena.renderedExplainKey !== expKey) {
+          eCard.innerHTML = `<div id="arena-squad-picks" class="pill pill-indigo" style="width:fit-content;">Squad Picks: ${picks}</div>` + buildExplanationHTML(q, me.ans === null ? -1 : me.ans, false) + buildArenaAIMentorHTML();
+          arena.renderedExplainKey = expKey;
+        } else {
+          const sp = document.getElementById('arena-squad-picks');
+          if (sp) sp.textContent = 'Squad Picks: ' + picks;
+        }
+        renderArenaAIThread();
+      } else {
+        eCard.classList.add('hidden');
+        arena.renderedExplainKey = '';
+      }
 
       document.getElementById('arena-scoreboard').innerHTML = Object.values(arena.players)
         .sort((a, b) => b.score - a.score)
@@ -2813,7 +2863,7 @@
     function resetArenaUI() {
       try { if (arena.peer) arena.peer.destroy(); } catch (e) {}
       if (arena.localStream) arena.localStream.getTracks().forEach((t) => t.stop());
-      arena.localStream = null; arena.status = 'IDLE';
+      arena.localStream = null; arena.status = 'IDLE'; arena.aiThread = []; arena.renderedExplainKey = '';
       document.getElementById('arena-ended').classList.add('hidden');
       document.getElementById('voice-hud').classList.add('hidden');
       document.getElementById('pip-dock').classList.add('hidden');
@@ -3035,6 +3085,148 @@ Student's Doubt: ${doubt}`;
       }
     }
 
+    function buildArenaAIMentorHTML() {
+      return `
+        <div class="mentor-section">
+          <div class="row-between">
+            <strong style="font-size:13px;">🤖 Room AI Mentor (Shared Live)</strong>
+            <span class="pill pill-teal" style="font-size:10.5px;">🔑 Host API Powered • Visible to All</span>
+          </div>
+          <p class="muted" style="font-size:11.5px;">Anyone in this room can ask doubts without needing their own API key — AI replies appear live for everyone.</p>
+          <div class="quick-chips">
+            <button type="button" class="qchip" onclick="askArenaAIDoubt('हिंदी में सरल समझाओ')">हिंदी में सरल समझाओ</button>
+            <button type="button" class="qchip" onclick="askArenaAIDoubt('Short Trick दो')">Short Trick दो</button>
+            <button type="button" class="qchip" onclick="askArenaAIDoubt('बाकी ऑप्शन क्यों गलत?')">बाकी ऑप्शन क्यों गलत?</button>
+            <button type="button" class="qchip" onclick="askArenaAIDoubt('Exam Trap बताओ')">Exam Trap बताओ</button>
+          </div>
+          <div class="ask-bar">
+            <input id="arena-ai-in" type="text" placeholder="Ask Room AI Mentor (shared with squad)..." onkeydown="if(event.key==='Enter')askArenaAIDoubt()" />
+            <button type="button" class="btn btn-sm btn-accent" onclick="askArenaAIDoubt()">Ask →</button>
+          </div>
+          <div id="arena-ai-thread" class="stack hidden" style="gap:10px;"></div>
+        </div>`;
+    }
+
+    function renderArenaAIThread() {
+      const box = document.getElementById('arena-ai-thread');
+      if (!box) return;
+      if (!arena.aiThread || !arena.aiThread.length) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+      box.classList.remove('hidden');
+      box.innerHTML = arena.aiThread.map((item) => `
+        <div class="arena-ai-item">
+          <div class="row-between">
+            <span class="pill pill-indigo">👤 ${esc(item.asker)} asked</span>
+            ${item.status === 'loading'
+              ? '<span class="pill pill-warn">⏳ Host AI Thinking...</span>'
+              : `<span class="pill pill-ok">🤖 AI Mentor${item.model ? ' · ' + esc(item.model) : ''}</span>`}
+          </div>
+          <div class="arena-ai-q">${formatMathAndInline(item.doubt)}</div>
+          <div class="mentor-reply" style="margin:0;border:none;padding:4px 2px;background:transparent;">
+            ${item.status === 'loading'
+              ? '<p class="muted">🤖 Fetching explanation via Host API for the entire room...</p>'
+              : renderMentorMarkdown(item.reply)}
+          </div>
+        </div>`).join('');
+    }
+
+    function askArenaAIDoubt(presetText) {
+      if (arena.status !== 'IN_PROGRESS' || arena.qPhase !== 'REVEALED') return;
+      const inp = document.getElementById('arena-ai-in');
+      const doubt = (presetText || (inp ? inp.value : '') || '').trim();
+      if (!doubt) return;
+      if (inp) inp.value = '';
+
+      if (arena.isHost) {
+        const myId = arena.peer ? arena.peer.id : '';
+        hostProcessArenaAIDoubt(myId, doubt);
+      } else if (arena.hostConn) {
+        try {
+          arena.hostConn.send({ type: 'AI_ASK', doubt, qIdx: arena.qIdx });
+          toast('🤖 Doubt sent to Host AI Mentor...');
+        } catch (e) {
+          toast('Could not send doubt to Host.');
+        }
+      }
+    }
+
+    async function hostProcessArenaAIDoubt(askerPeerId, doubt) {
+      if (!arena.isHost || arena.status !== 'IN_PROGRESS' || arena.qPhase !== 'REVEALED') return;
+      const reqQIdx = arena.qIdx;
+      const q = arena.qs[reqQIdx];
+      if (!q) return;
+
+      const asker = arena.players[askerPeerId] || { name: 'Candidate', ans: -1 };
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = asker.ans === null || asker.ans === undefined ? -1 : asker.ans;
+
+      const entry = {
+        id: 'ai_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        asker: asker.name || 'Candidate',
+        doubt,
+        reply: '',
+        status: 'loading',
+        model: ''
+      };
+      arena.aiThread.push(entry);
+      showActivityToast(`🤖 ${entry.asker} asked AI Mentor...`);
+      broadcastEvent({ type: 'AI_ACTIVITY', text: `🤖 ${entry.asker} asked AI Mentor...` });
+      broadcastAIThread();
+      renderArenaAIThread();
+
+      const key = lsGet(LS.APIKEY, '');
+      if (!key) {
+        entry.reply = buildOfflineMentorReply(q, chosen);
+        entry.status = 'done';
+        entry.model = 'Offline';
+        broadcastAIThread();
+        renderArenaAIThread();
+        return;
+      }
+
+      const squadPicks = Object.values(arena.players)
+        .map((p) => `${p.name}: ${p.ans !== null && p.ans >= 0 ? '(' + letters[p.ans] + ')' : 'Skipped'}`)
+        .join(', ');
+
+      const prompt = `You are a warm, expert UPSC EPFO APFC teacher explaining a question live to a study room of aspirants.
+Trust the VERIFIED correct answer below completely — never contradict it or write self-correcting monologue.
+Formatting rules:
+- Use short headings (###) and concise bullet points (- ).
+- Use simple plain math symbols (×, ÷, ≡, ², ³, superscripts like 7^86) — NEVER use raw LaTeX backslashes or $ signs.
+- If the student asks in Hindi or Hinglish, reply in clear, friendly Hinglish/Hindi.
+
+Question:
+${q.q}
+Options: A) ${q.opts[0]} | B) ${q.opts[1]} | C) ${q.opts[2]} | D) ${q.opts[3]}
+VERIFIED Correct Answer: (${letters[q.ans]}) ${q.opts[q.ans]}
+Verified Rationale: ${q.rat[q.ans]}
+Squad Picks in Room: ${squadPicks}
+Student Asking (${entry.asker}) Picked: ${chosen >= 0 ? '(' + letters[chosen] + ') ' + q.opts[chosen] : 'Skipped'}
+Student's Doubt: ${doubt}`;
+
+      try {
+        const r = await callGemini(prompt);
+        if (arena.qIdx !== reqQIdx || arena.status !== 'IN_PROGRESS') return;
+        entry.reply = r.text;
+        entry.status = 'done';
+        entry.model = r.model || 'Gemini';
+      } catch (e) {
+        if (arena.qIdx !== reqQIdx || arena.status !== 'IN_PROGRESS') return;
+        entry.reply = `### Offline Fallback (${e.message})
+` + buildOfflineMentorReply(q, chosen);
+        entry.status = 'done';
+        entry.model = 'Offline';
+      }
+
+      broadcastAIThread();
+      renderArenaAIThread();
+      showActivityToast(`✨ AI Mentor replied to ${entry.asker}'s doubt!`, 'is-ready');
+      broadcastEvent({ type: 'AI_ACTIVITY', text: `✨ AI Mentor replied to ${entry.asker}'s doubt!`, variant: 'is-ready' });
+    }
+
     async function generateAIQuestions() {
       const btn = document.getElementById('btn-ai-gen');
       const sec = Number(document.getElementById('ai-gen-sec').value);
@@ -3209,4 +3401,4 @@ Student's Doubt: ${doubt}`;
     });
   </script>
 </body>
-</html
+</html>
