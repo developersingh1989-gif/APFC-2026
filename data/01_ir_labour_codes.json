@@ -208,6 +208,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_IR006",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Social Security & Gig Workers: With reference to the Code on Social Security, 2020, consider the following statements:",
+      "back": "1, 2, and 3 — Gig aggregator levy: 1–2% turnover (max 5% of worker payouts); Creche: 50+ employees (4 visits); Hazardous ESI: 1+ worker.",
+      "hint": "Gig 1-2/5 | Creche 50/4 | Hazardous ESI = 1.",
+      "tag": "From Mistake",
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "Gig aggregator levy: 1–2% turnover (max 5% of worker payouts); Creche: 50+ employees (4 visits); Hazardous ESI: 1+ worker.",
+        "keyProvisions": [
+          "Incorrect: Statement 3 is also correct—hazardous/life-threatening occupations have a 1-employee threshold for ESI.",
+          "Incorrect: Statement 1 is also exact under Section 114 of the Code.",
+          "Incorrect: Statement 2 is also exact (50+ employees creche mandate with 4 visits/day).",
+          "Correct: All three statements accurately capture key provisions of the Code on Social Security, 2020."
+        ],
+        "apfcRelevance": "Direct practice concept from Industrial Relations, Labour Codes & Social Security.",
+        "examTrap": "Assuming the general 10-employee ESI limit applies to hazardous industries too—it drops to 1 employee."
+      }
+    },
+    {
       "id": "FC_IR01",
       "subjectId": "ir_labour",
       "subject": "IR & Labour",
