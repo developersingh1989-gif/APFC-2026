@@ -1,10 +1,21 @@
-const CACHE_NAME = 'apfc-2026-pro-v8';
+const CACHE_NAME = 'apfc-2026-pro-v9';
 const CORE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './data/db_index.json',
+  './data/01_ir_labour_codes.json',
+  './data/02_accounting_auditing_insurance.json',
+  './data/03_general_english.json',
+  './data/04_maths_statistics.json',
+  './data/05_polity_governance.json',
+  './data/06_indian_economy.json',
+  './data/07_culture_heritage_freedom.json',
+  './data/08_science_computer.json',
+  './data/09_population_globalisation_dev.json',
+  './data/10_current_affairs_schemes.json'
 ];
 
 self.addEventListener('install', (event) => {
