@@ -108,6 +108,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1796235358479",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "EPFO Eases Withdrawal Rules & Systematic Payouts",
+      "back": "Minimizes financial distress by easing premature withdrawals and enabling systematic post-retirement payouts. MoLE initiative. Vital for social security reforms.",
+      "hint": "EPFO post-retirement systematic payouts & withdrawal relaxation 2025",
+      "tag": "Current Affairs",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "The Employees' Provident Fund Organisation (EPFO) has streamlined withdrawal norms and introduced structured systematic payouts post-retirement. This policy shift addresses liquidity needs of subscribers while ensuring sustainable old-age income security.",
+        "keyProvisions": [
+          "Eased criteria for partial premature withdrawals",
+          "Introduction of systematic post-retirement payout options",
+          "Enhanced digital processing for faster settlement",
+          "Balancing immediate liquidity with long-term pension corpus protection"
+        ],
+        "apfcRelevance": "Directly links to the UPSC EPFO APFC syllabus under 'Social Security in India', EPFO Act provisions, labor reforms, and administration of provident/pension funds by the Ministry of Labour and Employment.",
+        "examTrap": "Confusing mandatory pension schemes (EPS-95) with voluntary PF withdrawals, or assuming EPFO falls under the Ministry of Finance instead of the Ministry of Labour and Employment."
+      }
+    },
+    {
       "id": "FC_CA_1796235294600",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
