@@ -2,12 +2,12 @@
   "id": "/APFC-2026/",
   "name": "APFC 2026 Pro",
   "short_name": "APFC 2026",
-  "description": "UPSC EPFO APFC 2026 Mock Test, 3D Flashcards & Live P2P Arena",
+  "description": "UPSC EPFO APFC 2026 Modular Mock Arena, Live Policy Pulse & AI Mentor",
   "start_url": "/APFC-2026/",
   "scope": "/APFC-2026/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#090e17",
+  "background_color": "#070d16",
   "theme_color": "#0d9488",
   "icons": [
     {
