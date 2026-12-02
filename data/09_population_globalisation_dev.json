@@ -58,6 +58,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_PD001",
+      "subjectId": "pop_dev",
+      "subject": "Pop & Dev",
+      "front": "Demographic Transition & NFHS-5 Indicators: With reference to India's demographic profile and population indicators, consider the following statements:",
+      "back": "1, 2, and 3 — India TFR (NFHS-5) = 2.0 (<2.1 replacement); Demographic Dividend = low dependency ratio (bulge in 15–64 working age).",
+      "hint": "TFR 2.0 < 2.1 | Working Age = 15-64 | India SR = F per 1000 M.",
+      "tag": "From Mistake",
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "India TFR (NFHS-5) = 2.0 (<2.1 replacement); Demographic Dividend = low dependency ratio (bulge in 15–64 working age).",
+        "keyProvisions": [
+          "Incorrect: Statement 3 is the exact standard UN/demographic definition of Total Dependency Ratio.",
+          "Incorrect: Statement 1 is exact—NFHS-5 recorded India's TFR at 2.0 (urban 1.6, rural 2.1).",
+          "Incorrect: Statement 2 is exact for India's Sex Ratio definition (females per 1,000 males).",
+          "Correct: All three demographic statements are accurate."
+        ],
+        "apfcRelevance": "Direct practice concept from Population, Development & Globalisation.",
+        "examTrap": "Mixing up global Sex Ratio convention (males/100 females) with Indian Census/NFHS convention (females/1,000 males)."
+      }
+    },
+    {
       "id": "FC_PD01",
       "subjectId": "pop_dev",
       "subject": "Pop & Dev",
