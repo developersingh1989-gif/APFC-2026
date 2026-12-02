@@ -108,6 +108,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1796235222189",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "EPFO: India's Expanding Social Security Coverage",
+      "back": "Enhancing formal social security net via EPFO. Covers EPF, EPS-95, EDLI. Ministry of Labour & Employment. Crucial for APFC Labour Laws & Social Security.",
+      "hint": "Formalizing workforce and retirement benefits in India",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "EPFO's expanding coverage signifies the formalization of India's labor market, driven by digitization and compliance drives like ELI. It is central to ensuring universal social security for organized sector workers.",
+        "keyProvisions": [
+          "Mandatory provident fund for establishments with 20+ employees",
+          "Pension scheme (EPS-95) providing retirement, widow, and disability pensions",
+          "Insurance scheme (EDLI) offering up to Rs 7 Lakh assurance benefit",
+          "Integration with UAN and digital portals for seamless portability"
+        ],
+        "apresRelevance": "Directly hits the UPSC EPFO APFC syllabus under 'Social Security in India', 'Labour Laws', and 'Industrial Relations', testing statutory thresholds and administrative frameworks.",
+        "examTrap": "Confusing mandatory applicability limits (20 employees) or assuming EPFO covers unorganized workers directly without formal employer-employee relationships."
+      }
+    },
+    {
       "id": "FC_CS01",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
