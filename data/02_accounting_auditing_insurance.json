@@ -1,0 +1,228 @@
+{
+  "subjectId": "accounts_audit",
+  "subjectName": "Accounting, Auditing & Insurance",
+  "shortName": "Accounts & Ins",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "AA001",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Trial Balance & Accounting Errors",
+      "difficulty": "Medium",
+      "question": "Which of the following accounting errors will be DISCLOSED by preparing a Trial Balance (i.e., will cause the Trial Balance totals to disagree)?\n1. Complete omission of a credit purchase invoice from the Purchases Book.\n2. Undercasting the total of the Purchases Book by ₹5,000 while posting individual supplier accounts correctly.\n3. Recording the purchase of office machinery as Repairs Expense in the Journal.\n\nSelect the correct answer using the code given below:",
+      "options": [
+        "1 only",
+        "2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Complete omission affects both debit and credit equally, so Trial Balance still tallies.",
+        "Correct: Undercasting the Purchases Book total makes the Debit to Purchases Account ₹5,000 short while Supplier Credits are correct—creating a one-sided mismatch.",
+        "Incorrect: Statement 3 is an Error of Principle, which does NOT disturb Trial Balance equality.",
+        "Incorrect: Statements 1 and 3 are two-sided errors not disclosed by a Trial Balance."
+      ],
+      "keyTakeaway": "Only ONE-SIDED errors (casting, posting wrong amount/side to one account, omitting one leg) cause a Trial Balance mismatch.",
+      "trapAlert": "Thinking Error of Principle (Capital vs Revenue) causes Trial Balance disagreement—it NEVER does.",
+      "memoryTrick": "COPC Tallies: Complete Omission, Principle, Compensating, Commission (both sides) all TALLY!"
+    },
+    {
+      "id": "AA002",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Capital vs Revenue Expenditure",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs regarding classification of accounting expenditures:\n1. Legal fee paid to acquire freehold land for a new factory — Capital Expenditure\n2. Annual whitewashing and routine painting of an existing factory building — Deferred Revenue Expenditure\n3. Heavy overhaul expenses on a second-hand machine immediately upon purchase to put it into working condition — Capital Expenditure\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Both Pair 1 and Pair 3 are correctly classified as Capital Expenditure.",
+        "Correct: Pairs 1 and 3 are Capital Expenditures; Pair 2 is routine Revenue Expenditure, NOT Deferred Revenue Expenditure.",
+        "Incorrect: Routine annual whitewashing does not yield multi-year enduring benefit—it is plain Revenue Expenditure.",
+        "Incorrect: Pairs 1 and 3 are textbook Capital Expenditures."
+      ],
+      "keyTakeaway": "All incidental costs to bring a new or second-hand asset to working condition are Capital; routine maintenance is Revenue.",
+      "trapAlert": "Confusing routine maintenance (Revenue) with heavy one-time launch advertising (Deferred Revenue).",
+      "memoryTrick": "Ready-to-Use Cost = Capital; Routine Upkeep = Revenue; Multi-year Ad Blitz = Deferred Revenue."
+    },
+    {
+      "id": "AA003",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing Standards (SA 705)",
+      "difficulty": "Hard",
+      "question": "With reference to Independent Auditor's Opinions under Standard on Auditing (SA) 705, consider the following statements:\n1. An Adverse Opinion is issued when misstatements are both material and pervasive based on sufficient audit evidence.\n2. A Disclaimer of Opinion is issued when the auditor is unable to obtain sufficient appropriate audit evidence and the possible effects could be both material and pervasive.\n3. A Qualified Opinion is issued when the effect of misstatement or scope limitation is material but NOT pervasive.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also exact under SA 705.",
+        "Incorrect: Statement 1 is also exact (Material + Pervasive misstatement = Adverse).",
+        "Incorrect: Statement 2 is also exact (Unable to get evidence + Pervasive = Disclaimer).",
+        "Correct: All three statements accurately summarise the SA 705 Modified Opinion matrix."
+      ],
+      "keyTakeaway": "SA 705 Matrix: Material only = Qualified; Material & Pervasive Misstatement = Adverse; Material & Pervasive Scope Limitation = Disclaimer.",
+      "trapAlert": "Swapping Adverse Opinion (evidence proves major error) with Disclaimer (lack of evidence).",
+      "memoryTrick": "No Evidence + Pervasive = Disclaimer; Bad Evidence + Pervasive = Adverse; Not Pervasive = Qualified."
+    },
+    {
+      "id": "AA004",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Principles of Insurance",
+      "difficulty": "Hard",
+      "question": "With reference to the Principles of Insurance, consider the following statements:\n1. In a Life Insurance contract, insurable interest must exist at the time of taking the policy, not necessarily at the time of claim.\n2. In a Marine Insurance contract, insurable interest must exist at the time of loss, even if it did not exist when the policy was taken.\n3. Under the Principle of Subrogation, after settling a fire claim, the insurer steps into the insured's shoes to recover damages from a negligent third party.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is the exact definition of Subrogation (a corollary of Indemnity).",
+        "Incorrect: Statement 1 is exact for Life Insurance (inception only).",
+        "Incorrect: Statement 2 is exact for Marine Insurance (loss time only).",
+        "Correct: All three principles are accurately stated. Fire insurance requires insurable interest at BOTH inception and loss."
+      ],
+      "keyTakeaway": "Insurable Interest timing: Life = Inception; Marine = Loss; Fire = Both Inception & Loss.",
+      "trapAlert": "Assuming Life Insurance requires insurable interest at claim time (e.g., a divorced spouse can still hold a valid policy taken during marriage).",
+      "memoryTrick": "L-I (Life-Inception), M-L (Marine-Loss), F-B (Fire-Both)."
+    },
+    {
+      "id": "AA005",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Accounting Concepts & Depreciation",
+      "difficulty": "Medium",
+      "question": "With reference to General Accounting Principles, consider the following statements:\n1. Under the Conservatism (Prudence) convention, closing stock is valued at cost or net realisable value, whichever is lower.\n2. Under the Written Down Value (WDV) method of depreciation, the annual depreciation charge declines each year and book value never reaches exact zero.\n3. Under the Dual Aspect concept, Capital = Total Assets + External Liabilities.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Conservatism anticipates losses (lower of cost/NRV), and WDV reduces book value asymptotically without hitting zero.",
+        "Incorrect: Statement 3 reverses the accounting equation; Assets = Capital + Liabilities, so Capital = Assets MINUS Liabilities.",
+        "Incorrect: Statement 3 has the wrong sign in the fundamental accounting equation.",
+        "Incorrect: Statement 3 is mathematically false."
+      ],
+      "keyTakeaway": "Assets = Capital + Liabilities; Conservatism = anticipate no profit, provide for all probable losses; WDV never hits zero.",
+      "trapAlert": "Slipping on signs in the accounting equation (Capital = Assets - Liabilities).",
+      "memoryTrick": "A = C + L | Prudence = Lower of Cost or NRV | WDV never hits 0."
+    },
+    {
+      "id": "AA006",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Vouching vs Verification & Receipts/Payments",
+      "difficulty": "Medium",
+      "question": "With reference to Auditing and Non-Profit Organisation (NPO) Accounting, consider the following statements:\n1. 'Vouching' examines documentary evidence supporting routine transactions, whereas 'Verification' confirms existence, ownership, and valuation of Balance Sheet assets and liabilities.\n2. The Receipts and Payments Account of an NPO is a summary of cash transactions prepared on a cash basis and includes both capital and revenue items.\n3. The Income and Expenditure Account of an NPO is a Real Account showing the closing cash balance.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Vouching = backbone of auditing (routine entries); Receipts & Payments = Cash-basis Real Account including capital & revenue items.",
+        "Incorrect: Income & Expenditure Account is a NOMINAL Account prepared on accrual basis showing Surplus/Deficit (like P&L), not cash balance.",
+        "Incorrect: Statement 3 misclassifies Income & Expenditure Account.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Receipts & Payments = Cash basis, Real A/c, Capital+Revenue. Income & Expenditure = Accrual basis, Nominal A/c, Revenue only.",
+      "trapAlert": "Swapping Real vs Nominal account nature for NPO statements.",
+      "memoryTrick": "R&P = Real/Cash/All | I&E = Nominal/Accrual/Revenue only."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_AA01",
+      "subjectId": "accounts_audit",
+      "subject": "Accounts & Ins",
+      "front": "SA 705: Four Types of Auditor's Opinions",
+      "back": "Unmodified (Clean) | Qualified (Material, NOT Pervasive) | Adverse (Material + Pervasive Misstatement) | Disclaimer (Material + Pervasive Scope Limitation / No Evidence).",
+      "hint": "Check 2 axes: Evidence vs Misstatement, and Pervasive vs Not Pervasive.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Standard on Auditing (SA) 705 governs modifications to the independent auditor's opinion on financial statements.",
+        "keyProvisions": [
+          "Qualified Opinion: 'Except for' specific material issues, statements are true and fair.",
+          "Adverse Opinion: Auditor has evidence that statements are misleading as a whole.",
+          "Disclaimer of Opinion: Auditor cannot form an opinion due to severe lack of evidence.",
+          "Statutory Auditor reports to Shareholders; Internal Auditor reports to Management."
+        ],
+        "apfcRelevance": "Recurring UPSC APFC Auditing question (appeared directly in past EPFO papers).",
+        "examTrap": "Confusing Adverse (known pervasive error) with Disclaimer (inability to obtain evidence)."
+      }
+    },
+    {
+      "id": "FC_AA02",
+      "subjectId": "accounts_audit",
+      "subject": "Accounts & Ins",
+      "front": "Insurable Interest Timing: Life vs Fire vs Marine",
+      "back": "Life Insurance: At inception only. Marine Insurance: At the time of loss only. Fire Insurance: Both at inception AND at the time of loss.",
+      "hint": "L-I | M-L | F-B.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Insurable interest distinguishes legitimate insurance contracts from wagering agreements under Indian contract and insurance law.",
+        "keyProvisions": [
+          "Principle of Indemnity applies to Fire & Marine, NOT to Life Insurance (human life cannot be valued in money).",
+          "Subrogation & Contribution are corollaries of Indemnity—hence they do NOT apply to Life Insurance.",
+          "Causa Proxima: Insurer pays only if the nearest dominant effective cause is an insured peril."
+        ],
+        "apfcRelevance": "Core Insurance Principles section in APFC syllabus.",
+        "examTrap": "Applying Indemnity or Subrogation to Life Insurance policies."
+      }
+    },
+    {
+      "id": "FC_AA03",
+      "subjectId": "accounts_audit",
+      "subject": "Accounts & Ins",
+      "front": "NPO Accounting: Receipts & Payments vs Income & Expenditure",
+      "back": "R&P = Cash basis, Real A/c, both Capital & Revenue, starts/ends with Cash/Bank. I&E = Accrual basis, Nominal A/c, Revenue items only, ends in Surplus/Deficit.",
+      "hint": "R&P = Cash Book summary; I&E = P&L equivalent.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "UPSC APFC routinely tests accounting for Clubs, Trusts, and Non-Profit Organisations (NPOs).",
+        "keyProvisions": [
+          "Legacy & Life Membership Fees: Capitalised in Balance Sheet (not credited to I&E).",
+          "Specific Fund donations (e.g., Building Fund): Shown on Liabilities side; expenses deducted from the fund.",
+          "Subscriptions received in advance = Liability; Outstanding subscriptions = Asset."
+        ],
+        "apfcRelevance": "High-yield General Accounting Principles topic with direct conceptual MCQs.",
+        "examTrap": "Treating Depreciation as a cash item in R&P Account (non-cash items appear ONLY in I&E)."
+      }
+    }
+  ]
+}
