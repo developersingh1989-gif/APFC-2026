@@ -1,0 +1,108 @@
+{
+  "subjectId": "economy",
+  "subjectName": "Indian Economy & Fiscal Policy",
+  "shortName": "Economy",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "EC001",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "PLFS & Labour Market Indicators",
+      "difficulty": "Medium",
+      "question": "With reference to India's Periodic Labour Force Survey (PLFS) methodology, consider the following statements:\n1. Unemployment Rate (UR) is the percentage of unemployed persons among those in the Labour Force, not the total working-age population.\n2. Labour Force Participation Rate (LFPR) counts both employed persons and unemployed persons actively seeking or available for work.\n3. Worker Population Ratio (WPR) excludes unemployed job seekers from the numerator.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also exact—WPR measures only actually employed persons as % of population.",
+        "Incorrect: Statement 1 is exact (Denominator of UR is Labour Force).",
+        "Incorrect: Statement 2 is exact (Labour Force = Employed + Unemployed).",
+        "Correct: All three PLFS definitions are exact and frequently tested with numericals."
+      ],
+      "keyTakeaway": "Labour Force = Employed + Unemployed. UR = Unemployed / Labour Force; LFPR = Labour Force / Pop; WPR = Employed / Pop.",
+      "trapAlert": "Dividing Unemployed by Total Population instead of Labour Force when calculating UR.",
+      "memoryTrick": "UR denominator = Labour Force; LFPR & WPR denominator = Population."
+    },
+    {
+      "id": "EC002",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "RBI Monetary Policy & Fiscal Deficits",
+      "difficulty": "Medium",
+      "question": "With reference to Indian macroeconomic policy, consider the following statements:\n1. When the RBI sells government securities via Open Market Operations (OMO) or raises the CRR, it absorbs excess liquidity from the banking system.\n2. Primary Deficit equals Fiscal Deficit minus Interest Payments on past borrowings.\n3. Effective Revenue Deficit equals Revenue Deficit minus Grants given by the Centre to States for creation of capital assets.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is the exact statutory definition of Effective Revenue Deficit.",
+        "Incorrect: Statement 1 is exact—selling bonds pulls cash out of banks; raising CRR locks more cash with RBI.",
+        "Incorrect: Statement 2 is the exact formula for Primary Deficit.",
+        "Correct: All three macroeconomic statements are completely accurate."
+      ],
+      "keyTakeaway": "Hawkish/Tightening = Raise Repo/CRR or Sell OMO bonds. Primary Deficit = FD - Interest; Effective RD = RD - Capital Asset Grants.",
+      "trapAlert": "Reversing OMO direction (selling bonds pulls money IN to RBI, buying bonds injects money OUT to market).",
+      "memoryTrick": "Sell Bonds = Suck Liquidity | PD = FD - Interest | ERD = RD - Cap Grants."
+    },
+    {
+      "id": "EC003",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Inflation & Monetary Policy Committee",
+      "difficulty": "Hard",
+      "question": "With reference to inflation targeting in India, consider the following statements:\n1. Headline retail inflation targeted by the Monetary Policy Committee (MPC) is measured by CPI (Combined) published by the NSO.\n2. Under the flexible inflation targeting framework, the target is 4% with a tolerance band of +/- 2% (2% to 6%).\n3. The MPC consists of 6 members (3 from RBI, 3 nominated by the Central Government), and the RBI Governor has a casting vote in case of a tie.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact under Section 45ZB of the RBI Act, 1934.",
+        "Incorrect: Statement 1 is exact (NSO under MoSPI publishes CPI-Combined; WPI is by DPIIT).",
+        "Incorrect: Statement 2 is exact (4% +/- 2%; failure = breaching band for 3 consecutive quarters).",
+        "Correct: All three statements accurately describe India's MPC framework."
+      ],
+      "keyTakeaway": "MPC = 6 members (3 RBI + 3 Govt), RBI Governor = Chair + casting vote; Target = CPI(C) 4% +/- 2%.",
+      "trapAlert": "Confusing CPI-Combined (NSO) with CPI-IW (Labour Bureau) or WPI (DPIIT, Ministry of Commerce).",
+      "memoryTrick": "CPI-C = NSO (MPC Target) | CPI-IW = Labour Bureau (DA) | WPI = DPIIT."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_EC01",
+      "subjectId": "economy",
+      "subject": "Economy",
+      "front": "PLFS Formula Trio: LFPR, WPR, UR",
+      "back": "Labour Force = Employed + Unemployed. LFPR = (LF / Pop) x 100 | WPR = (Employed / Pop) x 100 | UR = (Unemployed / LF) x 100.",
+      "hint": "Only UR uses Labour Force in the denominator.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "NSO's Periodic Labour Force Survey (PLFS) is the primary official employment dataset in India—crucial for APFC.",
+        "keyProvisions": [
+          "If Pop (15+) = 1,000, Employed = 540, Seeking = 60 -> LF = 600.",
+          "LFPR = 600/1000 = 60%; WPR = 540/1000 = 54%; UR = 60/600 = 10% (NOT 6%!).",
+          "Usual Status (ps+ss) uses a 365-day reference period; Current Weekly Status (CWS) uses 7 days."
+        ],
+        "apfcRelevance": "Directly tested as both conceptual MCQs and quick percentage problems in APFC.",
+        "examTrap": "Calculating UR as 60/1000 = 6% instead of 60/600 = 10%."
+      }
+    }
+  ]
+}
