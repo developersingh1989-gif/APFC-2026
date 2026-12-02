@@ -313,6 +313,29 @@
         "apfcRelevance": "Directly links Health Social Security with ESIC/EPFO convergence.",
         "examTrap": "Assuming 70+ Vaya Vandana requires BPL/SECC eligibility—it covers rich and poor 70+ citizens alike."
       }
+    },
+    {
+      "id": "FC_CA_1796235403805",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "EPFO Wage Ceiling Hike: Coverage & Payroll Changes",
+      "back": "Increases mandatory social security coverage threshold. Impacts employer-employee provident fund contributions under EPF & MP Act, 1952. Ministry of Labour & Employment. UPSC: Critical for APFC Labour Laws & Social Security.",
+      "hint": "Check the revised mandatory salary threshold for PF deduction.",
+      "tag": "Current Affairs",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-02",
+      "detailedAnalysis": {
+        "overview": "The proposed hike in the EPFO wage ceiling from the long-standing ₹15,000 per month aims to bring a larger segment of the formal and semi-formal workforce under mandatory social security nets, altering corporate payroll structures.",
+        "keyProvisions": [
+          "Revision of mandatory wage ceiling from ₹15,000 per month.",
+          "Impacts calculation base for EPS-95 pension and EPF contributions.",
+          "Changes employer and employee liability towards social security schemes.",
+          "Aims to expand formalization of labor in line with Code on Social Security."
+        ],
+        "apfcRelevance": "Directly tests candidate knowledge of the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, social security administration, and payroll accounting relevant to the APFC exam syllabus.",
+        "examTrap": "Confusing voluntary contributions above the ceiling with mandatory statutory liability, or assuming the ceiling change automatically amends the Gratuity or ESI limits without separate notifications."
+      }
     }
   ]
 }
