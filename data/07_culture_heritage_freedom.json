@@ -79,6 +79,256 @@
       "keyTakeaway": "Nagara = North (curvilinear shikhara); Dravida = South (pyramidal vimana + gopuram); Sattriya = Assam (Sankardev).",
       "trapAlert": "Confusing Sattriya (Assam) with South Indian classical dances.",
       "memoryTrick": "Sattriya = Sattra = Sankardev = Assam."
+    },
+    {
+      "id": "HI_AI_1796234931623_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Moderate and Extremist Phase",
+      "difficulty": "Hard",
+      "question": "With reference to the Surat Split of 1907 and the surrounding political developments, consider the following statements:\n1. The Surat session of the Indian National Congress was originally scheduled to be held in Nagpur, but was shifted to Surat due to the insistence of the Moderates.\n2. The Extremists wanted Lala Lajpat Rai or Bal Gangadhar Tilak to be the President of the 1907 session, while the Moderates proposed Rash Behari Ghosh.\n3. Following the split, the Moderates dominated the Congress organization and explicitly dropped the goals of Swaraj and Swadeshi to appease the British government.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The 1907 session was originally slated for Nagpur (the stronghold of Extremists/Tilak), but Moderates shifted it to Surat (Tilak's home province) to disqualify Tilak from contesting as per Congress rules.",
+        "Statement 2 is correct: Extremists proposed Lala Lajpat Rai (or Tilak), while Moderates pushed for Rash Behari Ghosh, triggering the deadlock.",
+        "Statement 3 is incorrect: While Moderates dominated and sidelined Extremists, they did not formally drop Swaraj or Swadeshi; rather, they reaffirmed commitment to self-government 'within the British Empire' through constitutional means.",
+        "Option D is incorrect because statement 3 is factually wrong."
+      ],
+      "keyTakeaway": "Venue shifting was a tactical maneuver in 1907 to bypass Tilak's presidency.",
+      "trapAlert": "UPSC tests whether you know the venue change rule and whether Moderates abandoned Swadeshi entirely (they didn't, they moderated its scope).",
+      "memoryTrick": "Nagpur to Surat: Home-field trick to block Tilak."
+    },
+    {
+      "id": "HI_AI_1796234931623_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Art and Architecture - Temple Architecture",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Vesara style of temple architecture:\n1. It represents a hybrid architectural style that combines elements of both the Nagara style of northern India and the Dravida style of southern India.\n2. The style was patronized exclusively by the Hoysala dynasty and is not found under the Chalukyas of Badami or Rashtrakutas.\n3. The temples built in this style typically feature a star-shaped (stellate) ground plan and intricate soapstone carvings.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Vesara style is indeed the hybrid/mixed style incorporating northern Nagara and southern Dravida features.",
+        "Statement 2 is incorrect: It was patronized extensively by the Early Chalukyas of Badami, Later Chalukyas of Kalyani, and Rashtrakutas, long before and alongside the Hoysalas.",
+        "Statement 3 is correct: Stellate plans and the use of soft soapstone (chloritic schist) are hallmark features of later Vesara (Hoysala) architecture.",
+        "Option A is the correct combination."
+      ],
+      "keyTakeaway": "Vesara architecture spans Chalukyas, Rashtrakutas, and Hoysalas, featuring stellate plans.",
+      "trapAlert": "Watch out for absolute words like 'exclusively'—Vesara is not limited to Hoysalas.",
+      "memoryTrick": "Vesara = Hybrid (Nagara + Dravida) + Chalukya/Hoysala."
+    },
+    {
+      "id": "HI_AI_1796234931624_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Civil Disobedience Movement and Round Table Conferences",
+      "difficulty": "Hard",
+      "question": "With reference to the Gandhi-Irwin Pact (Delhi Pact) of 1931, consider the following statements:\n1. The Government agreed to immediately release all political prisoners, including those convicted of violent crimes such as Bhagat Singh, Sukhdev, and Rajguru.\n2. The Congress agreed to suspend the Civil Disobedience Movement and participate in the Second Round Table Conference.\n3. The Government conceded the right to peaceful picketing of liquor and foreign cloth shops, as well as the right to make salt for personal consumption in coastal villages.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: Irwin categorically refused to commute or commute the death sentences of Bhagat Singh, Sukhdev, and Rajguru, agreeing only to release non-violent political prisoners.",
+        "Statement 2 is correct: Congress agreed to suspend CDM and attend RTC-II.",
+        "Statement 3 is correct: Peaceful picketing and manufacturing salt for local/personal use in coastal areas were accepted by the British.",
+        "Option A is the correct answer."
+      ],
+      "keyTakeaway": "Gandhi-Irwin Pact did not spare Bhagat Singh, a major point of friction at the Karachi session.",
+      "trapAlert": "UPSC frequently inserts revolutionary execution clauses into pacts where they were explicitly excluded.",
+      "memoryTrick": "Irwin said YES to salt/picketing, NO to Bhagat Singh's pardon."
+    },
+    {
+      "id": "HI_AI_1796234931624_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Ancient Indian Philosophy and Literature",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Six Systems of Indian Philosophy (Shad-Darshana):\n1. Mimamsa (Purva Mimamsa) philosophy emphasizes the authority of the Vedas and focuses on the ritualistic sections, arguing that liberation is achieved through the proper performance of Vedic sacrifices.\n2. Vaisheshika philosophy is known for its atomic theory, asserting that the universe is reducible to physical atoms governed by the law of karma and divine will.\n3. Samkhya philosophy is a dualistic philosophy that accepts the existence of God (Ishvara) as the supreme creator and controller of Prakriti and Purusha.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Purva Mimamsa centers on ritualism, dharma, and the absolute authority of the Vedas.",
+        "Statement 2 is incorrect: Classical Vaisheshika is essentially non-theistic or atheist in its early formulations, explaining creation via atoms rather than a supreme creator God.",
+        "Statement 3 is incorrect: Samkhya is strictly *Nirishvara* (atheistic), holding that creation occurs through the interaction of Prakriti (matter) and Purusha (consciousness) without the intervention of God.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Samkhya and Vaisheshika are classical darshanas that do not rely on a supreme creator God.",
+      "trapAlert": "UPSC traps aspirants by attributing monotheism to ancient schools that were strictly non-theistic.",
+      "memoryTrick": "Samkhya is spirit-matter dualism without God."
+    },
+    {
+      "id": "HI_AI_1796234931624_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Revolutionary Nationalism",
+      "difficulty": "Hard",
+      "question": "With reference to the Hindustan Socialist Republican Association (HSRA), consider the following statements:\n1. It was originally founded as the Hindustan Republican Association (HRA) in 1924 at Kanpur by Sachindra Nath Sanyal, Ram Prasad Bismil, and Jogesh Chandra Chatterjee.\n2. The name was changed to HSRA in 1928 at Feroz Shah Kotla, Delhi, largely under the ideological influence of Bhagat Singh and socialist principles.\n3. The manifesto of the HSRA, titled 'The Philosophy of the Bomb', was written by Bhagat Singh himself to justify individual acts of terrorism.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: HRA was founded in Kanpur in 1924 by Sanyal, Bismil, and Chatterjee.",
+        "Statement 2 is correct: Feroz Shah Kotla meeting in 1928 added 'Socialist' to the name under Bhagat Singh and Chandrashekhar Azad's leadership.",
+        "Statement 3 is incorrect: While 'The Philosophy of the Bomb' was an iconic HSRA text, it was actually written by Bhagwati Charan Vohra (with editorial inputs from Chandrashekhar Azad), not Bhagat Singh.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Bhagwati Charan Vohra authored 'Philosophy of the Bomb', not Bhagat Singh.",
+      "trapAlert": "Classic author attribution trap: Bhagat Singh wrote 'Why I Am an Atheist', but Vohra wrote the 'Philosophy of the Bomb'.",
+      "memoryTrick": "Vohra wrote the Bomb, Singh wrote the Atheist."
+    },
+    {
+      "id": "HI_AI_1796234931624_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Socio-Religious Reform Movements",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Arya Samaj founded by Swami Dayanand Saraswati:\n1. The Arya Samaj rejected the authority of post-Vedic texts like the Puranas and Epics, maintaining the slogan 'Back to the Vedas'.\n2. It strongly advocated for 'Shuddhi' (purification) movement to reconvert individuals who had converted to Islam or Christianity back to Hinduism.\n3. Swami Dayanand Saraswati personally supported and pioneered the legal enactment of the Age of Consent Act, 1891.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Arya Samaj upheld infallible Vedic authority and rejected Puranas, idol worship, and ritualistic polytheism.",
+        "Statement 2 is correct: Shuddhi movement was institutionalized by Arya Samaj for reconversion.",
+        "Statement 3 is incorrect: Swami Dayanand Saraswati passed away in 1883, whereas the Age of Consent Act was enacted in 1891 under the campaign of B.M. Malabari (though conservative Arya Samaj members actually opposed the 1891 Act on grounds of state interference in Hindu social customs).",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Dayanand Saraswati died in 1883; he could not have pioneered the 1891 Act.",
+      "trapAlert": "Chronology trap: Check death years of reformers against historical legislation dates.",
+      "memoryTrick": "Dayanand died in '83; Consent Act came in '91."
+    },
+    {
+      "id": "HI_AI_1796234931624_6",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Painting and Miniature Schools",
+      "difficulty": "Hard",
+      "question": "With reference to the Pahari school of miniature painting, consider the following statements:\n1. The Basohli school, characterized by vibrant primary colors, receding perspectives, and beetle-wing cases used to depict jewellery, is an early phase of Pahari painting.\n2. The Kangra school emerged under the patronage of Raja Sansar Chand and is celebrated for its lyrical treatment of themes like the Gita Govinda and romantic-poetic nuances.\n3. Unlike the Mughal school, the Pahari school completely avoided naturalistic landscapes and restricted its themes strictly to religious court portraits.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Basohli style is known for intense colors, flat perspective, and beetle-wing case embellishments.",
+        "Statement 2 is correct: Kangra style under Sansar Chand focused heavily on Vaishnavite themes, Bhagavata Purana, and Gita Govinda with delicate naturalism.",
+        "Statement 3 is incorrect: Pahari paintings are globally renowned for their lush, naturalistic depictions of Himalayan flora, fauna, and landscapes, contrasting with Mughal court focus.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Pahari schools excel in lush natural backgrounds and poetic themes like Gita Govinda.",
+      "trapAlert": "Assuming Pahari paintings lacked landscapes is a trap; they feature breathtaking Himalayan backdrops.",
+      "memoryTrick": "Basohli = bright colors; Kangra = Sansar Chand & soft nature."
+    },
+    {
+      "id": "HI_AI_1796234931624_7",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Non-Cooperation Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Non-Cooperation and Khilafat Movement (1920-1922):\n1. The Nagpur session of the Congress in 1930 ratified the Non-Cooperation resolution and expanded the Congress working committee structure to make it a mass organization.\n2. The movement witnessed massive participation from peasants and workers, but the industrial capitalist class largely stayed aloof or opposed the movement due to fear of labor strikes.\n3. The movement was abruptly called off by Mahatma Gandhi following the Chauri Chaura incident in February 1922, where protestors burnt a police station resulting in the death of policemen.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: The Nagpur session of the Congress took place in December 1920, not 1930.",
+        "Statement 2 is incorrect: Indian capitalists and mill owners actually supported NCM financially and materially, as Swadeshi helped domestic industries against foreign competition (though some capitalists were wary of labor militancy, overall capitalist backing was visible).",
+        "Statement 3 is correct: Chauri Chaura violence led Gandhi to suspend NCM via the Bardoli resolution.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Nagpur session was in 1920; capitalists generally favored Swadeshi during NCM.",
+      "trapAlert": "UPSC loves scrambling decade numbers (1920 vs 1930) and mischaracterizing class alignments.",
+      "memoryTrick": "Nagpur 1920 launched NCM; Chauri Chaura 1922 buried it."
+    },
+    {
+      "id": "HI_AI_1796234931624_8",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Traditional Performing Arts and Folk Music",
+      "difficulty": "Hard",
+      "question": "With reference to traditional Indian theatre and folk forms, consider the following statements:\n1. Bhavai is a popular folk theatre form traditional to Gujarat and Rajasthan, known for balancing multiple brass pitchers on the head while dancing.\n2. Yakshagana is a traditional theatre form of Kerala that combines dance, music, dialogue, and elaborate costume, traditionally staged as all-night performances.\n3. Jatra is a traditional popular folk theatre form primarily practiced in West Bengal and eastern India, originally rooted in musical plays propagating Vaishnavism.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Bhavai features high-speed dancing and balancing clay or brass pots on the head, native to Gujarat/Rajasthan.",
+        "Statement 2 is incorrect: Yakshagana is native to Karnataka (principally coastal Karnataka), not Kerala (Kerala's traditional theatre includes Koodiyattam and Krishnanattam).",
+        "Statement 3 is correct: Jatra originated as musical religious processions (Yatras) based on Krishna cults and evolved into secular folk drama in Bengal.",
+        "Option A is the correct answer."
+      ],
+      "keyTakeaway": "Yakshagana belongs to Karnataka, while Kathakali and Koodiyattam belong to Kerala.",
+      "trapAlert": "State-art mismatch traps are extremely common in UPSC culture questions.",
+      "memoryTrick": "Yakshagana = Karnataka; Bhavai = Gujarat/Rajasthan."
+    },
+    {
+      "id": "HI_AI_1796234931624_9",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Constitutional Development and Nationalist Thought",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Cripps Mission (1942):\n1. The mission was headed by Sir Stafford Cripps, a member of the British War Cabinet who was known for his sympathetic views towards the Indian national movement.\n2. The proposals offered immediate complete independence to India after the conclusion of World War II, with no provision for partition.\n3. Mahatma Gandhi described the Cripps proposals as a 'post-dated cheque on a failing bank', leading to the rejection of the offer by the Indian National Congress.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Sir Stafford Cripps was sent by Churchill's cabinet; he had friendly ties with Nehru and leftist leaders.",
+        "Statement 2 is incorrect: The proposals offered Dominion Status (not complete independence) after the war, and crucially contained a provision allowing provinces to secede or not join the Indian Union, laying the groundwork for partition.",
+        "Statement 3 is correct: Gandhi famously dubbed the Cripps offer a 'post-dated cheque on a crashing bank' due to its conditional nature and post-war timeline.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Cripps Mission offered Dominion Status and contained implicit secession clauses, prompting rejection.",
+      "trapAlert": "Do not confuse 'Dominion Status' with 'Complete Independence (Purna Swaraj)' in 1942 offers.",
+      "memoryTrick": "Cripps = Dominion status + Post-dated cheque."
     }
   ],
   "flashcards": [
