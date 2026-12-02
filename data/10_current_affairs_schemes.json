@@ -1,0 +1,249 @@
+{
+  "subjectId": "current_schemes",
+  "subjectName": "Current Events & Govt Policies / Schemes",
+  "shortName": "Schemes & CA",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "CS001",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Employment Linked Incentive (ELI) / PM-VBRY",
+      "difficulty": "Hard",
+      "question": "With reference to the Government of India's Employment Linked Incentive (ELI) / Pradhan Mantri Viksit Bharat Rozgar Yojana framework implemented via EPFO, consider the following statements:\n1. First-time formal employees registered with EPFO receive a direct benefit transfer (DBT) wage incentive up to ₹15,000 in instalments linked to sustained employment.\n2. Employers generating additional net formal jobs (especially in manufacturing) receive per-employee monthly financial incentives for sustained retention.\n3. Both employee and employer incentives under the scheme are tracked exclusively using EPFO Universal Account Number (UAN) / Aadhaar-authenticated payroll data.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also exact—EPFO UAN & Aadhaar-based payroll verification is the core backbone of ELI/PM-VBRY.",
+        "Incorrect: Statement 1 is exact—first-time formal entrants get up to ₹15,000 DBT wage support.",
+        "Incorrect: Statement 2 is exact—employers get direct incentives for net additional EPFO hires with extended support for manufacturing.",
+        "Correct: All three statements accurately reflect the flagship EPFO-anchored formal employment scheme."
+      ],
+      "keyTakeaway": "ELI / PM-VBRY is directly administered through EPFO: up to ₹15,000 DBT for first-time EPFO entrants + per-hire incentives for employers.",
+      "trapAlert": "Confusing ELI (EPFO-linked formal job creation) with MGNREGA (rural unskilled wage guarantee).",
+      "memoryTrick": "ELI/PM-VBRY = EPFO UAN + ₹15k First-Timers + Employer Net-Hire Bonus."
+    },
+    {
+      "id": "CS002",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Unorganised Social Security: PM-SYM & e-Shram",
+      "difficulty": "Hard",
+      "question": "With reference to social security schemes for unorganised workers in India, consider the following statements:\n1. Under Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM), unorganised workers aged 18–40 years with monthly income up to ₹15,000 receive a minimum assured pension of ₹3,000/month after age 60.\n2. PM-SYM is a voluntary and contributory pension scheme where the Central Government matches the subscriber's contribution on a 50:50 basis.\n3. A worker who is already an income-tax payer or covered under EPFO/ESIC/NPS can also enrol in PM-SYM.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: PM-SYM covers 18–40 yr unorganised workers (income ≤ ₹15,000), 50:50 govt matching, ₹3,000/month assured pension at 60.",
+        "Incorrect: Statement 3 is FALSE—EPFO/ESIC/NPS members and income-tax payers are explicitly EXCLUDED from PM-SYM.",
+        "Incorrect: Statement 3 contradicts PM-SYM eligibility rules.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "PM-SYM: 18–40 yrs, income ≤ ₹15,000, 50:50 matching, ₹3,000/month at 60, LIC fund manager; excludes EPFO/ESIC/NPS/IT payers.",
+      "trapAlert": "Allowing EPFO/NPS members into PM-SYM, or confusing PM-SYM age band (18–40) with PMJJBY (18–50) or PMSBY (18–70).",
+      "memoryTrick": "PM-SYM = 18-40 | ≤15k | 50:50 | ₹3k@60 | No EPF/Tax."
+    },
+    {
+      "id": "CS003",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Jan Suraksha: APY, PMJJBY & PMSBY",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of flagship Jan Suraksha social security schemes and their entry age / annual premium / cover:\n1. Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY) — Age 18–50 years, ₹436/year, ₹2 lakh life cover\n2. Pradhan Mantri Suraksha Bima Yojana (PMSBY) — Age 18–70 years, ₹20/year, ₹2 lakh accidental death/full disability cover\n3. Atal Pension Yojana (APY) — Age 18–40 years, guaranteed pension of ₹1,000 to ₹5,000/month at age 60 (excludes income-tax payers since Oct 2022)\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three Jan Suraksha parameters (revised premiums ₹436 & ₹20, plus APY IT-payer bar) are exact.",
+        "Correct: All three pairs accurately match current scheme parameters.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "PMJJBY = 18–50, ₹436, ₹2L life; PMSBY = 18–70, ₹20, ₹2L accident; APY = 18–40, ₹1k–5k pension (no IT payers since Oct 2022).",
+      "trapAlert": "Recalling old pre-2022 premiums (₹330 & ₹12) instead of revised ₹436 & ₹20, or forgetting the Oct 2022 IT-payer exclusion in APY.",
+      "memoryTrick": "JJ=50/₹436 | SB=70/₹20 | APY=40/₹1k-5k (No Tax)."
+    },
+    {
+      "id": "CS004",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "NPS Vatsalya, UPS & Ayushman Vaya Vandana",
+      "difficulty": "Hard",
+      "question": "With reference to recent social security initiatives (2024–2026) in India, consider the following statements:\n1. NPS Vatsalya allows parents or guardians to open a contributory pension account for minors, which seamlessly converts into a regular NPS account upon attaining 18 years.\n2. The Unified Pension Scheme (UPS) for Central Government employees provides an assured pension of 50% of average basic pay over the last 12 months for at least 25 years of qualifying service.\n3. Ayushman Bharat PM-JAY Vaya Vandana Card provides ₹5 lakh free annual health cover to all senior citizens aged 70 years and above, irrespective of their economic/income status.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—the 70+ senior citizen expansion is universal regardless of income.",
+        "Incorrect: Statement 1 is exact—NPS Vatsalya (regulated by PFRDA) starts minor pension savings with min ₹1,000/year.",
+        "Incorrect: Statement 2 is exact—UPS assures 50% of last 12-month avg basic pay (25+ yrs), ₹10,000 minimum pension (10+ yrs), and 60% family pension.",
+        "Correct: All three flagship pension and health security reforms are accurately stated."
+      ],
+      "keyTakeaway": "NPS Vatsalya (minors, PFRDA) | UPS (50% of 12-mo avg basic for 25 yrs, ₹10k min for 10 yrs) | Ayushman Vaya Vandana (all 70+ seniors, ₹5L, income-agnostic).",
+      "trapAlert": "Thinking Ayushman Vaya Vandana (70+) is restricted to BPL/SECC families—it is UNIVERSAL for all 70+ citizens.",
+      "memoryTrick": "Vatsalya=Minors | UPS=50%/25yr/10k min | Vaya Vandana=All 70+ ₹5L."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_CS01",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "PM Viksit Bharat Rozgar Yojana (ELI Scheme — EPFO Anchored)",
+      "back": "Flagship formal job-creation policy administered via EPFO: up to ₹15,000 DBT to first-time EPFO entrants + per-employee monthly incentives to employers for sustained net formal hiring.",
+      "hint": "Directly linked to EPFO UAN & formalisation of India's workforce.",
+      "tag": "Flagship Policy",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "Announced to accelerate formal employment and social security coverage across manufacturing and services, using EPFO payroll records as the single source of truth.",
+        "keyProvisions": [
+          "Part A (First-Time Employees): One month's EPF wage up to ₹15,000 paid via DBT in instalments linked to financial literacy & retention.",
+          "Part B (Employers): Monthly incentive per additional net EPFO hire retained for at least 6 months (extended window for manufacturing).",
+          "Implementation Backbone: EPFO Universal Account Number (UAN) + Aadhaar-verified DBT.",
+          "Policy Goal: Formalise informal workers, boost EPFO subscriber base, and support MSMEs."
+        ],
+        "apfcRelevance": "Ultra-high probability for UPSC EPFO APFC 2026 since EPFO itself is the implementing agency.",
+        "examTrap": "Confusing employer-side incentives with employee-side wage cap (₹1 lakh/month eligibility ceiling) or mixing with PMKVY."
+      }
+    },
+    {
+      "id": "FC_CS02",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "EPFO 3.0 & Digital Social Security Reforms (2025–26)",
+      "back": "Next-gen core banking-style IT overhaul of EPFO: Centralised Pension Payments System (CPPS), UPI/ATM-linked instant PF claims, auto-settlement up to ₹1 lakh+, and seamless UAN portability.",
+      "hint": "Think: CPPS (any bank, any branch) + Auto-Settlement + Instant Claims.",
+      "tag": "EPFO Update",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "EPFO 3.0 modernises India's largest social security organisation so subscribers experience bank-grade digital service delivery without employer bottlenecks.",
+        "keyProvisions": [
+          "CPPS (Centralised Pension Payments System): EPS pensioners can draw pension from ANY bank, ANY branch across India without PPO transfer.",
+          "Auto-Claim Settlement: Enhanced auto-mode settlement limit for illness, education, marriage, and housing advances without manual intervention.",
+          "EPFO 3.0 Architecture: Cloud-native centralised database, instant claim withdrawals via UPI/ATM integration.",
+          "e-Shram 'One-Stop Solution': Integrated with 12+ central welfare schemes for 30+ crore unorganised workers."
+        ],
+        "apfcRelevance": "Direct institutional current affairs for APFC exam & interview.",
+        "examTrap": "Confusing CPPS (Pension disbursement via any bank) with UAN (PF account portability)."
+      }
+    },
+    {
+      "id": "FC_CS03",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM) & e-Shram",
+      "back": "PM-SYM: Voluntary 50:50 contributory pension for unorganised workers (age 18–40, income ≤ ₹15,000) giving ₹3,000/month assured pension at 60. Fund manager: LIC. Excludes EPFO/ESIC/NPS/IT payers.",
+      "hint": "18–40 yrs | ≤₹15k | 50:50 | ₹3k at 60 | LIC.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "Ministry of Labour & Employment's flagship old-age protection scheme for street vendors, domestic workers, rickshaw pullers, and unorganised labour, now converging with the e-Shram portal.",
+        "keyProvisions": [
+          "Entry Age: 18 to 40 years; Monthly contribution ranges from ₹55 (at 18) to ₹200 (at 40), equally matched by Central Govt.",
+          "Assured Pension: ₹3,000/month after age 60; 50% family pension (₹1,500) to spouse on death.",
+          "Exclusions: Cannot be an income-tax payer or member of EPFO, ESIC, or NPS.",
+          "e-Shram Portal: National Database of Unorganised Workers (NDUW) issuing 12-digit UAN (age 16–59)."
+        ],
+        "apfcRelevance": "Classic APFC favourite—tests exact age, income ceiling, matching ratio, and exclusions.",
+        "examTrap": "Mixing e-Shram age limit (16–59) with PM-SYM entry age (18–40)."
+      }
+    },
+    {
+      "id": "FC_CS04",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Jan Suraksha Trio: PMJJBY, PMSBY & Atal Pension Yojana (APY)",
+      "back": "PMJJBY: 18–50 yrs, ₹436/yr, ₹2L life cover | PMSBY: 18–70 yrs, ₹20/yr, ₹2L accident cover | APY: 18–40 yrs, ₹1k–₹5k guaranteed pension at 60 (PFRDA; no IT payers since Oct 2022).",
+      "hint": "Age caps: 50 (JJ), 70 (SB), 40 (APY).",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "India's universal micro-insurance and micro-pension safety net delivered through Jan Dhan bank accounts.",
+        "keyProvisions": [
+          "PMJJBY (Life): Covers death due to ANY reason; renewable annually (June 1–May 31); 30-day lien period.",
+          "PMSBY (Accident): ₹2 lakh for accidental death/total permanent disability; ₹1 lakh for partial permanent disability.",
+          "APY (Pension): Administered by PFRDA; guarantees ₹1,000 / ₹2,000 / ₹3,000 / ₹4,000 / ₹5,000 monthly pension at 60.",
+          "Crucial Update: From 1 October 2022, income-tax payers are NOT eligible to join APY."
+        ],
+        "apfcRelevance": "Recurring APFC Social Security staple—at least 1 direct multi-statement question almost every cycle.",
+        "examTrap": "Quoting outdated premiums (₹330 / ₹12) instead of ₹436 / ₹20."
+      }
+    },
+    {
+      "id": "FC_CS05",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Unified Pension Scheme (UPS) & NPS Vatsalya (2024–26)",
+      "back": "UPS: Assured 50% of last 12-month avg basic pay (25+ yrs service), ₹10,000/month minimum pension (10+ yrs), 60% family pension, inflation-indexed DR. NPS Vatsalya: Minor pension account (PFRDA).",
+      "hint": "UPS = 50% (25 yrs) | ₹10k min (10 yrs) | 60% family.",
+      "tag": "Pension Policy",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "Landmark pension reforms addressing both Central Government employee retirement security (UPS effective April 2025) and early lifecycle retirement savings for minors (NPS Vatsalya).",
+        "keyProvisions": [
+          "UPS Employer Contribution: Raised from 14% (under NPS) to 18.5%; Employee remains 10%.",
+          "UPS Lump Sum at Superannuation: 1/10th of monthly emoluments (Pay+DA) for every completed 6 months of service (separate from Gratuity).",
+          "NPS Vatsalya: Regulated by PFRDA; minimum ₹1,000/year contribution by parents/guardians; converts to regular NPS at age 18.",
+          "Tax Parity: Budget/PFRDA updates aligned UPS & NPS Vatsalya tax benefits to encourage adoption."
+        ],
+        "apfcRelevance": "Top-tier Current Affairs + Social Security topic directly relevant to Pension & PF administration.",
+        "examTrap": "Confusing UPS employer contribution (18.5%) with standard NPS Central Govt contribution (14%)."
+      }
+    },
+    {
+      "id": "FC_CS06",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Ayushman Bharat PM-JAY & Vaya Vandana Card (70+ Universal Cover)",
+      "back": "PM-JAY gives ₹5 lakh/family/year secondary & tertiary hospitalisation cover. Vaya Vandana extension provides ₹5 lakh free annual cover to ALL senior citizens aged 70+, irrespective of income.",
+      "hint": "70+ Vaya Vandana = Universal (No income ceiling!).",
+      "tag": "Health Policy",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2025-26",
+      "detailedAnalysis": {
+        "overview": "World's largest publicly funded health assurance scheme implemented by the National Health Authority (NHA), expanded to universal senior citizen protection.",
+        "keyProvisions": [
+          "Cashless & Paperless cover across empanelled public & private hospitals; covers pre-existing diseases from Day 1.",
+          "Vaya Vandana (70+): Additional ₹5 lakh top-up exclusively for 70+ seniors in already-covered PM-JAY families.",
+          "No cap on family size, gender, or age under PM-JAY.",
+          "ESIC & Ayushman Bharat convergence enables ESIC beneficiaries to access PM-JAY empanelled hospitals."
+        ],
+        "apfcRelevance": "Directly links Health Social Security with ESIC/EPFO convergence.",
+        "examTrap": "Assuming 70+ Vaya Vandana requires BPL/SECC eligibility—it covers rich and poor 70+ citizens alike."
+      }
+    }
+  ]
+}
