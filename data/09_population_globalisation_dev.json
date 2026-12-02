@@ -1,0 +1,84 @@
+{
+  "subjectId": "pop_dev",
+  "subjectName": "Population, Development & Globalisation",
+  "shortName": "Pop & Dev",
+  "version": "2026.1",
+  "updatedAt": "2026-12-02",
+  "questions": [
+    {
+      "id": "PD001",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Demographic Transition & NFHS-5 Indicators",
+      "difficulty": "Hard",
+      "question": "With reference to India's demographic profile and population indicators, consider the following statements:\n1. Replacement-level Total Fertility Rate (TFR) is generally taken as 2.1 children per woman, and India's TFR under NFHS-5 has already fallen below this level to 2.0.\n2. Sex Ratio at Birth (SRB) is defined as the number of females per 1,000 males born alive.\n3. Dependency Ratio compares the dependent population (aged 0–14 and 65+) to the working-age population (15–64).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is the exact standard UN/demographic definition of Total Dependency Ratio.",
+        "Incorrect: Statement 1 is exact—NFHS-5 recorded India's TFR at 2.0 (urban 1.6, rural 2.1).",
+        "Incorrect: Statement 2 is exact for India's Sex Ratio definition (females per 1,000 males).",
+        "Correct: All three demographic statements are accurate."
+      ],
+      "keyTakeaway": "India TFR (NFHS-5) = 2.0 (<2.1 replacement); Demographic Dividend = low dependency ratio (bulge in 15–64 working age).",
+      "trapAlert": "Mixing up global Sex Ratio convention (males/100 females) with Indian Census/NFHS convention (females/1,000 males).",
+      "memoryTrick": "TFR 2.0 < 2.1 | Working Age = 15-64 | India SR = F per 1000 M."
+    },
+    {
+      "id": "PD002",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Globalisation, WTO & Development Indices",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs regarding Globalisation and Development Indices:\n1. Human Development Index (UNDP) — Life Expectancy, Education (Expected & Mean Years of Schooling), and GNI per capita (PPP)\n2. Multidimensional Poverty Index (NITI Aayog) — Health, Education, and Standard of Living (12 indicators including Maternal Health & Bank Account)\n3. WTO Amber Box Subsidies — Non-trade-distorting green environmental subsidies exempt from reduction commitments\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: UNDP HDI (3 dimensions) and NITI Aayog National MPI (3 dimensions, 12 indicators — 2 extra over global MPI's 10) are exact.",
+        "Incorrect: WTO AMBER Box covers trade-distorting domestic support (like MSP) subject to limits; non-distorting subsidies are GREEN Box.",
+        "Incorrect: Pair 3 swaps Amber Box and Green Box.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "HDI = Health + Education + GNI(PPP); India MPI = 12 indicators; WTO Boxes: Green = Permitted, Amber = Trade-distorting (MSP), Blue = Production-limiting.",
+      "trapAlert": "Thinking NITI Aayog's National MPI has only 10 indicators like Global MPI—it has 12 (adds Maternal Health & Bank Accounts).",
+      "memoryTrick": "Green = Go (No cap) | Amber = Slow (MSP/Distorting) | Blue = Limits production."
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "FC_PD01",
+      "subjectId": "pop_dev",
+      "subject": "Pop & Dev",
+      "front": "Population & Development Key Metrics (APFC Syllabus)",
+      "back": "TFR (NFHS-5) = 2.0 (<2.1 replacement) | Demographic Dividend: 15-64 bulge | HDI (UNDP): Health, Education, GNI(PPP) | Gini Coefficient: 0 (perfect equality) to 1 (max inequality).",
+      "hint": "NFHS-5 TFR 2.0 | Gini 0 = Equal, 1 = Unequal.",
+      "tag": "Core",
+      "isScheme": false,
+      "isCurrentAffairs": false,
+      "date": "2026",
+      "detailedAnalysis": {
+        "overview": "Dedicated section in APFC syllabus covering Population, Development, and Globalisation.",
+        "keyProvisions": [
+          "Demographic Transition: Stage 1 (High BR/DR) -> Stage 2 (Falling DR, Pop explosion) -> Stage 3 (Falling BR, India today) -> Stage 4 (Low BR/DR).",
+          "Lorenz Curve visualises income inequality; Gini = Area between line of equality & Lorenz curve / Total triangle.",
+          "National MPI (NITI Aayog): 3 equal-weight dimensions (Health, Education, Standard of Living) across 12 indicators.",
+          "Globalisation pillars: LPG 1991 reforms, WTO (GATT successor, 1995), FDI vs FPI (>10% lasting interest vs portfolio)."
+        ],
+        "apfcRelevance": "Yields 3–5 predictable conceptual questions in APFC.",
+        "examTrap": "Confusing Gini = 0 (perfect equality) with Gini = 1 (complete inequality)."
+      }
+    }
+  ]
+}
