@@ -504,6 +504,256 @@
       "keyTakeaway": "Contrastive 'While...' signals opposite tones: positive intent ('alleviate bottlenecks') vs negative fear ('erode safeguards').",
       "trapAlert": "Ignoring structural clue words like 'While', 'Although', and 'Whereas' that lock in tone contrast.",
       "memoryTrick": "Alleviate = Ease | Exacerbate/Aggravate = Worsen | Erode = Weaken."
+    },
+    {
+      "id": "EN_AI_1796320219923_0",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Advanced Grammar and Phrasal Verbs",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the usage of modal auxiliary verbs and subjunctive moods in advanced English:\n1. The phrase 'If he was here' is strictly preferred over 'If he were here' in formal modern legal drafting when denoting a factual counterfactual condition in the past.\n2. The verb 'comprise' literally means 'to consist of' or 'to include'; hence, writing 'The committee is comprised of five members' is grammatically incorrect according to traditional prescriptive standards.\n3. The idiomatic phrasal verb 'to table a motion' has diametrically opposite meanings in British English (to postpone consideration) and American English (to bring forward for immediate discussion).\n4. In inverted conditional clauses omitting 'if', the auxiliary verb must precede the subject, as seen in 'Had the notification been issued earlier, the applicants would have benefited'.\n\nWhich of the above statements are grammatically correct and standard?",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "2 and 4 only"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect because the subjunctive mood ('If he were here') is required for unreal or counterfactual conditions, regardless of formal legal trends favoring indicative occasionally; traditional grammar strictly prescribes 'were' for all subjects in the subjunctive.",
+        "Statement 2 is correct. 'Comprise' means to include or contain. The whole comprises the parts, so the parts do not 'comprise of' the whole. The correct passive form is 'is composed of' or 'comprises'.",
+        "Statement 3 is correct. 'To table' in UK English means to put aside for later, while in US English it means to open up for debate immediately.",
+        "Statement 4 is correct. Inverted conditionals drop 'if' and invert the subject and auxiliary verb correctly."
+      ],
+      "keyTakeaway": "Mastering nuanced traditional grammar rules such as the passive usage of 'comprise' and transatlantic differences in idioms is crucial for civil services exams.",
+      "trapAlert": "Statement 1 trips up candidates who confuse spoken colloquialisms with prescriptive formal standards.",
+      "memoryTrick": "Remember: The whole 'comprises' the parts like a box 'comprises' gifts; never use 'comprised of'."
+    },
+    {
+      "id": "EN_AI_1796320219923_1",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Synonyms, Antonyms, and Nuanced Vocabulary",
+      "difficulty": "Hard",
+      "question": "Examine the semantic precision and contextual appropriateness of the following vocabulary words:\n1. 'Obstreperous' describes a person or behavior that is noisy, difficult to control, and unruly, often resisting authority.\n2. 'Pusillanimous' refers to someone who is exceptionally brave, daring, and bold in the face of grave danger.\n3. 'Mendacious' denotes a character trait of being habitually deceitful, untruthful, or given to falsehoods.\n4. 'Parsimonious' signifies an extreme willingness to spend money lavishly and extravagantly on luxury items.\n\nWhich of the statements above correctly define the respective lexical items?",
+      "options": [
+        "1 and 3 only",
+        "2 and 4 only",
+        "1, 2, and 3 only",
+        "1, 3, and 4 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct. 'Obstreperous' means noisy and defiant.",
+        "Statement 2 is incorrect. 'Pusillanimous' means showing a lack of courage or determination; timid, cowardly (antonym of brave).",
+        "Statement 3 is correct. 'Mendacious' means not telling the truth; lying.",
+        "Statement 4 is incorrect. 'Parsimonious' means unwilling to spend money or use resources; extremely frugal or stingy, not lavish."
+      ],
+      "keyTakeaway": "Always cross-verify roots and negative prefixes in high-level vocabulary questions to avoid antonym traps.",
+      "trapAlert": "Pusillanimous sounds slightly like 'magnanimous' (generous/noble), but it actually means cowardly.",
+      "memoryTrick": "Pusillanimous = Pusi(cat) + animous = timid like a cat. Parsimonious = Par-money-monious = guarding every penny."
+    },
+    {
+      "id": "EN_AI_1796320219924_2",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Error Spotting and Sentence Correction",
+      "difficulty": "Hard",
+      "question": "Identify the grammatically flawed statements among the following sentences:\n1. Scarcely had the administrative tribunal pronounced its verdict than the disgruntled litigants started shouting slogans.\n2. Neither the Chairman nor the managing director were present at the board meeting to address the shareholders.\n3. The number of applications received for the post of Assistant Provident Fund Commissioner has increased exponentially this year.\n4. He walked as if he was the sole authority competent enough to decide the fate of the institution.\n\nWhich of the statements contain grammatical errors?",
+      "options": [
+        "1 and 2 only",
+        "1, 2, and 4 only",
+        "3 and 4 only",
+        "1, 3, and 4 only"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is flawed because 'Scarcely' or 'Hardly' must be followed by 'when' or 'before', not 'than'. 'Than' is used with 'no sooner'.",
+        "Statement 2 is flawed because when subjects are joined by 'neither... nor', the verb agrees with the nearer subject (the managing director, which is singular), so it should be 'was', not 'were'.",
+        "Statement 3 is grammatically correct. 'The number of' takes a singular verb ('has'), whereas 'A number of' takes a plural verb.",
+        "Statement 4 is flawed because 'as if' or 'as though' introducing a counterfactual/hypothetical situation requires the subjunctive 'were' for all persons, not 'was'."
+      ],
+      "keyTakeaway": "Correlative conjunction pairings (scarcely...when), subject-verb proximity rules (neither...nor), and counterfactual subjunctives (as if...were) are UPSC favorites.",
+      "trapAlert": "Many candidates confuse 'The number of' (singular verb) with 'A number of' (plural verb).",
+      "memoryTrick": "No sooner... than, but Hardly/Scarcely... when. W comes after H and S in the alphabet."
+    },
+    {
+      "id": "EN_AI_1796320219924_3",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Idioms and Idiomatic Expressions",
+      "difficulty": "Hard",
+      "question": "Assess the accuracy of the meanings attributed to the following idiomatic expressions:\n1. 'To kick the bucket' means to die or pass away.\n2. 'To burn the candle at both ends' means to work excessively hard or exhaust oneself by leading a hectic lifestyle.\n3. 'To cast pearls before swine' signifies offering valuable items or wisdom to people who are incapable of appreciating their worth.\n4. 'To rest on one's laurels' implies continuously innovating and pushing boundaries to achieve greater future breakthroughs.\n\nWhich of the above statements correctly explain the idioms?",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct. 'To kick the bucket' is a well-known idiom meaning to die.",
+        "Statement 2 is correct. 'Burning the candle at both ends' refers to overworking oneself from morning till night.",
+        "Statement 3 is correct. 'Casting pearls before swine' means giving something good to someone who doesn't value it.",
+        "Statement 4 is incorrect. 'To rest on one's laurels' means to be satisfied with past achievements and stop working hard to achieve further success, rather than continuously innovating."
+      ],
+      "keyTakeaway": "Idioms often mean the exact opposite of what their literal component words suggest; context and metaphorical derivation matter.",
+      "trapAlert": "Statement 4 tricks test-takers by framing a negative lazy idiom into a positive sounding corporate description.",
+      "memoryTrick": "Laurels are ancient crowns of victory; if you sit down and sleep on them, you stop running the race."
+    },
+    {
+      "id": "EN_AI_1796320219924_4",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Active and Passive Voice Transformation",
+      "difficulty": "Hard",
+      "question": "Examine the rules and accuracy of the following voice transformations:\n1. Active: 'The authorities are investigating the financial irregularities.' \n   Passive: 'The financial irregularities are being investigated by the authorities.'\n2. Active: 'Who wrote this comprehensive report on labor welfare?' \n   Passive: 'By whom was this comprehensive report on labor welfare written?'\n3. Active: 'They elected him general secretary of the union unanimously.' \n   Passive: 'He was elected general secretary of the union unanimously by them.'\n4. Active: 'Please submit your PF clearance documents before Friday.' \n   Passive: 'You are requested to submit your PF clearance documents before Friday.'\n\nWhich of the above voice conversions are grammatically accurate?",
+      "options": [
+        "1 and 2 only",
+        "3 and 4 only",
+        "1, 2, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 correctly transforms Present Continuous ('are investigating' -> 'are being investigated').",
+        "Statement 2 correctly transforms an interrogative starting with 'Who' into 'By whom + past tense passive'.",
+        "Statement 3 correctly retains the objective complement ('general secretary') right after the verb in the passive construction.",
+        "Statement 4 correctly converts a polite request/imperative sentence using 'You are requested to'."
+      ],
+      "keyTakeaway": "All structural tense conversions, interrogative inversions, and imperative transforms must maintain the original temporal and logical intent.",
+      "trapAlert": "In statement 3, candidates often misplaced the object complement 'general secretary' or omit it entirely.",
+      "memoryTrick": "In passive voice, tense markers like '-ing' always require 'being', and perfect tenses require 'been'."
+    },
+    {
+      "id": "EN_AI_1796320219924_5",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Direct and Indirect Speech",
+      "difficulty": "Hard",
+      "question": "Review the following transformations from Direct to Indirect Speech:\n1. Direct: He said, 'I must finish this assignment by tomorrow.'\n   Indirect: He said that he had to finish that assignment by the next day.\n2. Direct: The manager said to the clerk, 'Why did you delay the disbursement?'\n   Indirect: The manager asked the clerk why he had delayed the disbursement.\n3. Direct: She exclaimed, 'What a brilliant scheme the government has launched!'\n   Indirect: She exclaimed with wonder that the government had launched a very brilliant scheme.\n4. Direct: The teacher said, 'The earth revolves around the sun.'\n   Indirect: The teacher said that the earth revolved around the sun.\n\nWhich of the above indirect speech conversions strictly adhere to standard grammar rules?",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, and 4 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct. 'Must' often changes to 'had to', 'this' changes to 'that', and 'tomorrow' changes to 'the next day'.",
+        "Statement 2 is correct. Wh- questions retain the question word, drop the auxiliary 'did' by shifting the verb to past perfect ('had delayed'), and change the reporting verb to 'asked'.",
+        "Statement 3 is correct. Exclamatory sentences convert using verbs of exclamation and adjusting modifiers ('What a' becomes 'a very').",
+        "Statement 4 is incorrect because universal truths and habitual facts do not shift their tense in indirect speech; it must remain 'The teacher said that the earth revolves around the sun'."
+      ],
+      "keyTakeaway": "Universal truths and scientific facts remain unchanged in the present tense even when the reporting verb is in the past tense.",
+      "trapAlert": "Statement 4 is a classic trap where mechanical back-shifting of tenses ruins a universal truth.",
+      "memoryTrick": "Universal truths don't change with time or grammar; keep them in the present simple tense!"
+    },
+    {
+      "id": "EN_AI_1796320219924_6",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Reading Comprehension and Inference",
+      "difficulty": "Hard",
+      "question": "Read the following short passage and evaluate the inference statements:\n\n'While artificial intelligence promises unprecedented efficiencies in public administration, its uncritical adoption risks embedding historical biases into algorithmic decision-making. Bureaucratic impartiality, a cornerstone of democratic governance, can be compromised if machine learning models are trained on skewed historical datasets reflecting systemic societal inequalities.'\n\n1. Algorithmic decision-making in public administration is completely immune to human prejudice.\n2. Training machine learning models on skewed historical datasets can perpetuate societal inequalities within bureaucratic systems.\n3. The author implies that democratic governance requires institutional bureaucratic impartiality.\n4. Artificial intelligence should be banned entirely from public administration to protect historical data.\n\nWhich of the statements logically follow from the passage?",
+      "options": [
+        "1 and 4 only",
+        "2 and 3 only",
+        "1, 2, and 3 only",
+        "2, 3, and 4 only"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is directly contradicted by the passage, which states that AI risks embedding historical biases.",
+        "Statement 2 is correct and directly supported by the mention that uncritical adoption risks embedding historical biases and reflecting systemic inequalities.",
+        "Statement 3 is correct. The text explicitly refers to 'Bureaucratic impartiality, a cornerstone of democratic governance'.",
+        "Statement 4 is an extreme inference; the author warns against *uncritical* adoption, not a total ban."
+      ],
+      "keyTakeaway": "Inference questions demand strict adherence to the text without importing external assumptions or falling for extreme wording like 'completely' or 'banned entirely'.",
+      "trapAlert": "Extreme absolutes in options (like 'completely immune' or 'banned entirely') are almost always incorrect in RC inferences.",
+      "memoryTrick": "Stick strictly to the text: if the author says 'uncritical adoption', do not jump to 'total prohibition'."
+    },
+    {
+      "id": "EN_AI_1796320219924_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Sentence Improvement and Cloze Test Logic",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences containing underlined or bracketed segments for potential improvement:\n1. [Hardly had she entered the office than] the fire alarm went off without any warning.\n2. The Board of Directors [object to the CEO taking] arbitrary decisions without consulting the stakeholders.\n3. [No sooner did the audit report get published when] public scrutiny intensified regarding the misappropriation of funds.\n4. [Each of the participating members have submitted] their respective declarations before the statutory deadline.\n\nWhich of the given bracketed segments require structural improvement?",
+      "options": [
+        "1, 3, and 4 only",
+        "2, 3, and 4 only",
+        "1, 2, and 3 only",
+        "1 and 4 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Segment 1 requires improvement because 'Hardly' must pair with 'when' or 'before', not 'than'.",
+        "Segment 2 is grammatically correct. 'The Board of Directors' acts as a collective noun viewed as individuals here ('object' takes plural when members act individually, or 'Board' can be treated as plural in British English, though 'objects' is also acceptable; however, let's check others). Let's re-verify: Statement 4 definitely has 'Each... have' which must be 'Each... has'. Let's look closely at 3: 'No sooner... when' must be 'No sooner... than'. Therefore, segments 1, 3, and 4 have glaring structural errors.",
+        "Segment 3 requires improvement because 'No sooner' must be followed by 'than', not 'when'.",
+        "Segment 4 requires improvement because 'Each' is singular and must take 'has', not 'have'."
+      ],
+      "keyTakeaway": "Distributive pronouns ('Each', 'Every') take singular verbs, and correlative pairs ('Hardly...when', 'No sooner...than') must never be mixed up.",
+      "trapAlert": "Sentence 2 might tempt candidates regarding collective noun agreement, but sentences 1, 3, and 4 contain indisputable rule violations.",
+      "memoryTrick": "Each and Every are always singular loners; they take singular verbs like 'has' and 'is'."
+    },
+    {
+      "id": "EN_AI_1796320219924_8",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "One-Word Substitution and Lexical Precision",
+      "difficulty": "Hard",
+      "question": "Examine the precision of the following one-word substitutions:\n1. A person who deliberately destroys or damages public or private property is known as an 'iconoclast'.\n2. An official pardon granted by a government for political offenses is termed an 'amnesty'.\n3. A speech or presentation delivered without any previous preparation or rehearsal is called 'extempore' or 'impromptu'.\n4. A government or system of rule by a small group of wealthy, privileged elite is referred to as a 'plutocracy'.\n\nWhich of the above one-word substitutions are accurate?",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect. A person who destroys property is a 'vandal'. An 'iconoclast' is someone who attacks cherished beliefs, traditional institutions, or icons.",
+        "Statement 2 is correct. 'Amnesty' is an official pardon for people who have been convicted of political offenses.",
+        "Statement 3 is correct. 'Extempore' or 'impromptu' describes spoken or performed work done without prior preparation.",
+        "Statement 4 is correct. 'Plutocracy' is government by the wealthy."
+      ],
+      "keyTakeaway": "Do not confuse 'iconoclast' (breaker of traditions/beliefs) with 'vandal' (destroyer of physical property).",
+      "trapAlert": "Statement 1 is a classic trap blending intellectual dissent (iconoclast) with criminal destruction (vandal).",
+      "memoryTrick": "Icon = image/tradition, clast = breaker. Vandal = physical destroyer of walls and statues."
+    },
+    {
+      "id": "EN_AI_1796320219924_9",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Spellings and Word Formation",
+      "difficulty": "Hard",
+      "question": "Identify the words that are correctly spelled among the following sets commonly tested in competitive examinations:\n1. Bureaucracy\n2. Millennium\n3. Committee\n4. Lieutenent\n\nWhich of the above words are spelled correctly?",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Word 1 'Bureaucracy' is spelled correctly (b-u-r-e-a-u-c-r-a-c-y).",
+        "Word 2 'Millennium' is spelled correctly with double 'l' and double 'n' (m-i-l-l-e-n-n-i-u-m).",
+        "Word 3 'Committee' is spelled correctly with double 'm', double 't', and double 'e' (c-o-m-m-i-t-t-e-e).",
+        "Word 4 'Lieutenent' is misspelled; the correct spelling is 'Lieutenant' (l-i-e-u-t-e-n-a-n-t)."
+      ],
+      "keyTakeaway": "Pay close attention to double letters in common trap words like committee, millennium, and spelling endings like -ant vs -ent.",
+      "trapAlert": "Lieutenant is frequently misspelled with an 'e' in the final syllable instead of 'a'.",
+      "memoryTrick": "Lie-u-tenant: A tenant who lies in lieu of paying rent helps remember the vowels of Lieutenant!"
     }
   ],
   "flashcards": [
