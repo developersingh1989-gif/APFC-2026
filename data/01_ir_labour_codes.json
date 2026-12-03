@@ -3,7 +3,7 @@
   "subjectName": "Industrial Relations, Labour Codes & Social Security",
   "shortName": "IR & Labour",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "IR001",
@@ -204,6 +204,806 @@
       "keyTakeaway": "GRC mandatory at 20+ workers (max 10 members); Re-skilling Fund = 15 days' wages credited within 45 days.",
       "trapAlert": "Mixing up GRC max size (10 members, up from 6 earlier) or confusing 45 days with 30/60 days.",
       "memoryTrick": "GRC 20/10 | Re-skill 15 days in 45 days."
+    },
+    {
+      "id": "IR009",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: Floor Wage & Overtime",
+      "difficulty": "Hard",
+      "question": "With reference to the Code on Wages, 2019, consider the following statements:\n1. The Central Government fixes a national 'floor wage' taking into account minimum living standards, and different floor wages may be fixed for different geographical areas.\n2. State Governments cannot fix minimum wages below the floor wage notified by the Central Government.\n3. Overtime wage rate for work beyond normal working hours must be at least 1.5 times the normal rate of wages.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Section 9 empowers the Centre to fix regional floor wages, and minimum wages fixed by States cannot fall below the floor wage.",
+        "Incorrect: Statement 3 is wrong; under Section 14, overtime rate must be at least TWICE (2 times) the normal rate of wages.",
+        "Incorrect: Statement 2 is true and Statement 3 has the wrong multiplier.",
+        "Incorrect: Overtime rate is 2x, not 1.5x."
+      ],
+      "keyTakeaway": "Floor wage is fixed by Central Govt (may vary by region); States cannot go below it; Overtime = at least 2x normal rate.",
+      "trapAlert": "Swapping the statutory 2x overtime rate with 1.5x.",
+      "memoryTrick": "Floor = Centre sets base; Overtime = Double (2x)."
+    },
+    {
+      "id": "IR010",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: Deductions & Time Limit",
+      "difficulty": "Hard",
+      "question": "With reference to Payment of Wages under the Code on Wages, 2019, consider the following statements:\n1. Total permissible deductions from an employee's wages in a wage period cannot exceed 50% of such wages.\n2. Fine imposed on an employee cannot exceed 3% of the wages payable in that wage period and cannot be recovered in instalments.\n3. No fine can be imposed on any employee who is under the age of 15 years.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is also exact under Section 19(4)—employees under 15 cannot be fined.",
+        "Incorrect: Statement 1 is exact under Section 18(3)—uniform 50% cap (earlier 75% for cooperatives was removed).",
+        "Incorrect: Statement 2 is exact—max 3% fine, lump-sum recovery within 90 days (no instalments).",
+        "Correct: All three provisions under Chapter III of the Code on Wages, 2019 are exact."
+      ],
+      "keyTakeaway": "Max wage deduction = 50% (uniform); Max fine = 3% of wages, no instalments, recovered within 90 days; No fine on under-15 workers.",
+      "trapAlert": "Remembering old Payment of Wages Act 1936's 75% cooperative deduction limit—the 2019 Code made it a flat 50%.",
+      "memoryTrick": "50% Deduction | 3% Fine | 90 Days | Under-15 Exempt."
+    },
+    {
+      "id": "IR011",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: Wage Payment Deadlines",
+      "difficulty": "Medium",
+      "question": "Under Section 17 of the Code on Wages, 2019, consider the following pairs of wage periods and the latest deadline for payment of wages:\n1. Daily basis — At the end of the shift\n2. Monthly basis — Before the expiry of the 7th day of the succeeding month\n3. Upon removal, dismissal, or resignation — Within 2 working days\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three statutory deadlines under Section 17 are exact!",
+        "Correct: Daily = end of shift; Weekly = last working day of week; Fortnightly = end of 2nd day; Monthly = 7th day of next month; Termination/Resignation = 2 working days.",
+        "Incorrect: All three pairs are accurate."
+      ],
+      "keyTakeaway": "Section 17 deadlines: Daily (shift end), Weekly (last day), Fortnightly (2nd day), Monthly (7th day — uniform regardless of size), Exit (2 working days).",
+      "trapAlert": "Thinking establishments with 1,000+ workers still get up to the 10th day (old 1936 Act rule)—2019 Code made 7th day universal!",
+      "memoryTrick": "Monthly = 7th (All sizes) | Exit/Resign = 2 Working Days."
+    },
+    {
+      "id": "IR012",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: Claims & Limitation Period",
+      "difficulty": "Hard",
+      "question": "With reference to claims, Inspector-cum-Facilitator, and limitation periods under the Code on Wages, 2019, consider the following statements:\n1. An employee or trade union may file a claim before the notified Authority within 3 years from the date on which the claim arises.\n2. The Authority may award compensation up to 10 times the claim amount determined in addition to the actual dues.\n3. The Code replaces the traditional 'Inspector' with an 'Inspector-cum-Facilitator' who also advises employers and workers on compliance.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—all four Labour Codes introduce the Inspector-cum-Facilitator.",
+        "Incorrect: Statement 1 is exact—limitation period was harmonised and extended to 3 years (up from 6–12 months earlier).",
+        "Incorrect: Statement 2 is exact under Section 45(3)—compensation up to 10x the claim.",
+        "Correct: All three statements accurately capture enforcement reforms in the Code on Wages, 2019."
+      ],
+      "keyTakeaway": "Claim filing window = 3 years; Max compensation = 10x claim amount; Appeal to Appellate Authority within 90 days; Inspector-cum-Facilitator.",
+      "trapAlert": "Confusing the 3-year claim filing limit with the 90-day appeal window.",
+      "memoryTrick": "3 yrs Claim | 10x Comp | 90 days Appeal."
+    },
+    {
+      "id": "IR013",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "IR Code: Trade Union Registration",
+      "difficulty": "Hard",
+      "question": "With reference to registration of Trade Unions under the Industrial Relations Code, 2020, consider the following statements:\n1. Any seven or more members of a trade union may apply for registration, provided the union represents at least 10% of the workers or 100 workers, whichever is less, engaged in the establishment or industry.\n2. In the organised sector, not more than one-third of the total office-bearers (or 5, whichever is less) of a registered trade union can be outsiders.\n3. In the unorganised sector, at least 50% of the office-bearers must be actually engaged or employed in the industry with which the trade union is connected.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact under Section 23(1)—unorganised sector allows up to 50% outsiders (so at least 50% insiders).",
+        "Incorrect: Statement 1 is exact under Section 6 (minimum 7 applicants + 10% or 100 workers, whichever is less, subject to min 7).",
+        "Incorrect: Statement 2 is exact under Section 23(2)—organised sector caps outsiders at 1/3rd or 5, whichever is less.",
+        "Correct: All three trade union registration and office-bearer rules are exact."
+      ],
+      "keyTakeaway": "TU Registration: 7+ applicants AND (10% or 100 workers, whichever is less). Outsiders cap: Organised = 1/3rd or 5 (less); Unorganised = 50%.",
+      "trapAlert": "Mixing up organised sector outsider cap (1/3rd or 5) with unorganised sector (50%).",
+      "memoryTrick": "Reg: 7 + min(10%,100) | Outsiders: Org = min(1/3, 5), Unorg = 50%."
+    },
+    {
+      "id": "IR014",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "IR Code: Works Committee & Industrial Tribunal",
+      "difficulty": "Hard",
+      "question": "With reference to dispute prevention and adjudication under the Industrial Relations Code, 2020, consider the following statements:\n1. A Works Committee may be required in any industrial establishment employing 100 or more workers, and workers' representatives cannot be fewer than employers' representatives.\n2. The Industrial Tribunal under the Code consists of two members: one Judicial Member and one Administrative Member.\n3. The Code retains Labour Courts alongside Industrial Tribunals and National Industrial Tribunals.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Works Committee threshold remains 100+ workers, and Industrial Tribunals now have a two-member bench (1 Judicial + 1 Administrative).",
+        "Incorrect: Statement 3 is FALSE—the IR Code, 2020 ABOLISHED separate Labour Courts and consolidated adjudication into Industrial Tribunals and National Industrial Tribunals.",
+        "Incorrect: Statement 3 is wrong because Labour Courts were removed in the 2020 Code.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Works Committee = 100+ workers; IR Code abolished Labour Courts and created 2-member Industrial Tribunals (Judicial + Administrative).",
+      "trapAlert": "Assuming Labour Courts still exist under the IR Code, 2020—they were merged into Industrial Tribunals.",
+      "memoryTrick": "Works Comm = 100 | No Labour Court | 2-Member Tribunal (J+A)."
+    },
+    {
+      "id": "IR015",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "IR Code: Strike & Lock-out Prohibitions",
+      "difficulty": "Hard",
+      "question": "Under Section 62 of the Industrial Relations Code, 2020, a worker in an industrial establishment is prohibited from going on strike:\n1. Without giving the employer notice of strike within 60 days before striking.\n2. Within 14 days of giving such notice.\n3. During the pendency of conciliation proceedings before a Conciliation Officer and for 7 days after the conclusion of such proceedings.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—cooling-off period after conciliation is 7 days (and 60 days after Tribunal/arbitration proceedings).",
+        "Incorrect: Statement 1 is exact—notice validity window is 60 days (up from 6 weeks earlier).",
+        "Incorrect: Statement 2 is exact—minimum 14-day advance notice applies to all establishments.",
+        "Correct: All three strike restriction clauses under Section 62 of the IR Code, 2020 are exact."
+      ],
+      "keyTakeaway": "Strike notice: valid for 60 days, min 14 days prior notice, barred during conciliation + 7 days, and during Tribunal + 60 days.",
+      "trapAlert": "Confusing the 7-day post-conciliation bar with the 60-day post-Tribunal bar, or recalling old '6 weeks' instead of '60 days'.",
+      "memoryTrick": "60d validity | 14d wait | +7d Conciliation | +60d Tribunal."
+    },
+    {
+      "id": "IR016",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "IR Code: Lay-off & Retrenchment Compensation",
+      "difficulty": "Medium",
+      "question": "With reference to Lay-off and Retrenchment under the Industrial Relations Code, 2020, consider the following statements:\n1. A worker with at least 1 year of continuous service who is laid off is entitled to lay-off compensation equal to 50% of total Basic Wages and Dearness Allowance.\n2. Retrenchment compensation is calculated at 15 days' average pay for every completed year of continuous service (or any part thereof in excess of 6 months).\n3. 'Mass casual leave' taken in concert by 50% or more workers on a given day is explicitly included within the definition of 'strike' under the IR Code, 2020.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is a famous NEW addition in Section 2(zk) of the IR Code, 2020 (mass casual leave by >50% workers = strike).",
+        "Incorrect: Statement 1 is exact (50% of Basic + DA for eligible laid-off workers).",
+        "Incorrect: Statement 2 is exact (15 days' average pay per completed year).",
+        "Correct: All three statements accurately capture lay-off, retrenchment, and the expanded strike definition."
+      ],
+      "keyTakeaway": "Lay-off comp = 50% (Basic+DA); Retrenchment comp = 15 days' avg pay/yr; Concerted casual leave by >50% workers = Strike.",
+      "trapAlert": "Missing the new 'mass casual leave (>50%)' clause added to the definition of 'strike' in the IR Code, 2020.",
+      "memoryTrick": "Lay-off 50% | Retrench 15d/yr | >50% Casual Leave = Strike."
+    },
+    {
+      "id": "IR017",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security: Maternity Benefit",
+      "difficulty": "Hard",
+      "question": "With reference to Maternity Benefit under Chapter VI of the Code on Social Security, 2020, consider the following statements:\n1. To qualify for paid maternity leave, a woman must have worked in the establishment for at least 80 days in the 12 months preceding her expected delivery date.\n2. Paid maternity leave is 26 weeks (up to 8 weeks pre-delivery) for a woman having fewer than two surviving children, and 12 weeks for a woman having two or more surviving children.\n3. A commissioning mother (surrogacy) or a woman adopting a child below 3 months of age is entitled to 12 weeks of maternity benefit.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact (12 weeks from the date the child is handed over to adoptive/commissioning mother).",
+        "Incorrect: Statement 1 is exact (80-day qualifying work rule).",
+        "Incorrect: Statement 2 is exact (26 weeks for first 2 surviving children; 12 weeks for 3rd+ child).",
+        "Correct: All three maternity benefit provisions are exact."
+      ],
+      "keyTakeaway": "Maternity: 80 days work; 26 wks (first 2 children, max 8 wks pre-delivery); 12 wks (3rd+ child, adopting <3 mo child, commissioning mother); 6 wks miscarriage.",
+      "trapAlert": "Thinking adoptive mothers get 26 weeks or forgetting the 3-month age limit of the adopted child.",
+      "memoryTrick": "80d work | 26w (1st/2nd) | 12w (3rd+/Adopt <3m/Comm) | 6w Miscarriage."
+    },
+    {
+      "id": "IR018",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security: ESI Coverage & Contributions",
+      "difficulty": "Medium",
+      "question": "With reference to Employees' State Insurance (ESI) under the Code on Social Security, 2020, consider the following statements:\n1. ESI generally applies to non-seasonal establishments employing 10 or more persons, with a current wage ceiling of ₹21,000 per month (₹25,000 for persons with disabilities).\n2. Under the revised contribution rates, the employer contributes 3.25% and the employee contributes 0.75% of wages (total 4%).\n3. Employees earning up to ₹176 per day as daily average wages are exempted from paying the employee's share of ESI contribution.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—low-wage workers up to ₹176/day pay 0% employee share (employer still pays 3.25%).",
+        "Incorrect: Statement 1 is exact (10+ staff, ₹21,000 ceiling, ₹25,000 for PwD; 1+ for hazardous).",
+        "Incorrect: Statement 2 is exact—rates were reduced from 4.75%/1.75% to 3.25%/0.75%.",
+        "Correct: All three ESI statutory facts are accurate."
+      ],
+      "keyTakeaway": "ESI: 10+ employees (1+ hazardous), ₹21k ceiling (₹25k PwD), Employer 3.25% + Employee 0.75% = 4%; ≤₹176/day employee exempt.",
+      "trapAlert": "Quoting old ESI rates (4.75% + 1.75%) or old ₹137/day exemption limit.",
+      "memoryTrick": "ESI = 21k (25k PwD) | 3.25% + 0.75% = 4% | ≤₹176 Exempt."
+    },
+    {
+      "id": "IR019",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security: Employee Compensation",
+      "difficulty": "Hard",
+      "question": "With reference to Employee's Compensation under Chapter VII of the Code on Social Security, 2020, consider the following statements:\n1. Compensation for death resulting from an employment injury is 50% of monthly wages multiplied by the Relevant Factor, or ₹1,20,000, whichever is higher.\n2. Compensation for Permanent Total Disablement is 60% of monthly wages multiplied by the Relevant Factor, or ₹1,40,000, whichever is higher.\n3. Accidents occurring while commuting between an employee's residence and workplace are deemed to arise out of and in the course of employment if a nexus with employment is established.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is an important new statutory codification (Section 74(5) — commuting accidents nexus).",
+        "Incorrect: Statement 1 is exact (50% x wages x Relevant Factor, min ₹1.20 lakh).",
+        "Incorrect: Statement 2 is exact (60% x wages x Relevant Factor, min ₹1.40 lakh — higher than death due to ongoing living/medical care needs).",
+        "Correct: All three compensation provisions under the Code on Social Security, 2020 are exact."
+      ],
+      "keyTakeaway": "Death = 50% x Wages x RF (min ₹1.2L); Permanent Total Disablement = 60% x Wages x RF (min ₹1.4L); Commuting accidents recognised.",
+      "trapAlert": "Intuitively thinking Death percentage (50%) is higher than Permanent Total Disablement (60%)—it's the reverse!",
+      "memoryTrick": "Death 50% (1.2L) < Total Disablement 60% (1.4L)."
+    },
+    {
+      "id": "IR020",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security: Building & Construction Cess",
+      "difficulty": "Medium",
+      "question": "With reference to Building and Other Construction Workers (BOCW) welfare under the Code on Social Security, 2020, consider the following statements:\n1. A cess between 1% and 2% of the cost of construction is levied and collected for the welfare of construction workers.\n2. Residential construction projects costing up to ₹50 lakh (excluding land cost) are exempted from the definition of 'building or other construction work' under the Code.\n3. The Code creates a National Social Security Board exclusively for organised sector factory workers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: BOCW cess is 1–2% of construction cost, and residential projects up to ₹50 lakh (raised from ₹10 lakh earlier) are exempt.",
+        "Incorrect: Statement 3 is FALSE—the National Social Security Board is constituted specifically for UNORGANISED, gig, and platform workers.",
+        "Incorrect: Statement 3 misstates the mandate of the National Social Security Board.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "BOCW cess = 1–2%; Residential exemption raised from ₹10L to ₹50L; National Social Security Board covers unorganised, gig & platform workers.",
+      "trapAlert": "Recalling the old ₹10 lakh residential exemption instead of ₹50 lakh under the 2020 Code.",
+      "memoryTrick": "BOCW = 1–2% Cess | ₹50L Residential Cap | NSSB = Unorganised + Gig."
+    },
+    {
+      "id": "IR021",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "OSH Code: Working Hours, Leave & Women Night Shift",
+      "difficulty": "Hard",
+      "question": "With reference to the Occupational Safety, Health and Working Conditions (OSH) Code, 2020, consider the following statements:\n1. Normal daily working hours are capped at 8 hours per day (and maximum 6 days per week), and overtime requires the worker's consent.\n2. A worker becomes eligible for annual leave with wages after working 180 days in a calendar year, earning 1 day of leave for every 20 days worked.\n3. Women are strictly prohibited from working between 7 PM and 6 AM in all factories and establishments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Daily limit = 8 hours, consent needed for OT; Annual leave eligibility reduced from 240 days to 180 days (1 day per 20 days worked).",
+        "Incorrect: Statement 3 is FALSE—Section 43 permits women to work in ALL establishments including night shifts (before 6 AM / beyond 7 PM) with their consent and mandatory safety/transport safeguards.",
+        "Incorrect: Statement 3 reflects the outdated restriction removed by the OSH Code, 2020.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "OSH Code: 8 hrs/day; Annual leave eligibility cut from 240 to 180 days (1 per 20 days, max carry-forward 30 days); Women allowed night shifts with consent + safety.",
+      "trapAlert": "Remembering the old Factories Act 240-day leave eligibility instead of the new 180-day rule!",
+      "memoryTrick": "8h/day | 180d Leave (1/20, max 30) | Women Night Shift = Consent + Safety."
+    },
+    {
+      "id": "IR022",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "OSH Code: Inter-State Migrant Workers & Welfare",
+      "difficulty": "Hard",
+      "question": "With reference to Inter-State Migrant Workers (ISMW) and welfare facilities under the OSH Code, 2020, consider the following statements:\n1. An Inter-State Migrant Worker includes both contractor-recruited and directly-employed or self-employed workers migrating from one State to another earning up to ₹18,000 per month (or notified limit).\n2. Eligible Inter-State Migrant Workers are entitled to a lump-sum journey allowance paid by the employer once a year for travel to and from their native place.\n3. A canteen facility is mandatory in establishments employing 100 or more workers, and a Safety Committee is mandated for factories employing 500 or more workers (or 250+ in hazardous factories).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—OSH Code lowered the canteen threshold from 250 (old Factories Act) to 100 workers!",
+        "Incorrect: Statement 1 is exact—direct/self-employed migrants were brought into ISMW definition with ₹18,000 ceiling.",
+        "Incorrect: Statement 2 is exact—annual to-and-fro journey allowance + PDS ration portability.",
+        "Correct: All three OSH Code welfare & ISMW provisions are accurately stated."
+      ],
+      "keyTakeaway": "ISMW: includes self/direct migrants (≤₹18k/mo) + annual journey allowance; Canteen threshold cut from 250 to 100 workers; Welfare Officer at 250+ (down from 500).",
+      "trapAlert": "Quoting old Factories Act thresholds (Canteen = 250, Welfare Officer = 500) instead of OSH Code thresholds (Canteen = 100, Welfare Officer = 250).",
+      "memoryTrick": "OSH Welfare Cut: Canteen 100 | Welfare Officer 250 | ISMW ₹18k."
+    },
+    {
+      "id": "IR023",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "EPFO Governance: CBT & Wage Ceiling",
+      "difficulty": "Medium",
+      "question": "With reference to the Employees' Provident Fund Organisation (EPFO) and its governance structure, consider the following statements:\n1. The Central Board of Trustees (CBT) of EPFO is a tripartite statutory body chaired by the Union Minister of Labour and Employment.\n2. The Central Provident Fund Commissioner (CPFC) serves as the Chief Executive Officer and ex-officio Member-Secretary of the Central Board.\n3. EPFO functions under the administrative control of the Ministry of Finance.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: CBT is tripartite (Government + Employers + Employees) chaired by the Union Labour Minister, with CPFC as CEO.",
+        "Incorrect: Statement 3 is FALSE—EPFO functions under the Ministry of Labour and Employment, NOT the Ministry of Finance.",
+        "Incorrect: Statement 3 assigns the wrong ministry.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "EPFO is under Ministry of Labour & Employment; CBT is tripartite chaired by Union Labour Minister; CPFC is CEO & Member-Secretary.",
+      "trapAlert": "Confusing EPFO's ministry with PFRDA/NPS (Ministry of Finance).",
+      "memoryTrick": "EPFO/ESIC = Ministry of Labour | PFRDA/NPS/APY = Ministry of Finance."
+    },
+    {
+      "id": "IR024",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "EPS-95 Pension Eligibility & Benefits",
+      "difficulty": "Hard",
+      "question": "With reference to the Employees' Pension Scheme, 1995 (EPS-95) administered by EPFO, consider the following statements:\n1. A member must render at least 10 years of eligible service to qualify for monthly superannuation pension at age 58.\n2. A member with 10+ years of service may opt for reduced early pension from age 50 (with 4% reduction per year short of 58).\n3. In addition to the employer's 8.33% share, the Central Government contributes 1.16% of employees' pay (up to the ₹15,000 wage ceiling) to the EPS fund.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Central Govt contributes 1.16% of wages up to ₹15,000 into EPS.",
+        "Incorrect: Statement 1 is exact—min 10 years service for monthly pension at 58 (deferrable up to 60 with +4%/yr bonus).",
+        "Incorrect: Statement 2 is exact—early pension allowed at age 50–57 at 4% reduction per year.",
+        "Correct: All three EPS-95 rules are exact and core to APFC duties."
+      ],
+      "keyTakeaway": "EPS-95: Min 10 yrs service; Age 58 (early at 50 with -4%/yr; defer to 60 with +4%/yr); Employer 8.33% + Central Govt 1.16% (on ₹15k cap).",
+      "trapAlert": "Forgetting the Central Government's 1.16% contribution to EPS-95.",
+      "memoryTrick": "EPS = 10 yrs | 58 (50:-4%, 60:+4%) | 8.33% Emp + 1.16% Govt."
+    },
+    {
+      "id": "IR025",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Industrial Relations Approaches & Theories",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Industrial Relations (IR) approaches and their chief proponents:\n1. Systems Approach (Actors, Contexts, Ideology, Web of Rules) — John T. Dunlop\n2. Trusteeship Approach (Non-violence, Moral Obligation, Truth) — Mahatma Gandhi\n3. Pluralistic Approach (Competing Interest Groups & Collective Bargaining) — Karl Marx\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: John T. Dunlop propounded the Systems Approach (1958) and Mahatma Gandhi propounded the Trusteeship Approach.",
+        "Incorrect: Pair 3 is WRONG—Karl Marx propounded the MARXIST / Radical (Class Conflict) Approach; Pluralism is associated with Alan Flanders, Hugh Clegg, and Alan Fox.",
+        "Incorrect: Pair 3 swaps Marxist and Pluralistic approaches.",
+        "Incorrect: Pair 3 is falsely matched."
+      ],
+      "keyTakeaway": "Dunlop = Systems; Gandhi = Trusteeship; Flanders/Fox/Clegg = Pluralist; Marx = Radical/Class Conflict; V.V. Giri = Voluntary Negotiation.",
+      "trapAlert": "Linking Karl Marx to Pluralism (Marx rejected pluralism as perpetuating capitalist exploitation).",
+      "memoryTrick": "Dunlop=System | Fox/Flanders=Pluralist | Marx=Radical | Giri=Voluntary."
+    },
+    {
+      "id": "IR026",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Theories of Trade Unionism",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of classical Trade Union theories and their original authors:\n1. Industrial Democracy Theory — Sidney and Beatrice Webb\n2. Job Consciousness / Scarcity Consciousness Theory — Selig Perlman\n3. Business Unionism / Hoxie's Functional Classification — Robert F. Hoxie\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is correctly matched.",
+        "Incorrect: All three pairs are textbook IR theory matches!",
+        "Correct: Webbs = Industrial Democracy; Selig Perlman = Job/Scarcity Consciousness; Hoxie = Functional Types (Business, Uplift, Revolutionary, Predatory, Dependent); Tannenbaum = Technology/Alienation.",
+        "Incorrect: All three pairs are accurate."
+      ],
+      "keyTakeaway": "Webbs (Industrial Democracy), Perlman (Job Consciousness), Hoxie (Functional types), Tannenbaum (Machine/Technology alienation), Kerr/Commons (Market/Environmental).",
+      "trapAlert": "Mixing up Webbs (Industrial Democracy) with Perlman (Job Consciousness) or Cole (Guild Socialism).",
+      "memoryTrick": "Webbs=Democracy | Perlman=Job | Hoxie=4/5 Types | Tannenbaum=Machine."
+    },
+    {
+      "id": "IR027",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Wage Theories in Labour Economics",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Wage Theories and their core propositions:\n1. Subsistence Theory ('Iron Law of Wages' — David Ricardo) — Long-run wages tend toward the bare minimum needed for worker survival\n2. Residual Claimant Theory (Francis A. Walker) — Wages equal total output minus rent, interest, and profit\n3. Marginal Productivity Theory (J. B. Clark) — Under perfect competition, labour is paid equal to its marginal revenue product\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three wage theories are accurately paired!",
+        "Correct: Subsistence (Ricardo/Lassalle), Residual Claimant (Walker), Marginal Productivity (J.B. Clark), Wage Fund (J.S. Mill/Adam Smith), Bargaining Theory (John Davidson).",
+        "Incorrect: All three pairs are correct."
+      ],
+      "keyTakeaway": "Subsistence = Ricardo; Wage Fund = J.S. Mill; Residual Claimant = Francis Walker; Marginal Productivity = J.B. Clark; Bargaining = John Davidson.",
+      "trapAlert": "Swapping Wage Fund Theory (J.S. Mill) with Residual Claimant Theory (Francis Walker).",
+      "memoryTrick": "Ricardo=Survival | Mill=Fund | Walker=Residual | Clark=Marginal | Davidson=Bargain."
+    },
+    {
+      "id": "IR028",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "ILO Core Conventions & India's Ratification",
+      "difficulty": "Hard",
+      "question": "With reference to the International Labour Organization (ILO) Fundamental Conventions and India's ratification status, consider the following statements:\n1. India is a founding member of the ILO (1919) and holds a permanent non-elective seat on the ILO Governing Body as a state of chief industrial importance.\n2. India has ratified the two core child labour conventions—Convention No. 138 (Minimum Age) and Convention No. 182 (Worst Forms of Child Labour).\n3. India has ratified Convention No. 87 (Freedom of Association) and Convention No. 98 (Right to Organise and Collective Bargaining).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: India is an ILO founding member (1919) and ratified C138 & C182 in June 2017 (6 of the original 8 core conventions).",
+        "Incorrect: Statement 3 is FALSE—India has NOT ratified C87 and C98 primarily due to restrictions on strike/union rights of government servants.",
+        "Incorrect: Statement 3 is wrong—C87 and C98 remain unratified by India.",
+        "Incorrect: India has ratified 6 of 8 original core conventions (NOT C87, C98) and has not yet ratified the 2 newly added OSH fundamental conventions (C155, C187)."
+      ],
+      "keyTakeaway": "India ratified 6 of 8 original ILO Core Conventions: C29, C105 (Forced Labour), C100, C111 (Equality), C138, C182 (Child Labour). NOT ratified: C87, C98 (and new OSH C155, C187).",
+      "trapAlert": "Assuming India ratified ALL ILO core conventions—C87 & C98 are the classic UPSC APFC exception!",
+      "memoryTrick": "India ILO Unratified Core = 87 & 98 (Freedom/Bargaining) + new 155 & 187 (OSH)."
+    },
+    {
+      "id": "IR029",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Child & Adolescent Labour Prohibition Act",
+      "difficulty": "Medium",
+      "question": "With reference to the Child and Adolescent Labour (Prohibition and Regulation) Act, 1986 (as amended in 2016), consider the following statements:\n1. Employment of children below 14 years is prohibited in ALL occupations and processes, except helping in a non-hazardous family enterprise after school hours or working as an audio-visual artist.\n2. An 'adolescent' is defined as a person who has completed 14 years of age but has not completed 18 years of age.\n3. Adolescents (14–18 years) are prohibited from working in scheduled hazardous occupations and processes such as mines and inflammable substances.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—the 2016 amendment banned hazardous work for 14–18 adolescents.",
+        "Incorrect: Statement 1 is exact—total ban <14 with narrow non-hazardous family/artist exceptions (never circus).",
+        "Incorrect: Statement 2 is exact (Child <14; Adolescent 14–18).",
+        "Correct: All three provisions of the 2016-amended Act align with RTE Act 2009 and ILO C138/C182."
+      ],
+      "keyTakeaway": "Child (<14): total ban (except non-hazardous family work after school / artist, excluding circus). Adolescent (14–18): barred from hazardous work.",
+      "trapAlert": "Thinking child artists are allowed in circuses—circuses are explicitly EXCLUDED from the audio-visual artist exemption.",
+      "memoryTrick": "<14 Banned (Family/Artist OK, No Circus) | 14–18 No Hazardous."
+    },
+    {
+      "id": "IR030",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "POSH Act, 2013 (Sexual Harassment at Workplace)",
+      "difficulty": "Medium",
+      "question": "With reference to the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 (POSH Act), consider the following statements:\n1. Every workplace employing 10 or more employees must constitute an Internal Committee (IC) headed by a senior woman employee.\n2. At least one-half (50%) of the total members of the Internal Committee must be women, and it must include an external member familiar with women's issues or law.\n3. The Local Committee (LC) is constituted at the district level to handle complaints from workplaces with fewer than 10 workers or when the complaint is against the employer.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—District Officer constitutes Local Committee (LC) for <10 employee units, domestic workers, or employer-accused cases.",
+        "Incorrect: Statement 1 is exact (10+ employees -> Internal Committee with woman Presiding Officer).",
+        "Incorrect: Statement 2 is exact (min 50% women + 1 NGO/external member; inquiry completed within 90 days).",
+        "Correct: All three statutory rules of the POSH Act, 2013 (stemming from Vishaka Guidelines, 1997) are exact."
+      ],
+      "keyTakeaway": "POSH Act 2013: IC mandatory at 10+ staff (woman Presiding Officer, ≥50% women, 1 external member); LC at District level (<10 staff / vs employer); Complaint in 3 months, Inquiry in 90 days.",
+      "trapAlert": "Mixing up IC threshold (10 workers) with Creche threshold (50) or GRC threshold (20).",
+      "memoryTrick": "POSH = 10+ IC (≥50% Women + 1 External) | 3m File | 90d Inquiry."
+    },
+    {
+      "id": "IR031",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Collective Bargaining Types (Walton & McKersie)",
+      "difficulty": "Hard",
+      "question": "In Richard Walton and Robert McKersie's behavioural theory of Collective Bargaining, which type of bargaining is described as a 'zero-sum game' where one party's gain is directly the other party's loss (such as negotiating wage increases out of fixed profits)?",
+      "options": [
+        "Integrative Bargaining",
+        "Distributive Bargaining",
+        "Attitudinal Structuring",
+        "Intra-organisational Bargaining"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Integrative (win-win) bargaining expands the pie through mutual problem-solving.",
+        "Correct: Distributive (conjunctive/win-lose) bargaining splits a fixed pie—one side's gain equals the other's loss.",
+        "Incorrect: Attitudinal structuring focuses on shaping mutual trust, hostility, and interpersonal relationships.",
+        "Incorrect: Intra-organisational bargaining builds consensus WITHIN the union's or management's own ranks."
+      ],
+      "keyTakeaway": "Walton & McKersie 4 sub-processes: Distributive (win-lose), Integrative (win-win), Attitudinal Structuring (trust/climate), Intra-organisational (internal consensus).",
+      "trapAlert": "Confusing Distributive (win-lose) with Integrative (win-win).",
+      "memoryTrick": "Distribute = Divide fixed pie (Win-Lose) | Integrate = Grow pie (Win-Win)."
+    },
+    {
+      "id": "IR032",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Strikes: Types & Definitions",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of industrial action types and their correct descriptions:\n1. Wildcat Strike — Strike called spontaneously by workers without the authorisation or approval of their trade union\n2. Gherao — Physical blockade or confinement of managers inside workplace premises by workers\n3. Go-Slow — Complete stoppage of work accompanied by peaceful picketing outside the factory gate\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Wildcat strike = unauthorised by union; Gherao = physical encirclement/confinement of management (held illegal by Calcutta HC).",
+        "Incorrect: Pair 3 is WRONG—'Go-Slow' is deliberate reduction in output/pace WHILE staying on the job (not a complete stoppage); Supreme Court held Go-Slow to be serious misconduct, not a legitimate strike.",
+        "Incorrect: Pair 3 misdefines Go-Slow.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Wildcat = unauthorised; Sympathetic = supporting another unit's workers; Go-Slow = deliberate slow output on duty (misconduct); Work-to-Rule = strict literal rule adherence.",
+      "trapAlert": "Thinking Go-Slow is a legally protected form of strike—courts treat it as serious misconduct.",
+      "memoryTrick": "Wildcat=No Union OK | Go-Slow=Stay & Slow (Misconduct) | Gherao=Confine."
+    },
+    {
+      "id": "IR033",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Workers' Participation in Management (WPM)",
+      "difficulty": "Medium",
+      "question": "Arrange the following forms of Workers' Participation in Management (WPM) in India in increasing order of worker influence (from lowest to highest power):\n1. Informative Participation (sharing balance sheet and production data)\n2. Consultative Participation (Joint Management Councils advising management)\n3. Co-determination / Board-level Participation (workers' directors with joint decision power)\n\nSelect the correct sequence:",
+      "options": [
+        "1 - 2 - 3",
+        "2 - 1 - 3",
+        "1 - 3 - 2",
+        "3 - 2 - 1"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: The standard hierarchy rises from Informative -> Consultative -> Associative -> Administrative -> Decisive / Co-determination.",
+        "Incorrect: Sharing information precedes formal consultation.",
+        "Incorrect: Co-determination sits at the top of the participation ladder.",
+        "Incorrect: This reverses the hierarchy."
+      ],
+      "keyTakeaway": "WPM Escalation Ladder: Informative -> Consultative -> Associative -> Administrative -> Decisive/Co-determination (Art 43A DPSP).",
+      "trapAlert": "Confusing Associative (management morally bound to accept unanimous decisions) with Consultative (purely advisory).",
+      "memoryTrick": "I-C-A-A-D: Inform -> Consult -> Associate -> Administer -> Decide."
+    },
+    {
+      "id": "IR034",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "National Commissions on Labour (1st & 2nd)",
+      "difficulty": "Hard",
+      "question": "With reference to India's National Commissions on Labour, consider the following statements:\n1. The First National Commission on Labour (1966–1969) was chaired by Justice P. B. Gajendragadkar.\n2. The Second National Commission on Labour (1999–2002) was chaired by Ravindra Varma and recommended rationalising central labour laws into 4–5 broad umbrella groups/codes.\n3. Both Commissions recommended abolishing the minimum wage framework entirely.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 1st NCL (1969, P.B. Gajendragadkar) and 2nd NCL (2002, Ravindra Varma — the blueprint for today's 4 Labour Codes) are exact.",
+        "Incorrect: Statement 3 is FALSE—both Commissions strongly endorsed national floor/minimum wage protection.",
+        "Incorrect: Statement 3 is completely false.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "1st NCL (1966–69): P.B. Gajendragadkar. 2nd NCL (1999–2002): Ravindra Varma (recommended consolidating labour laws into 4–5 Codes).",
+      "trapAlert": "Mixing up Royal Commission on Labour 1929 (Whitley) with 1st NCL (Gajendragadkar) and 2nd NCL (Ravindra Varma).",
+      "memoryTrick": "1929 Whitley | 1969 Gajendragadkar (1st NCL) | 2002 Ravindra Varma (2nd NCL -> 4 Codes)."
+    },
+    {
+      "id": "IR035",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Four Labour Codes: Repealed Acts Count",
+      "difficulty": "Medium",
+      "question": "The four new Labour Codes consolidated 29 central labour laws. Consider the following pairs of Labour Codes and the exact number of central Acts subsumed by each:\n1. Code on Wages, 2019 — 4 Acts\n2. Industrial Relations Code, 2020 — 3 Acts\n3. Code on Social Security, 2020 — 9 Acts\n4. OSH Code, 2020 — 13 Acts\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four pairs add up to 4 + 3 + 9 + 13 = 29 Acts and each count is exact!",
+        "Correct: Wages (4) + IR (3: TU Act, Standing Orders, IDA) + Social Security (9) + OSH (13) = 29 central labour laws.",
+        "Incorrect: All four counts are accurate."
+      ],
+      "keyTakeaway": "29 Central Labour Laws = Wages (4) + IR (3) + Social Security (9) + OSH (13).",
+      "trapAlert": "Swapping Social Security (9) and OSH (13).",
+      "memoryTrick": "4 + 3 + 9 + 13 = 29 (W-I-S-O: 4-3-9-13)."
+    },
+    {
+      "id": "IR036",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Wages: 4 Subsumed Acts",
+      "difficulty": "Medium",
+      "question": "Which of the following four central Acts were subsumed into the Code on Wages, 2019?\n1. Payment of Wages Act, 1936\n2. Minimum Wages Act, 1948\n3. Payment of Bonus Act, 1965\n4. Equal Remuneration Act, 1976\n\nSelect the correct answer:",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1, 3, and 4 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Equal Remuneration Act, 1976 is the 4th Act subsumed into the Code on Wages.",
+        "Incorrect: Payment of Wages Act, 1936 is also included.",
+        "Incorrect: Minimum Wages Act, 1948 is also included.",
+        "Correct: All four wage-related Acts (1936, 1948, 1965, 1976) were merged into the Code on Wages, 2019."
+      ],
+      "keyTakeaway": "Code on Wages = Payment of Wages (1936) + Minimum Wages (1948) + Payment of Bonus (1965) + Equal Remuneration (1976).",
+      "trapAlert": "Mistakenly putting Payment of Gratuity Act, 1972 into the Code on Wages—Gratuity is in the Code on Social Security!",
+      "memoryTrick": "Wages 4 = Pay(36) + Min(48) + Bonus(65) + Equal(76). Gratuity is Social Security!"
+    },
+    {
+      "id": "IR037",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Code on Social Security: Gratuity Numerical",
+      "difficulty": "Medium",
+      "question": "An employee in a covered non-seasonal establishment retires after serving 14 years and 8 months. Their last drawn monthly statutory 'wages' (Basic + DA) is ₹26,000. Under Section 53 of the Code on Social Security, 2020, what is the gratuity payable?",
+      "options": [
+        "₹2,10,000",
+        "₹2,25,000",
+        "₹2,40,000",
+        "₹1,95,000"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: 14 years and 8 months exceeds 6 months, so it rounds UP to 15 completed years (not 14).",
+        "Correct: Years = 15 (since 8 months > 6 months). Gratuity = (15/26) x 26,000 x 15 = 15,000 x 15 = ₹2,25,000.",
+        "Incorrect: Recalculate (15/26) x 26,000 = 15,000; 15,000 x 15 = 2,25,000.",
+        "Incorrect: Check the multiplier: 15 completed years, not 13."
+      ],
+      "keyTakeaway": "Gratuity = (15/26) x Last Wages x Completed Years. Fraction >6 months rounds up (14y 8m -> 15y); ≤6 months rounds down.",
+      "trapAlert": "Forgetting to round 14 years 8 months up to 15 years, or dividing by 30 instead of 26.",
+      "memoryTrick": "15/26 x Wages x Years (>6m rounds UP)."
+    },
+    {
+      "id": "IR038",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Wage Definition Numerical (50% Cap)",
+      "difficulty": "Hard",
+      "question": "Under Section 2(y) of the Code on Wages, 2019, an employee's monthly CTC breakup is: Basic Pay = ₹30,000, Dearness Allowance = ₹6,000, Retaining Allowance = ₹4,000, HRA = ₹25,000, Conveyance = ₹15,000, and Special Allowance = ₹20,000 (Total = ₹1,00,000). What is the statutory 'wages' amount?",
+      "options": [
+        "₹40,000",
+        "₹50,000",
+        "₹60,000",
+        "₹45,000"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: ₹40,000 is Basic + DA + Retaining, BEFORE applying the 50% cap add-back on excluded allowances.",
+        "Correct: Core = 30k + 6k + 4k = ₹40,000. Excluded allowances = 25k + 15k + 20k = ₹60,000. Cap = 50% of ₹1,00,000 = ₹50,000. Excess = ₹10,000 added back -> ₹40,000 + ₹10,000 = ₹50,000.",
+        "Incorrect: ₹60,000 is the excluded allowances total, not statutory wages.",
+        "Incorrect: Check the excess above 50% of total remuneration (₹50,000)."
+      ],
+      "keyTakeaway": "Whenever excluded allowances exceed 50% of total remuneration, statutory 'wages' automatically snaps up to 50% of total remuneration!",
+      "trapAlert": "Forgetting Retaining Allowance is in core wages, or forgetting to add back the excess above 50%.",
+      "memoryTrick": "If Excluded > 50% of Total -> Statutory Wages = 50% of Total."
+    },
+    {
+      "id": "IR039",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Social Security: Voluntary Coverage & EPF Appeals",
+      "difficulty": "Hard",
+      "question": "With reference to EPF coverage and dispute resolution under the Code on Social Security, 2020, consider the following statements:\n1. An establishment employing fewer than 20 employees may voluntarily opt into EPF coverage if the employer and a majority of employees agree.\n2. Once an establishment is covered under EPF, it continues to remain covered even if its employee strength subsequently falls below 20.\n3. Appeals against orders of EPF authorities under the Code lie before the Industrial Tribunal constituted under the IR Code, 2020.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—the Industrial Tribunal acts as the appellate body for EPF disputes (with 25% pre-deposit requirement).",
+        "Incorrect: Statement 1 is exact (voluntary coverage by employer + majority employees).",
+        "Incorrect: Statement 2 is exact ('once covered, always covered' unless exempted/closed).",
+        "Correct: All three EPF operational rules under the Code on Social Security, 2020 are exact."
+      ],
+      "keyTakeaway": "EPF: <20 units can opt in voluntarily; once covered, remains covered even if staff drops <20; Appeals go to Industrial Tribunal (25% pre-deposit, cut from 75%).",
+      "trapAlert": "Thinking the pre-deposit for EPF appeal is still 75%—the Code on Social Security, 2020 reduced it to 25%!",
+      "memoryTrick": "Voluntary <20 OK | Once Covered Always Covered | Appeal Deposit = 25%."
+    },
+    {
+      "id": "IR040",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "OSH Code: Contract Labour & Core Activities",
+      "difficulty": "Hard",
+      "question": "With reference to Contract Labour under the OSH Code, 2020, consider the following statements:\n1. Employment of contract labour is generally prohibited in 'core activities' of an establishment, except where such activity is normally done through contractors or involves a sudden increase in work volume.\n2. Sanitation, security, canteen, and courier services are explicitly listed as non-core activities where contract labour is permitted.\n3. A single all-India electronic licence valid for 5 years can be issued to a contractor operating across multiple States.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Section 47 introduces a 5-year all-India work-specific/common licence.",
+        "Incorrect: Statement 1 is exact under Section 57 (core activity prohibition with statutory exceptions).",
+        "Incorrect: Statement 2 is exact—ancillary services like security, housekeeping, canteen, and transport are non-core.",
+        "Correct: All three contract labour reforms under the OSH Code, 2020 are exact."
+      ],
+      "keyTakeaway": "OSH Contract Labour: applies at 50+ contract workers; barred in core activities (with exceptions); sanitation/security/canteen allowed; 5-year electronic licence.",
+      "trapAlert": "Forgetting the threshold change (50+ contract workers, up from 20) or the 5-year licence validity.",
+      "memoryTrick": "Contract 50+ | Core Barred | Security/Canteen Allowed | 5-yr Licence."
     }
   ],
   "flashcards": [
