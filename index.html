@@ -9764,5 +9764,580 @@ function handleHostMigratedAsGuest(msg) {
   loadModularDatabases(false);
 })();
 </script>
+<script id="apfc-arena-connectivity-patch">
+(function () {
+  if (window.__APFC_CONN_PATCH_V3) return;
+  window.__APFC_CONN_PATCH_V3 = true;
+
+  // 1. Fast STUN + UDP & TCP(443) TURN for Indian 4G/5G/Wi-Fi & strict firewalls
+  const FIXED_RTC_CFG = {
+    iceCandidatePoolSize: 4,
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' },
+      { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+    ]
+  };
+  const FIXED_BACKOFF_MS = [1200, 2200, 3500, 5000, 7500];
+  window.__apfcProbeFailCounts = window.__apfcProbeFailCounts || {};
+  window.__apfcLastProbeUnavailable = new Set();
+
+  function _safeSend(conn, payload) {
+    try { if (conn && conn.open) conn.send(payload); } catch {}
+  }
+
+  function _clearJoinTimers() {
+    clearTimeout(state.arena.connectTimeout);
+    clearInterval(state.arena.joinHandshakeInt);
+    state.arena.connectTimeout = null;
+    state.arena.joinHandshakeInt = null;
+  }
+
+  // 2. Reliable P2P Live Room Prober (4.2s per target, retry PROBE_ROOM, supports HOST_REDIRECT, zero listener leak)
+  window.probeLiveRoomsP2P = async function (codes, peerTargets = {}) {
+    const verified = {};
+    const unavailable = new Set();
+    window.__apfcLastProbeUnavailable = unavailable;
+    if (!Array.isArray(codes) || !codes.length) return verified;
+
+    // If THIS tab is currently hosting one of the codes, mark it verified directly
+    if (!state.arena.isGuest && (state.arena.status === 'lobby' || state.arena.status === 'live') && state.arena.roomCode) {
+      if (codes.includes(state.arena.roomCode)) {
+        const activeCount = Object.values(state.arena.players || {}).filter(p => p.status !== 'left' && (p.online !== false || p.isHost)).length;
+        verified[state.arena.roomCode] = {
+          roomCode: state.arena.roomCode,
+          hostPeerId: state.arena.hostPeerId || state.arena.myId || state.arena.roomCode,
+          hostName: state.arena.myName || 'Host',
+          status: state.arena.status,
+          playerCount: Math.max(1, activeCount),
+          qIndex: state.arena.idx + 1,
+          qTotal: state.arena.queue.length || 10,
+          timeFactor: state.arena.timeFactor,
+          requireApproval: state.arena.requireApproval,
+          verifiedLive: true,
+          offline: false
+        };
+      }
+    }
+
+    const remoteCodes = codes.filter(c => !verified[c]);
+    if (!remoteCodes.length) return verified;
+
+    try {
+      await loadPeerJs();
+      const reuseExisting = state.arena.peer && !state.arena.peer.destroyed && !state.arena.peer.disconnected && state.arena.peer.open;
+      const probePeer = reuseExisting ? state.arena.peer : new Peer({ config: FIXED_RTC_CFG, pingInterval: 5000 });
+
+      await new Promise(resolve => {
+        let finished = false;
+        const onErr = err => {
+          const msg = String(err?.message || '');
+          const hit = remoteCodes.find(c => msg.includes(c) || (peerTargets[c] && msg.includes(peerTargets[c])));
+          if (hit && err?.type === 'peer-unavailable') {
+            unavailable.add(hit);
+          } else if (!reuseExisting && err?.type !== 'peer-unavailable') {
+            done();
+          }
+        };
+        const done = () => {
+          if (finished) return;
+          finished = true;
+          clearTimeout(doneTimer);
+          try { probePeer.off('error', onErr); } catch {}
+          if (!reuseExisting) {
+            try { probePeer.destroy(); } catch {}
+          }
+          resolve();
+        };
+        const doneTimer = setTimeout(done, 8500);
+        const settled = new Set();
+        const markSettled = code => {
+          settled.add(code);
+          if (settled.size >= remoteCodes.length) done();
+        };
+
+        probePeer.on('error', onErr);
+
+        const runProbes = () => {
+          remoteCodes.forEach(code => {
+            const targets = [...new Set([peerTargets[code], code].filter(Boolean))];
+            let tried = 0;
+
+            const probeTarget = targetId => {
+              if (verified[code]) { markSettled(code); return; }
+              try {
+                const c = probePeer.connect(targetId, { reliable: true, serialization: 'json' });
+                let retryProbeInt = null;
+                const cleanupConn = () => {
+                  clearTimeout(cTimer);
+                  clearInterval(retryProbeInt);
+                  try { c.close(); } catch {}
+                };
+                const cTimer = setTimeout(() => {
+                  cleanupConn();
+                  tryNext();
+                }, 4200);
+
+                c.on('open', () => {
+                  _safeSend(c, { type: 'PROBE_ROOM' });
+                  retryProbeInt = setInterval(() => {
+                    if (!verified[code] && c.open) _safeSend(c, { type: 'PROBE_ROOM' });
+                  }, 1200);
+                });
+
+                c.on('data', msg => {
+                  if (!msg) return;
+                  if (msg.type === 'HOST_REDIRECT' && msg.newHostPeerId && !targets.includes(msg.newHostPeerId)) {
+                    targets.push(msg.newHostPeerId);
+                    cleanupConn();
+                    probeTarget(msg.newHostPeerId);
+                    return;
+                  }
+                  if (msg.type === 'PROBE_REPLY' && (msg.playerCount === undefined || msg.playerCount > 0)) {
+                    verified[code] = { ...msg, verifiedLive: true, offline: false };
+                    unavailable.delete(code);
+                    cleanupConn();
+                    markSettled(code);
+                  }
+                });
+
+                c.on('error', () => {
+                  cleanupConn();
+                  tryNext();
+                });
+              } catch {
+                tryNext();
+              }
+            };
+
+            const tryNext = () => {
+              if (verified[code] || tried >= targets.length) {
+                markSettled(code);
+                return;
+              }
+              probeTarget(targets[tried++]);
+            };
+            tryNext();
+          });
+        };
+
+        if (probePeer.open) runProbes();
+        else probePeer.once('open', runProbes);
+      });
+    } catch {}
+    return verified;
+  };
+
+  // 3. Smarter Live Rooms Directory (Never deletes a live room on 1 slow timeout)
+  window.refreshLiveRoomsDirectory = async function (showFeedback = false) {
+    const hint = document.getElementById('liveRoomsHint');
+    const btn = document.getElementById('btnRefreshRooms');
+    const grid = document.getElementById('liveRoomsGrid');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
+    if (hint) hint.textContent = 'Verifying live rooms...';
+
+    const savedName = getSavedGuestName();
+    if (savedName && !getVal('dirJoinNameInput')) setVal('dirJoinNameInput', savedName);
+
+    const now = Date.now();
+    const closedMap = getClosedRoomsMap();
+    const candidates = {};
+    const consider = (rm, source) => {
+      if (!rm || !rm.roomCode) return;
+      const code = normalizeRoomCode(rm.roomCode);
+      if (closedMap[code] && closedMap[code] >= (rm.updatedAt || 0)) return;
+      if (now - (rm.updatedAt || now) > 2 * 3600 * 1000) return;
+      candidates[code] = { ...(candidates[code] || {}), ...rm, roomCode: code, source, verifiedLive: false, offline: false };
+    };
+
+    Object.values(lsGet('local_live_rooms', {})).forEach(r => consider(r, 'local'));
+    Object.values(lsGet('known_live_rooms', {})).forEach(r => consider(r, 'recent'));
+    const _lj = lsGet('last_joined_room', null);
+    if (_lj && _lj.roomCode) consider({ roomCode: _lj.roomCode, hostPeerId: _lj.hostPeerId || _lj.roomCode, updatedAt: _lj.savedAt || now }, 'last');
+    const _as = lsGet('active_arena_session', null);
+    if (_as && _as.roomCode) consider({ roomCode: _as.roomCode, hostPeerId: _as.hostPeerId || _as.roomCode, updatedAt: _as.savedAt || now }, 'saved');
+
+    // Cross-device cloud lookup: GitHub API -> raw.githubusercontent -> local relative JSON
+    let cloudLoaded = false;
+    const gh = getGhConfig();
+    if (gh.owner && gh.repo) {
+      try {
+        const headers = { Accept: 'application/vnd.github+json' };
+        if (gh.token) headers.Authorization = `Bearer ${gh.token}`;
+        const gr = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data/live_rooms.json?ref=${encodeURIComponent(gh.branch || 'main')}&t=${Date.now()}`, { headers, cache: 'no-store' });
+        if (gr.ok) {
+          const gd = await gr.json();
+          const parsed = JSON.parse(atob((gd.content || '').replace(/\n/g, '')));
+          Object.values(parsed.rooms || {}).forEach(rm => consider(rm, 'cloud'));
+          cloudLoaded = true;
+        }
+      } catch {}
+      if (!cloudLoaded) {
+        try {
+          const rr = await fetch(`https://raw.githubusercontent.com/${gh.owner}/${gh.repo}/${encodeURIComponent(gh.branch || 'main')}/data/live_rooms.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (rr.ok) {
+            const d = await rr.json();
+            Object.values(d.rooms || {}).forEach(rm => consider(rm, 'cloud'));
+            cloudLoaded = true;
+          }
+        } catch {}
+      }
+    }
+    if (!cloudLoaded) {
+      try {
+        const r = await fetch('./data/live_rooms.json?t=' + Date.now(), { cache: 'no-store' });
+        if (r.ok) {
+          const d = await r.json();
+          Object.values(d.rooms || {}).forEach(rm => consider(rm, 'cloud'));
+        }
+      } catch {}
+    }
+
+    const codes = Object.keys(candidates);
+    if (!codes.length) {
+      state.arena.liveDirectory = {};
+      renderLiveRoomsDirectory();
+      renderQuickRejoinBar();
+      checkSavedArenaBanner();
+      if (btn) { btn.disabled = false; btn.textContent = state.ui.lang === 'hi' ? '🔄 रिफ्रेश' : '🔄 Refresh Live'; }
+      if (hint) hint.textContent = state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है' : 'No live rooms right now';
+      if (showFeedback) toast('No active live rooms right now.', 'amber');
+      return;
+    }
+
+    const sec = document.getElementById('liveRoomsSection');
+    if (sec) sec.style.display = 'block';
+    if (grid) grid.innerHTML = `<div class="cleanroom-live-card" style="display:block;"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">⏳ Connecting & verifying ${codes.length} room(s)...</div>${getInlineShimmerHTML(2)}</div>`;
+
+    const peerTargets = {};
+    codes.forEach(c => { peerTargets[c] = candidates[c]?.hostPeerId || c; });
+    const verified = await probeLiveRoomsP2P(codes, peerTargets);
+    state.arena.liveDirectory = verified;
+
+    // Only purge rooms that are confirmed peer-unavailable OR failed 2 consecutive checks
+    const lreg = lsGet('local_live_rooms', {});
+    const kreg = lsGet('known_live_rooms', {});
+    const ljNow = lsGet('last_joined_room', null);
+    const asNow = lsGet('active_arena_session', null);
+    let storageChanged = false;
+
+    codes.forEach(c => {
+      if (verified[c]) {
+        window.__apfcProbeFailCounts[c] = 0;
+        if (verified[c].hostPeerId && ljNow && ljNow.roomCode === c && ljNow.hostPeerId !== verified[c].hostPeerId) {
+          ljNow.hostPeerId = verified[c].hostPeerId;
+          lsSet('last_joined_room', ljNow);
+        }
+      } else {
+        const isConfirmedDead = window.__apfcLastProbeUnavailable.has(c);
+        window.__apfcProbeFailCounts[c] = (window.__apfcProbeFailCounts[c] || 0) + (isConfirmedDead ? 2 : 1);
+        if (window.__apfcProbeFailCounts[c] >= 2) {
+          delete lreg[c];
+          delete kreg[c];
+          storageChanged = true;
+          if (ljNow && ljNow.roomCode === c) lsDel('last_joined_room');
+          if (asNow && asNow.roomCode === c && asNow.isGuest) clearSavedArenaSession();
+        }
+      }
+    });
+    if (storageChanged) {
+      lsSet('local_live_rooms', lreg);
+      lsSet('known_live_rooms', kreg);
+    }
+
+    renderQuickRejoinBar();
+    checkSavedArenaBanner();
+    renderLiveRoomsDirectory();
+
+    if (btn) { btn.disabled = false; btn.textContent = state.ui.lang === 'hi' ? '🔄 रिफ्रेश' : '🔄 Refresh Live'; }
+    const liveCount = Object.keys(verified).length;
+    if (hint) hint.textContent = liveCount ? '' : (state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है' : 'No live rooms right now');
+    if (showFeedback) toast(liveCount ? `Found ${liveCount} live room(s)!` : 'No active rooms right now.', liveCount ? 'green' : 'amber');
+  };
+
+  // 4. Host Peer with Active Signaling Keepalive (Prevents silent drop in Lobby/Match)
+  window.initHostPeer = function (code, name, pKey, isRestore) {
+    clearTimeout(state.arena.reconnectTimer);
+    clearInterval(state.arena.signalingWatchInt);
+    try { state.arena.peer?.destroy(); } catch {}
+
+    const peer = new Peer(code, { config: FIXED_RTC_CFG, pingInterval: 5000 });
+    state.arena.peer = peer;
+
+    peer.on('open', id => {
+      state.arena.myId = id;
+      state.arena.backoffStep = 0;
+      if (!state.arena.players[pKey]) {
+        state.arena.players[pKey] = { peerId: id, name, score: 0, status: 'lobby', answer: null, ready: false, isHost: true, online: true, perf: (typeof getPerformanceProfile === 'function' ? getPerformanceProfile() : { badge: '🌱 Fresh', acc: 0, xp: 0 }) };
+      } else {
+        state.arena.players[pKey].peerId = id;
+        state.arena.players[pKey].online = true;
+      }
+      state.arena.hostPeerId = id;
+      syncRoomHostClass();
+      setArenaConnStatus('🟢 Online', 'green');
+      setText('lobbyRoomBadge', 'ROOM: ' + code);
+      setText('lobbyShortCodeBig', shortCodeDisplay(code));
+      setText('lobbyTimeBadge', `⏱️ ${state.arena.timeFactor}s / Q`);
+      setText('btnEndLobby', '🛑 End / Leave');
+      setEndMatchDockBtn(false);
+      if (typeof buildRoomInviteUrl === 'function') setVal('inviteLinkField', buildRoomInviteUrl(code, id));
+      saveArenaSession();
+      publishLiveRoomPresence(false);
+
+      if (isRestore && state.arena.status === 'live' && state.arena.queue.length) {
+        showArenaPanel('live');
+        if (typeof renderRestoredArenaQuestion === 'function') renderRestoredArenaQuestion();
+        toast(`🔄 Host connection restored for ${code}!`, 'green');
+      } else {
+        showArenaPanel('lobby');
+        renderLobbyPlayers();
+        if (!state.arena.localStream && typeof maybePromptRoomMedia === 'function') setTimeout(() => maybePromptRoomMedia(code), 650);
+        toast(isRestore ? `🔄 Re-hosted Room ${code}!` : `Room ${shortCodeDisplay(code)} is LIVE! Share 4-digit code.`, 'green');
+        if (!isRestore) logActivity('⚔️', `Created Live Study Room ${code}`);
+      }
+    });
+
+    peer.on('disconnected', () => {
+      if (state.arena.status !== 'lobby' && state.arena.status !== 'live') return;
+      setArenaConnStatus('🟡 Reconnecting...', 'amber');
+      setTimeout(() => {
+        if (state.arena.peer === peer && !peer.destroyed && peer.disconnected) {
+          try { peer.reconnect(); } catch { scheduleHostBackoff(code, name, pKey); }
+        }
+      }, 900);
+    });
+
+    if (typeof wireHostPeerListeners === 'function') wireHostPeerListeners(peer);
+    if (typeof handleIncomingCall === 'function') peer.on('call', handleIncomingCall);
+    peer.on('error', e => {
+      if (state.arena.isGuest) return;
+      if (e && e.type === 'unavailable-id') setArenaConnStatus('🟡 Reclaiming room...', 'amber');
+      scheduleHostBackoff(code, name, pKey);
+    });
+    if (typeof startHostHeartbeat === 'function') startHostHeartbeat();
+
+    // Active signaling watchdog every 12s so Host never goes silently unreachable
+    state.arena.signalingWatchInt = setInterval(() => {
+      if (state.arena.isGuest || (state.arena.status !== 'lobby' && state.arena.status !== 'live')) {
+        clearInterval(state.arena.signalingWatchInt);
+        return;
+      }
+      if (state.arena.peer && !state.arena.peer.destroyed && state.arena.peer.disconnected) {
+        try { state.arena.peer.reconnect(); } catch {}
+      }
+    }, 12000);
+  };
+
+  // 5. Idempotent Host Data Handler (Prevents duplicate join spam during Guest handshake retry without skipping first admission!)
+  const _origHandleHostData = window.handleHostData;
+  window.handleHostData = function (conn, msg) {
+    if (!msg) return;
+    if (msg.type === 'JOIN_REQ' || msg.type === 'REJOIN_REQ' || msg.type === 'JOIN_KNOCK') {
+      const alreadyEntry = Object.entries(state.arena.players || {}).find(([, p]) => p && p.peerId === conn.peer && p.online !== false && p.status !== 'left');
+      if (alreadyEntry && state.arena.conns && state.arena.conns[conn.peer] === conn) {
+        const assignedKey = alreadyEntry[0];
+        if (state.arena.status === 'live') {
+          const curQ = state.arena.queue[state.arena.idx];
+          const chatKey = 'arena_' + state.arena.roomCode + '_' + (curQ?.id || '');
+          _safeSend(conn, {
+            type: 'REJOIN_LIVE_SYNC', roomCode: state.arena.roomCode, assignedKey, timeFactor: state.arena.timeFactor,
+            queue: state.arena.queue, idx: state.arena.idx, timer: state.arena.timer, frozen: state.arena.frozen,
+            players: state.arena.players, chatThread: state.chat.threads[chatKey] || [],
+            squadMessages: state.arena.squadMessages, peerDoubts: state.arena.peerDoubts,
+            canvasStrokes: state.arena.canvasStrokes, canvasHeight: state.arena.canvasHeight,
+            ytState: state.arena.ytState, timerPaused: state.arena.timerPaused
+          });
+        } else {
+          _safeSend(conn, {
+            type: 'JOIN_OK', roomCode: state.arena.roomCode, assignedKey, timeFactor: state.arena.timeFactor,
+            players: state.arena.players, squadMessages: state.arena.squadMessages, peerDoubts: state.arena.peerDoubts,
+            canvasStrokes: state.arena.canvasStrokes, canvasHeight: state.arena.canvasHeight,
+            ytState: state.arena.ytState, timerPaused: state.arena.timerPaused
+          });
+        }
+        return;
+      }
+      if (state.arena.pendingKnocks && state.arena.pendingKnocks[conn.peer]) {
+        _safeSend(conn, { type: 'WAITING_APPROVAL', roomCode: state.arena.roomCode, hostName: state.arena.myName || 'Admin' });
+        return;
+      }
+    }
+    return _origHandleHostData.apply(this, arguments);
+  };
+
+  // 6. Rock-Solid 1-Shot Guest Join + Repeat Handshake + No Media Popup Blocking
+  window.scheduleGuestBackoff = function (code, name, pKey) {
+    clearTimeout(state.arena.reconnectTimer);
+    _clearJoinTimers();
+    if (!state.arena.isGuest || state.arena.voluntaryLeft || state.arena.status === 'ended' || state.arena.status === 'finished') return;
+    if (state.arena.status === 'idle' && state.arena.backoffStep >= 5) {
+      setText('guestStatusMsg', `🔴 Could not reach Host for Room ${shortCodeDisplay(code)}. Check code or tap Rejoin.`);
+      const rBtn = document.getElementById('btnGuestRejoin');
+      if (rBtn) rBtn.style.display = 'inline-flex';
+      toast(`Room ${shortCodeDisplay(code)} did not respond. Tap Rejoin to try again.`, 'amber');
+      return;
+    }
+    const delay = FIXED_BACKOFF_MS[Math.min(state.arena.backoffStep, FIXED_BACKOFF_MS.length - 1)];
+    state.arena.backoffStep++;
+    setArenaConnStatus(`🟡 Connecting (${state.arena.backoffStep})...`, 'amber');
+    setText('guestStatusMsg', `⏳ Connecting to Host (attempt #${state.arena.backoffStep})...`);
+    const rBtn = document.getElementById('btnGuestRejoin');
+    if (rBtn) rBtn.style.display = 'inline-flex';
+
+    state.arena.reconnectTimer = setTimeout(() => {
+      if (state.arena.voluntaryLeft) return;
+      if (!state.arena.peer || state.arena.peer.destroyed || state.arena.peer.disconnected) {
+        joinRoomAsGuest(true, false, true);
+      } else {
+        connectGuestToHost(code, name, pKey, true, false);
+      }
+    }, delay);
+  };
+
+  window.joinRoomAsGuest = async function (isRejoin = false, explicitKnock = false, keepBackoff = false) {
+    const name = getVal('guestNameInput').trim() || state.arena.myName || getSavedGuestName() || 'Candidate';
+    saveGuestName(name);
+    const code = normalizeRoomCode(state.arena.roomCode || state.arena.lastRoomCode);
+    if (!code) { toast('Enter a 4-digit Room Code first!', 'amber'); return; }
+    const pKey = state.arena.playerKey || getOrCreatePlayerKey();
+
+    clearTimeout(state.arena.reconnectTimer);
+    _clearJoinTimers();
+    unmarkRoomClosedTombstone(code);
+    state.arena.roomCode = code;
+    state.arena.lastRoomCode = code;
+    state.arena.myName = name;
+    state.arena.playerKey = pKey;
+    if (!keepBackoff) state.arena.backoffStep = 0;
+    state.arena.voluntaryLeft = false;
+    if (state.arena.status === 'ended' || state.arena.status === 'finished') state.arena.status = 'idle';
+
+    setText('guestStatusMsg', `⏳ Connecting to Room ${shortCodeDisplay(code)}...`);
+    toast(`⏳ Joining Room ${shortCodeDisplay(code)}...`, 'amber');
+
+    try {
+      await loadPeerJs();
+      if (state.arena.peer && !state.arena.peer.destroyed && !state.arena.peer.disconnected && state.arena.peer.open) {
+        connectGuestToHost(code, name, pKey, isRejoin, explicitKnock);
+        requestWakeLock();
+        return;
+      }
+      try { state.arena.hostConn?.close(); } catch {}
+      state.arena.hostConn = null;
+      try { state.arena.peer?.destroy(); } catch {}
+
+      const peer = new Peer({ config: FIXED_RTC_CFG, pingInterval: 5000 });
+      state.arena.peer = peer;
+
+      peer.on('open', id => {
+        if (state.arena.peer !== peer) return;
+        state.arena.myId = id;
+        connectGuestToHost(code, name, pKey, isRejoin, explicitKnock);
+      });
+      peer.on('disconnected', () => {
+        if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
+        setArenaConnStatus('🟡 Reconnecting...', 'amber');
+        try { peer.reconnect(); } catch {}
+      });
+      if (typeof handleIncomingCall === 'function') peer.on('call', handleIncomingCall);
+      peer.on('error', err => {
+        if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
+        scheduleGuestBackoff(code, name, pKey);
+      });
+      requestWakeLock();
+    } catch (e) {
+      setText('guestStatusMsg', '❌ ' + e.message);
+    }
+  };
+
+  window.connectGuestToHost = function (code, name, pKey, isRejoin, explicitKnock = false) {
+    if (state.arena.voluntaryLeft) return;
+    if (!state.arena.peer || state.arena.peer.destroyed) {
+      joinRoomAsGuest(isRejoin, explicitKnock, true);
+      return;
+    }
+    _clearJoinTimers();
+    try { state.arena.hostConn?.close(); } catch {}
+
+    // Alternate between direct hostPeerId & original 4-digit roomCode alias
+    const targetHostId = (state.arena.backoffStep % 2 === 1 && state.arena.hostPeerId && state.arena.hostPeerId !== code)
+      ? code
+      : (state.arena.hostPeerId || code);
+
+    const conn = state.arena.peer.connect(targetHostId, { reliable: true, serialization: 'json' });
+    state.arena.hostConn = conn;
+
+    // 10s watchdog so mobile 4G ICE negotiation never gets killed prematurely
+    state.arena.connectTimeout = setTimeout(() => {
+      if (state.arena.hostConn !== conn || state.arena.voluntaryLeft) return;
+      if (state.arena.status === 'idle' && !state.arena.waitingApproval) {
+        _clearJoinTimers();
+        try { conn.close(); } catch {}
+        scheduleGuestBackoff(code, name, pKey);
+      }
+    }, 10000);
+
+    conn.on('open', () => {
+      if (state.arena.hostConn !== conn) return;
+      setArenaConnStatus('🟢 Connected', 'green');
+      const payload = {
+        type: isRejoin ? 'REJOIN_REQ' : (explicitKnock ? 'JOIN_KNOCK' : 'JOIN_REQ'),
+        name,
+        playerKey: pKey,
+        isRejoin: !!isRejoin,
+        explicitKnock: !!explicitKnock,
+        perf: (typeof getPerformanceProfile === 'function' ? getPerformanceProfile() : null)
+      };
+      _safeSend(conn, payload);
+
+      // Repeat handshake every 1.3s until Host replies JOIN_OK / WAITING_APPROVAL (fixes dropped first packet!)
+      let tries = 0;
+      state.arena.joinHandshakeInt = setInterval(() => {
+        if (state.arena.hostConn !== conn || !conn.open || state.arena.status !== 'idle' || state.arena.waitingApproval || ++tries >= 5) {
+          clearInterval(state.arena.joinHandshakeInt);
+          state.arena.joinHandshakeInt = null;
+          return;
+        }
+        _safeSend(conn, payload);
+      }, 1300);
+    });
+
+    conn.on('data', msg => {
+      if (state.arena.hostConn !== conn) return;
+      handleGuestData(msg);
+    });
+
+    conn.on('error', () => {
+      if (state.arena.hostConn !== conn || state.arena.voluntaryLeft) return;
+      _clearJoinTimers();
+      scheduleGuestBackoff(code, name, pKey);
+    });
+
+    conn.on('close', () => {
+      if (state.arena.hostConn !== conn) return;
+      _clearJoinTimers();
+      if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
+        toast('📶 Connection paused — auto-reconnecting to Host...', 'amber');
+        scheduleGuestBackoff(code, name, pKey);
+      }
+    });
+  };
+
+  // Stop repeat-handshake timers as soon as Host replies
+  const _origHandleGuestData = window.handleGuestData;
+  window.handleGuestData = function (msg) {
+    if (msg && ['JOIN_OK', 'REJOIN_LIVE_SYNC', 'WAITING_APPROVAL', 'JOIN_DENIED', 'JOIN_REJECTED', 'HOST_REDIRECT'].includes(msg.type)) {
+      _clearJoinTimers();
+      state.arena.backoffStep = 0;
+    }
+    return _origHandleGuestData.apply(this, arguments);
+  };
+})();
+</script>
 </body>
 </html>
