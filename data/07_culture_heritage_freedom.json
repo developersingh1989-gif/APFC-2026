@@ -3,7 +3,7 @@
   "subjectName": "Culture, Heritage & Freedom Movement",
   "shortName": "History",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "HI001",
@@ -79,6 +79,581 @@
       "keyTakeaway": "Nagara = North (curvilinear shikhara); Dravida = South (pyramidal vimana + gopuram); Sattriya = Assam (Sankardev).",
       "trapAlert": "Confusing Sattriya (Assam) with South Indian classical dances.",
       "memoryTrick": "Sattriya = Sattra = Sankardev = Assam."
+    },
+    {
+      "id": "HI_AI_1796234931623_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Moderate and Extremist Phase",
+      "difficulty": "Hard",
+      "question": "With reference to the Surat Split of 1907 and the surrounding political developments, consider the following statements:\n1. The Surat session of the Indian National Congress was originally scheduled to be held in Nagpur, but was shifted to Surat due to the insistence of the Moderates.\n2. The Extremists wanted Lala Lajpat Rai or Bal Gangadhar Tilak to be the President of the 1907 session, while the Moderates proposed Rash Behari Ghosh.\n3. Following the split, the Moderates dominated the Congress organization and explicitly dropped the goals of Swaraj and Swadeshi to appease the British government.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The 1907 session was originally slated for Nagpur (the stronghold of Extremists/Tilak), but Moderates shifted it to Surat (Tilak's home province) to disqualify Tilak from contesting as per Congress rules.",
+        "Statement 2 is correct: Extremists proposed Lala Lajpat Rai (or Tilak), while Moderates pushed for Rash Behari Ghosh, triggering the deadlock.",
+        "Statement 3 is incorrect: While Moderates dominated and sidelined Extremists, they did not formally drop Swaraj or Swadeshi; rather, they reaffirmed commitment to self-government 'within the British Empire' through constitutional means.",
+        "Option D is incorrect because statement 3 is factually wrong."
+      ],
+      "keyTakeaway": "Venue shifting was a tactical maneuver in 1907 to bypass Tilak's presidency.",
+      "trapAlert": "UPSC tests whether you know the venue change rule and whether Moderates abandoned Swadeshi entirely (they didn't, they moderated its scope).",
+      "memoryTrick": "Nagpur to Surat: Home-field trick to block Tilak."
+    },
+    {
+      "id": "HI_AI_1796234931623_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Art and Architecture - Temple Architecture",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Vesara style of temple architecture:\n1. It represents a hybrid architectural style that combines elements of both the Nagara style of northern India and the Dravida style of southern India.\n2. The style was patronized exclusively by the Hoysala dynasty and is not found under the Chalukyas of Badami or Rashtrakutas.\n3. The temples built in this style typically feature a star-shaped (stellate) ground plan and intricate soapstone carvings.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Vesara style is indeed the hybrid/mixed style incorporating northern Nagara and southern Dravida features.",
+        "Statement 2 is incorrect: It was patronized extensively by the Early Chalukyas of Badami, Later Chalukyas of Kalyani, and Rashtrakutas, long before and alongside the Hoysalas.",
+        "Statement 3 is correct: Stellate plans and the use of soft soapstone (chloritic schist) are hallmark features of later Vesara (Hoysala) architecture.",
+        "Option A is the correct combination."
+      ],
+      "keyTakeaway": "Vesara architecture spans Chalukyas, Rashtrakutas, and Hoysalas, featuring stellate plans.",
+      "trapAlert": "Watch out for absolute words like 'exclusively'—Vesara is not limited to Hoysalas.",
+      "memoryTrick": "Vesara = Hybrid (Nagara + Dravida) + Chalukya/Hoysala."
+    },
+    {
+      "id": "HI_AI_1796234931624_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Civil Disobedience Movement and Round Table Conferences",
+      "difficulty": "Hard",
+      "question": "With reference to the Gandhi-Irwin Pact (Delhi Pact) of 1931, consider the following statements:\n1. The Government agreed to immediately release all political prisoners, including those convicted of violent crimes such as Bhagat Singh, Sukhdev, and Rajguru.\n2. The Congress agreed to suspend the Civil Disobedience Movement and participate in the Second Round Table Conference.\n3. The Government conceded the right to peaceful picketing of liquor and foreign cloth shops, as well as the right to make salt for personal consumption in coastal villages.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: Irwin categorically refused to commute or commute the death sentences of Bhagat Singh, Sukhdev, and Rajguru, agreeing only to release non-violent political prisoners.",
+        "Statement 2 is correct: Congress agreed to suspend CDM and attend RTC-II.",
+        "Statement 3 is correct: Peaceful picketing and manufacturing salt for local/personal use in coastal areas were accepted by the British.",
+        "Option A is the correct answer."
+      ],
+      "keyTakeaway": "Gandhi-Irwin Pact did not spare Bhagat Singh, a major point of friction at the Karachi session.",
+      "trapAlert": "UPSC frequently inserts revolutionary execution clauses into pacts where they were explicitly excluded.",
+      "memoryTrick": "Irwin said YES to salt/picketing, NO to Bhagat Singh's pardon."
+    },
+    {
+      "id": "HI_AI_1796234931624_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Ancient Indian Philosophy and Literature",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Six Systems of Indian Philosophy (Shad-Darshana):\n1. Mimamsa (Purva Mimamsa) philosophy emphasizes the authority of the Vedas and focuses on the ritualistic sections, arguing that liberation is achieved through the proper performance of Vedic sacrifices.\n2. Vaisheshika philosophy is known for its atomic theory, asserting that the universe is reducible to physical atoms governed by the law of karma and divine will.\n3. Samkhya philosophy is a dualistic philosophy that accepts the existence of God (Ishvara) as the supreme creator and controller of Prakriti and Purusha.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Purva Mimamsa centers on ritualism, dharma, and the absolute authority of the Vedas.",
+        "Statement 2 is incorrect: Classical Vaisheshika is essentially non-theistic or atheist in its early formulations, explaining creation via atoms rather than a supreme creator God.",
+        "Statement 3 is incorrect: Samkhya is strictly *Nirishvara* (atheistic), holding that creation occurs through the interaction of Prakriti (matter) and Purusha (consciousness) without the intervention of God.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Samkhya and Vaisheshika are classical darshanas that do not rely on a supreme creator God.",
+      "trapAlert": "UPSC traps aspirants by attributing monotheism to ancient schools that were strictly non-theistic.",
+      "memoryTrick": "Samkhya is spirit-matter dualism without God."
+    },
+    {
+      "id": "HI_AI_1796234931624_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Revolutionary Nationalism",
+      "difficulty": "Hard",
+      "question": "With reference to the Hindustan Socialist Republican Association (HSRA), consider the following statements:\n1. It was originally founded as the Hindustan Republican Association (HRA) in 1924 at Kanpur by Sachindra Nath Sanyal, Ram Prasad Bismil, and Jogesh Chandra Chatterjee.\n2. The name was changed to HSRA in 1928 at Feroz Shah Kotla, Delhi, largely under the ideological influence of Bhagat Singh and socialist principles.\n3. The manifesto of the HSRA, titled 'The Philosophy of the Bomb', was written by Bhagat Singh himself to justify individual acts of terrorism.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: HRA was founded in Kanpur in 1924 by Sanyal, Bismil, and Chatterjee.",
+        "Statement 2 is correct: Feroz Shah Kotla meeting in 1928 added 'Socialist' to the name under Bhagat Singh and Chandrashekhar Azad's leadership.",
+        "Statement 3 is incorrect: While 'The Philosophy of the Bomb' was an iconic HSRA text, it was actually written by Bhagwati Charan Vohra (with editorial inputs from Chandrashekhar Azad), not Bhagat Singh.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Bhagwati Charan Vohra authored 'Philosophy of the Bomb', not Bhagat Singh.",
+      "trapAlert": "Classic author attribution trap: Bhagat Singh wrote 'Why I Am an Atheist', but Vohra wrote the 'Philosophy of the Bomb'.",
+      "memoryTrick": "Vohra wrote the Bomb, Singh wrote the Atheist."
+    },
+    {
+      "id": "HI_AI_1796234931624_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Socio-Religious Reform Movements",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Arya Samaj founded by Swami Dayanand Saraswati:\n1. The Arya Samaj rejected the authority of post-Vedic texts like the Puranas and Epics, maintaining the slogan 'Back to the Vedas'.\n2. It strongly advocated for 'Shuddhi' (purification) movement to reconvert individuals who had converted to Islam or Christianity back to Hinduism.\n3. Swami Dayanand Saraswati personally supported and pioneered the legal enactment of the Age of Consent Act, 1891.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Arya Samaj upheld infallible Vedic authority and rejected Puranas, idol worship, and ritualistic polytheism.",
+        "Statement 2 is correct: Shuddhi movement was institutionalized by Arya Samaj for reconversion.",
+        "Statement 3 is incorrect: Swami Dayanand Saraswati passed away in 1883, whereas the Age of Consent Act was enacted in 1891 under the campaign of B.M. Malabari (though conservative Arya Samaj members actually opposed the 1891 Act on grounds of state interference in Hindu social customs).",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Dayanand Saraswati died in 1883; he could not have pioneered the 1891 Act.",
+      "trapAlert": "Chronology trap: Check death years of reformers against historical legislation dates.",
+      "memoryTrick": "Dayanand died in '83; Consent Act came in '91."
+    },
+    {
+      "id": "HI_AI_1796234931624_6",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Painting and Miniature Schools",
+      "difficulty": "Hard",
+      "question": "With reference to the Pahari school of miniature painting, consider the following statements:\n1. The Basohli school, characterized by vibrant primary colors, receding perspectives, and beetle-wing cases used to depict jewellery, is an early phase of Pahari painting.\n2. The Kangra school emerged under the patronage of Raja Sansar Chand and is celebrated for its lyrical treatment of themes like the Gita Govinda and romantic-poetic nuances.\n3. Unlike the Mughal school, the Pahari school completely avoided naturalistic landscapes and restricted its themes strictly to religious court portraits.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Basohli style is known for intense colors, flat perspective, and beetle-wing case embellishments.",
+        "Statement 2 is correct: Kangra style under Sansar Chand focused heavily on Vaishnavite themes, Bhagavata Purana, and Gita Govinda with delicate naturalism.",
+        "Statement 3 is incorrect: Pahari paintings are globally renowned for their lush, naturalistic depictions of Himalayan flora, fauna, and landscapes, contrasting with Mughal court focus.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Pahari schools excel in lush natural backgrounds and poetic themes like Gita Govinda.",
+      "trapAlert": "Assuming Pahari paintings lacked landscapes is a trap; they feature breathtaking Himalayan backdrops.",
+      "memoryTrick": "Basohli = bright colors; Kangra = Sansar Chand & soft nature."
+    },
+    {
+      "id": "HI_AI_1796234931624_7",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Movement - Non-Cooperation Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Non-Cooperation and Khilafat Movement (1920-1922):\n1. The Nagpur session of the Congress in 1930 ratified the Non-Cooperation resolution and expanded the Congress working committee structure to make it a mass organization.\n2. The movement witnessed massive participation from peasants and workers, but the industrial capitalist class largely stayed aloof or opposed the movement due to fear of labor strikes.\n3. The movement was abruptly called off by Mahatma Gandhi following the Chauri Chaura incident in February 1922, where protestors burnt a police station resulting in the death of policemen.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: The Nagpur session of the Congress took place in December 1920, not 1930.",
+        "Statement 2 is incorrect: Indian capitalists and mill owners actually supported NCM financially and materially, as Swadeshi helped domestic industries against foreign competition (though some capitalists were wary of labor militancy, overall capitalist backing was visible).",
+        "Statement 3 is correct: Chauri Chaura violence led Gandhi to suspend NCM via the Bardoli resolution.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Nagpur session was in 1920; capitalists generally favored Swadeshi during NCM.",
+      "trapAlert": "UPSC loves scrambling decade numbers (1920 vs 1930) and mischaracterizing class alignments.",
+      "memoryTrick": "Nagpur 1920 launched NCM; Chauri Chaura 1922 buried it."
+    },
+    {
+      "id": "HI_AI_1796234931624_8",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Traditional Performing Arts and Folk Music",
+      "difficulty": "Hard",
+      "question": "With reference to traditional Indian theatre and folk forms, consider the following statements:\n1. Bhavai is a popular folk theatre form traditional to Gujarat and Rajasthan, known for balancing multiple brass pitchers on the head while dancing.\n2. Yakshagana is a traditional theatre form of Kerala that combines dance, music, dialogue, and elaborate costume, traditionally staged as all-night performances.\n3. Jatra is a traditional popular folk theatre form primarily practiced in West Bengal and eastern India, originally rooted in musical plays propagating Vaishnavism.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Bhavai features high-speed dancing and balancing clay or brass pots on the head, native to Gujarat/Rajasthan.",
+        "Statement 2 is incorrect: Yakshagana is native to Karnataka (principally coastal Karnataka), not Kerala (Kerala's traditional theatre includes Koodiyattam and Krishnanattam).",
+        "Statement 3 is correct: Jatra originated as musical religious processions (Yatras) based on Krishna cults and evolved into secular folk drama in Bengal.",
+        "Option A is the correct answer."
+      ],
+      "keyTakeaway": "Yakshagana belongs to Karnataka, while Kathakali and Koodiyattam belong to Kerala.",
+      "trapAlert": "State-art mismatch traps are extremely common in UPSC culture questions.",
+      "memoryTrick": "Yakshagana = Karnataka; Bhavai = Gujarat/Rajasthan."
+    },
+    {
+      "id": "HI_AI_1796234931624_9",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Constitutional Development and Nationalist Thought",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Cripps Mission (1942):\n1. The mission was headed by Sir Stafford Cripps, a member of the British War Cabinet who was known for his sympathetic views towards the Indian national movement.\n2. The proposals offered immediate complete independence to India after the conclusion of World War II, with no provision for partition.\n3. Mahatma Gandhi described the Cripps proposals as a 'post-dated cheque on a failing bank', leading to the rejection of the offer by the Indian National Congress.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Sir Stafford Cripps was sent by Churchill's cabinet; he had friendly ties with Nehru and leftist leaders.",
+        "Statement 2 is incorrect: The proposals offered Dominion Status (not complete independence) after the war, and crucially contained a provision allowing provinces to secede or not join the Indian Union, laying the groundwork for partition.",
+        "Statement 3 is correct: Gandhi famously dubbed the Cripps offer a 'post-dated cheque on a crashing bank' due to its conditional nature and post-war timeline.",
+        "Option A is the correct option."
+      ],
+      "keyTakeaway": "Cripps Mission offered Dominion Status and contained implicit secession clauses, prompting rejection.",
+      "trapAlert": "Do not confuse 'Dominion Status' with 'Complete Independence (Purna Swaraj)' in 1942 offers.",
+      "memoryTrick": "Cripps = Dominion status + Post-dated cheque."
+    },
+    {
+      "id": "HI004",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Socio-Religious Reform Movements (19th Century)",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of 19th-century socio-religious reform organisations and their founders:\n1. Brahmo Samaj (1828) — Raja Ram Mohan Roy\n2. Satyashodhak Samaj (1873) — Jyotirao Phule\n3. Arya Samaj (1875) — Swami Vivekananda\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Raja Ram Mohan Roy founded Brahmo Samaj (1828, Calcutta); Jyotirao Phule founded Satyashodhak Samaj (1873, Pune; wrote 'Gulamgiri').",
+        "Incorrect: Pair 3 is WRONG—Arya Samaj (1875, Bombay; 'Back to the Vedas') was founded by SWAMI DAYANANDA SARASWATI; Swami Vivekananda founded the Ramakrishna Mission (1897).",
+        "Incorrect: Pair 3 swaps Dayananda Saraswati and Vivekananda.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Brahmo Samaj (1828) = Raja Ram Mohan Roy; Prarthana Samaj (1867) = Atmaram Pandurang; Satyashodhak (1873) = Jyotirao Phule; Arya Samaj (1875) = Dayananda Saraswati; Ramakrishna Mission (1897) = Vivekananda.",
+      "trapAlert": "Confusing Arya Samaj (Dayananda Saraswati) with Ramakrishna Mission (Vivekananda).",
+      "memoryTrick": "Brahmo=RMR | Satyashodhak=Phule | Arya=Dayananda | RK Mission=Vivekananda."
+    },
+    {
+      "id": "HI005",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Constitutional Milestones: 1909, 1919 & 1935 Acts",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of British-era Constitutional Acts and their hallmark innovations:\n1. Indian Councils Act, 1909 (Morley-Minto Reforms) — Introduced separate communal electorates for Muslims\n2. Government of India Act, 1919 (Montagu-Chelmsford Reforms) — Introduced Dyarchy in the Provinces and bicameralism at the Centre\n3. Government of India Act, 1935 — Abolished Provincial Dyarchy, introduced Provincial Autonomy, and proposed an All-India Federation with Federal Court\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three constitutional milestones are accurately matched!",
+        "Correct: 1909 = Separate Electorates; 1919 = Provincial Dyarchy + Central Bicameralism + PSC; 1935 = Provincial Autonomy + Dyarchy at Centre + Federal Court (1937) + RBI (1935).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "1909 = Communal electorate; 1919 = Dyarchy in Provinces (Reserved vs Transferred); 1935 = Provincial Autonomy + Dyarchy at Centre + 3 Lists (Federal/Provincial/Concurrent).",
+      "trapAlert": "Swapping where Dyarchy was introduced: 1919 put Dyarchy in PROVINCES; 1935 ended it in Provinces and proposed it at the CENTRE!",
+      "memoryTrick": "1909=Communal | 1919=Prov Dyarchy | 1935=Prov Autonomy + Centre Dyarchy + 3 Lists."
+    },
+    {
+      "id": "HI006",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Gandhian Movements: Champaran, Ahmedabad & Kheda",
+      "difficulty": "Hard",
+      "question": "Arrange the following early Gandhian Satyagrahas in India in correct chronological order and verify their nature:\n1. Champaran Satyagraha (Bihar) — First Civil Disobedience against the Tinkathia indigo system (1917)\n2. Ahmedabad Mill Strike (Gujarat) — First Hunger Strike supporting textile workers' 35% plague bonus demand (Feb–Mar 1918)\n3. Kheda Satyagraha (Gujarat) — First Non-Cooperation demanding land revenue remission during crop failure (Mar–Jun 1918)\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Kheda (1918, with Sardar Patel & Indulal Yagnik) was Gandhi's first Non-Cooperation movement.",
+        "Incorrect: Statement 1 is exact—Champaran (1917, invited by Rajkumar Shukla) ended 3/20 Tinkathia indigo compulsion.",
+        "Incorrect: Statement 2 is exact—Ahmedabad Mill Strike (1918, with Anasuya Sarabhai) was Gandhi's first Hunger Strike and birthed the Majoor Mahajan Sangh!",
+        "Correct: All three movements follow the classic C-A-K (1917 -> Feb 1918 -> Mar 1918) sequence and definitions."
+      ],
+      "keyTakeaway": "C-A-K Sequence: Champaran (1917, 1st Civil Disobedience) -> Ahmedabad Mill Strike (Feb 1918, 1st Hunger Strike, 35% bonus) -> Kheda (Mar 1918, 1st Non-Cooperation).",
+      "trapAlert": "Putting Kheda before Ahmedabad Mill Strike—Ahmedabad (Feb–Mar 1918) happened slightly BEFORE Kheda (Mar–Jun 1918)!",
+      "memoryTrick": "CAK = Champaran(CD,1917) -> Ahmedabad(Hunger,1918) -> Kheda(NCO,1918)."
+    },
+    {
+      "id": "HI007",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian National Congress Sessions & Presidents",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of landmark Indian National Congress (INC) sessions and their key resolutions/presidents:\n1. Surat Session (1907) — Split between Moderates and Extremists (President: Rash Behari Ghosh)\n2. Lucknow Session (1916) — Reunion of Moderates & Extremists and Lucknow Pact with Muslim League (President: Ambika Charan Mazumdar)\n3. Lahore Session (1929) — Adopted 'Purna Swaraj' resolution (President: Jawaharlal Nehru)\n4. Karachi Session (1931) — Adopted Fundamental Rights and National Economic Programme including living wage & workers' rights (President: Sardar Vallabhbhai Patel)\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four iconic INC sessions are accurately paired!",
+        "Correct: Surat (1907), Lucknow (1916), Lahore (1929), and Karachi (1931 — vital for APFC as it passed the Workers' Rights & Economic Policy resolution) are all exact.",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "Karachi Session 1931 (Sardar Patel; drafted by Nehru) explicitly demanded living wage, 8-hr day, trade union rights, and abolition of child labour!",
+      "trapAlert": "Confusing Lahore 1929 (Purna Swaraj — Nehru) with Karachi 1931 (Fundamental Rights & Labour Charter — Sardar Patel).",
+      "memoryTrick": "1907 Surat(Split) | 1916 Lucknow(Pact) | 1929 Lahore(Swaraj) | 1931 Karachi(FR & Labour)."
+    },
+    {
+      "id": "HI008",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Revolutionary Movement & Trade Union Links",
+      "difficulty": "Medium",
+      "question": "With reference to India's Revolutionary Movement, consider the following statements:\n1. The Hindustan Socialist Republican Association (HSRA) was reorganised at Feroz Shah Kotla, Delhi in 1928 under the leadership of Chandrashekhar Azad, Bhagat Singh, and Sukhdev.\n2. Bhagat Singh and Batukeshwar Dutt threw harmless bombs in the Central Legislative Assembly in April 1929 to protest against the Public Safety Bill and the Trade Disputes Bill.\n3. The Indian National Army (INA / Azad Hind Fauj) was initially conceived by Mohan Singh and later reorganised by Subhas Chandra Bose in Singapore in 1943.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Mohan Singh & Rash Behari Bose preceded Subhas Chandra Bose's 1943 INA reorganisation (with Rani of Jhansi Regiment).",
+        "Incorrect: Statement 1 is exact (HRA 1924 -> HSRA 1928).",
+        "Incorrect: Statement 2 is a direct APFC favourite—the Assembly bombing specifically protested the anti-worker Trade Disputes Bill & Public Safety Bill!",
+        "Correct: All three freedom struggle milestones are exact."
+      ],
+      "keyTakeaway": "Bhagat Singh & B.K. Dutt's 1929 Assembly protest targeted the repressive Trade Disputes Bill & Public Safety Bill ('to make the deaf hear').",
+      "trapAlert": "Forgetting that the 1929 Assembly protest was directly against the anti-strike Trade Disputes Bill (very relevant to EPFO APFC!).",
+      "memoryTrick": "1929 Assembly Bomb = Protest vs Trade Disputes Bill + Public Safety Bill."
+    },
+    {
+      "id": "HI009",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Civil Disobedience, Round Table Conferences & Poona Pact",
+      "difficulty": "Medium",
+      "question": "With reference to the Indian Freedom Struggle (1930–1932), consider the following statements:\n1. Mahatma Gandhi attended ONLY the Second Round Table Conference (1931) in London as the sole representative of the INC, whereas Dr. B. R. Ambedkar attended all three Round Table Conferences.\n2. The Gandhi-Irwin Pact (March 1931) suspended the Civil Disobedience Movement and allowed coastal villagers to make salt for personal consumption.\n3. The Poona Pact (September 1932) between Gandhi and Ambedkar abandoned separate electorates for the Depressed Classes in favour of increased reserved seats within joint electorates.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Poona Pact (Yerwada Jail) raised provincial reserved seats from 71 (Communal Award) to 147 (and 18% in Central Legislature).",
+        "Incorrect: Statement 1 is exact—Ambedkar and Tej Bahadur Sapru attended all 3 RTCs; Gandhi attended ONLY the 2nd RTC.",
+        "Incorrect: Statement 2 is exact—signed March 5, 1931 before the Karachi Congress Session.",
+        "Correct: All three events of 1930–32 are accurately stated."
+      ],
+      "keyTakeaway": "Gandhi attended ONLY 2nd RTC (1931); Ambedkar & Sapru attended all 3; Poona Pact (1932) replaced Communal Award's separate electorates with reserved seats in joint electorates.",
+      "trapAlert": "Thinking Gandhi attended the 1st or 3rd Round Table Conference—he attended ONLY the 2nd!",
+      "memoryTrick": "Gandhi = 2nd RTC ONLY | Ambedkar = All 3 | Poona Pact 1932 = Joint Electorate + More Reserved Seats."
+    },
+    {
+      "id": "HI010",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Peasant & Tribal Uprisings",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Peasant / Tribal Movements and their leaders/regions:\n1. Santhal Rebellion (1855–56, Rajmahal Hills) — Sidhu and Kanhu Murmu\n2. Munda Ulgulan (1899–1900, Chotanagpur) — Birsa Munda\n3. Bardoli Satyagraha (1928, Gujarat) — Vallabhbhai Patel (earned the title 'Sardar')\n4. Tebhaga Movement (1946–47, Bengal) — Sharecroppers demanding two-thirds share of the harvest\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four movements and leaders are accurately matched!",
+        "Correct: Santhal (Sidhu-Kanhu), Munda Ulgulan (Birsa Munda — led to Chotanagpur Tenancy Act 1908), Bardoli (Sardar Patel), Tebhaga (2/3rd share to bargadars, Bengal Kisan Sabha).",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "Santhal (1855: Sidhu-Kanhu); Indigo Revolt (1859: Digambar & Bishnu Biswas, 'Nil Darpan' by Dinabandhu Mitra); Munda (1899: Birsa); Bardoli (1928: Sardar Patel); Tebhaga (1946: 2/3 share, Bengal).",
+      "trapAlert": "Confusing Tebhaga (Bengal sharecroppers, 2/3rd produce) with Telangana Armed Struggle (Hyderabad Nizam).",
+      "memoryTrick": "Santhal=Sidhu-Kanhu | Munda=Birsa | Bardoli=Patel | Tebhaga=Bengal 2/3."
+    },
+    {
+      "id": "HI011",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Quit India, Cripps Mission & Cabinet Mission",
+      "difficulty": "Medium",
+      "question": "With reference to the final phase of India's Freedom Struggle (1942–1946), consider the following statements:\n1. The Cripps Mission (1942) offered Dominion Status after World War II and a Constituent Assembly, which Mahatma Gandhi reportedly described as a 'post-dated cheque'.\n2. During the Quit India Movement (August 1942), Usha Mehta operated an underground Congress Radio from Bombay, and parallel governments (Prati Sarkars) emerged in Ballia, Tamluk, and Satara.\n3. The Cabinet Mission Plan (1946) accepted the immediate partition of India into two sovereign dominions.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Cripps Mission (1942) and Quit India underground radio (Usha Mehta) / parallel govts (Ballia-Chittu Pandey, Satara-Y.B. Chavan/Nana Patil, Tamluk-Jatiya Sarkar) are exact.",
+        "Incorrect: Statement 3 is FALSE—the Cabinet Mission Plan (1946: Pethick-Lawrence, Cripps, A.V. Alexander) REJECTED full Pakistan/partition and proposed a united 3-tier loose federation (Partition came under the Mountbatten Plan, June 3, 1947)!",
+        "Incorrect: Statement 3 confuses Cabinet Mission (1946, united India) with Mountbatten Plan (1947, partition).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Cripps 1942 = Dominion Status; Quit India Aug 1942 = 'Do or Die', Usha Mehta Radio, Satara/Ballia/Tamluk parallel govts; Cabinet Mission 1946 = REJECTED Partition; Mountbatten Plan (3 June 1947) = Partition.",
+      "trapAlert": "Thinking the Cabinet Mission 1946 proposed Partition—it explicitly REJECTED Partition!",
+      "memoryTrick": "Cabinet Mission 1946 = United 3-Tier (NO Partition) | Mountbatten 1947 = Partition."
+    },
+    {
+      "id": "HI012",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indus Valley, Buddhism & Jainism",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs from Ancient Indian Heritage:\n1. Lothal (Gujarat) — Indus Valley Civilization site famous for an artificial brick dockyard and bead-making factory\n2. Dholavira (Gujarat) — Indus Valley UNESCO World Heritage Site known for sophisticated water reservoirs and a 10-sign inscription board\n3. Sarnath (Uttar Pradesh) — Site of Gautam Buddha's Mahaparinirvana (passing away)\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Lothal (dockyard) and Dholavira (3-part city, water harvesting, UNESCO 2021) are exact.",
+        "Incorrect: Pair 3 is WRONG—Sarnath is where Buddha delivered his FIRST SERMON (Dhammachakkappavattana); Mahaparinirvana took place at KUSHINAGAR!",
+        "Incorrect: Pair 3 swaps Sarnath (First Sermon) with Kushinagar (Mahaparinirvana).",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Buddha's 4 Sites: Lumbini (Birth) -> Bodh Gaya (Enlightenment/Nirvana) -> Sarnath (1st Sermon) -> Kushinagar (Mahaparinirvana).",
+      "trapAlert": "Swapping Sarnath (1st Sermon) with Kushinagar (Mahaparinirvana).",
+      "memoryTrick": "L-B-S-K: Lumbini(Birth) -> BodhGaya(Light) -> Sarnath(Sermon) -> Kushinagar(End)."
+    },
+    {
+      "id": "HI013",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Classical Dances & Indian Painting Schools",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Classical Dance forms / Painting schools and their regions:\n1. Kuchipudi — Andhra Pradesh\n2. Mohiniyattam — Kerala\n3. Madhubani (Mithila) Painting — Bihar\n4. Warli Folk Painting — Maharashtra\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four cultural pairs are accurately matched!",
+        "Correct: Kuchipudi (AP), Mohiniyattam & Kathakali (Kerala), Bharatanatyam (TN), Odissi (Odisha), Manipuri (Manipur), Kathak (North India), Sattriya (Assam); Madhubani (Bihar), Warli (Maharashtra), Gond/Bagh (Madhya Pradesh).",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "8 Sangeet Natak Akademi Classical Dances: Bharatanatyam(TN), Kathak(North), Kathakali & Mohiniyattam(Kerala), Kuchipudi(AP), Odissi(Odisha), Manipuri(Manipur), Sattriya(Assam).",
+      "trapAlert": "Confusing Kuchipudi (AP) with Bharatanatyam (TN) or Warli (Maharashtra) with Pattachitra (Odisha/Bengal).",
+      "memoryTrick": "Madhubani=Bihar | Warli=MH | Pattachitra=Odisha | Gond/Bagh=MP."
+    },
+    {
+      "id": "HI014",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Bhakti & Sufi Movements",
+      "difficulty": "Hard",
+      "question": "With reference to the Bhakti and Sufi traditions in Medieval India, consider the following statements:\n1. Nirguna Bhakti saints (such as Kabir and Guru Nanak) worshipped a formless, attribute-less God, whereas Saguna Bhakti saints (such as Mirabai, Tulsidas, and Surdas) worshipped God with form and attributes.\n2. Alvars were Tamil Vaishnava poet-saints (devotees of Vishnu), whereas Nayanars were Tamil Shaiva poet-saints (devotees of Shiva).\n3. The Chishti Sufi order in India (pioneered by Khwaja Moinuddin Chishti at Ajmer) strictly rejected music (Sama) and preferred accepting royal land grants from Sultans.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Nirguna vs Saguna and Alvars (Vishnu) vs Nayanars (Shiva) are exact.",
+        "Incorrect: Statement 3 is REVERSED—Chishti Sufis (Ajmer/Nizamuddin Auliya) EMBRACED Sama/Qawwali music and stayed AWAY from state politics/royal grants (it was the Suhrawardi order that accepted state patronage and Naqshbandis who rejected music).",
+        "Incorrect: Statement 3 confuses Chishti with Suhrawardi/Naqshbandi.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Alvars = Vishnu; Nayanars = Shiva; Nirguna = Kabir/Nanak (formless); Chishtis = loved Sama/Qawwali & avoided royal courts (Suhrawardis accepted royal patronage).",
+      "trapAlert": "Swapping Alvars (Vishnu) with Nayanars (Shiva) or attributing court patronage to Chishtis.",
+      "memoryTrick": "AlVar = Vishnu | NayaNar = Shiva (Third Eye/Nayan) | Chishti = Qawwali, No Court."
+    },
+    {
+      "id": "HI015",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Temple & Cave Architecture (Ajanta, Ellora, Khajuraho)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding UNESCO World Heritage Monuments of India:\n1. The Ajanta Caves (Maharashtra) are exclusively Buddhist rock-cut caves famous for mural paintings depicting Jataka tales.\n2. The Ellora Caves (Maharashtra) represent all three traditions—Hindu, Buddhist, and Jain—and house the monolithic rock-cut Kailasa Temple (Cave 16) built by Rashtrakuta King Krishna I.\n3. The Khajuraho Group of Monuments (Madhya Pradesh) were built by the Chandela dynasty in the Nagara Panchayatan style and include both Hindu and Jain temples.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Khajuraho (Chandelas, 950–1050 CE, MP) has Hindu & Jain temples (Kandariya Mahadeva, Parsvanatha).",
+        "Incorrect: Statement 1 is exact—Ajanta = ONLY Buddhist (29 caves, paintings).",
+        "Incorrect: Statement 2 is exact—Ellora = Buddhist (1–12), Hindu (13–29, Kailasa Cave 16 by Krishna I), Jain (30–34).",
+        "Correct: All three architectural heritage facts are completely accurate."
+      ],
+      "keyTakeaway": "Ajanta = Buddhist ONLY; Ellora = Buddhist + Hindu + Jain (Kailasa Temple = Krishna I, Rashtrakuta); Khajuraho = Chandelas (Nagara, Hindu + Jain); Sanchi Stupa = Ashoka (MP).",
+      "trapAlert": "Thinking Ajanta Caves contain Hindu/Jain caves too—only ELLORA has all three faiths!",
+      "memoryTrick": "Ajanta = Buddhist ONLY | Ellora = B+H+J (Kailasa) | Khajuraho = Chandela H+J."
+    },
+    {
+      "id": "HI016",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Newspapers & Journals of Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of historic Indian newspapers/journals and their founders/editors:\n1. Kesari (Marathi) and Mahratta (English) — Bal Gangadhar Tilak\n2. Mooknayak and Bahishkrit Bharat — Dr. B. R. Ambedkar\n3. Young India and Harijan — Mahatma Gandhi\n4. Al-Hilal — Maulana Abul Kalam Azad\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four iconic freedom-movement publications are accurately paired!",
+        "Correct: Tilak (Kesari in Marathi, Mahratta in English!), Ambedkar (Mooknayak 1920, Bahishkrit Bharat), Gandhi (Young India, Navajivan, Harijan, Indian Opinion), Azad (Al-Hilal).",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "Watch Tilak's language swap: Kesari = MARATHI, Mahratta = ENGLISH! Also: Mirat-ul-Akhbar (Raja Ram Mohan Roy), New India & Commonweal (Annie Besant), Som Prakash (Ishwar Chandra Vidyasagar).",
+      "trapAlert": "Assuming 'Mahratta' was in Marathi and 'Kesari' in English—it was the exact OPPOSITE!",
+      "memoryTrick": "Tilak Swap: Mahratta = English | Kesari = Marathi."
     }
   ],
   "flashcards": [
