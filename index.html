@@ -954,6 +954,7 @@ body.comms-top-docked .focus-exit-pill { top: auto; bottom: calc(var(--nav-h) + 
 
 body.guest-mode .admin-only,
 body:not(.is-admin) .admin-only { display: none !important; }
+body:not(.is-room-host) .host-only { display: none !important; }
 
 /* ==================== PRO LIVE ROOM CONTROL DOCK & QUESTION META ==================== */
 .pro-room-dock {
@@ -1496,6 +1497,23 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
       <button class="btn btn-primary" id="btnSecretUnlock" onclick="verifySecretAdminPin()">🔓 Unlock Admin</button>
       <button class="btn btn-danger" id="btnSecretLock" style="display:none;" onclick="lockAdminMode()">🔒 Lock Admin Mode</button>
       <button class="btn" onclick="closeSecretAdminModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Transfer Hosting Privilege / Safe Host Exit Modal -->
+<div class="modal-bg" id="hostTransferModal" role="dialog" aria-modal="true" aria-labelledby="htTitle" onclick="if(event.target===this)closeHostTransferModal()">
+  <div class="modal-sheet" style="max-width:480px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <span class="pill amber" id="htModePill">👑 Room Host Controls</span>
+      <button class="icon-btn" aria-label="Close transfer modal" onclick="closeHostTransferModal()">✕</button>
+    </div>
+    <h2 class="h2" id="htTitle" style="margin-bottom:4px;">👑 Transfer Hosting Privilege</h2>
+    <p class="muted" id="htDesc" style="margin:0 0 12px;">Pass hosting to another participant so the room stays 100% live and studies continue without interruption.</p>
+    <div id="htCandidatesList" style="display:grid;gap:8px;margin-bottom:14px;"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);">
+      <button class="btn btn-danger btn-sm" id="btnHtForceEnd" onclick="confirmForceEndRoom()">🛑 End Room for Everyone</button>
+      <button class="btn btn-sm" onclick="closeHostTransferModal()">Cancel</button>
     </div>
   </div>
 </div>
@@ -2151,7 +2169,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
         </div>
 
         <!-- Card 2: Simplified Host Setup Panel (Admin Only) -->
-        <div class="card admin-only" id="arenaHostSetup">
+        <div class="card" id="arenaHostSetup">
           <div class="section-head">
             <div>
               <h2 class="h2">⚔️ Host a New Study Room</h2>
@@ -2160,7 +2178,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <button class="btn btn-sm" onclick="toggleHostAdvanced()">⚙️ Customize</button>
           </div>
           <div style="display:grid;grid-template-columns:1fr 140px auto;gap:8px;align-items:center;margin-top:8px;" id="quickHostRow">
-            <input class="field" id="hostNameInput" value="Admin" placeholder="Host Name">
+            <input class="field" id="hostNameInput" placeholder="Your Name (Host)">
             <select class="field" id="arenaQCount">
               <option value="10">10 Qs</option>
               <option value="15">15 Qs</option>
@@ -2210,11 +2228,12 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             </div>
             <div class="btn-row">
               <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Chat <span class="unread-badge" id="lobbySquadBadge" style="display:none;">0</span></button>
+              <button class="btn btn-sm host-only" id="btnLobbyTransferHost" title="Transfer Hosting Privilege" onclick="openHostTransferModal(false)">👑 Transfer</button>
               <button class="btn btn-sm" onclick="reconnectArenaNow()">🔄 Sync</button>
               <button class="btn btn-danger btn-sm" id="btnEndLobby" onclick="endOrLeaveArena()">🛑 End Hosting</button>
             </div>
           </div>
-          <div class="card-soft admin-only" id="inviteBox" style="margin:10px 0;">
+          <div class="card-soft host-only" id="inviteBox" style="margin:10px 0;">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
               <div>
                 <div class="tiny">Tell opponent this <b>4-Digit Code</b> or share link (1-tap easy join):</div>
@@ -2232,7 +2251,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             </div>
           </div>
           <!-- Admin Pending Knock Requests inside Lobby -->
-          <div id="lobbyPendingKnocks" class="admin-only" style="display:none;margin:10px 0;"></div>
+          <div id="lobbyPendingKnocks" class="host-only" style="display:none;margin:10px 0;"></div>
 
           <div class="live-hand-strip" id="lobbyHandStrip"></div>
           <div style="margin:12px 0;">
@@ -2245,7 +2264,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <button class="btn btn-sm" onclick="openPaperCanvas()">📝 Paper Canvas</button>
             <button class="btn btn-sm" onclick="openYtModal()">📺 YouTube Live</button>
             <button class="btn btn-amber btn-sm" id="btnLobbyRaiseHand" onclick="raiseHandInRoom()">✋ Raise Hand</button>
-            <button class="btn btn-primary admin-only" id="btnStartMatch" onclick="hostStartMatch()">▶ Start Live Match</button>
+            <button class="btn btn-primary host-only" id="btnStartMatch" onclick="hostStartMatch()">▶ Start Live Match</button>
           </div>
         </div>
 
@@ -2259,6 +2278,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                 <span class="pill green" id="arenaConnBadge">🟢 Live</span>
               </div>
               <div style="display:flex;align-items:center;gap:5px;">
+                <button class="pro-act-btn amber host-only" id="btnLiveTransferHost" title="Transfer Host to Another Opponent" onclick="openHostTransferModal(false)">👑 Host</button>
                 <button class="pro-act-btn" title="Focus Mode" onclick="toggleFocusMode()">🎯</button>
                 <button class="pro-act-btn" title="Sync Room" onclick="reconnectArenaNow()">🔄</button>
                 <button class="pro-act-btn danger" id="btnEndMatch" onclick="endOrLeaveArena()">🛑 End</button>
@@ -2569,7 +2589,7 @@ const state = {
   },
   cards: { subTab: 'study', idx: 0, flipped: false, activeDetailCard: null },
   arena: {
-    isGuest: false, roomCode: '', myId: '', myName: 'Admin', playerKey: '', peer: null,
+    isGuest: false, roomCode: '', hostPeerId: '', myId: '', myName: '', playerKey: '', peer: null,
     conns: {}, hostConn: null, players: {}, pendingKnocks: {}, requireApproval: false,
     voluntaryLeft: false, waitingApproval: false, lastRoomCode: '',
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
@@ -2625,8 +2645,8 @@ function loadUserProgress() {
   updateDailyStreak();
 }
 function loadProfileUI() {
-  setVal('profNameInput', state.profile.name || 'Admin');
-  setVal('hostNameInput', state.profile.name || 'Admin');
+  setVal('profNameInput', state.profile.name || '');
+  setVal('hostNameInput', state.profile.name || getSavedGuestName() || '');
   setVal('profPipDefault', state.profile.defaultPip || 'docked');
   const chk = document.getElementById('chkAutoFocusPref');
   if (chk) chk.checked = state.profile.autoFocus !== false;
@@ -3586,7 +3606,12 @@ const UI_HI_EXACT = {
   '▶ Sync Play': '▶ सिंक प्ले',
   '⏸ Sync Pause': '⏸ सिंक पॉज़',
   '⏹ Stop': '⏹ बंद करें',
-  '✅ Save My Profile': '✅ मेरी प्रोफ़ाइल सेव करें'
+  '✅ Save My Profile': '✅ मेरी प्रोफ़ाइल सेव करें',
+  '👑 Transfer': '👑 होस्ट बदलें',
+  '👑 Host': '👑 होस्ट',
+  '👑 Transfer Hosting Privilege': '👑 होस्टिंग अधिकार ट्रांसफर करें',
+  '🛑 End Room for Everyone': '🛑 सभी के लिए रूम बंद करें',
+  '🛑 End / Leave': '🛑 बंद / छोड़ें'
 };
 
 const UI_PH_HI = {
@@ -5240,7 +5265,8 @@ function publishLiveRoomPresence(isEnded = false) {
   const activeCount = Object.values(state.arena.players).filter(p => p.status !== 'left' && (p.online !== false || p.isHost)).length;
   const payload = {
     roomCode: state.arena.roomCode,
-    hostName: state.arena.myName || 'Admin',
+    hostPeerId: state.arena.hostPeerId || state.arena.myId || state.arena.roomCode,
+    hostName: state.arena.myName || state.profile.name || 'Host',
     status: state.arena.status,
     playerCount: activeCount,
     qIndex: state.arena.idx + 1,
@@ -5320,7 +5346,8 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
   if (grid) grid.innerHTML = `<div class="card-soft" style="padding:12px;"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">⏳ Verifying ${codes.length} live room(s)...</div>${getInlineShimmerHTML(2)}</div>`;
 
   // Strictly verify EVERY candidate via live PeerJS PROBE_ROOM — dead/ended rooms are pruned automatically!
-  const verified = await probeLiveRoomsP2P(codes);
+  const peerTargets = {}; codes.forEach(c => { peerTargets[c] = candidates[c]?.hostPeerId || c; });
+  const verified = await probeLiveRoomsP2P(codes, peerTargets);
   state.arena.liveDirectory = verified;
 
   // Clean up any dead/ended rooms from local storage so they never linger
@@ -5345,7 +5372,7 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
 }
 
 /* Probe all candidate room codes in parallel; ONLY hosts that actually reply PROBE_REPLY are returned! */
-async function probeLiveRoomsP2P(codes) {
+async function probeLiveRoomsP2P(codes, peerTargets = {}) {
   const verified = {};
   try {
     await loadPeerJs();
@@ -5369,7 +5396,7 @@ async function probeLiveRoomsP2P(codes) {
       probePeer.on('error', err => {
         // PeerJS emits peer-unavailable on the Peer instance when a host has ended!
         const msg = String(err?.message || '');
-        const hit = codes.find(c => msg.includes(c));
+        const hit = codes.find(c => msg.includes(c) || (peerTargets[c] && msg.includes(peerTargets[c])));
         if (hit) markSettled(hit);
         else if (err?.type !== 'peer-unavailable') done();
       });
@@ -5377,7 +5404,8 @@ async function probeLiveRoomsP2P(codes) {
       probePeer.on('open', () => {
         codes.forEach(code => {
           try {
-            const c = probePeer.connect(code, { reliable: true });
+            const targetId = peerTargets[code] || code;
+            const c = probePeer.connect(targetId, { reliable: true });
             const cTimer = setTimeout(() => { try { c.close(); } catch {} markSettled(code); }, 2500);
             c.on('open', () => c.send({ type:'PROBE_ROOM' }));
             c.on('data', msg => {
@@ -5404,7 +5432,7 @@ async function checkGuestInviteRoomLive(code) {
   const txt = document.getElementById('guestRoomText');
   if (!pill) return;
   pill.textContent = '⏳ Checking host...'; pill.className = 'pill';
-  const res = await probeLiveRoomsP2P([code]);
+  const res = await probeLiveRoomsP2P([code], { [code]: state.arena.hostPeerId || code });
   const info = res[code];
   if (info) {
     const isLive = info.status === 'live';
@@ -5446,7 +5474,7 @@ function renderLiveRoomsDirectory() {
         </div>
         <div class="tiny">Host: <b>${esc(r.hostName || 'Admin')}</b> • 👥 ${r.playerCount || 1} online • ⏱️ ${r.timeFactor || 120}s/Q • ${needsApproval ? '🔒 Admin approves' : '⚡ Instant join'}</div>
       </div>
-      <button class="btn ${isRejoin ? 'btn-indigo' : 'btn-primary'} btn-sm" onclick="knockRoomByCode('${esc(r.roomCode)}', ${isRejoin})">${btnLabel}</button>
+      <button class="btn ${isRejoin ? 'btn-indigo' : 'btn-primary'} btn-sm" onclick="knockRoomByCode('${esc(r.roomCode)}', ${isRejoin}, '${esc(r.hostPeerId || r.roomCode)}')">${btnLabel}</button>
     </div>`;
   }).join('');
 }
@@ -5461,7 +5489,7 @@ function requestJoinFromDirectoryInput() {
   knockRoomByCode(code, code === state.arena.lastRoomCode);
 }
 
-function knockRoomByCode(code, isRejoin = false) {
+function knockRoomByCode(code, isRejoin = false, hostPeerId = '') {
   const cleanCode = normalizeRoomCode(code);
   if (!cleanCode) return;
   let name = getVal('dirJoinNameInput').trim() || getVal('guestNameInput').trim() || getSavedGuestName();
@@ -5469,8 +5497,10 @@ function knockRoomByCode(code, isRejoin = false) {
     name = (prompt('Enter your name to join the room:') || '').trim() || 'Candidate';
   }
   saveGuestName(name);
+  const dirEntry = state.arena.liveDirectory[cleanCode];
   state.arena.isGuest = true;
   state.arena.roomCode = cleanCode;
+  state.arena.hostPeerId = hostPeerId || dirEntry?.hostPeerId || cleanCode;
   state.arena.lastRoomCode = cleanCode;
   state.arena.myName = name;
   state.arena.voluntaryLeft = false;
@@ -5482,7 +5512,7 @@ function knockRoomByCode(code, isRejoin = false) {
 function saveArenaSession() {
   if (state.arena.voluntaryLeft || (state.arena.status !== 'lobby' && state.arena.status !== 'live')) return;
   lsSet('active_arena_session', {
-    roomCode:state.arena.roomCode, isGuest:state.arena.isGuest, myName:state.arena.myName,
+    roomCode:state.arena.roomCode, hostPeerId:state.arena.hostPeerId || state.arena.roomCode, isGuest:state.arena.isGuest, myName:state.arena.myName,
     playerKey:state.arena.playerKey, status:state.arena.status, timeFactor:state.arena.timeFactor,
     queue:state.arena.queue, idx:state.arena.idx, timer:state.arena.timer, frozen:state.arena.frozen,
     myAnswer:state.arena.myAnswer, myReady:state.arena.myReady, players:state.arena.players,
@@ -5497,7 +5527,7 @@ function clearSavedArenaSession() {
 function saveLastJoinedRoom(roomCode, name) {
   if (!roomCode) return;
   unmarkRoomClosedTombstone(roomCode);
-  lsSet('last_joined_room', { roomCode, myName: name || state.arena.myName || getSavedGuestName() || 'Candidate', playerKey: state.arena.playerKey || getOrCreatePlayerKey(), savedAt: Date.now() });
+  lsSet('last_joined_room', { roomCode, hostPeerId: state.arena.hostPeerId || roomCode, myName: name || state.arena.myName || getSavedGuestName() || 'Candidate', playerKey: state.arena.playerKey || getOrCreatePlayerKey(), savedAt: Date.now() });
   renderQuickRejoinBar();
 }
 function renderQuickRejoinBar() {
@@ -5517,6 +5547,7 @@ function quickRejoinLastRoom() {
   if (!lj || !lj.roomCode) return;
   state.arena.isGuest = true;
   state.arena.roomCode = lj.roomCode;
+  state.arena.hostPeerId = lj.hostPeerId || lj.roomCode;
   state.arena.lastRoomCode = lj.roomCode;
   state.arena.myName = lj.myName || getSavedGuestName() || 'Candidate';
   state.arena.playerKey = lj.playerKey || getOrCreatePlayerKey();
@@ -5554,7 +5585,7 @@ async function reenterSavedArenaRoom() {
   document.getElementById('globalResumeBanner')?.classList.remove('show');
   switchTab('arena');
   if (s.isGuest) {
-    state.arena.isGuest = true; state.arena.roomCode = s.roomCode; state.arena.myName = s.myName;
+    state.arena.isGuest = true; state.arena.roomCode = s.roomCode; state.arena.hostPeerId = s.hostPeerId || s.roomCode; state.arena.myName = s.myName;
     state.arena.playerKey = s.playerKey || getOrCreatePlayerKey();
     setVal('guestNameInput', s.myName);
     await joinRoomAsGuest(true, false);
@@ -5592,12 +5623,17 @@ async function createArenaRoom(restoreData = null) {
   try {
     await loadPeerJs();
     const code = restoreData ? restoreData.roomCode : ('APFC-' + Math.floor(1000 + Math.random() * 9000));
-    const name = restoreData ? restoreData.myName : (getVal('hostNameInput').trim() || state.profile.name || 'Admin');
+    let name = restoreData ? restoreData.myName : (getVal('hostNameInput').trim() || state.profile.name || getSavedGuestName() || '');
+    if (!name) {
+      name = (prompt('Enter your name to host the Study Room:') || '').trim() || 'Host';
+      setVal('hostNameInput', name);
+    }
+    saveGuestName(name);
     const sec = restoreData ? restoreData.timeFactor : Math.max(15, parseInt(getVal('arenaManualSec') || '120', 10));
     const reqApp = restoreData ? !!restoreData.requireApproval : !!document.getElementById('chkRequireApproval')?.checked;
     const pKey = getOrCreatePlayerKey();
 
-    state.arena.isGuest = false; state.arena.roomCode = code; state.arena.lastRoomCode = code;
+    state.arena.isGuest = false; state.arena.roomCode = code; state.arena.hostPeerId = code; state.arena.lastRoomCode = code;
     state.arena.myName = name; state.arena.playerKey = pKey; state.arena.timeFactor = sec;
     state.arena.requireApproval = reqApp; state.arena.backoffStep = 0; state.arena.voluntaryLeft = false;
     state.arena.status = restoreData ? restoreData.status : 'lobby';
@@ -5642,13 +5678,15 @@ function initHostPeer(code, name, pKey, isRestore) {
     } else {
       state.arena.players[pKey].peerId = id; state.arena.players[pKey].online = true;
     }
+    state.arena.hostPeerId = id;
+    syncRoomHostClass();
     setArenaConnStatus('🟢 Online', 'green');
     setText('lobbyRoomBadge', 'ROOM: ' + code);
     setText('lobbyShortCodeBig', shortCodeDisplay(code));
     setText('lobbyTimeBadge', `⏱️ ${state.arena.timeFactor}s / Q`);
-    setText('btnEndLobby', '🛑 End Hosting');
+    setText('btnEndLobby', '🛑 End / Leave');
     setText('btnEndMatch', '🛑 End');
-    setVal('inviteLinkField', `${location.origin}${location.pathname}?room=${code}`);
+    setVal('inviteLinkField', buildRoomInviteUrl(code, id));
     saveArenaSession();
     publishLiveRoomPresence(false);
 
@@ -5669,40 +5707,14 @@ function initHostPeer(code, name, pKey, isRestore) {
     try { peer.reconnect(); } catch { scheduleHostBackoff(code, name, pKey); }
   });
 
-  peer.on('connection', conn => {
-    conn.on('open', () => { state.arena.conns[conn.peer] = conn; });
-    conn.on('data', msg => handleHostData(conn, msg));
-    conn.on('close', () => {
-      if (state.arena.pendingKnocks[conn.peer]) {
-        delete state.arena.pendingKnocks[conn.peer];
-        renderAdminKnockUI();
-      }
-      const entry = Object.entries(state.arena.players).find(([, p]) => p.peerId === conn.peer);
-      if (entry && entry[1].status !== 'left') {
-        entry[1].online = false; delete state.arena.conns[conn.peer];
-        broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
-        renderLobbyPlayers(); renderArenaScoreboard();
-        toast(`📱 ${entry[1].name} away (can rejoin anytime).`, 'amber');
-      }
-    });
-  });
-
+  wireHostPeerListeners(peer);
   peer.on('call', handleIncomingCall);
   peer.on('error', e => {
+    if (state.arena.isGuest) return;
     if (e && e.type === 'unavailable-id') setArenaConnStatus('🟡 Reclaiming room...', 'amber');
     scheduleHostBackoff(code, name, pKey);
   });
-
-  clearInterval(state.arena.heartbeatInt);
-  state.arena.heartbeatInt = setInterval(() => {
-    if (state.arena.status === 'lobby' || state.arena.status === 'live') {
-      if (state.arena.peer && state.arena.peer.disconnected && !state.arena.peer.destroyed) {
-        try { state.arena.peer.reconnect(); } catch {}
-      }
-      broadcastArena({ type:'HEARTBEAT', ts:Date.now() });
-      saveArenaSession();
-    }
-  }, 3500);
+  startHostHeartbeat();
 }
 
 function broadcastArena(payload) {
@@ -5811,7 +5823,7 @@ function handleHostData(conn, msg) {
     }
     const activeCount = Object.values(state.arena.players).filter(p => p.status !== 'left' && (p.online !== false || p.isHost)).length;
     conn.send({
-      type:'PROBE_REPLY', roomCode:state.arena.roomCode, hostName:state.arena.myName || 'Admin',
+      type:'PROBE_REPLY', roomCode:state.arena.roomCode, hostPeerId:state.arena.hostPeerId || state.arena.myId || state.arena.roomCode, hostName:state.arena.myName || 'Host',
       status:state.arena.status, playerCount:activeCount,
       qIndex:state.arena.idx + 1, qTotal:state.arena.queue.length || parseInt(getVal('arenaQCount')||'10',10),
       timeFactor:state.arena.timeFactor, requireApproval:state.arena.requireApproval
@@ -6010,7 +6022,8 @@ function connectGuestToHost(code, name, pKey, isRejoin, explicitKnock = false) {
   if (!state.arena.peer || state.arena.peer.destroyed) { joinRoomAsGuest(isRejoin, explicitKnock, true); return; }
   clearTimeout(state.arena.connectTimeout);
   try { state.arena.hostConn?.close(); } catch {}
-  const conn = state.arena.peer.connect(code, { reliable: true });
+  const targetHostId = state.arena.hostPeerId || code;
+  const conn = state.arena.peer.connect(targetHostId, { reliable: true });
   state.arena.hostConn = conn;
 
   // Watchdog: if PeerJS WebRTC data channel hangs during open/handshake, auto-retry cleanly!
@@ -6097,7 +6110,7 @@ function handleGuestData(msg) {
     state.arena.lastRoomCode = msg.roomCode;
     rememberKnownRoom({ roomCode:msg.roomCode, status:'lobby', timeFactor:msg.timeFactor });
     saveLastJoinedRoom(msg.roomCode, state.arena.myName);
-    showArenaPanel('lobby'); setText('lobbyRoomBadge', 'ROOM: ' + msg.roomCode);
+    syncRoomHostClass(); showArenaPanel('lobby'); setText('lobbyRoomBadge', 'ROOM: ' + msg.roomCode);
     setText('lobbyTimeBadge', `⏱️ ${msg.timeFactor}s / Q`);
     setText('btnEndLobby', '🚪 Leave Room'); setText('btnEndMatch', '🚪 Leave');
     setArenaConnStatus('🟢 Online', 'green'); renderLobbyPlayers(); updateSquadBadges(); saveArenaSession();
@@ -6118,7 +6131,16 @@ function handleGuestData(msg) {
     state.arena.myAnswer = me ? me.answer : null; state.arena.myReady = me ? !!me.ready : false;
     const curQ = msg.queue[msg.idx];
     if (curQ && Array.isArray(msg.chatThread)) state.chat.threads['arena_' + state.arena.roomCode + '_' + curQ.id] = msg.chatThread;
-    setText('btnEndMatch', '🚪 Leave'); showArenaPanel('live'); renderRestoredArenaQuestion(); updateSquadBadges(); saveArenaSession();
+    syncRoomHostClass(); setText('btnEndMatch', '🚪 Leave');
+    const alreadyOnSameLiveQ = (document.getElementById('arenaLive')?.style.display !== 'none' && curQ && state.arena.queue[state.arena.idx]?.id === curQ.id);
+    showArenaPanel('live');
+    if (alreadyOnSameLiveQ) {
+      updateArenaTimerDisplay(); renderArenaScoreboard(); updateFabNext();
+      if (state.arena.frozen && document.getElementById('arenaAnalysisCard')?.style.display === 'none') freezeAndRevealArena(true);
+    } else {
+      renderRestoredArenaQuestion();
+    }
+    updateSquadBadges(); saveArenaSession();
     if (state.arena.localStream) setTimeout(() => syncMediaMesh(true), 350);
     else setTimeout(() => maybePromptRoomMedia(msg.roomCode), 450);
     toast('🔄 Rejoined live study room!', 'green');
@@ -6154,6 +6176,8 @@ function handleGuestData(msg) {
   else if (msg.type === 'CANVAS_EVENT') applyCanvasEvent(msg.ev, false);
   else if (msg.type === 'YT_SYNC') applyYtSyncEvent(msg.yt, false);
   else if (msg.type === 'TIMER_PAUSE_TOGGLE') applyArenaTimerPause(!!msg.paused, msg.by || 'Host', false);
+  else if (msg.type === 'HOST_TRANSFER_GRANT') becomeHostFromTransfer(msg);
+  else if (msg.type === 'HOST_MIGRATED') handleHostMigratedAsGuest(msg);
   else if (msg.type === 'HOST_ENDED') {
     if (msg.finalPlayers) state.arena.players = msg.finalPlayers;
     const endedCode = state.arena.roomCode;
@@ -6864,7 +6888,7 @@ function renderLobbyPlayers() {
         <div class="pip-avatar" style="width:32px;height:32px;font-size:0.75rem;background:${getAvatarGradient(p.name)};">${esc(getInitials(p.name))}</div>
         <div><b>${esc(p.name)} ${p.isHost ? '👑' : ''}</b>${perfLine}</div>
       </div>
-      <div>${handTag}<span class="pill ${cls}">${txt}</span></div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${handTag}${(!state.arena.isGuest && !p.isHost && p.status !== 'left' && p.online !== false) ? `<button class="btn btn-sm" style="min-height:28px;padding:3px 8px;font-size:0.72rem;" title="Transfer Hosting Privilege to ${esc(p.name)}" onclick="transferHostingTo('${esc(pk)}', false)">👑 Make Host</button>` : ''}<span class="pill ${cls}">${txt}</span></div>
     </div>`;
   }).join('');
   if (state.arena.squadOpen) renderSquadOnlineRoster();
@@ -6977,26 +7001,13 @@ function finishArenaMatch() {
 
 function endOrLeaveArena() {
   if (!state.arena.isGuest) {
-    if (!confirm('End hosting for ALL participants in this study room?')) return;
-    const endedCode = state.arena.roomCode;
-    state.arena.status = 'ended';
-    state.arena.voluntaryLeft = true;
-    clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
-    snapshotSeenArenaQuestions();
-    broadcastArena({ type:'HOST_ENDED', finalPlayers:state.arena.players });
-    publishLiveRoomPresence(true); // Purges local_live_rooms, known_live_rooms, tombstone, BroadcastChannel, AND GitHub live_rooms.json!
-    clearSavedArenaSession();
-    state.arena.roomCode = '';
-    state.arena.lastRoomCode = '';
-    state.arena.pendingKnocks = {}; renderAdminKnockUI();
-    setTimeout(() => { try { state.arena.peer?.destroy(); } catch {} }, 250);
-    stopMedia(); closeSquadDrawer();
-    if (state.arena.history.length) {
-      showHostEndedModal('Hosting ended for all participants and removed from Live Rooms. Review your results below or exit.', '🛑 Hosting Ended by Admin', false);
-    } else {
-      resetArenaUI();
-      toast(`Room ${shortCodeDisplay(endedCode)} closed & removed from Live Rooms.`, 'amber');
+    const onlineOthers = getOnlineOtherOpponents();
+    if (onlineOthers.length > 0) {
+      openHostTransferModal(true);
+      return;
     }
+    if (!confirm('End hosting and close this study room?')) return;
+    forceEndRoomAsHost();
   } else {
     if (state.arena.status === 'live' && !confirm('Leave this live mock? You will get your score & full answer review and can rejoin anytime while Host is live.')) return;
     state.arena.voluntaryLeft = true;
@@ -7069,14 +7080,15 @@ function showArenaPanel(which) {
   ['arenaGuestJoin','arenaWaitingApproval','liveRoomsDirectoryCard','arenaHostSetup','arenaLobby','arenaLive','arenaFinishCard'].forEach(id => {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
+  syncRoomHostClass();
   if (which === 'idle') {
-    if (state.arena.isGuest && state.arena.lastRoomCode) {
+    if (document.body.classList.contains('guest-mode') && state.arena.lastRoomCode) {
       document.getElementById('arenaGuestJoin').style.display = 'block';
       setText('guestRoomPill', '⚔️ ROOM: ' + shortCodeDisplay(state.arena.lastRoomCode));
       checkGuestInviteRoomLive(state.arena.lastRoomCode);
     } else {
       document.getElementById('liveRoomsDirectoryCard').style.display = 'block';
-      if (!state.arena.isGuest) document.getElementById('arenaHostSetup').style.display = 'block';
+      document.getElementById('arenaHostSetup').style.display = 'block';
     }
     return;
   }
@@ -7130,7 +7142,7 @@ function safeTileDomId(peerId) {
 }
 function getParticipantNameByPeerId(peerId) {
   const list = Object.values(state.arena.players || {});
-  const hit = list.find(p => p.peerId === peerId) || (peerId === state.arena.roomCode ? list.find(p => p.isHost) : null);
+  const hit = list.find(p => p.peerId === peerId) || ((peerId === state.arena.roomCode || peerId === state.arena.hostPeerId) ? list.find(p => p.isHost) : null);
   return hit ? hit.name : 'Opponent';
 }
 
@@ -7331,8 +7343,9 @@ function syncMediaMesh(forceRenegotiate = false) {
       targets.add(p.peerId);
     }
   });
-  if (state.arena.isGuest && state.arena.roomCode && state.arena.roomCode !== state.arena.myId) {
-    targets.add(state.arena.roomCode);
+  const curHostPid = state.arena.hostPeerId || state.arena.roomCode;
+  if (state.arena.isGuest && curHostPid && curHostPid !== state.arena.myId) {
+    targets.add(curHostPid);
   }
   targets.forEach(pid => {
     const existingCall = state.arena.mediaCalls[pid];
@@ -8485,6 +8498,342 @@ function savePersonalProfile() {
 }
 
 
+
+/* ==================== 7. ANYONE CAN HOST + SEAMLESS LIVE HOST TRANSFER ENGINE ==================== */
+function syncRoomHostClass() {
+  const isHostNow = !state.arena.isGuest && (state.arena.status === 'lobby' || state.arena.status === 'live');
+  document.body.classList.toggle('is-room-host', isHostNow);
+}
+
+function buildRoomInviteUrl(code, hostId = '') {
+  const base = `${location.origin}${location.pathname}?room=${encodeURIComponent(code)}`;
+  return (hostId && hostId !== code) ? `${base}&host=${encodeURIComponent(hostId)}` : base;
+}
+
+function getOnlineOtherOpponents() {
+  return Object.entries(state.arena.players || {}).filter(([pk, p]) =>
+    pk !== state.arena.playerKey && p && p.status !== 'left' && p.online !== false && p.peerId
+  );
+}
+
+function wireHostPeerListeners(peer) {
+  if (!peer || peer._hostListenersWired) return;
+  peer._hostListenersWired = true;
+  peer.on('connection', conn => {
+    if (state.arena.isGuest) return;
+    conn.on('open', () => { state.arena.conns[conn.peer] = conn; });
+    conn.on('data', msg => { if (!state.arena.isGuest) handleHostData(conn, msg); });
+    conn.on('close', () => {
+      if (state.arena.isGuest) return;
+      if (state.arena.pendingKnocks[conn.peer]) {
+        delete state.arena.pendingKnocks[conn.peer];
+        renderAdminKnockUI();
+      }
+      const entry = Object.entries(state.arena.players).find(([, p]) => p.peerId === conn.peer);
+      if (entry && entry[1].status !== 'left') {
+        entry[1].online = false; delete state.arena.conns[conn.peer];
+        broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
+        renderLobbyPlayers(); renderArenaScoreboard();
+        toast(`📱 ${entry[1].name} away (can rejoin anytime).`, 'amber');
+      }
+    });
+  });
+}
+
+function startHostHeartbeat() {
+  clearInterval(state.arena.heartbeatInt);
+  state.arena.heartbeatInt = setInterval(() => {
+    if (state.arena.isGuest) { clearInterval(state.arena.heartbeatInt); return; }
+    if (state.arena.status === 'lobby' || state.arena.status === 'live') {
+      if (state.arena.peer && state.arena.peer.disconnected && !state.arena.peer.destroyed) {
+        try { state.arena.peer.reconnect(); } catch {}
+      }
+      broadcastArena({ type:'HEARTBEAT', ts:Date.now() });
+      saveArenaSession();
+    }
+  }, 3500);
+}
+
+function openHostTransferModal(isLeavingPrompt = false) {
+  if (state.arena.isGuest) return;
+  const others = getOnlineOtherOpponents();
+  setText('htModePill', isLeavingPrompt ? '🚪 Leaving Room? Keep Studies Alive!' : '👑 Room Host Controls');
+  setText('htTitle', isLeavingPrompt ? '👑 Transfer Host Before Leaving' : '👑 Transfer Hosting Privilege');
+  setText('htDesc', isLeavingPrompt
+    ? 'Other opponents are still studying! Pick a new Host so the room stays live while you leave, or close the room for everyone.'
+    : 'Choose any online participant below to become the new Room Host. You can stay as a participant or leave cleanly.');
+
+  const listEl = document.getElementById('htCandidatesList');
+  if (listEl) {
+    if (!others.length) {
+      listEl.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:14px;">No other online opponents in the room right now to transfer hosting to.</div>`;
+    } else {
+      listEl.innerHTML = others.map(([pk, p]) => `
+        <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px;">
+          <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+            <div class="pip-avatar" style="width:32px;height:32px;font-size:0.75rem;background:${getAvatarGradient(p.name)};flex-shrink:0;">${esc(getInitials(p.name))}</div>
+            <div style="min-width:0;">
+              <div style="font-weight:800;font-size:0.86rem;">${esc(p.name)}</div>
+              <div class="tiny">Score: ${p.score || 0} ${p.perf?.badge ? '• ' + esc(p.perf.badge) : ''}</div>
+            </div>
+          </div>
+          <div class="btn-row" style="gap:5px;">
+            <button class="btn btn-sm" style="min-height:32px;padding:4px 9px;" onclick="transferHostingTo('${esc(pk)}', false)">👑 Make Host</button>
+            <button class="btn btn-primary btn-sm" style="min-height:32px;padding:4px 9px;" onclick="transferHostingTo('${esc(pk)}', true)">🚀 Transfer & Leave</button>
+          </div>
+        </div>`).join('');
+    }
+  }
+  document.getElementById('hostTransferModal')?.classList.add('open');
+}
+
+function closeHostTransferModal() {
+  document.getElementById('hostTransferModal')?.classList.remove('open');
+}
+
+function confirmForceEndRoom() {
+  if (!confirm('Close this Study Room for ALL participants? (Use "Transfer & Leave" above if you want others to continue studying!)')) return;
+  closeHostTransferModal();
+  forceEndRoomAsHost();
+}
+
+function forceEndRoomAsHost() {
+  const endedCode = state.arena.roomCode;
+  state.arena.status = 'ended';
+  state.arena.voluntaryLeft = true;
+  clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
+  snapshotSeenArenaQuestions();
+  broadcastArena({ type:'HOST_ENDED', finalPlayers:state.arena.players });
+  publishLiveRoomPresence(true);
+  clearSavedArenaSession();
+  state.arena.roomCode = ''; state.arena.hostPeerId = ''; state.arena.lastRoomCode = '';
+  state.arena.pendingKnocks = {}; renderAdminKnockUI(); syncRoomHostClass();
+  setTimeout(() => { try { state.arena.peer?.destroy(); } catch {} }, 250);
+  stopMedia(); closeSquadDrawer();
+  if (state.arena.history.length) {
+    showHostEndedModal('Hosting ended for all participants and removed from Live Rooms. Review your results below or exit.', '🛑 Room Closed by Host', false);
+  } else {
+    resetArenaUI();
+    toast(`Room ${shortCodeDisplay(endedCode)} closed & removed from Live Rooms.`, 'amber');
+  }
+}
+
+function transferHostingTo(targetPlayerKey, leaveAfter = false) {
+  if (state.arena.isGuest) return;
+  const target = state.arena.players[targetPlayerKey];
+  if (!target || !target.peerId || target.status === 'left' || target.online === false) {
+    toast('That opponent is currently offline. Pick an online opponent!', 'amber');
+    return;
+  }
+  const targetConn = state.arena.conns[target.peerId];
+  if (!targetConn || !targetConn.open) {
+    toast('Waiting for active link to that opponent — tap 🔄 Sync and try again.', 'amber');
+    return;
+  }
+  closeHostTransferModal();
+
+  // Build updated player roster with new Host crowned
+  const updatedPlayers = {};
+  Object.entries(state.arena.players).forEach(([k, p]) => {
+    updatedPlayers[k] = { ...p, isHost: (k === targetPlayerKey) };
+  });
+  if (leaveAfter && updatedPlayers[state.arena.playerKey]) {
+    updatedPlayers[state.arena.playerKey].status = 'left';
+    updatedPlayers[state.arena.playerKey].online = false;
+  }
+
+  // Collect room AI chat threads so Shared AI history transfers seamlessly
+  const prefix = 'arena_' + state.arena.roomCode + '_';
+  const roomChatThreads = {};
+  Object.keys(state.chat.threads || {}).forEach(k => {
+    if (k.startsWith(prefix)) roomChatThreads[k] = state.chat.threads[k];
+  });
+
+  const newHostPeerId = target.peerId;
+  const roomState = {
+    roomCode: state.arena.roomCode,
+    hostPeerId: newHostPeerId,
+    status: state.arena.status,
+    timeFactor: state.arena.timeFactor,
+    requireApproval: state.arena.requireApproval,
+    queue: state.arena.queue,
+    idx: state.arena.idx,
+    timer: state.arena.timer,
+    timerPaused: state.arena.timerPaused,
+    frozen: state.arena.frozen,
+    players: updatedPlayers,
+    squadMessages: state.arena.squadMessages,
+    peerDoubts: state.arena.peerDoubts,
+    canvasStrokes: state.arena.canvasStrokes,
+    canvasHeight: state.arena.canvasHeight,
+    ytState: state.arena.ytState,
+    mediaMeta: state.arena.mediaMeta,
+    chatThreads: roomChatThreads
+  };
+
+  // 1. Grant hosting privilege directly to target opponent FIRST
+  try {
+    targetConn.send({
+      type: 'HOST_TRANSFER_GRANT',
+      roomState,
+      newHostKey: targetPlayerKey,
+      oldHostKey: state.arena.playerKey,
+      oldHostName: state.arena.myName || 'Host',
+      oldHostLeaving: !!leaveAfter
+    });
+  } catch (e) {
+    toast('Transfer failed: ' + e.message, 'amber');
+    return;
+  }
+
+  // 2. Notify all OTHER opponents to re-anchor their data connection to the new Host (without dropping video/audio!)
+  const oldConns = { ...state.arena.conns };
+  setTimeout(() => {
+    Object.values(oldConns).forEach(c => {
+      if (c && c.open && c.peer !== newHostPeerId) {
+        try {
+          c.send({
+            type: 'HOST_MIGRATED',
+            roomCode: state.arena.roomCode,
+            newHostKey: targetPlayerKey,
+            newHostName: target.name,
+            newHostPeerId,
+            oldHostKey: state.arena.playerKey,
+            oldHostName: state.arena.myName || 'Host',
+            oldHostLeaving: !!leaveAfter,
+            players: updatedPlayers
+          });
+        } catch {}
+      }
+    });
+  }, 180);
+
+  // 3. Transition old Host (either cleanly Leave Room OR downgrade to Participant!)
+  clearInterval(state.arena.heartbeatInt);
+  state.arena.pendingKnocks = {}; renderAdminKnockUI();
+  state.arena.hostPeerId = newHostPeerId;
+  state.arena.players = updatedPlayers;
+  state.arena.isGuest = true;
+  state.arena.conns = {};
+  syncRoomHostClass();
+
+  if (leaveAfter) {
+    state.arena.voluntaryLeft = true;
+    clearInterval(state.arena.timerInt); clearTimeout(state.arena.reconnectTimer);
+    snapshotSeenArenaQuestions();
+    state.arena.lastRoomCode = state.arena.roomCode;
+    rememberKnownRoom({ roomCode:state.arena.roomCode, hostPeerId:newHostPeerId, hostName:target.name, status:state.arena.status, timeFactor:state.arena.timeFactor });
+    saveLastJoinedRoom(state.arena.roomCode, state.arena.myName);
+    clearSavedArenaSession();
+    setTimeout(() => { try { state.arena.peer?.destroy(); } catch {} }, 450);
+    stopMedia(); closeSquadDrawer();
+    showHostEndedModal(`👑 Hosting transferred to ${target.name}! The study room remains LIVE for everyone else. You can review your answers or rejoin anytime.`, `👑 Transferred to ${target.name}`, true);
+  } else {
+    // Stay in the room as a normal participant connected to the new Host (Peer & Video/Audio stay live!)
+    setText('btnEndLobby', '🚪 Leave Room');
+    setText('btnEndMatch', '🚪 Leave');
+    renderLobbyPlayers(); renderArenaScoreboard();
+    toast(`👑 ${target.name} is now the Room Host! You are now a participant.`, 'green');
+    setTimeout(() => {
+      Object.values(oldConns).forEach(c => { try { c.close(); } catch {} });
+      connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true, false);
+    }, 340);
+  }
+}
+
+function becomeHostFromTransfer(msg) {
+  const rs = msg?.roomState;
+  if (!rs || !rs.roomCode) return;
+  clearTimeout(state.arena.reconnectTimer);
+  clearTimeout(state.arena.connectTimeout);
+
+  // Close old guest->host connection cleanly while keeping our PeerJS Peer & Video/Audio 100% ALIVE!
+  const oldHostConn = state.arena.hostConn;
+  state.arena.hostConn = null;
+  if (oldHostConn) {
+    try { oldHostConn.close(); } catch {}
+  }
+
+  state.arena.isGuest = false;
+  state.arena.voluntaryLeft = false;
+  state.arena.waitingApproval = false;
+  state.arena.roomCode = rs.roomCode;
+  state.arena.lastRoomCode = rs.roomCode;
+  state.arena.hostPeerId = state.arena.myId || rs.hostPeerId || rs.roomCode;
+  state.arena.status = rs.status || state.arena.status;
+  state.arena.timeFactor = rs.timeFactor || state.arena.timeFactor;
+  state.arena.requireApproval = !!rs.requireApproval;
+  state.arena.queue = rs.queue || state.arena.queue;
+  state.arena.idx = rs.idx ?? state.arena.idx;
+  state.arena.timer = rs.timer ?? state.arena.timer;
+  state.arena.timerPaused = !!rs.timerPaused;
+  state.arena.frozen = !!rs.frozen;
+  state.arena.players = rs.players || state.arena.players;
+  state.arena.squadMessages = rs.squadMessages || state.arena.squadMessages;
+  state.arena.peerDoubts = rs.peerDoubts || state.arena.peerDoubts;
+  state.arena.canvasStrokes = rs.canvasStrokes || state.arena.canvasStrokes;
+  state.arena.canvasHeight = rs.canvasHeight || state.arena.canvasHeight;
+  if (rs.mediaMeta) Object.assign(state.arena.mediaMeta, rs.mediaMeta);
+  if (rs.chatThreads) Object.assign(state.chat.threads, rs.chatThreads);
+  if (rs.ytState) state.arena.ytState = rs.ytState;
+  state.arena.conns = {};
+  state.arena.pendingKnocks = {};
+
+  if (state.arena.players[state.arena.playerKey]) {
+    state.arena.players[state.arena.playerKey].isHost = true;
+    state.arena.players[state.arena.playerKey].online = true;
+    state.arena.players[state.arena.playerKey].peerId = state.arena.myId;
+  }
+
+  // Upgrade existing Peer to accept incoming participant data channels & run Host heartbeat!
+  wireHostPeerListeners(state.arena.peer);
+  startHostHeartbeat();
+  syncRoomHostClass();
+
+  setText('lobbyRoomBadge', 'ROOM: ' + state.arena.roomCode);
+  setText('lobbyShortCodeBig', shortCodeDisplay(state.arena.roomCode));
+  setText('lobbyTimeBadge', `⏱️ ${state.arena.timeFactor}s / Q`);
+  setText('btnEndLobby', '🛑 End / Leave');
+  setText('btnEndMatch', '🛑 End');
+  setVal('inviteLinkField', buildRoomInviteUrl(state.arena.roomCode, state.arena.hostPeerId));
+  const c2 = document.getElementById('chkLobbyApproval'); if (c2) c2.checked = state.arena.requireApproval;
+  setArenaConnStatus('🟢 Host Live', 'green');
+
+  if (state.arena.status === 'live') {
+    if (!state.arena.frozen) startArenaCountdown();
+    renderArenaScoreboard();
+    // If everyone left answered or ready right as transfer occurred, check progression!
+    setTimeout(() => {
+      if (!state.arena.frozen) checkAllAnsweredHost();
+      else checkAllReadyHost();
+    }, 800);
+  } else {
+    renderLobbyPlayers();
+  }
+  saveArenaSession();
+  publishLiveRoomPresence(false);
+  playNotifyChime('knock');
+  toast(`👑 ${msg.oldHostName || 'Host'} transferred Hosting to YOU! Room stays live uninterrupted.`, 'green');
+}
+
+function handleHostMigratedAsGuest(msg) {
+  if (!msg || !msg.newHostPeerId) return;
+  if (msg.newHostKey === state.arena.playerKey) return; // Handled by HOST_TRANSFER_GRANT
+  clearTimeout(state.arena.reconnectTimer);
+  clearTimeout(state.arena.connectTimeout);
+  state.arena.hostPeerId = msg.newHostPeerId;
+  if (msg.players) state.arena.players = msg.players;
+  rememberKnownRoom({ roomCode:state.arena.roomCode, hostPeerId:msg.newHostPeerId, hostName:msg.newHostName, status:state.arena.status, timeFactor:state.arena.timeFactor });
+  saveLastJoinedRoom(state.arena.roomCode, state.arena.myName);
+  renderLobbyPlayers(); renderArenaScoreboard();
+  setArenaConnStatus('🟡 Switching Host...', 'amber');
+  toast(`👑 ${msg.newHostName} is now the Room Host! Continuing seamlessly...`, 'green');
+  // Re-attach data channel to the new Host using our EXISTING Peer (zero drop in Video/Audio!)
+  setTimeout(() => {
+    connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true, false);
+  }, 260);
+}
+
 (function initApp() {
   const savedTheme = lsGet('theme', 'light');
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -8511,15 +8860,19 @@ function savePersonalProfile() {
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  const roomParam = new URLSearchParams(window.location.search).get('room');
+  const _qs = new URLSearchParams(window.location.search);
+  const roomParam = _qs.get('room');
+  const hostParam = _qs.get('host');
   const savedGuestName = getSavedGuestName();
   if (savedGuestName) {
     setVal('guestNameInput', savedGuestName);
     setVal('dirJoinNameInput', savedGuestName);
+    if (!getVal('hostNameInput')) setVal('hostNameInput', savedGuestName);
   }
   if (roomParam) {
     state.arena.isGuest = true;
     state.arena.roomCode = normalizeRoomCode(roomParam);
+    state.arena.hostPeerId = hostParam || state.arena.roomCode;
     state.arena.lastRoomCode = state.arena.roomCode;
     document.body.classList.add('guest-mode');
     switchTab('arena'); showArenaPanel('guest');
