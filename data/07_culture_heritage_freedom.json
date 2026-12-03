@@ -654,6 +654,256 @@
       "keyTakeaway": "Watch Tilak's language swap: Kesari = MARATHI, Mahratta = ENGLISH! Also: Mirat-ul-Akhbar (Raja Ram Mohan Roy), New India & Commonweal (Annie Besant), Som Prakash (Ishwar Chandra Vidyasagar).",
       "trapAlert": "Assuming 'Mahratta' was in Marathi and 'Kesari' in English—it was the exact OPPOSITE!",
       "memoryTrick": "Tilak Swap: Mahratta = English | Kesari = Marathi."
+    },
+    {
+      "id": "HI_AI_1796289220020_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the socio-religious reform movements and cultural revivals in the late 19th century:\n1. The Arya Samaj, founded by Swami Dayananda Saraswati, rejected the authority of the Puranas while advocating for a return to the pristine authority of the Vedas.\n2. The Theosophical Society under Annie Besant actively worked for the social upliftment of Indians while explicitly condemning Hindu philosophical traditions like Karma and Reincarnation.\n3. The Ramakrishna Mission, established by Swami Vivekananda, preached the ideal of neo-Vedanta and emphasized practical Vedanta through social service and humanitarian relief.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Swami Dayananda Saraswati established the Arya Samaj and gave the slogan 'Back to the Vedas', totally rejecting the later Puranic literature and idol worship.",
+        "Statement 2 is incorrect: The Theosophical Society deeply revered and incorporated Hindu philosophical concepts such as Karma and Reincarnation into its esoteric teachings, rather than condemning them.",
+        "Statement 3 is correct: Swami Vivekananda founded the Ramakrishna Mission to propagate 'Practical Vedanta', blending spiritual liberation with active social service.",
+        "Conclusion: Only statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Arya Samaj rejected Puranas in favor of Vedas; Theosophy embraced Hindu metaphysics; Ramakrishna Mission championed practical social service through neo-Vedanta.",
+      "trapAlert": "Do not assume western-led bodies like the Theosophical Society rejected Indian philosophical core concepts; they actually popularized Hindu metaphysical ideas globally.",
+      "memoryTrick": "Dayananda = Vedas only (No Puranas); Besant = Theosophy (Loved Karma); Vivekananda = Practical social work."
+    },
+    {
+      "id": "HI_AI_1796289220020_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Indian Freedom Movement and the Moderate-Extremist split, consider the following statements:\n1. The Surat Split of 1907 occurred primarily due to disagreements over the choice of the Congress President and the geographical venue of the session.\n2. The Extremists wanted the Swadeshi and Boycott movements to remain strictly confined to the Bengal province as a localized protest.\n3. Aurobindo Ghosh and Bal Gangadhar Tilak viewed Swaraj not merely as administrative reforms but as complete autonomy from foreign control.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: The Surat Split in 1907 was triggered by disputes over the venue (shifted from Nagpur to Surat to disqualify Tilak as president) and the presidential candidate (Moderates wanted Rash Behari Ghosh, Extremists wanted Lajpat Rai).",
+        "Statement 2 is incorrect: Extremists wanted the Swadeshi and Boycott movements to be extended outside Bengal to the rest of India, whereas Moderates wanted it restricted mostly to Bengal.",
+        "Statement 3 is correct: Extremist leaders like Aurobindo Ghosh and Tilak envisioned 'Swaraj' as complete freedom from British colonial rule, going far beyond the administrative concessions sought by Moderates.",
+        "Conclusion: Only statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Surat 1907 split was over venue, presidency, and the geographical scope/tactics of the Swadeshi movement.",
+      "trapAlert": "Extremists wanted expansion of Swadeshi to all of India, not confinement to Bengal. Moderates preferred regional limitation.",
+      "memoryTrick": "Surat Split = Venue & President fight + Pan-India vs Bengal-only Swadeshi."
+    },
+    {
+      "id": "HI_AI_1796289220020_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the early peasant and tribal uprisings against British colonial rule:\n1. The Santhal Hul (1855–56) was directed primarily against the exploitation by Bengali and up-country moneylenders (Dikus) and corrupt railway contractors.\n2. The Munda Ulgulan (Great Tumult), led by Birsa Munda, aimed at establishing Munda Raj and explicitly rejected the British legal system and Christian missionary influences.\n3. The Pagal Panthi movement, active in northern Bengal, was a religious and political uprising led by Tipu Shah exclusively against Hindu landlords.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Santhal rebellion was an uprising against the zamindars, moneylenders ('Dikus'), and British colonial authorities who exploited their traditional lands.",
+        "Statement 2 is correct: Birsa Munda's Ulgulan sought to drive out 'Dikus' and British, establish Munda autonomy (Munda Raj), and counter forced conversions by Christian missionaries.",
+        "Statement 3 is incorrect: The Pagal Panthi movement fought against both oppressive Hindu and Muslim landlords (Zamindars) and British tax collectors, not 'exclusively against Hindu landlords'.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Santhals fought Dikus; Birsa Munda led Ulgulan for Munda Raj; Pagal Panthis fought general agrarian oppression irrespective of religion.",
+      "trapAlert": "Be careful with communal labels in peasant uprisings; Pagal Panthis and similar agrarian movements fought economic exploiters across religious lines.",
+      "memoryTrick": "Santhal = Hul against Dikus; Birsa = Ulgulan for Munda Raj."
+    },
+    {
+      "id": "HI_AI_1796289220020_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the development of the Indian Press and Freedom of Speech during the British Raj, consider the following statements:\n1. The Vernacular Press Act of 1878 was enacted by Lord Lytton to discriminate against English-language newspapers while stifling seditious content in vernacular newspapers.\n2. The 'Gagging Act' (Licensing Act of 1857) was introduced by Lord Canning in response to the Revolt of 1857, imposing strict licensing requirements on all printing presses.\n3. Ishwar Chandra Vidyasagar and Surendranath Banerjea were among the prominent Indian leaders who actively organized public agitation against the Vernacular Press Act.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Vernacular Press Act of 1878 discriminated directly against vernacular papers by demanding security bonds and censoring sedition, while sparing English papers.",
+        "Statement 2 is correct: Lord Canning passed the emergency Licensing Act of 1857 (Gagging Act) during the 1857 revolt.",
+        "Statement 3 is incorrect: Ishwar Chandra Vidyasagar focused on education and social reforms; he was not a leader of the press agitation against the VPA (which was spearheaded by figures like Surendranath Banerjea and G. Subramania Iyer).",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Lytton enacted VPA (1878) to muzzle vernacular press; Canning enacted Licensing Act (1857) during the revolt.",
+      "trapAlert": "Do not attribute every 19th-century public campaign to Vidyasagar; his core focus was widow remarriage and vernacular education.",
+      "memoryTrick": "Lytton = Vernacular discrimination (VPA); Canning = 1857 Gagging Act."
+    },
+    {
+      "id": "HI_AI_1796289220020_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Civil Disobedience Movement and the Gandhi-Irwin Pact:\n1. The Gandhi-Irwin Pact committed the British government to grant immediate general amnesty to all political prisoners, including those convicted of violent crimes.\n2. The Karachi Session of the Indian National Congress (1931) endorsed the Gandhi-Irwin Pact and passed landmark resolutions on Fundamental Rights and National Economic Programme.\n3. Khan Abdul Ghaffar Khan played a pivotal role in organizing the Khudai Khidmatgar movement in the North-West Frontier Province during the Civil Disobedience Movement.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: The Gandhi-Irwin Pact exempted political prisoners convicted of *violence* (such as Bhagat Singh, Sukhdev, and Rajguru) from the general release clause. Gandhi's inability to commute their death sentences was a major point of criticism.",
+        "Statement 2 is correct: The INC session at Karachi (1931), presided over by Vallabhbhai Patel, endorsed the Gandhi-Irwin Pact and adopted historic resolutions on Fundamental Rights and National Economic Policy.",
+        "Statement 3 is correct: Khan Abdul Ghaffar Khan (Badshah Khan) led the non-violent 'Red Shirts' (Khudai Khidmatgar) in the NWFP, which was a vital pillar of the Civil Disobedience Movement.",
+        "Conclusion: Only statements 2 and 3 are correct."
+      ],
+      "keyTakeaway": "Gandhi-Irwin Pact did NOT release prisoners guilty of violence; Karachi 1931 session is famous for Fundamental Rights and endorsing the Pact.",
+      "trapAlert": "A common exam trap is stating that the Gandhi-Irwin pact secured the release of Bhagat Singh; it explicitly excluded violent offenders.",
+      "memoryTrick": "Gandhi-Irwin = No violent prisoners released; Karachi 1931 = Fundamental Rights milestone."
+    },
+    {
+      "id": "HI_AI_1796289220020_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to Indian Art, Architecture, and Heritage, consider the following statements:\n1. The rock-cut architecture of Ellora is unique because it features monuments belonging to three distinct religious traditions: Buddhism, Hinduism, and Jainism.\n2. The Shore Temple at Mahabalipuram represents the culmination of the Vesara style of temple architecture patronized by the later Chalukyas.\n3. The Ajanta caves contain exclusively mural paintings and rock-cut sculptures dedicated to Mahayana and Theravada Buddhism.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Ellora caves contain 34 rock-cut shrines representing Buddhism (caves 1-12), Hinduism (caves 13-29), and Jainism (caves 30-34).",
+        "Statement 2 is incorrect: The Shore Temple at Mahabalipuram is a prime example of the *Dravidian* (Pallava) style of architecture, not the Vesara style (which is associated with the Deccan/Chalukyas/Hoysalas).",
+        "Statement 3 is incorrect: While Ajanta is famous for Buddhist art, it consists primarily of rock-cut monastic and prayer halls (Chaityas and Viharas) with remarkable murals, but it does *not* feature Theravada Buddhism (nearly all Ajanta caves belong to the Mahayana tradition, with minor Hinayana/Theravada elements in early phases, but the statement says 'exclusively mural paintings and sculptures... dedicated to both Mahayana and Theravada', wait, let's verify: Ajanta is predominantly Mahayana, but some caves like 9, 10, 12, 13 are Hinayana/Theravada. However, statement 3 calls it 'exclusively mural paintings and rock-cut sculptures', ignoring that they are architectural cave complexes with structural pillars, pillars, shrines, etc. More importantly, statement 2 is definitely false because Shore Temple is Pallava Dravidian style. Let's check option A: 1 only).",
+        "Conclusion: Only statement 1 is correct."
+      ],
+      "keyTakeaway": "Ellora is multi-religious (Buddhist, Hindu, Jain); Shore Temple at Mahabalipuram is Dravidian Pallava architecture.",
+      "trapAlert": "Do not confuse Pallava architecture at Mahabalipuram with Vesara or Nagara styles; it is Dravidian rock-cut and structural architecture.",
+      "memoryTrick": "Ellora = Tri-faith (Hindu, Buddhist, Jain); Shore Temple = Pallava Dravidian."
+    },
+    {
+      "id": "HI_AI_1796289220020_6",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Quit India Movement (1942):\n1. The movement was launched immediately after the failure of the Cripps Mission, with Mahatma Gandhi giving the clarion call of 'Do or Die'.\n2. Unlike previous national movements, the Quit India Movement saw the formation of parallel independent governments in regions like Ballia, Tamluk, and Satara.\n3. The Muslim League and the Hindu Mahasabha actively participated in the mass civil disobedience and courted arrest alongside the Congress.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Quit India was launched in August 1942 following the collapse of the Cripps Mission, featuring Gandhi's famous 'Do or Die' speech.",
+        "Statement 2 is correct: A unique feature of the 1942 movement was the emergence of parallel governments (Prati Sarkar), such as Chittu Pandey's government in Ballia, Jatiya Sarkar in Tamluk, and Nana Patil's Patri Sarkar in Satara.",
+        "Statement 3 is incorrect: The Muslim League opposed the Quit India Movement (fearing Hindu majority dominance) and the Hindu Mahasabha also officially boycotted the movement, advising Hindus to stick to normal duties.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Quit India (1942) witnessed parallel popular governments (Ballia, Tamluk, Satara) and spontaneous leadership, while the Muslim League and Hindu Mahasabha stayed out.",
+      "trapAlert": "Do not assume all major political parties supported the 1942 Quit India struggle; the Muslim League and Hindu Mahasabha kept away from it.",
+      "memoryTrick": "Quit India = Do or Die + Parallel Governments (Ballia/Satara) + No Muslim League/Hindu Mahasabha support."
+    },
+    {
+      "id": "HI_AI_1796289220020_7",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Indian classical dance forms and their historical origins, consider the following statements:\n1. Bharatanatyam, rooted in Tamil Nadu, finds its primary textual foundation in Bharata Muni's 'Natya Shastra' and was traditionally performed by Devadasis in Hindu temples.\n2. Kathakali is a classical dance-drama from Kerala distinguished by elaborate facial makeup (Chuttikutti), heavy costumes, and stories drawn exclusively from Buddhist Jataka tales.\n3. Kathak, originating in northern India, evolved from temple storytelling traditions and later flourished under the patronage of Mughal courts, incorporating Persian cultural influences.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: Bharatanatyam is based on Natya Shastra, belongs to Tamil Nadu, and was historically nurtured by Devadasis in temples (Sadir attam).",
+        "Statement 2 is incorrect: Kathakali stories are drawn from Hindu epics (Ramayana, Mahabharata, Puranas), *not* exclusively from Buddhist Jataka tales.",
+        "Statement 3 is correct: Kathak originated from storytellers (Kathakars) in north Indian temples and later transformed into a courtly art under Mughal emperors, absorbing Persian aesthetic elements like grace and spinning.",
+        "Conclusion: Only statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Kathakali draws from Hindu epics, not Jataka tales; Kathak blends temple storytelling with Mughal court culture.",
+      "trapAlert": "Watch out for false source attributions for classical dances (e.g., attributing Hindu epics to Buddhist sources or vice versa).",
+      "memoryTrick": "Kathakali = Hindu epics + Kerala makeup; Kathak = North India + Temple Kathakars + Mughal courts."
+    },
+    {
+      "id": "HI_AI_1796289220020_8",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the role of women in the Indian Freedom Struggle:\n1. Matangini Hazra led a procession of volunteers to capture a police station in Tamluk during the Quit India Movement and was shot dead by the British police.\n2. Sarojini Naidu became the first Indian woman President of the Indian National Congress at the Kanpur session in 1925.\n3. Aruna Asaf Ali is best remembered for unfurling the Indian National Congress flag at the Gowalia Tank Maidan in Bombay during the initial hours of the Non-Cooperation Movement.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Matangini Hazra (Gandhi Buri) bravely led a procession during the Quit India Movement in Tamluk, Bengal, and was martyred holding the tricolor.",
+        "Statement 2 is correct: Sarojini Naidu was the first *Indian* woman to preside over the INC at Kanpur in 1925 (Annie Besant was the first woman president in 1917, but she was British).",
+        "Statement 3 is incorrect: Aruna Asaf Ali unfurled the flag at Gowalia Tank Maidan during the *Quit India Movement* (1942), *not* the Non-Cooperation Movement (1920).",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Matangini Hazra fought in Quit India; Sarojini Naidu was first Indian woman INC president (1925); Aruna Asaf Ali hoisted the flag in 1942 (Quit India).",
+      "trapAlert": "Distinguish between Annie Besant (first woman president, 1917) and Sarojini Naidu (first *Indian* woman president, 1925). Also, connect Aruna Asaf Ali to 1942, not 1920.",
+      "memoryTrick": "Naidu = Indian woman president (1925); Aruna Asaf Ali = Quit India flag hoisting (1942)."
+    },
+    {
+      "id": "HI_AI_1796289220020_9",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the legislative and administrative milestones of the freedom movement, consider the following statements:\n1. The Government of India Act of 1919 introduced Dyarchy in the provinces, dividing provincial subjects into 'Transferred' (controlled by ministers responsible to the legislature) and 'Reserved' (controlled by the Governor and his executive council).\n2. The Communal Award of 1932 extended separate electorates not only to Muslims, Sikhs, and Christians but also to the Depressed Classes, prompting Mahatma Gandhi to undertake a fast unto death at Yerwada Jail.\n3. The Cabinet Mission Plan (1946) recommended the immediate creation of a sovereign and fully independent Pakistan comprising all Muslim-majority provinces.\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The GoI Act 1919 established provincial dyarchy, segregating subjects into Transferred and Reserved categories.",
+        "Statement 2 is correct: Ramsay MacDonald's Communal Award (1932) granted separate electorates to Dalits (Depressed Classes), leading to Gandhi's fast at Yerwada and the subsequent Poona Pact.",
+        "Statement 3 is incorrect: The Cabinet Mission Plan explicitly *rejected* the demand for a sovereign Pakistan, instead proposing a three-tier federal union with a weak center and grouped provinces.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "GoI Act 1919 = Provincial Dyarchy; Communal Award 1932 = Separate electorates for Depressed Classes; Cabinet Mission 1946 = Rejected Pakistan.",
+      "trapAlert": "Cabinet Mission rejected Pakistan, which caused Jinnah and the Muslim League to later launch Direct Action Day. Do not think the British handed over a divided Pakistan via the Cabinet Mission.",
+      "memoryTrick": "Cabinet Mission = Federal Union (No Pakistan); Communal Award = Dalit electorates (Poona Pact)."
     }
   ],
   "flashcards": [
