@@ -952,7 +952,211 @@ body.comms-top-docked .focus-exit-pill { top: auto; bottom: calc(var(--nav-h) + 
   padding: 20px; box-shadow: var(--shadow-lg); animation: fadeIn 0.2s ease;
 }
 
-body.guest-mode .admin-only { display: none !important; }
+body.guest-mode .admin-only,
+body:not(.is-admin) .admin-only { display: none !important; }
+
+/* ==================== PRO LIVE ROOM CONTROL DOCK & QUESTION META ==================== */
+.pro-room-dock {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 15px; padding: 9px 11px; margin-bottom: 10px;
+  box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 8px;
+}
+.pro-dock-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: nowrap;
+}
+.pro-dock-actions {
+  display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 1px 0;
+  scrollbar-width: none;
+}
+.pro-dock-actions::-webkit-scrollbar { display: none; }
+.pro-act-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 33px; padding: 5px 9px; border-radius: 9px; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.74rem; font-weight: 700; color: var(--text); transition: 0.15s; white-space: nowrap;
+}
+.pro-act-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pro-act-btn.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.pro-act-btn.indigo { background: var(--indigo-soft); color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, transparent); }
+.pro-act-btn.danger { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+
+.pro-score-strip {
+  display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+}
+.pro-score-strip::-webkit-scrollbar { display: none; }
+
+/* Question Meta Bar (Subject + Difficulty/Hardness + Tap-to-Pause Timer directly above Q) */
+.q-meta-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 8px 11px; margin: 6px 0 10px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.q-meta-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.timer-tap-pill {
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+  background: var(--amber-bg); color: var(--amber); border: 1.5px solid var(--amber-border);
+  transition: 0.15s; user-select: none;
+}
+.timer-tap-pill:hover { transform: scale(1.04); }
+.timer-tap-pill.paused {
+  background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo);
+  animation: timerPauseBlink 1.5s infinite ease-in-out;
+}
+@keyframes timerPauseBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.65; } }
+
+/* Wrong Answer Card Flash & Shake */
+.q-wrong-flash {
+  animation: qWrongCardShake 0.45s ease;
+  border-color: var(--red) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--red) 28%, transparent) !important;
+}
+@keyframes qWrongCardShake {
+  0%,100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-4px); }
+}
+
+/* ==================== PiP: RAISE HAND PRIORITY + MUTE OVERLAY + DOUBLE-TAP SPOTLIGHT SKETCH LAYOUT ==================== */
+.pip-tile { cursor: pointer; transition: width 0.22s ease, height 0.22s ease, border-color 0.2s ease, box-shadow 0.2s ease; }
+.pip-tile.hand-raised {
+  order: -10 !important;
+  width: 116px !important; height: 82px !important;
+  border: 2.5px solid #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.34), 0 6px 16px rgba(245, 158, 11, 0.25) !important;
+}
+.pip-hand-badge {
+  position: absolute; top: 3px; left: 3px; z-index: 4;
+  display: none; align-items: center; justify-content: center;
+  padding: 1px 5px; border-radius: 999px; font-size: 0.64rem; font-weight: 800;
+  background: #f59e0b; color: #1c1917; box-shadow: 0 2px 6px rgba(0,0,0,0.28);
+}
+.pip-tile.hand-raised .pip-hand-badge { display: inline-flex; }
+.pip-mute-btn {
+  position: absolute; top: 3px; right: 3px; z-index: 5;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(7, 16, 24, 0.72); color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  display: grid; place-items: center; font-size: 0.68rem; transition: 0.15s;
+}
+.pip-mute-btn:hover { background: var(--accent); transform: scale(1.08); }
+.pip-tile.peer-audio-muted .pip-mute-btn { background: #dc2626; border-color: #fca5a5; }
+.pip-tile.peer-audio-muted { opacity: 0.86; }
+.pip-perf-tag {
+  font-size: 0.58rem; opacity: 0.88; font-weight: 700; color: #99f6e4;
+}
+
+/* Double-Tap Spotlight Mode — Exact Match to User Sketch (Big Center-Left Tile Surrounded Top, Right & Bottom by Smaller PiPs) */
+.arena-comms-panel.mode-spotlight {
+  border-radius: 0 0 18px 18px;
+  padding: calc(8px + var(--safe-top)) 10px 8px;
+  max-height: 76dvh; overflow-y: auto;
+}
+.arena-comms-panel.mode-spotlight .comms-videos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 74px;
+  gap: 7px;
+  align-items: stretch;
+  overflow: visible;
+}
+.arena-comms-panel.mode-spotlight .pip-tile {
+  width: 100% !important; height: 100% !important;
+  min-width: 0; min-height: 0;
+}
+.arena-comms-panel.mode-spotlight .pip-tile.is-spotlight {
+  grid-column: 1 / 3;
+  grid-row: 2 / 5;
+  min-height: 236px;
+  border: 2.5px solid var(--accent) !important;
+  box-shadow: 0 8px 26px rgba(15, 118, 110, 0.34);
+  z-index: 3;
+}
+.arena-comms-panel.mode-spotlight .pip-tile.is-spotlight .pip-avatar {
+  width: 72px; height: 72px; font-size: 1.55rem;
+}
+.arena-comms-panel.mode-spotlight .pip-tile.slot-top-0 { grid-column: 1; grid-row: 1; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-top-1 { grid-column: 2; grid-row: 1; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-top-2 { grid-column: 3; grid-row: 1; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-right-0 { grid-column: 3; grid-row: 2; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-right-1 { grid-column: 3; grid-row: 3; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-right-2 { grid-column: 3; grid-row: 4; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-bot-0 { grid-column: 1; grid-row: 5; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-bot-1 { grid-column: 2; grid-row: 5; }
+.arena-comms-panel.mode-spotlight .pip-tile.slot-bot-2 { grid-column: 3; grid-row: 5; }
+.arena-comms-panel.mode-spotlight .pip-tile.hand-raised:not(.is-spotlight) {
+  order: 0 !important;
+}
+.comms-mixer-strip {
+  display: flex; flex-wrap: wrap; gap: 5px; justify-content: center;
+  padding-top: 4px; border-top: 1px dashed var(--border);
+}
+
+/* ==================== ENDLESS SCROLLABLE SHARED PAPER CANVAS ==================== */
+.paper-sheet-modal {
+  width: 100%; max-width: 920px; height: min(92dvh, 840px);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+  display: flex; flex-direction: column; overflow: hidden; box-shadow: var(--shadow-lg);
+}
+.paper-toolbar {
+  padding: 9px 12px; background: var(--surface-2); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 7px; flex-wrap: wrap;
+}
+.color-dot {
+  width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.22); transition: 0.14s;
+}
+.color-dot.active { border-color: var(--accent); transform: scale(1.16); box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.paper-viewport {
+  flex: 1; overflow-y: auto; overflow-x: hidden; position: relative;
+  background: #e5ecec; padding: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+html[data-theme="dark"] .paper-viewport { background: #0c1722; }
+.paper-canvas-wrap {
+  width: 100%; max-width: 860px; margin: 0 auto; border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.14); overflow: hidden; background: #fffdf7;
+  position: relative;
+}
+.paper-canvas-wrap.style-ruled {
+  background-color: #fffdf7;
+  background-image: linear-gradient(transparent 31px, rgba(59, 130, 246, 0.2) 32px);
+  background-size: 100% 32px;
+}
+.paper-canvas-wrap.style-grid {
+  background-color: #ffffff;
+  background-image: linear-gradient(rgba(15, 118, 110, 0.12) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(15, 118, 110, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+#sharedPaperCanvas {
+  display: block; width: 100%; cursor: crosshair; touch-action: none;
+}
+#sharedPaperCanvas.pan-mode { cursor: grab; touch-action: pan-y; }
+
+/* ==================== IN-APP LIVE YOUTUBE STREAMER ==================== */
+.yt-frame-wrap {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+  border-radius: 14px; overflow: hidden; margin-bottom: 10px; border: 1px solid var(--border);
+}
+.yt-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+.yt-res-grid { display: grid; grid-template-columns: 1fr; gap: 8px; max-height: 240px; overflow-y: auto; margin-top: 8px; }
+@media (min-width: 640px) { .yt-res-grid { grid-template-columns: repeat(2, 1fr); } }
+.yt-res-card {
+  display: flex; gap: 9px; align-items: center; padding: 8px; border-radius: 11px;
+  background: var(--surface-2); border: 1px solid var(--border); cursor: pointer; text-align: left;
+  transition: 0.15s;
+}
+.yt-res-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.yt-res-thumb { width: 88px; height: 52px; object-fit: cover; border-radius: 7px; flex-shrink: 0; background: #111; }
+.yt-live-banner {
+  display: none; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 9px 13px; border-radius: 13px; margin-bottom: 10px;
+  background: linear-gradient(120deg, var(--red-bg), var(--surface));
+  border: 1.5px solid var(--red-border);
+}
+.yt-live-banner.show { display: flex; }
 body.guest-mode .bottom-nav, body.guest-mode .sidebar { display: none !important; }
 body.guest-mode .main-col { margin-left: 0 !important; }
 #confettiCanvas { position: fixed; inset: 0; pointer-events: none; z-index: 95; display: none; }
@@ -1163,6 +1367,139 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   </div>
 </div>
 
+<!-- Shared Endless Scrollable Paper Canvas (Live Handwriting & Maths Whiteboard) -->
+<div class="modal-bg" id="paperCanvasModal" role="dialog" aria-modal="true" aria-labelledby="paperTitle" onclick="if(event.target===this)closePaperCanvas()">
+  <div class="paper-sheet-modal">
+    <div class="paper-toolbar">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="font-size:18px;">📝</span>
+        <div style="min-width:0;">
+          <div class="h3" id="paperTitle">Live Shared Paper Canvas</div>
+          <div class="tiny" id="paperStatusLabel">Draw or solve maths — synced live across all devices!</div>
+        </div>
+      </div>
+      <div class="btn-row" style="gap:5px;">
+        <button class="btn btn-sm" id="btnPaperStyle" onclick="cyclePaperStyle()" title="Change Paper Background">📄 Ruled</button>
+        <button class="btn btn-sm" id="btnPaperExtend" onclick="extendPaperCanvas(700, true)" title="Make Paper Longer">➕ More Paper</button>
+        <button class="icon-btn" aria-label="Close paper canvas" onclick="closePaperCanvas()">✕</button>
+      </div>
+    </div>
+    <div class="paper-toolbar" style="background:var(--surface);padding:7px 12px;">
+      <div class="btn-row" style="gap:6px;">
+        <button class="btn btn-primary btn-sm" id="btnToolPen" onclick="setPaperTool('pen')">✏️ Pen</button>
+        <button class="btn btn-sm" id="btnToolEraser" onclick="setPaperTool('eraser')">🧽 Eraser</button>
+        <button class="btn btn-sm" id="btnToolPan" onclick="setPaperTool('pan')">✋ Scroll</button>
+        <span style="display:inline-flex;align-items:center;gap:5px;padding:0 4px;">
+          <button class="color-dot active" style="background:#0f172a;" data-pcolor="#0f172a" aria-label="Black ink" onclick="setPaperColor('#0f172a', this)"></button>
+          <button class="color-dot" style="background:#1d4ed8;" data-pcolor="#1d4ed8" aria-label="Blue ink" onclick="setPaperColor('#1d4ed8', this)"></button>
+          <button class="color-dot" style="background:#dc2626;" data-pcolor="#dc2626" aria-label="Red ink" onclick="setPaperColor('#dc2626', this)"></button>
+          <button class="color-dot" style="background:#047857;" data-pcolor="#047857" aria-label="Green ink" onclick="setPaperColor('#047857', this)"></button>
+        </span>
+      </div>
+      <div class="btn-row" style="gap:7px;">
+        <label style="display:inline-flex;align-items:center;gap:5px;font-size:0.75rem;font-weight:700;">
+          <span id="paperSizeLbl">Size: 4px</span>
+          <input type="range" id="paperSizeRange" min="2" max="28" value="4" style="width:76px;accent-color:var(--accent);" oninput="setPaperSize(this.value)">
+        </label>
+        <button class="btn btn-sm" onclick="undoPaperStroke()">↩️ Undo</button>
+        <button class="btn btn-danger btn-sm" onclick="clearPaperCanvas(true)">🧹 Clean All</button>
+      </div>
+    </div>
+    <div class="paper-viewport" id="paperViewport">
+      <div class="paper-canvas-wrap style-ruled" id="paperCanvasWrap">
+        <canvas id="sharedPaperCanvas" width="860" height="1100"></canvas>
+      </div>
+      <div style="text-align:center;margin:10px 0 6px;">
+        <button class="btn btn-sm" onclick="extendPaperCanvas(700, true)">⬇️ Extend Paper More (Auto-expands when writing near bottom)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- In-App Live YouTube Video Streamer (No External App Launch!) -->
+<div class="modal-bg" id="ytStreamModal" role="dialog" aria-modal="true" aria-labelledby="ytModalTitle" onclick="if(event.target===this)closeYtModal()">
+  <div class="modal-sheet" style="max-width:740px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill red" id="ytLiveBadge">📺 In-App YouTube</span>
+        <span class="tiny" id="ytSharedByLabel">Watch or stream live to all room members</span>
+      </div>
+      <button class="icon-btn" aria-label="Close YouTube streamer" onclick="closeYtModal()">✕</button>
+    </div>
+    <h2 class="h2" id="ytModalTitle" style="margin-bottom:10px;">📺 Live In-App YouTube Stream</h2>
+
+    <div style="display:flex;gap:7px;margin-bottom:8px;flex-wrap:wrap;">
+      <input class="field" id="ytSearchOrUrlInput" style="flex:1;min-width:200px;" placeholder="Paste YouTube URL or search UPSC APFC topic..." onkeydown="if(event.key==='Enter')searchOrLoadYt()">
+      <button class="btn btn-primary btn-sm" id="btnYtSearchLoad" onclick="searchOrLoadYt()">🔍 Search / Load</button>
+    </div>
+    <div class="chip-wrap" style="margin-bottom:10px;">
+      <button class="chip" onclick="quickYtSearch('UPSC EPFO APFC Labour Codes marathon')">⚖️ Labour Codes</button>
+      <button class="chip" onclick="quickYtSearch('UPSC EPFO APFC General Accounting Principles')">📊 Accounting</button>
+      <button class="chip" onclick="quickYtSearch('EPFO Social Security Schemes UPSC APFC')">🏛️ Social Security</button>
+      <button class="chip" onclick="quickYtSearch('UPSC EPFO APFC Quantitative Aptitude Maths')">📐 Quant Maths</button>
+    </div>
+
+    <!-- In-App Player Container -->
+    <div id="ytPlayerSection" style="display:none;">
+      <div class="yt-frame-wrap">
+        <div id="ytIframeHost" style="width:100%;height:100%;"></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <div style="font-weight:800;font-size:0.86rem;min-width:0;flex:1;" id="ytNowPlayingTitle">Ready to play</div>
+        <div class="btn-row" style="gap:6px;">
+          <button class="btn btn-primary btn-sm" id="btnYtStreamRoom" onclick="shareYtStreamToRoom(true)">📡 Stream Live to Room</button>
+          <button class="btn btn-sm" onclick="syncYtRoomPlayback('play')">▶ Sync Play</button>
+          <button class="btn btn-sm" onclick="syncYtRoomPlayback('pause')">⏸ Sync Pause</button>
+          <button class="btn btn-danger btn-sm" onclick="stopYtStreamInRoom()">⏹ Stop</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ytSearchStatus" class="tiny"></div>
+    <div class="yt-res-grid" id="ytResultsGrid"></div>
+  </div>
+</div>
+
+<!-- Personal Student Profile Modal (Available to ALL Users — Unique Name & Performance Stats!) -->
+<div class="modal-bg" id="userProfileModal" role="dialog" aria-modal="true" aria-labelledby="upTitle" onclick="if(event.target===this)closeUserProfileModal()">
+  <div class="modal-sheet" style="max-width:440px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <span class="pill accent" id="upPerfBadge">🌱 Fresh Explorer</span>
+      <button class="icon-btn" aria-label="Close profile" onclick="closeUserProfileModal()">✕</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+      <div class="pip-avatar" id="upAvatarBig" style="width:54px;height:54px;font-size:1.25rem;background:linear-gradient(135deg,#0f766e,#14b8a6);flex-shrink:0;">AS</div>
+      <div style="min-width:0;">
+        <h2 class="h2" id="upTitle" style="margin-bottom:2px;">Your Study Profile</h2>
+        <div class="tiny" id="upStatsLine">0% Accuracy • 0 XP • 1 Day Streak</div>
+      </div>
+    </div>
+    <div style="margin-bottom:12px;">
+      <div class="tiny" style="margin-bottom:4px;font-weight:700;">Your Display Name (Shown in Study Rooms & Scoreboards)</div>
+      <input class="field" id="upNameInput" placeholder="Enter your full name (e.g., Rahul Sharma)" onkeydown="if(event.key==='Enter')savePersonalProfile()">
+    </div>
+    <div class="card-soft" id="upPerfBreakdown" style="margin-bottom:14px;font-size:0.82rem;"></div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-primary" onclick="savePersonalProfile()">✅ Save My Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- Discreet Secret Admin Access Modal (Hidden — Opened via Secret 5-Tap on APFC Badge) -->
+<div class="modal-bg" id="secretAdminModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeSecretAdminModal()">
+  <div class="modal-sheet" style="max-width:360px;text-align:center;">
+    <div style="font-size:34px;margin-bottom:6px;">🔐</div>
+    <h2 class="h2" id="secretAdminTitle" style="margin-bottom:6px;">Admin Access</h2>
+    <p class="tiny" id="secretAdminDesc" style="margin:0 0 12px;">Enter secret Admin PIN to unlock Sync & Hosting controls.</p>
+    <input type="password" inputmode="numeric" class="field" id="secretPinInput" placeholder="Enter PIN" style="text-align:center;letter-spacing:4px;font-weight:800;margin-bottom:12px;" onkeydown="if(event.key==='Enter')verifySecretAdminPin()">
+    <div class="btn-row" style="justify-content:center;">
+      <button class="btn btn-primary" id="btnSecretUnlock" onclick="verifySecretAdminPin()">🔓 Unlock Admin</button>
+      <button class="btn btn-danger" id="btnSecretLock" style="display:none;" onclick="lockAdminMode()">🔒 Lock Admin Mode</button>
+      <button class="btn" onclick="closeSecretAdminModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <!-- Microphone & Camera Permission Prompt + Mobile Fix Guide Modal -->
 <div class="modal-bg" id="mediaPermModal" role="dialog" aria-modal="true" aria-labelledby="mediaPermTitle" onclick="if(event.target===this)closeMediaPermModal()">
   <div class="modal-sheet" style="max-width:480px;">
@@ -1207,7 +1544,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   <!-- Persistent Desktop Sidebar (Collapses automatically in Focus Mode) -->
   <aside class="sidebar" aria-label="Primary Navigation">
     <div class="sidebar-brand">
-      <div class="brand-badge">APFC</div>
+      <div class="brand-badge" onclick="onBrandBadgeSecretTap()" style="cursor:pointer;" title="APFC 2026">APFC</div>
       <div>
         <div class="brand-title">APFC 2026 Pro</div>
         <div class="tiny">UPSC EPFO • 20 Dec 2026</div>
@@ -1241,9 +1578,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   <div class="main-col">
     <!-- Top-Header Docked Multi-Party PiP Bar (Stays pinned at top header; Question scrolls smoothly behind it; Controls expand below on tap!) -->
     <div class="arena-comms-panel mode-docked" id="arenaCommsPanel" aria-label="Study Room Multi-Party Audio and Video">
-      <!-- Dynamic Multi-Party Video & Avatar Strip (Supports 2, 3, 4, 5+ participants) -->
+      <!-- Dynamic Multi-Party Video & Avatar Strip (Supports 6–12+ participants, Hand Priority & Double-Tap Spotlight!) -->
       <div class="comms-videos" id="commsVideos">
         <div class="pip-tile is-me" id="localVideoTile" style="display:none;">
+          <span class="pip-hand-badge">✋ Hand</span>
           <video id="localVideo" autoplay muted playsinline webkit-playsinline></video>
           <div class="pip-avatar" id="localAvatar" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">ME</div>
           <div class="pip-label"><span class="pip-label-name" id="localTileName">You</span><span id="localTileMic">🎙️</span></div>
@@ -1253,32 +1591,38 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
       <!-- Tap-to-Expand Handle right underneath the PiP strip -->
       <div class="comms-expand-handle" id="commsDragHandle" role="button" tabindex="0" aria-expanded="false" onclick="toggleCommsControls()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCommsControls();}">
         <span id="commsSummaryText">🎙️ Room Call Live</span>
-        <span id="commsExpandArrow">⚙️ Controls ▾</span>
+        <span style="display:inline-flex;align-items:center;gap:6px;">
+          <button class="btn btn-sm" id="btnExitSpotlight" style="display:none;min-height:22px;padding:1px 7px;font-size:0.68rem;" onclick="event.stopPropagation();exitSpotlightMode()">✕ Exit Big</button>
+          <span id="commsExpandArrow">⚙️ Controls ▾</span>
+        </span>
       </div>
 
       <!-- Expandable Control Panel (Reveals directly below PiP on tap) -->
       <div class="comms-controls-drawer" id="commsControlsDrawer">
-        <div class="btn-row" style="justify-content:center;gap:6px;">
+        <div class="btn-row" style="justify-content:center;gap:5px;">
           <button class="btn btn-sm" id="btnMicToggle" onclick="toggleMic()">🎙️ On</button>
           <button class="btn btn-sm" id="btnCamToggle" onclick="toggleCam()">📹 Off</button>
-          <button class="btn btn-sm" onclick="unlockRemoteAudio()" title="Unlock Speaker Audio for All Participants">🔊 Speaker</button>
+          <button class="btn btn-sm" id="btnMuteAllOthers" onclick="toggleMuteAllRemotePeers()" title="Mute/Unmute All Other Participants">🔇 Mute All</button>
+          <button class="btn btn-sm" onclick="unlockRemoteAudio()" title="Unlock Speaker Audio">🔊 Speaker</button>
           <button class="btn btn-sm" onclick="syncMediaMesh(true)" title="Reconnect Multi-Party Video/Audio">🔄 Sync</button>
           <button class="btn btn-danger btn-sm" onclick="stopMedia()" title="Leave Voice/Video Call">📵 Leave</button>
         </div>
+        <div class="comms-mixer-strip" id="commsMixerStrip" style="display:none;"></div>
         <div class="btn-row" style="justify-content:center;gap:4px;">
           <button class="chip active" id="cmDockedBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('docked')">Dock Top</button>
-          <button class="chip" id="cmStackBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('stacked')">Side Stack</button>
+          <button class="chip" id="cmStackBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('stacked')">Make Side</button>
           <button class="chip" id="cmPip75Btn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('pip75')">3/4 PiP</button>
           <button class="chip" id="cmCompactBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('compact')">Compact</button>
           <button class="chip" id="cmMiniBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('minimized')">Min</button>
         </div>
+        <div class="tiny" style="text-align:center;">💡 Double-tap any video tile for Spotlight • Tap 🔊/🔇 on a tile to mute/unmute that person</div>
       </div>
     </div>
 
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand-row">
-        <div class="brand-badge">APFC</div>
+        <div class="brand-badge" onclick="onBrandBadgeSecretTap()" style="cursor:pointer;" title="APFC 2026">APFC</div>
         <div style="min-width:0;">
           <div class="brand-title">APFC 2026 Pro</div>
           <div class="brand-sub">UPSC EPFO • 20 Dec 2026</div>
@@ -1342,6 +1686,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <h1 style="font-size:1.52rem;font-weight:800;margin:4px 0 6px;line-height:1.2;">UPSC EPFO APFC 2026</h1>
             <p style="font-size:0.83rem;opacity:0.92;margin:0 0 12px;">Official Marking: <b>+2.50</b> Correct | <b>−0.833</b> Wrong • Distraction-free Focus Mode & 10 Modular DBs.</p>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button onclick="openUserProfileModal()" style="background:rgba(255,255,255,0.2);color:#fff;padding:4px 11px;border-radius:999px;font-size:0.74rem;font-weight:800;border:1px solid rgba(255,255,255,0.28);" id="homeProfilePill">👤 Set My Name</button>
               <span style="background:rgba(255,255,255,0.16);padding:4px 11px;border-radius:999px;font-size:0.74rem;font-weight:700;" id="homeRankPill">🎖️ Aspirant</span>
               <span style="background:rgba(255,255,255,0.16);padding:4px 11px;border-radius:999px;font-size:0.74rem;font-weight:700;" id="homeStreakPill">🔥 1 Day Streak</span>
               <span style="font-size:0.73rem;opacity:0.88;" id="homeDbSummary">Loading modules...</span>
@@ -1561,26 +1906,29 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
 
         <!-- Main Focus-Elevated Question & 9-Point Analysis Card -->
         <div class="card focus-card-elevated" id="soloQCard" style="display:none;">
-          <div class="section-head">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <span class="pill accent" id="soloQNum">Question 1 / 10</span>
-              <span class="pill" id="soloQSubj">IR & Labour</span>
-              <span class="pill" id="soloQTopic">Topic</span>
-              <span class="pill red" id="soloQDiff">Hard</span>
-            </div>
-            <div class="btn-row" style="gap:6px;">
+          <div class="section-head" style="margin-bottom:6px;">
+            <span class="pill accent" id="soloQNum">Question 1 / 10</span>
+            <div class="btn-row" style="gap:5px;">
               <div class="lang-toggle" role="group" aria-label="Question Language">
                 <button class="lang-btn active" data-app-lang="en" onclick="setAppLanguage('en')">EN</button>
                 <button class="lang-btn" data-app-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
               </div>
-              <button class="btn btn-sm" title="Read Question & Options Aloud (R)" onclick="speakCurrentQuestion('solo')">🔊 Read</button>
+              <button class="btn btn-sm" title="Open Rough Paper Canvas" onclick="openPaperCanvas()">📝 Paper</button>
+              <button class="btn btn-sm" title="Read Question & Options Aloud (R)" onclick="speakCurrentQuestion('solo')">🔊</button>
               <button class="btn btn-sm" id="btnSoloReview" title="Mark for Review" onclick="toggleReviewCurrent('solo')">🚩</button>
               <button class="btn btn-sm" id="btnSoloBookmark" title="Bookmark Question" onclick="toggleBookmarkCurrent('solo')">🔖</button>
-              <span class="pill amber" id="soloTimerPill">⏱️ 02:00</span>
-              <button class="icon-btn" id="btnSoloPauseTimer" title="Pause/Resume Timer" aria-label="Pause timer" onclick="toggleSoloTimerPause()">⏸</button>
             </div>
           </div>
-          <div class="prog-bar" style="margin-bottom:10px;"><div class="prog-fill" id="soloSetProg" style="width:10%;"></div></div>
+          <div class="prog-bar" style="margin-bottom:8px;"><div class="prog-fill" id="soloSetProg" style="width:10%;"></div></div>
+          <!-- Subject, Hardness Level & Tap-to-Pause Timer directly above the question -->
+          <div class="q-meta-strip">
+            <div class="q-meta-left">
+              <span class="pill accent" id="soloQSubj">IR & Labour</span>
+              <span class="pill red" id="soloQDiff">🔥 Hard</span>
+              <span class="pill" id="soloQTopic">Topic</span>
+            </div>
+            <button class="timer-tap-pill" id="soloTimerPill" title="Tap to Pause / Resume Timer" onclick="toggleSoloTimerPause()">⏱️ 02:00</button>
+          </div>
 
           <div id="soloQBody"></div>
           <div class="opt-list" id="soloOpts" role="radiogroup" aria-label="Answer options"></div>
@@ -1892,52 +2240,72 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <div id="lobbyPlayersList" style="display:grid;gap:8px;"></div>
           </div>
           <div class="btn-row">
-            <button class="btn btn-indigo" onclick="joinVoiceVideo(false)">🎙️ Voice</button>
-            <button class="btn btn-indigo" onclick="joinVoiceVideo(true)">📹 Video + Voice</button>
-            <button class="btn btn-amber" id="btnLobbyRaiseHand" onclick="raiseHandInRoom()">✋ Raise Hand</button>
+            <button class="btn btn-indigo btn-sm" onclick="joinVoiceVideo(false)">🎙️ Voice</button>
+            <button class="btn btn-indigo btn-sm" onclick="joinVoiceVideo(true)">📹 Video</button>
+            <button class="btn btn-sm" onclick="openPaperCanvas()">📝 Paper Canvas</button>
+            <button class="btn btn-sm" onclick="openYtModal()">📺 YouTube Live</button>
+            <button class="btn btn-amber btn-sm" id="btnLobbyRaiseHand" onclick="raiseHandInRoom()">✋ Raise Hand</button>
             <button class="btn btn-primary admin-only" id="btnStartMatch" onclick="hostStartMatch()">▶ Start Live Match</button>
           </div>
         </div>
 
-        <!-- Live Match Workspace (Non-Overlapping PiP + Opponents Chat & Doubts + Raise Hand) -->
+        <!-- Live Match Workspace (Pro Dock + Shared Canvas + In-App YT + Subject/Hardness/Tap-Timer Above Q) -->
         <div id="arenaLive" style="display:none;">
-          <div class="card focus-dim" style="padding:12px 15px;">
-            <div class="section-head" style="margin-bottom:8px;">
-              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <!-- Sleek Pro Control Dock (Replaces scattered buttons!) -->
+          <div class="pro-room-dock focus-dim">
+            <div class="pro-dock-top">
+              <div style="display:flex;align-items:center;gap:6px;">
                 <span class="pill accent" id="arenaQNum">Q 1 / 10</span>
-                <span class="pill" id="arenaQSubj">Subject</span>
-                <span class="pill amber" id="arenaTimerPill">⏱️ 02:00</span>
                 <span class="pill green" id="arenaConnBadge">🟢 Live</span>
               </div>
-              <div class="btn-row" style="gap:6px;">
-                <button class="btn btn-sm" onclick="toggleFocusMode()">🎯 Focus</button>
-                <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Chat <span class="unread-badge" id="liveSquadBadge" style="display:none;">0</span></button>
-                <button class="btn btn-amber btn-sm" id="btnLiveRaiseHand" onclick="raiseHandInRoom()">✋ Hand <span id="liveHandCount"></span></button>
-                <button class="btn btn-sm" onclick="joinVoiceVideo(false)">🎙️</button>
-                <button class="btn btn-sm" onclick="joinVoiceVideo(true)">📹</button>
-                <button class="btn btn-sm" title="Rejoin / Sync Room" onclick="reconnectArenaNow()">🔄</button>
-                <button class="btn btn-danger btn-sm" id="btnEndMatch" onclick="endOrLeaveArena()">🛑 End</button>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <button class="pro-act-btn" title="Focus Mode" onclick="toggleFocusMode()">🎯</button>
+                <button class="pro-act-btn" title="Sync Room" onclick="reconnectArenaNow()">🔄</button>
+                <button class="pro-act-btn danger" id="btnEndMatch" onclick="endOrLeaveArena()">🛑 End</button>
               </div>
             </div>
-            <div id="arenaScoreboard" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
+            <div class="pro-dock-actions">
+              <button class="pro-act-btn" onclick="openSquadDrawer('chat')">💬 Chat <span class="unread-badge" id="liveSquadBadge" style="display:none;">0</span></button>
+              <button class="pro-act-btn amber" id="btnLiveRaiseHand" onclick="raiseHandInRoom()">✋ Hand <span id="liveHandCount"></span></button>
+              <button class="pro-act-btn indigo" onclick="openPaperCanvas()">📝 Paper</button>
+              <button class="pro-act-btn" onclick="openYtModal()">📺 YouTube</button>
+              <button class="pro-act-btn" onclick="joinVoiceVideo(false)" title="Voice Call">🎙️ Voice</button>
+              <button class="pro-act-btn" onclick="joinVoiceVideo(true)" title="Video Call">📹 Video</button>
+            </div>
+            <div class="pro-score-strip" id="arenaScoreboard"></div>
+          </div>
+
+          <!-- Active YouTube Room Stream Quick Banner -->
+          <div class="yt-live-banner" id="ytLiveBanner">
+            <div style="font-size:0.82rem;font-weight:800;" id="ytLiveBannerText">📺 Live YouTube Stream Active in Room</div>
+            <button class="btn btn-primary btn-sm" style="min-height:30px;padding:4px 10px;" onclick="openYtModal()">▶ Watch In-App</button>
           </div>
 
           <div class="live-hand-strip" id="liveHandAlertStrip"></div>
           <div class="arena-workspace" id="arenaWorkspace">
             <!-- Primary Question + 9-Point Analysis Column (Always 100% Unobstructed!) -->
-            <div class="card focus-card-elevated" style="margin-bottom:0;">
+            <div class="card focus-card-elevated" id="arenaQCard" style="margin-bottom:0;">
               <div class="section-head" style="margin-bottom:6px;">
-                <span class="tiny" style="font-weight:800;">LIVE SYNCHRONIZED MOCK</span>
-                <div class="btn-row" style="gap:6px;">
+                <span class="tiny" style="font-weight:800;letter-spacing:0.4px;color:var(--accent);">LIVE SYNCHRONIZED MOCK</span>
+                <div class="btn-row" style="gap:5px;">
                   <div class="lang-toggle" role="group" aria-label="My Question Language">
                     <button class="lang-btn active" data-app-lang="en" onclick="setAppLanguage('en')">EN</button>
                     <button class="lang-btn" data-app-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
                   </div>
-                  <button class="btn btn-sm" onclick="speakCurrentQuestion('arena')">🔊 Read Q</button>
-                  <button class="btn btn-sm" title="Ask Opponents a Doubt" onclick="openSquadDrawer('doubts')">🙋 Ask Opponents</button>
-                  <button class="btn btn-sm" id="btnArenaReview" onclick="toggleReviewCurrent('arena')">🚩</button>
-                  <button class="btn btn-sm" id="btnArenaBookmark" onclick="toggleBookmarkCurrent('arena')">🔖</button>
+                  <button class="btn btn-sm" title="Read Question Aloud" onclick="speakCurrentQuestion('arena')">🔊</button>
+                  <button class="btn btn-sm" title="Ask Opponents a Doubt" onclick="openSquadDrawer('doubts')">🙋</button>
+                  <button class="btn btn-sm" id="btnArenaReview" title="Mark for Review" onclick="toggleReviewCurrent('arena')">🚩</button>
+                  <button class="btn btn-sm" id="btnArenaBookmark" title="Bookmark" onclick="toggleBookmarkCurrent('arena')">🔖</button>
                 </div>
+              </div>
+              <!-- Subject, Hardness Level & Tap-to-Pause Timer directly ABOVE Question -->
+              <div class="q-meta-strip">
+                <div class="q-meta-left">
+                  <span class="pill accent" id="arenaQSubj">Subject</span>
+                  <span class="pill red" id="arenaQDiff">🔥 Hard</span>
+                  <span class="pill" id="arenaQTopic">Topic</span>
+                </div>
+                <button class="timer-tap-pill" id="arenaTimerPill" title="Tap to Pause / Resume Timer" onclick="toggleArenaTimerPause()">⏱️ 02:00</button>
               </div>
               <div id="arenaQBody"></div>
               <div class="opt-list" id="arenaOpts"></div>
@@ -2186,7 +2554,7 @@ const state = {
   bookmarks: new Set(),
   reviewIds: new Set(),
   activities: [],
-  profile: { name: 'Admin', autoFocus: true, defaultPip: 'docked' },
+  profile: { name: '', autoFocus: true, defaultPip: 'docked' },
   stats: { correct: 0, wrong: 0, xp: 0, bySubj: {}, wrongIds: [], milestoneClaimedAt: 0, streak: 1, lastActiveDay: '' },
   ui: { zoom: 100, lang: 'en', focusEnabled: true, focusManualOff: false, recommendedSubj: 'ir_labour', wakeLock: null },
   hiCache: {},
@@ -2207,7 +2575,7 @@ const state = {
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, timer: 120, timerInt: null, frozen: false, myAnswer: null, myReady: false,
     history: [], heartbeatInt: null, reconnectTimer: null, backoffStep: 0,
-    commsLayout: 'docked', commsExpanded: false, localStream: null, micOn: true, camOn: false, mediaCalls: {}, remoteStreams: {}, mediaMeta: {}, permPromptedRoom: '', connectTimeout: null, mentorBusy: false,
+    commsLayout: 'docked', commsExpanded: false, prevCommsLayout: 'docked', spotlightPeerId: '', mutedPeers: {}, allRemoteMuted: false, timerPaused: false, localStream: null, micOn: true, camOn: false, mediaCalls: {}, remoteStreams: {}, mediaMeta: {}, permPromptedRoom: '', canvasStrokes: [], canvasHeight: 1100, ytState: null, connectTimeout: null, mentorBusy: false,
     tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null,
     squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadChat: 0, unreadDoubts: 0, replyTo: null,
     liveDirectory: {}
@@ -2248,7 +2616,7 @@ function loadUserProgress() {
   const st = lsGet('stats', null);
   if (st) state.stats = { correct:0, wrong:0, xp:0, bySubj:{}, wrongIds:[], milestoneClaimedAt:0, streak:1, lastActiveDay:'', ...st };
   const pr = lsGet('profile', null);
-  if (pr) state.profile = { name:'Admin', autoFocus:true, defaultPip:'docked', ...pr };
+  if (pr) state.profile = { name:'', autoFocus:true, defaultPip:'docked', ...pr };
   state.ui.focusEnabled = state.profile.autoFocus !== false;
   state.ui.lang = lsGet('pref_lang', 'en') === 'hi' ? 'hi' : 'en';
   state.chat.lang = state.ui.lang;
@@ -3198,7 +3566,27 @@ const UI_HI_EXACT = {
   'Room': 'रूम',
   'Sync': 'सिंक',
   '🎙️📹 Allow Mic & Video automatically when joining': '🎙️📹 रूम में जुड़ते ही माइक और वीडियो Allow करें',
-  '📋 Copy Link to Open in Chrome / Safari': '📋 Chrome / Safari में खोलने के लिए लिंक कॉपी करें'
+  '📋 Copy Link to Open in Chrome / Safari': '📋 Chrome / Safari में खोलने के लिए लिंक कॉपी करें',
+  '📝 Paper': '📝 पेपर',
+  '📝 Paper Canvas': '📝 पेपर कैनवास',
+  '📺 YouTube': '📺 यूट्यूब',
+  '📺 YouTube Live': '📺 लाइव यूट्यूब',
+  '🔇 Mute All': '🔇 सबको म्यूट',
+  'Make Side': 'साइड में रखें',
+  'Live Shared Paper Canvas': 'लाइव शेयर्ड पेपर कैनवास',
+  '✏️ Pen': '✏️ पेन',
+  '🧽 Eraser': '🧽 इरेज़र',
+  '✋ Scroll': '✋ स्क्रॉल',
+  '↩️ Undo': '↩️ अनडू',
+  '🧹 Clean All': '🧹 पूरा साफ करें',
+  '➕ More Paper': '➕ पेपर बढ़ाएँ',
+  '📺 Live In-App YouTube Stream': '📺 इन-ऐप लाइव यूट्यूब स्ट्रीम',
+  '🔍 Search / Load': '🔍 खोजें / लोड करें',
+  '📡 Stream Live to Room': '📡 रूम में लाइव स्ट्रीम करें',
+  '▶ Sync Play': '▶ सिंक प्ले',
+  '⏸ Sync Pause': '⏸ सिंक पॉज़',
+  '⏹ Stop': '⏹ बंद करें',
+  '✅ Save My Profile': '✅ मेरी प्रोफ़ाइल सेव करें'
 };
 
 const UI_PH_HI = {
@@ -3757,7 +4145,7 @@ function renderXpAndHome() {
   const rank = getRankInfo(state.stats.xp);
 
   setText('hdrXp', `⚡ ${state.stats.xp} XP`);
-  setText('homeRankPill', `🎖️ ${rank.name}`);
+  setText('homeRankPill', `🎖️ ${rank.name}`); updatePersonalProfileBadgeUI();
   setText('homeStreakPill', isHi ? `🔥 ${state.stats.streak || 1} दिन की स्ट्रीक` : `🔥 ${state.stats.streak || 1} Day Streak`);
   setText('xpRankLabel', isHi ? `स्तर ${rank.lvl} • ${rank.name}` : `Level ${rank.lvl} • ${rank.name}`);
   setText('xpProgressText', `${state.stats.xp} / ${rank.next} XP`);
@@ -4039,7 +4427,7 @@ function renderSoloQuestion() {
   setText('soloQNum', _hi ? `प्रश्न ${state.solo.idx + 1} / ${state.solo.queue.length}` : `Question ${state.solo.idx + 1} / ${state.solo.queue.length}`);
   setText('soloQSubj', qSubjLabel(q));
   setText('soloQTopic', q.topic || (_hi ? 'मुख्य' : 'Core'));
-  setText('soloQDiff', q.difficulty || 'UPSC');
+  setDifficultyPill('soloQDiff', q.difficulty);
   const prog = document.getElementById('soloSetProg');
   if (prog) prog.style.width = Math.round(((state.solo.idx + 1) / state.solo.queue.length) * 100) + '%';
   setText('btnSoloBookmark', state.bookmarks.has(q.id) ? (_hi ? '🔖 सेव' : '🔖 Saved') : '🔖');
@@ -4086,7 +4474,7 @@ function renderSoloQuestion() {
     aCard.style.display = 'none';
     preFoot.style.display = 'flex';
     state.solo.timer = 120; state.solo.paused = false;
-    setText('btnSoloPauseTimer', '⏸'); setText('soloTimerPill', '⏱️ 02:00');
+    document.getElementById('soloTimerPill')?.classList.remove('paused'); setText('soloTimerPill', '⏱️ 02:00');
     requestWakeLock();
     state.solo.timerInt = setInterval(() => {
       if (state.solo.paused) return;
@@ -4103,9 +4491,17 @@ function renderSoloQuestion() {
 }
 
 function toggleSoloTimerPause() {
+  const q = state.solo.queue[state.solo.idx];
+  if (!q || state.solo.answers[q.id] !== undefined) return;
   state.solo.paused = !state.solo.paused;
-  setText('btnSoloPauseTimer', state.solo.paused ? '▶' : '⏸');
-  toast(state.solo.paused ? 'Timer Paused' : 'Timer Resumed');
+  const pill = document.getElementById('soloTimerPill');
+  if (pill) {
+    pill.classList.toggle('paused', state.solo.paused);
+    const mm = String(Math.floor(state.solo.timer / 60)).padStart(2, '0');
+    const ss = String(state.solo.timer % 60).padStart(2, '0');
+    pill.textContent = (state.solo.paused ? '⏸ ' : '⏱️ ') + `${mm}:${ss}`;
+  }
+  toast(state.solo.paused ? '⏸ Question Timer Paused (Tap again to resume)' : '▶ Question Timer Resumed', 'amber');
 }
 
 function pickSoloOption(choice) {
@@ -4118,11 +4514,13 @@ function pickSoloOption(choice) {
   if (choice === q.answer) {
     state.stats.correct++; state.stats.bySubj[q.subjectId].c++;
     state.stats.wrongIds = state.stats.wrongIds.filter(id => id !== q.id);
-    addXp(25, 'Correct UPSC Answer!');
+    addXp(25, 'Correct UPSC Answer! 🎉');
+    triggerAnswerCelebration(true, 'soloQCard');
   } else if (choice >= 0) {
     state.stats.wrong++; state.stats.bySubj[q.subjectId].w++;
     if (!state.stats.wrongIds.includes(q.id)) state.stats.wrongIds.push(q.id);
     addXp(10, 'Attempted & Reviewed');
+    triggerAnswerCelebration(false, 'soloQCard');
   } else {
     addXp(5, 'Skipped & Reviewed');
   }
@@ -5240,7 +5638,7 @@ function initHostPeer(code, name, pKey, isRestore) {
   peer.on('open', id => {
     state.arena.myId = id; state.arena.backoffStep = 0;
     if (!state.arena.players[pKey]) {
-      state.arena.players[pKey] = { peerId:id, name, score:0, status:'lobby', answer:null, ready:false, isHost:true, online:true };
+      state.arena.players[pKey] = { peerId:id, name, score:0, status:'lobby', answer:null, ready:false, isHost:true, online:true, perf:getPerformanceProfile() };
     } else {
       state.arena.players[pKey].peerId = id; state.arena.players[pKey].online = true;
     }
@@ -5340,7 +5738,7 @@ function approveKnock(peerId) {
   if (!k) return;
   delete state.arena.pendingKnocks[peerId];
   renderAdminKnockUI();
-  admitParticipantHost(k.conn, k.name, k.playerKey);
+  admitParticipantHost(k.conn, k.name, k.playerKey, k.perf);
 }
 
 function denyKnock(peerId) {
@@ -5353,13 +5751,14 @@ function denyKnock(peerId) {
   toast(`Declined join request from ${k.name}.`, 'amber');
 }
 
-function admitParticipantHost(conn, name, pKey) {
+function admitParticipantHost(conn, name, pKey, perf = null) {
   const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (name || '').toLowerCase() && !p.isHost);
   const assignedKey = existing ? Object.keys(state.arena.players).find(k => state.arena.players[k] === existing) : pKey;
   if (existing) {
     const oldPeerId = existing.peerId;
     existing.peerId = conn.peer;
     existing.online = true;
+    if (perf) existing.perf = perf;
     existing.status = state.arena.status === 'live' ? (existing.answer !== null ? 'answered' : 'thinking') : 'lobby';
     if (oldPeerId && oldPeerId !== conn.peer) {
       cleanupRemotePeerMedia(oldPeerId);
@@ -5372,7 +5771,7 @@ function admitParticipantHost(conn, name, pKey) {
     state.arena.players[assignedKey] = {
       peerId:conn.peer, name:name||'Candidate', score:0,
       status: state.arena.status === 'live' ? 'thinking' : 'lobby',
-      answer:null, ready:false, online:true
+      answer:null, ready:false, online:true, perf: perf || { badge:'🌱 Fresh', acc:0, xp:0 }
     };
   }
   state.arena.conns[conn.peer] = conn;
@@ -5386,13 +5785,13 @@ function admitParticipantHost(conn, name, pKey) {
       type:'REJOIN_LIVE_SYNC', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor,
       queue:state.arena.queue, idx:state.arena.idx, timer:state.arena.timer, frozen:state.arena.frozen,
       players:state.arena.players, chatThread:state.chat.threads[chatKey] || [],
-      squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts
+      squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts, canvasStrokes:state.arena.canvasStrokes, canvasHeight:state.arena.canvasHeight, ytState:state.arena.ytState, timerPaused:state.arena.timerPaused
     });
     toast(`✅ ${state.arena.players[assignedKey].name} entered live match!`, 'green');
   } else {
     conn.send({
       type:'JOIN_OK', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor,
-      players:state.arena.players, squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts
+      players:state.arena.players, squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts, canvasStrokes:state.arena.canvasStrokes, canvasHeight:state.arena.canvasHeight, ytState:state.arena.ytState, timerPaused:state.arena.timerPaused
     });
     toast(`🎉 ${state.arena.players[assignedKey].name} joined the lobby!`, 'green');
   }
@@ -5442,11 +5841,11 @@ function handleHostData(conn, msg) {
     const isReturningMember = !!existing;
     const needsAdminApproval = !isReturningMember && (state.arena.requireApproval || state.arena.status === 'live');
     if (!needsAdminApproval) {
-      admitParticipantHost(conn, msg.name || 'Candidate', pKey);
+      admitParticipantHost(conn, msg.name || 'Candidate', pKey, msg.perf);
     } else {
       state.arena.pendingKnocks[conn.peer] = {
         peerId: conn.peer, conn, name: msg.name || 'Candidate', playerKey: pKey,
-        isRejoin: !!existing || !!msg.isRejoin, ts: Date.now()
+        isRejoin: !!existing || !!msg.isRejoin, perf: msg.perf || null, ts: Date.now()
       };
       conn.send({ type:'WAITING_APPROVAL', roomCode:state.arena.roomCode, hostName:state.arena.myName || 'Admin' });
       playNotifyChime('knock');
@@ -5522,6 +5921,12 @@ function handleHostData(conn, msg) {
     saveArenaSession();
   } else if (msg.type === 'DOUBT_POST' || msg.type === 'DOUBT_LOWER' || msg.type === 'DOUBT_ACCEPT' || msg.type === 'DOUBT_ANSWER' || msg.type === 'DOUBT_UPVOTE' || msg.type === 'DOUBT_RESOLVE') {
     handleHostDoubtAction(pKey, msg);
+  } else if (msg.type === 'CANVAS_EVENT') {
+    applyCanvasEvent(msg.ev, true);
+  } else if (msg.type === 'YT_SYNC') {
+    applyYtSyncEvent(msg.yt, true);
+  } else if (msg.type === 'TIMER_PAUSE_TOGGLE') {
+    applyArenaTimerPause(!!msg.paused, msg.by || 'Participant', true);
   }
 }
 
@@ -5623,7 +6028,7 @@ function connectGuestToHost(code, name, pKey, isRejoin, explicitKnock = false) {
     setArenaConnStatus('🟢 Connected', 'green');
     conn.send({
       type: isRejoin ? 'REJOIN_REQ' : (explicitKnock ? 'JOIN_KNOCK' : 'JOIN_REQ'),
-      name, playerKey: pKey, isRejoin: !!isRejoin, explicitKnock: !!explicitKnock
+      name, playerKey: pKey, isRejoin: !!isRejoin, explicitKnock: !!explicitKnock, perf: getPerformanceProfile()
     });
   });
   conn.on('data', msg => {
@@ -5688,7 +6093,7 @@ function handleGuestData(msg) {
     state.arena.waitingApproval = false; state.arena.voluntaryLeft = false;
     state.arena.status = 'lobby'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.timeFactor = msg.timeFactor; state.arena.players = msg.players;
-    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
+    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || []; if (Array.isArray(msg.canvasStrokes)) { state.arena.canvasStrokes = msg.canvasStrokes; state.arena.canvasHeight = msg.canvasHeight || 1100; } if (msg.ytState) applyYtSyncEvent(msg.ytState, false); state.arena.timerPaused = !!msg.timerPaused;
     state.arena.lastRoomCode = msg.roomCode;
     rememberKnownRoom({ roomCode:msg.roomCode, status:'lobby', timeFactor:msg.timeFactor });
     saveLastJoinedRoom(msg.roomCode, state.arena.myName);
@@ -5705,7 +6110,7 @@ function handleGuestData(msg) {
     state.arena.status = 'live'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.queue = msg.queue; state.arena.idx = msg.idx; state.arena.timeFactor = msg.timeFactor;
     state.arena.timer = msg.timer; state.arena.frozen = msg.frozen; state.arena.players = msg.players;
-    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
+    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || []; if (Array.isArray(msg.canvasStrokes)) { state.arena.canvasStrokes = msg.canvasStrokes; state.arena.canvasHeight = msg.canvasHeight || 1100; } if (msg.ytState) applyYtSyncEvent(msg.ytState, false); state.arena.timerPaused = !!msg.timerPaused;
     state.arena.lastRoomCode = msg.roomCode;
     rememberKnownRoom({ roomCode:msg.roomCode, status:'live', timeFactor:msg.timeFactor });
     saveLastJoinedRoom(msg.roomCode, state.arena.myName);
@@ -5746,6 +6151,9 @@ function handleGuestData(msg) {
   }
   else if (msg.type === 'SQUAD_CHAT_EVENT') handleSquadChatEvent(msg.item);
   else if (msg.type === 'DOUBTS_SYNC') handleDoubtsSync(msg.doubts, msg.announce);
+  else if (msg.type === 'CANVAS_EVENT') applyCanvasEvent(msg.ev, false);
+  else if (msg.type === 'YT_SYNC') applyYtSyncEvent(msg.yt, false);
+  else if (msg.type === 'TIMER_PAUSE_TOGGLE') applyArenaTimerPause(!!msg.paused, msg.by || 'Host', false);
   else if (msg.type === 'HOST_ENDED') {
     if (msg.finalPlayers) state.arena.players = msg.finalPlayers;
     const endedCode = state.arena.roomCode;
@@ -6285,7 +6693,7 @@ function hostStartMatch() {
 }
 function startArenaQuestion(idx) {
   clearInterval(state.arena.timerInt); stopTts();
-  state.arena.idx = idx; state.arena.frozen = false; state.arena.myAnswer = null; state.arena.myReady = false;
+  state.arena.idx = idx; state.arena.frozen = false; state.arena.timerPaused = false; state.arena.myAnswer = null; state.arena.myReady = false;
   state.arena.mentorBusy = false; state.ui.focusManualOff = false;
   Object.values(state.arena.players).forEach(p => { if (p.status !== 'left') { p.answer = null; p.ready = false; p.status = 'thinking'; } });
   const q = state.arena.queue[idx];
@@ -6303,6 +6711,8 @@ function renderArenaQuestionUI() {
   const _hiA = state.ui.lang === 'hi';
   setText('arenaQNum', _hiA ? `प्र. ${state.arena.idx + 1} / ${state.arena.queue.length}` : `Q ${state.arena.idx + 1} / ${state.arena.queue.length}`);
   setText('arenaQSubj', qSubjLabel(q));
+  setText('arenaQTopic', q.topic || (_hiA ? 'मुख्य' : 'Core'));
+  setDifficultyPill('arenaQDiff', q.difficulty);
   setText('btnArenaBookmark', state.bookmarks.has(q.id) ? (_hiA ? '🔖 सेव' : '🔖 Saved') : '🔖');
   setText('btnArenaReview', state.reviewIds.has(q.id) ? (_hiA ? '🚩 चिह्नित' : '🚩 Marked') : '🚩');
   document.getElementById('arenaAnalysisCard').style.display = 'none';
@@ -6342,6 +6752,7 @@ function renderArenaQuestionUI() {
 function startArenaCountdown() {
   clearInterval(state.arena.timerInt);
   state.arena.timerInt = setInterval(() => {
+    if (state.arena.timerPaused || state.arena.frozen) return;
     state.arena.timer--; updateArenaTimerDisplay();
     if (state.arena.timer <= 0) {
       clearInterval(state.arena.timerInt);
@@ -6356,7 +6767,10 @@ function startArenaCountdown() {
 function updateArenaTimerDisplay() {
   const mm = String(Math.floor(Math.max(0, state.arena.timer) / 60)).padStart(2, '0');
   const ss = String(Math.max(0, state.arena.timer) % 60).padStart(2, '0');
-  setText('arenaTimerPill', `⏱️ ${mm}:${ss}`);
+  const el = document.getElementById('arenaTimerPill');
+  if (!el) return;
+  el.classList.toggle('paused', !!state.arena.timerPaused);
+  el.textContent = (state.arena.timerPaused ? '⏸ ' : '⏱️ ') + `${mm}:${ss}`;
 }
 function pickArenaOption(choice) {
   if (state.arena.myAnswer !== null || state.arena.frozen) return;
@@ -6388,7 +6802,22 @@ function freezeAndRevealArena(isRestore = false) {
   setText('arenaTimerPill', '⏸ Frozen');
   document.getElementById('arenaWaitNotice').style.display = 'none';
   const q = state.arena.queue[state.arena.idx], chosen = state.arena.myAnswer !== null ? state.arena.myAnswer : -1;
-  if (!isRestore && !state.arena.history.some(h => h.q.id === q.id)) state.arena.history.push({ q, chosen });
+  if (!isRestore && !state.arena.history.some(h => h.q.id === q.id)) {
+    state.arena.history.push({ q, chosen });
+    if (chosen === q.answer) {
+      if (!state.stats.bySubj[q.subjectId]) state.stats.bySubj[q.subjectId] = { c:0, w:0 };
+      state.stats.correct++; state.stats.bySubj[q.subjectId].c++;
+      addXp(25, '');
+      triggerAnswerCelebration(true, 'arenaQCard');
+    } else if (chosen >= 0) {
+      if (!state.stats.bySubj[q.subjectId]) state.stats.bySubj[q.subjectId] = { c:0, w:0 };
+      state.stats.wrong++; state.stats.bySubj[q.subjectId].w++;
+      if (!state.stats.wrongIds.includes(q.id)) state.stats.wrongIds.push(q.id);
+      addXp(10, '');
+      triggerAnswerCelebration(false, 'arenaQCard');
+    }
+    saveUserProgress();
+  }
   document.querySelectorAll('#arenaOpts .opt-btn').forEach((b, i) => {
     b.disabled = true; b.classList.remove('selected');
     if (i === q.answer) b.classList.add('correct'); else if (i === chosen) b.classList.add('wrong');
@@ -6429,26 +6858,33 @@ function renderLobbyPlayers() {
     const cls = p.status === 'left' ? 'red' : (p.online === false ? 'amber' : 'green');
     const txt = p.status === 'left' ? 'Left Room' : (p.online === false ? 'Away (Preserved)' : 'Ready');
     const handTag = hasRaisedHandForPlayer(pk) ? '<span class="pill amber" style="margin-right:5px;">✋ Hand Up</span>' : '';
+    const perfLine = p.perf ? `<div class="tiny">${esc(p.perf.badge)} • ${p.perf.acc || 0}% Acc • ${p.perf.xp || 0} XP</div>` : '';
     return `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px;flex-wrap:wrap;">
-      <b>${esc(p.name)} ${p.isHost ? '(Admin Host)' : ''}</b>
+      <div style="display:flex;align-items:center;gap:9px;">
+        <div class="pip-avatar" style="width:32px;height:32px;font-size:0.75rem;background:${getAvatarGradient(p.name)};">${esc(getInitials(p.name))}</div>
+        <div><b>${esc(p.name)} ${p.isHost ? '👑' : ''}</b>${perfLine}</div>
+      </div>
       <div>${handTag}<span class="pill ${cls}">${txt}</span></div>
     </div>`;
   }).join('');
   if (state.arena.squadOpen) renderSquadOnlineRoster();
+  updateHandPipPriority();
 }
 function renderArenaScoreboard() {
   const el = document.getElementById('arenaScoreboard'); if (!el) return;
   const letters = ['A', 'B', 'C', 'D'];
   el.innerHTML = Object.entries(state.arena.players).map(([pk, p]) => {
-    let badge = p.status === 'left' ? '🚪 Left' : (p.online === false ? '📱 Away' : '🤔 Thinking');
+    let badge = p.status === 'left' ? '🚪 Left' : (p.online === false ? '📱 Away' : '🤔');
     if (p.status !== 'left') {
       if (p.ready) badge = '✅ Ready';
-      else if (p.answer !== null) badge = state.arena.frozen ? `Pick: ${p.answer>=0?letters[p.answer]:'Skip'}` : '🔒 Locked';
+      else if (p.answer !== null) badge = state.arena.frozen ? `Pick:${p.answer>=0?letters[p.answer]:'—'}` : '🔒';
     }
     const handIc = hasRaisedHandForPlayer(pk) ? '✋ ' : '';
-    return `<span class="pill ${p.status==='left'?'red':(handIc?'amber':(p.ready?'green':(p.answer!==null?'amber':'')))}">${handIc}${esc(p.name)}: <b>${p.score}</b> • ${badge}</span>`;
+    const perfIc = p.perf?.icon ? (p.perf.icon + ' ') : '';
+    return `<span class="pill ${p.status==='left'?'red':(handIc?'amber':(p.ready?'green':(p.answer!==null?'amber':'')))}" title="${esc(p.perf?.badge || '')}">${handIc}${perfIc}${esc(p.name)}: <b>${p.score}</b> ${badge}</span>`;
   }).join('');
   if (state.arena.squadOpen) renderSquadOnlineRoster();
+  updateHandPipPriority();
 }
 
 function snapshotSeenArenaQuestions() {
@@ -6721,16 +7157,22 @@ function updateCommsSummaryBar() {
 function syncBodyTopDockedClass() {
   const panel = document.getElementById('arenaCommsPanel');
   const isShowing = !!(panel && panel.classList.contains('show'));
-  const isTopDocked = isShowing && (state.arena.commsLayout === 'docked' || state.arena.commsLayout === 'minimized' || state.arena.commsLayout === 'pip75');
+  const isTopDocked = isShowing && (state.arena.commsLayout === 'docked' || state.arena.commsLayout === 'minimized' || state.arena.commsLayout === 'pip75' || state.arena.commsLayout === 'spotlight');
   document.body.classList.toggle('comms-top-docked', isTopDocked);
 }
 
 function setCommsLayout(mode) {
+  if (mode !== 'spotlight') {
+    state.arena.spotlightPeerId = '';
+    state.arena.prevCommsLayout = mode;
+    clearSpotlightClasses();
+    const eb = document.getElementById('btnExitSpotlight'); if (eb) eb.style.display = 'none';
+  }
   state.arena.commsLayout = mode;
-  try { sessionStorage.setItem('apfc_pip_layout', mode); } catch {}
+  try { if (mode !== 'spotlight') sessionStorage.setItem('apfc_pip_layout', mode); } catch {}
   const panel = document.getElementById('arenaCommsPanel');
   if (!panel) return;
-  panel.classList.remove('mode-docked', 'mode-stacked', 'mode-pip75', 'mode-compact', 'mode-minimized');
+  panel.classList.remove('mode-docked', 'mode-stacked', 'mode-pip75', 'mode-compact', 'mode-minimized', 'mode-spotlight');
   panel.classList.add('mode-' + mode);
   if (mode !== 'compact') { panel.style.left = ''; panel.style.top = ''; panel.style.right = ''; panel.style.bottom = ''; panel.style.width = ''; panel.style.height = ''; }
   const btns = { docked:'cmDockedBtn', stacked:'cmStackBtn', pip75:'cmPip75Btn', compact:'cmCompactBtn', minimized:'cmMiniBtn' };
@@ -6773,6 +7215,8 @@ function updateLocalTileUI() {
   tile.classList.toggle('is-muted', !state.arena.micOn);
   if (lv.srcObject !== state.arena.localStream) lv.srcObject = state.arena.localStream;
   if (hasLiveVid) lv.play().catch(() => {});
+  updateHandPipPriority();
+  if (state.arena.spotlightPeerId) applySpotlightGrid();
   updateCommsSummaryBar();
 }
 
@@ -6789,10 +7233,13 @@ function renderOrUpdateRemoteTile(peerId, stream) {
     tile.id = domId;
     tile.dataset.peerId = peerId;
     tile.innerHTML = `
+      <span class="pip-hand-badge">✋ Hand</span>
+      <button class="pip-mute-btn" title="Mute / Unmute this participant for me" onclick="event.stopPropagation();toggleMuteRemotePeer('${esc(peerId)}')">🔊</button>
       <video autoplay muted playsinline webkit-playsinline></video>
       <audio autoplay playsinline></audio>
       <div class="pip-avatar" style="background:${getAvatarGradient(name)};">${esc(getInitials(name))}</div>
       <div class="pip-label"><span class="pip-label-name">${esc(name)}</span><span class="pip-mic-ic">🎙️</span></div>`;
+    attachPipDoubleTap(tile, peerId);
     wrap.appendChild(tile);
   } else {
     const nm = tile.querySelector('.pip-label-name');
@@ -6813,6 +7260,7 @@ function renderOrUpdateRemoteTile(peerId, stream) {
     if (aud && aud.srcObject !== stream) {
       aud.srcObject = stream;
     }
+    if (aud) aud.muted = !!state.arena.mutedPeers[peerId];
     vid?.play().catch(() => {});
     aud?.play().catch(() => toast('Tap ⚙️ Controls → 🔊 Speaker to unlock opponent audio!', 'amber'));
 
@@ -6823,6 +7271,9 @@ function renderOrUpdateRemoteTile(peerId, stream) {
     });
   }
   updateRemoteTileAppearance(peerId);
+  updateHandPipPriority();
+  renderCommsMixerStrip();
+  if (state.arena.spotlightPeerId) applySpotlightGrid();
   updateCommsSummaryBar();
 }
 
@@ -6886,6 +7337,8 @@ function syncMediaMesh(forceRenegotiate = false) {
   targets.forEach(pid => {
     const existingCall = state.arena.mediaCalls[pid];
     if (!forceRenegotiate && existingCall && existingCall.open) return;
+    // Prevent 6+ peer simultaneous call glare unless explicitly forced
+    if (!forceRenegotiate && existingCall && state.arena.myId < pid) return;
     if (forceRenegotiate && existingCall) {
       try { existingCall.close(); } catch {}
       delete state.arena.mediaCalls[pid];
@@ -7012,7 +7465,7 @@ async function joinVoiceVideo(withVideo, opts = {}) {
     try {
       stream = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true },
-        video: withVideo ? { width:{ ideal:320 }, height:{ ideal:240 }, frameRate:{ ideal:15 }, facingMode:'user' } : false
+        video: withVideo ? { width:{ ideal:240 }, height:{ ideal:180 }, frameRate:{ ideal:12 }, facingMode:'user' } : false
       });
     } catch (firstErr) {
       // If Video failed (camera missing, busy, or camera denied while mic may work), try Audio-Only fallback!
@@ -7147,6 +7600,10 @@ function stopMedia() {
   state.arena.remoteStreams = {};
   document.querySelectorAll('#commsVideos .pip-tile:not(#localVideoTile)').forEach(el => el.remove());
   updateLocalTileUI();
+  state.arena.mutedPeers = {};
+  state.arena.spotlightPeerId = '';
+  clearSpotlightClasses();
+  renderCommsMixerStrip();
   toggleCommsControls(false);
   document.getElementById('arenaCommsPanel')?.classList.remove('show');
   syncBodyTopDockedClass();
@@ -7206,6 +7663,7 @@ document.addEventListener('keydown', e => {
   if (e.altKey && (e.key === '=' || e.key === '+')) { e.preventDefault(); adjustZoom(10); return; }
   if (e.altKey && e.key === '-') { e.preventDefault(); adjustZoom(-10); return; }
   if (e.altKey && e.key === '0') { e.preventDefault(); applyZoom(100); return; }
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') { e.preventDefault(); openSecretAdminModal(); return; }
 
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
@@ -7222,6 +7680,811 @@ document.addEventListener('keydown', e => {
   }
 });
 
+
+/* ==================== 1. PER-PARTICIPANT MUTE, MUTE ALL, HAND-RAISE PRIORITY & DOUBLE-TAP SPOTLIGHT ==================== */
+function toggleMuteRemotePeer(peerId) {
+  if (!peerId) return;
+  const nextMuted = !state.arena.mutedPeers[peerId];
+  state.arena.mutedPeers[peerId] = nextMuted;
+  applyRemoteAudioMute(peerId, nextMuted);
+  renderCommsMixerStrip();
+  const name = getParticipantNameByPeerId(peerId);
+  toast(nextMuted ? `🔇 Muted ${name} (only on your device)` : `🔊 Unmuted ${name}`, nextMuted ? 'amber' : 'green');
+}
+
+function applyRemoteAudioMute(peerId, isMuted) {
+  const tile = document.getElementById(safeTileDomId(peerId));
+  if (!tile) return;
+  const aud = tile.querySelector('audio');
+  if (aud) aud.muted = !!isMuted;
+  tile.classList.toggle('peer-audio-muted', !!isMuted);
+  const btn = tile.querySelector('.pip-mute-btn');
+  if (btn) btn.textContent = isMuted ? '🔇' : '🔊';
+}
+
+function toggleMuteAllRemotePeers() {
+  const peerIds = Object.keys(state.arena.remoteStreams || {});
+  if (!peerIds.length) {
+    toast('No other participants are in the audio call right now.', 'amber');
+    return;
+  }
+  const anyUnmuted = peerIds.some(pid => !state.arena.mutedPeers[pid]);
+  state.arena.allRemoteMuted = anyUnmuted;
+  peerIds.forEach(pid => {
+    state.arena.mutedPeers[pid] = anyUnmuted;
+    applyRemoteAudioMute(pid, anyUnmuted);
+  });
+  const btn = document.getElementById('btnMuteAllOthers');
+  if (btn) btn.textContent = anyUnmuted ? '🔊 Unmute All' : '🔇 Mute All';
+  renderCommsMixerStrip();
+  toast(anyUnmuted ? '🔇 Muted all others! Tap any person below to hear only them.' : '🔊 Unmuted everyone in the call!', anyUnmuted ? 'amber' : 'green');
+}
+
+function renderCommsMixerStrip() {
+  const strip = document.getElementById('commsMixerStrip');
+  if (!strip) return;
+  const peerIds = Object.keys(state.arena.remoteStreams || {});
+  if (!peerIds.length) { strip.style.display = 'none'; strip.innerHTML = ''; return; }
+  strip.style.display = 'flex';
+  const anyUnmuted = peerIds.some(pid => !state.arena.mutedPeers[pid]);
+  const maBtn = document.getElementById('btnMuteAllOthers');
+  if (maBtn) maBtn.textContent = anyUnmuted ? '🔇 Mute All' : '🔊 Unmute All';
+
+  strip.innerHTML = peerIds.map(pid => {
+    const nm = getParticipantNameByPeerId(pid);
+    const muted = !!state.arena.mutedPeers[pid];
+    return `<button class="chip ${muted ? '' : 'active'}" style="padding:3px 9px;font-size:0.71rem;" onclick="toggleMuteRemotePeer('${esc(pid)}')">${muted ? '🔇' : '🔊'} ${esc(nm)}</button>`;
+  }).join('');
+}
+
+function updateHandPipPriority() {
+  // Local tile hand boost & #1 ordering
+  const localTile = document.getElementById('localVideoTile');
+  if (localTile) {
+    const myHand = hasRaisedHandForPlayer(state.arena.playerKey);
+    localTile.classList.toggle('hand-raised', myHand);
+  }
+  // Remote tiles hand boost & #1 ordering
+  const peerHandMap = {};
+  Object.entries(state.arena.players || {}).forEach(([pk, p]) => {
+    if (p && p.peerId) peerHandMap[p.peerId] = hasRaisedHandForPlayer(pk);
+  });
+  document.querySelectorAll('#commsVideos .pip-tile[data-peer-id]').forEach(tile => {
+    const pid = tile.dataset.peerId;
+    tile.classList.toggle('hand-raised', !!peerHandMap[pid]);
+  });
+  if (state.arena.spotlightPeerId) applySpotlightGrid();
+}
+
+function attachPipDoubleTap(tile, targetId) {
+  if (!tile || tile.dataset.dblWired) return;
+  tile.dataset.dblWired = '1';
+  let lastTap = 0;
+  tile.addEventListener('dblclick', e => {
+    if (e.target.closest('button')) return;
+    e.preventDefault();
+    toggleSpotlightTile(targetId);
+  });
+  tile.addEventListener('touchend', e => {
+    if (e.target.closest('button')) return;
+    const now = Date.now();
+    if (now - lastTap < 330 && now - lastTap > 40) {
+      e.preventDefault();
+      toggleSpotlightTile(targetId);
+      lastTap = 0;
+    } else {
+      lastTap = now;
+    }
+  });
+}
+
+function clearSpotlightClasses() {
+  document.querySelectorAll('#commsVideos .pip-tile').forEach(t => {
+    t.classList.remove('is-spotlight', 'slot-top-0', 'slot-top-1', 'slot-top-2', 'slot-right-0', 'slot-right-1', 'slot-right-2', 'slot-bot-0', 'slot-bot-1', 'slot-bot-2');
+  });
+}
+
+function toggleSpotlightTile(targetId) {
+  if (state.arena.spotlightPeerId === targetId) {
+    exitSpotlightMode();
+    return;
+  }
+  if (state.arena.commsLayout !== 'spotlight') {
+    state.arena.prevCommsLayout = state.arena.commsLayout || 'docked';
+  }
+  state.arena.spotlightPeerId = targetId;
+  setCommsLayout('spotlight');
+  applySpotlightGrid();
+  const eb = document.getElementById('btnExitSpotlight'); if (eb) eb.style.display = 'inline-flex';
+  const who = targetId === 'local' ? (state.arena.myName || 'You') : getParticipantNameByPeerId(targetId);
+  toast(`🔎 Spotlight ON: ${who} (Double-tap again to exit)`, 'green');
+}
+
+function exitSpotlightMode() {
+  state.arena.spotlightPeerId = '';
+  clearSpotlightClasses();
+  setCommsLayout(state.arena.prevCommsLayout || 'docked');
+}
+
+function applySpotlightGrid() {
+  clearSpotlightClasses();
+  const targetId = state.arena.spotlightPeerId;
+  if (!targetId) return;
+  const visibleTiles = [...document.querySelectorAll('#commsVideos .pip-tile')].filter(t => t.style.display !== 'none');
+  const mainTile = targetId === 'local'
+    ? document.getElementById('localVideoTile')
+    : document.getElementById(safeTileDomId(targetId));
+  if (!mainTile || mainTile.style.display === 'none') {
+    exitSpotlightMode();
+    return;
+  }
+  mainTile.classList.add('is-spotlight');
+  // Put raised-hand peers first in the surrounding slots (Top 3 -> Right 3 -> Bottom 3, matching user sketch!)
+  const others = visibleTiles.filter(t => t !== mainTile).sort((a, b) => {
+    const ah = a.classList.contains('hand-raised') ? 0 : 1;
+    const bh = b.classList.contains('hand-raised') ? 0 : 1;
+    return ah - bh;
+  });
+  const slots = ['slot-top-0', 'slot-top-1', 'slot-top-2', 'slot-right-0', 'slot-right-1', 'slot-right-2', 'slot-bot-0', 'slot-bot-1', 'slot-bot-2'];
+  others.forEach((tile, i) => {
+    if (slots[i]) tile.classList.add(slots[i]);
+  });
+}
+
+/* ==================== 2. SHARED ENDLESS SCROLLABLE PAPER CANVAS (LIVE HANDWRITING & MATHS) ==================== */
+const paperState = {
+  open: false, tool: 'pen', color: '#0f172a', size: 4, styleIdx: 0,
+  drawing: false, currentStroke: null
+};
+const PAPER_STYLES = [
+  { cls:'style-ruled', lbl:'📄 Ruled' },
+  { cls:'style-grid', lbl:'🧮 Grid' },
+  { cls:'style-blank', lbl:'📃 Blank' }
+];
+
+function openPaperCanvas() {
+  paperState.open = true;
+  const modal = document.getElementById('paperCanvasModal');
+  modal.classList.add('open');
+  initPaperCanvasEvents();
+  const cvs = document.getElementById('sharedPaperCanvas');
+  if (cvs && cvs.height !== (state.arena.canvasHeight || 1100)) {
+    cvs.height = state.arena.canvasHeight || 1100;
+  }
+  redrawPaperCanvas();
+  setText('paperStatusLabel', (state.arena.status === 'live' || state.arena.status === 'lobby')
+    ? `🟢 Live Shared Paper • Synced with all ${Object.keys(state.arena.players||{}).length || 1} room devices`
+    : '✏️ Personal Rough Paper • Auto-expands endlessly as you write');
+}
+function closePaperCanvas() {
+  paperState.open = false;
+  document.getElementById('paperCanvasModal')?.classList.remove('open');
+}
+function setPaperTool(t) {
+  paperState.tool = t;
+  document.getElementById('btnToolPen')?.classList.toggle('btn-primary', t === 'pen');
+  document.getElementById('btnToolEraser')?.classList.toggle('btn-primary', t === 'eraser');
+  document.getElementById('btnToolPan')?.classList.toggle('btn-primary', t === 'pan');
+  document.getElementById('sharedPaperCanvas')?.classList.toggle('pan-mode', t === 'pan');
+}
+function setPaperColor(hex, el) {
+  paperState.color = hex;
+  setPaperTool('pen');
+  document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+  if (el) el.classList.add('active');
+}
+function setPaperSize(val) {
+  paperState.size = Math.max(2, Math.min(28, parseInt(val || '4', 10)));
+  setText('paperSizeLbl', `Size: ${paperState.size}px`);
+}
+function cyclePaperStyle() {
+  paperState.styleIdx = (paperState.styleIdx + 1) % PAPER_STYLES.length;
+  const wrap = document.getElementById('paperCanvasWrap');
+  PAPER_STYLES.forEach(s => wrap?.classList.remove(s.cls));
+  wrap?.classList.add(PAPER_STYLES[paperState.styleIdx].cls);
+  setText('btnPaperStyle', PAPER_STYLES[paperState.styleIdx].lbl);
+}
+
+function getPaperPoint(e, cvs) {
+  const r = cvs.getBoundingClientRect();
+  const scaleX = cvs.width / r.width;
+  const scaleY = cvs.height / r.height;
+  return [Math.round((e.clientX - r.left) * scaleX), Math.round((e.clientY - r.top) * scaleY)];
+}
+
+function initPaperCanvasEvents() {
+  const cvs = document.getElementById('sharedPaperCanvas');
+  if (!cvs || cvs.dataset.wired) return;
+  cvs.dataset.wired = '1';
+
+  cvs.addEventListener('pointerdown', e => {
+    if (paperState.tool === 'pan') return;
+    e.preventDefault();
+    cvs.setPointerCapture(e.pointerId);
+    paperState.drawing = true;
+    const pt = getPaperPoint(e, cvs);
+    paperState.currentStroke = {
+      id: 'ST_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+      tool: paperState.tool,
+      color: paperState.color,
+      size: paperState.tool === 'eraser' ? Math.max(14, paperState.size * 2.4) : paperState.size,
+      by: state.arena.myName || state.profile.name || 'You',
+      pts: [pt]
+    };
+    drawStrokeSegment(cvs.getContext('2d'), paperState.currentStroke, pt, pt);
+  });
+
+  cvs.addEventListener('pointermove', e => {
+    if (!paperState.drawing || !paperState.currentStroke) return;
+    e.preventDefault();
+    const pt = getPaperPoint(e, cvs);
+    const pts = paperState.currentStroke.pts;
+    const prev = pts[pts.length - 1];
+    if (Math.hypot(pt[0] - prev[0], pt[1] - prev[1]) < 2.2) return;
+    pts.push(pt);
+    drawStrokeSegment(cvs.getContext('2d'), paperState.currentStroke, prev, pt);
+  });
+
+  const finishStroke = () => {
+    if (!paperState.drawing || !paperState.currentStroke) return;
+    paperState.drawing = false;
+    const st = paperState.currentStroke;
+    paperState.currentStroke = null;
+    const maxY = Math.max(...st.pts.map(p => p[1]));
+    sendCanvasEvent({ kind:'stroke', stroke:st });
+    // Endless auto-expand when user draws near bottom!
+    if (maxY > (state.arena.canvasHeight || 1100) - 180) {
+      extendPaperCanvas(700, true);
+    }
+  };
+  cvs.addEventListener('pointerup', finishStroke);
+  cvs.addEventListener('pointercancel', finishStroke);
+}
+
+function drawStrokeSegment(ctx, st, p1, p2) {
+  ctx.save();
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = st.size || 4;
+  if (st.tool === 'eraser') {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.strokeStyle = 'rgba(0,0,0,1)';
+  } else {
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.strokeStyle = st.color || '#0f172a';
+  }
+  ctx.beginPath();
+  ctx.moveTo(p1[0], p1[1]);
+  ctx.lineTo(p2[0], p2[1]);
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawFullStroke(ctx, st) {
+  if (!st || !Array.isArray(st.pts) || !st.pts.length) return;
+  if (st.pts.length === 1) { drawStrokeSegment(ctx, st, st.pts[0], st.pts[0]); return; }
+  for (let i = 1; i < st.pts.length; i++) drawStrokeSegment(ctx, st, st.pts[i - 1], st.pts[i]);
+}
+
+function redrawPaperCanvas() {
+  const cvs = document.getElementById('sharedPaperCanvas');
+  if (!cvs) return;
+  const targetH = state.arena.canvasHeight || 1100;
+  if (cvs.height !== targetH) cvs.height = targetH;
+  const ctx = cvs.getContext('2d');
+  ctx.clearRect(0, 0, cvs.width, cvs.height);
+  (state.arena.canvasStrokes || []).forEach(st => drawFullStroke(ctx, st));
+}
+
+function extendPaperCanvas(extraPx = 700, emit = true) {
+  const nextH = Math.min(14000, (state.arena.canvasHeight || 1100) + extraPx);
+  if (emit) sendCanvasEvent({ kind:'extend', height:nextH, by:state.arena.myName || 'Participant' });
+  else {
+    state.arena.canvasHeight = Math.max(state.arena.canvasHeight || 1100, nextH);
+    redrawPaperCanvas();
+  }
+}
+function undoPaperStroke() {
+  if (!(state.arena.canvasStrokes || []).length) return;
+  sendCanvasEvent({ kind:'undo', by:state.arena.myName || 'Participant' });
+}
+function clearPaperCanvas(emit = true) {
+  if (emit) sendCanvasEvent({ kind:'clear', by:state.arena.myName || 'Participant' });
+  else {
+    state.arena.canvasStrokes = [];
+    redrawPaperCanvas();
+  }
+}
+
+function sendCanvasEvent(ev) {
+  if (state.arena.status === 'live' || state.arena.status === 'lobby') {
+    if (state.arena.isGuest) {
+      applyCanvasEvent(ev, false);
+      try { if (state.arena.hostConn?.open) state.arena.hostConn.send({ type:'CANVAS_EVENT', ev }); } catch {}
+    } else {
+      applyCanvasEvent(ev, true);
+    }
+  } else {
+    applyCanvasEvent(ev, false);
+  }
+}
+
+function applyCanvasEvent(ev, relayAsHost = false) {
+  if (!ev) return;
+  if (ev.kind === 'stroke' && ev.stroke) {
+    if (!state.arena.canvasStrokes.some(s => s.id === ev.stroke.id)) {
+      state.arena.canvasStrokes.push(ev.stroke);
+      if (state.arena.canvasStrokes.length > 800) state.arena.canvasStrokes.shift();
+      const cvs = document.getElementById('sharedPaperCanvas');
+      if (cvs && paperState.open) drawFullStroke(cvs.getContext('2d'), ev.stroke);
+      if (ev.stroke.by && ev.stroke.by !== (state.arena.myName || state.profile.name)) {
+        setText('paperStatusLabel', `✏️ ${ev.stroke.by} is writing live...`);
+        if (!paperState.open && (state.arena.status === 'live' || state.arena.status === 'lobby')) {
+          if (!state._lastCanvasToast || Date.now() - state._lastCanvasToast > 9000) {
+            state._lastCanvasToast = Date.now();
+            toast(`📝 ${ev.stroke.by} is solving on Shared Paper! Tap 📝 Paper to watch live.`, 'green');
+          }
+        }
+      }
+    }
+  } else if (ev.kind === 'clear') {
+    state.arena.canvasStrokes = [];
+    redrawPaperCanvas();
+    if (ev.by && ev.by !== state.arena.myName) toast(`🧹 ${ev.by} cleaned the Shared Paper.`, 'amber');
+  } else if (ev.kind === 'undo') {
+    state.arena.canvasStrokes.pop();
+    redrawPaperCanvas();
+  } else if (ev.kind === 'extend' && ev.height) {
+    state.arena.canvasHeight = Math.max(state.arena.canvasHeight || 1100, Math.min(14000, ev.height));
+    redrawPaperCanvas();
+  }
+  if (relayAsHost && !state.arena.isGuest) {
+    broadcastArena({ type:'CANVAS_EVENT', ev });
+  }
+}
+
+/* ==================== 3. IN-APP LIVE YOUTUBE STREAMER (NO EXTERNAL LAUNCH) ==================== */
+let ytPlayerObj = null;
+let ytApiLoading = false;
+let ytCurrentVideo = { id: '', title: '' };
+
+function parseYouTubeId(raw) {
+  const s = String(raw || '').trim();
+  if (/^[a-zA-Z0-9_-]{11}$/.test(s)) return s;
+  const patterns = [
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+    /[?&]v=([a-zA-Z0-9_-]{11})/
+  ];
+  for (const p of patterns) {
+    const m = s.match(p);
+    if (m && m[1]) return m[1];
+  }
+  return '';
+}
+
+function openYtModal() {
+  document.getElementById('ytStreamModal')?.classList.add('open');
+  if (state.arena.ytState && state.arena.ytState.videoId) {
+    loadYtInAppPlayer(state.arena.ytState.videoId, state.arena.ytState.title, state.arena.ytState.time || 0, state.arena.ytState.playing !== false);
+  }
+}
+function closeYtModal() {
+  document.getElementById('ytStreamModal')?.classList.remove('open');
+}
+
+function quickYtSearch(q) {
+  setVal('ytSearchOrUrlInput', q);
+  searchOrLoadYt();
+}
+
+async function searchOrLoadYt() {
+  const raw = getVal('ytSearchOrUrlInput').trim();
+  if (!raw) { toast('Paste a YouTube link or type a topic to search!', 'amber'); return; }
+  const directId = parseYouTubeId(raw);
+  if (directId) {
+    loadYtInAppPlayer(directId, 'Selected YouTube Video', 0, true);
+    setText('ytSearchStatus', '✅ Video loaded in-app! Tap "📡 Stream Live to Room" to watch together.');
+    return;
+  }
+  // Search YouTube directly inside the app via public Piped/Invidious JSON search endpoints
+  const st = document.getElementById('ytSearchStatus');
+  const grid = document.getElementById('ytResultsGrid');
+  if (st) st.textContent = `🔍 Searching "${raw}" inside app...`;
+  if (grid) grid.innerHTML = getInlineShimmerHTML(2);
+
+  const endpoints = [
+    `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(raw)}&filter=videos`,
+    `https://api.piped.private.coffee/search?q=${encodeURIComponent(raw)}&filter=videos`,
+    `https://vid.puffyan.us/api/v1/search?q=${encodeURIComponent(raw)}&type=video`
+  ];
+  let items = [];
+  for (const url of endpoints) {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 3800);
+      const r = await fetch(url, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const arr = Array.isArray(d) ? d : (d.items || []);
+      items = arr.map(v => {
+        const vid = v.videoId || parseYouTubeId(v.url || '');
+        const thumb = v.thumbnail || (v.videoThumbnails?.[0]?.url) || (vid ? `https://i.ytimg.com/vi/${vid}/mqdefault.jpg` : '');
+        return { id: vid, title: v.title || 'YouTube Video', channel: v.uploaderName || v.author || 'YouTube', thumb };
+      }).filter(x => x.id).slice(0, 8);
+      if (items.length) break;
+    } catch {}
+  }
+
+  if (!items.length) {
+    if (st) st.innerHTML = '<span style="color:var(--amber)">⚠️ Public search API busy right now. Paste any YouTube link directly above to play & stream live in-app!</span>';
+    if (grid) grid.innerHTML = '';
+    return;
+  }
+  if (st) st.innerHTML = `<span style="color:var(--green)">✅ Found ${items.length} videos — tap any video to play in-app & stream live!</span>`;
+  if (grid) {
+    grid.innerHTML = items.map(v => `
+      <button class="yt-res-card" onclick="selectYtResult('${esc(v.id)}', '${esc(v.title.replace(/'/g, ''))}')">
+        <img class="yt-res-thumb" src="${esc(v.thumb)}" alt="" loading="lazy">
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:700;font-size:0.78rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(v.title)}</div>
+          <div class="tiny" style="margin-top:2px;">${esc(v.channel)}</div>
+        </div>
+      </button>`).join('');
+  }
+}
+
+function selectYtResult(vid, title) {
+  loadYtInAppPlayer(vid, title, 0, true);
+  toast('▶ Playing in-app! Tap "📡 Stream Live to Room" to share with everyone.', 'green');
+}
+
+function ensureYtIframeApi(cb) {
+  if (window.YT && window.YT.Player) { cb(); return; }
+  const prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = () => { if (prev) prev(); cb(); };
+  if (!ytApiLoading) {
+    ytApiLoading = true;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(s);
+  }
+}
+
+function loadYtInAppPlayer(videoId, title = 'YouTube Video', startSec = 0, autoplay = true) {
+  if (!videoId) return;
+  ytCurrentVideo = { id: videoId, title: title || 'YouTube Video' };
+  document.getElementById('ytPlayerSection').style.display = 'block';
+  setText('ytNowPlayingTitle', title || 'YouTube Video');
+
+  // Render clean in-app iframe immediately (zero external launch) and upgrade to YT.Player for time sync
+  const host = document.getElementById('ytIframeHost');
+  if (ytPlayerObj && typeof ytPlayerObj.loadVideoById === 'function') {
+    try {
+      ytPlayerObj.loadVideoById({ videoId, startSeconds: Math.floor(startSec || 0) });
+      if (!autoplay) ytPlayerObj.pauseVideo();
+      return;
+    } catch {}
+  }
+  const embedSrc = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?enablejsapi=1&playsinline=1&rel=0&modestbranding=1&autoplay=${autoplay ? 1 : 0}&start=${Math.floor(startSec || 0)}`;
+  host.innerHTML = `<iframe id="ytEmbedFrame" src="${embedSrc}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  ensureYtIframeApi(() => {
+    try {
+      ytPlayerObj = new YT.Player('ytEmbedFrame', { events: {} });
+    } catch {}
+  });
+}
+
+function getCurrentYtTime() {
+  try {
+    if (ytPlayerObj && typeof ytPlayerObj.getCurrentTime === 'function') return Math.floor(ytPlayerObj.getCurrentTime() || 0);
+  } catch {}
+  return 0;
+}
+
+function shareYtStreamToRoom(playing = true) {
+  if (!ytCurrentVideo.id) { toast('Load or select a YouTube video first!', 'amber'); return; }
+  const yt = {
+    action: 'load', videoId: ytCurrentVideo.id, title: ytCurrentVideo.title,
+    time: getCurrentYtTime(), playing: !!playing,
+    sharedBy: state.arena.myName || state.profile.name || 'Participant', ts: Date.now()
+  };
+  emitYtSync(yt);
+  toast('📡 Streaming live to everyone in the Study Room!', 'green');
+}
+
+function syncYtRoomPlayback(action) {
+  if (!ytCurrentVideo.id) return;
+  if (action === 'play') { try { ytPlayerObj?.playVideo(); } catch {} }
+  else if (action === 'pause') { try { ytPlayerObj?.pauseVideo(); } catch {} }
+  emitYtSync({
+    action, videoId: ytCurrentVideo.id, title: ytCurrentVideo.title,
+    time: getCurrentYtTime(), playing: action === 'play',
+    sharedBy: state.arena.myName || state.profile.name || 'Participant', ts: Date.now()
+  });
+}
+
+function stopYtStreamInRoom() {
+  try { ytPlayerObj?.stopVideo(); } catch {}
+  ytPlayerObj = null;
+  ytCurrentVideo = { id:'', title:'' };
+  document.getElementById('ytIframeHost').innerHTML = '';
+  document.getElementById('ytPlayerSection').style.display = 'none';
+  emitYtSync({ action:'stop', sharedBy: state.arena.myName || 'Participant', ts: Date.now() });
+}
+
+function emitYtSync(yt) {
+  if (state.arena.status === 'live' || state.arena.status === 'lobby') {
+    if (state.arena.isGuest) {
+      applyYtSyncEvent(yt, false);
+      try { if (state.arena.hostConn?.open) state.arena.hostConn.send({ type:'YT_SYNC', yt }); } catch {}
+    } else {
+      applyYtSyncEvent(yt, true);
+    }
+  } else {
+    applyYtSyncEvent(yt, false);
+  }
+}
+
+function applyYtSyncEvent(yt, relayAsHost = false) {
+  if (!yt) return;
+  const banner = document.getElementById('ytLiveBanner');
+  if (yt.action === 'stop') {
+    state.arena.ytState = null;
+    banner?.classList.remove('show');
+    if (yt.sharedBy !== state.arena.myName) {
+      try { ytPlayerObj?.stopVideo(); } catch {}
+      document.getElementById('ytIframeHost').innerHTML = '';
+      document.getElementById('ytPlayerSection').style.display = 'none';
+      toast(`⏹ ${yt.sharedBy} stopped the live YouTube stream.`, 'amber');
+    }
+  } else if (yt.videoId) {
+    state.arena.ytState = yt;
+    setText('ytSharedByLabel', `📡 Live shared by ${yt.sharedBy || 'Participant'}`);
+    setText('ytLiveBannerText', `📺 ${yt.sharedBy || 'Someone'} is streaming: ${yt.title || 'YouTube Video'}`);
+    banner?.classList.add('show');
+    const isModalOpen = document.getElementById('ytStreamModal')?.classList.contains('open');
+    if (yt.sharedBy !== state.arena.myName) {
+      if (yt.action === 'load') {
+        openYtModal();
+        loadYtInAppPlayer(yt.videoId, yt.title, yt.time || 0, yt.playing !== false);
+        toast(`📺 ${yt.sharedBy} started a Live YouTube Stream in the room!`, 'green');
+      } else if (isModalOpen && ytPlayerObj) {
+        try {
+          if (Math.abs(getCurrentYtTime() - (yt.time || 0)) > 3) ytPlayerObj.seekTo(yt.time || 0, true);
+          if (yt.action === 'play') ytPlayerObj.playVideo();
+          else if (yt.action === 'pause') ytPlayerObj.pauseVideo();
+        } catch {}
+      }
+    }
+  }
+  if (relayAsHost && !state.arena.isGuest) {
+    broadcastArena({ type:'YT_SYNC', yt });
+  }
+}
+
+/* ==================== 4. TAP-TO-PAUSE ARENA TIMER, DIFFICULTY BADGE, CONFETTI+APPLAUSE & WRONG FEEDBACK ==================== */
+function setDifficultyPill(elId, diff) {
+  const el = document.getElementById(elId);
+  if (!el) return;
+  const d = String(diff || 'Hard');
+  const low = d.toLowerCase();
+  if (low.includes('easy')) { el.textContent = '✅ ' + d; el.className = 'pill green'; }
+  else if (low.includes('mod') || low.includes('med')) { el.textContent = '⚡ ' + d; el.className = 'pill amber'; }
+  else { el.textContent = '🔥 ' + d; el.className = 'pill red'; }
+}
+
+function toggleArenaTimerPause() {
+  if (state.arena.status !== 'live' || state.arena.frozen) return;
+  const nextPaused = !state.arena.timerPaused;
+  const by = state.arena.myName || state.profile.name || 'Participant';
+  if (state.arena.isGuest) {
+    applyArenaTimerPause(nextPaused, by, false);
+    try { if (state.arena.hostConn?.open) state.arena.hostConn.send({ type:'TIMER_PAUSE_TOGGLE', paused:nextPaused, by }); } catch {}
+  } else {
+    applyArenaTimerPause(nextPaused, by, true);
+  }
+}
+
+function applyArenaTimerPause(paused, by, relayAsHost = false) {
+  state.arena.timerPaused = !!paused;
+  updateArenaTimerDisplay();
+  toast(paused ? `⏸ Timer paused by ${by} (Tap timer to resume)` : `▶ Timer resumed by ${by}`, 'amber');
+  if (relayAsHost && !state.arena.isGuest) {
+    broadcastArena({ type:'TIMER_PAUSE_TOGGLE', paused:!!paused, by });
+  }
+}
+
+function playAnswerSound(isRight) {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const now = ctx.currentTime;
+    if (isRight) {
+      // 1. Uplifting victory arpeggio chime
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.075);
+        g.gain.setValueAtTime(0.11, now + i * 0.075);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.075 + 0.36);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(now + i * 0.075); osc.stop(now + i * 0.075 + 0.38);
+      });
+      // 2. Synthesized crowd applause burst (filtered multi-clap noise bursts)
+      const dur = 1.15;
+      const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) {
+        const t = i / ctx.sampleRate;
+        const clapMod = 0.5 + 0.5 * Math.sin(t * 68) * Math.sin(t * 23);
+        const env = Math.sin(Math.min(1, t / 0.12) * Math.PI * 0.5) * Math.max(0, 1 - t / dur);
+        data[i] = (Math.random() * 2 - 1) * env * clapMod * 0.28;
+      }
+      const noise = ctx.createBufferSource();
+      noise.buffer = buf;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass'; bp.frequency.value = 1450; bp.Q.value = 0.7;
+      noise.connect(bp); bp.connect(ctx.destination);
+      noise.start(now + 0.06);
+    } else {
+      // Soft empathetic descending "wah-wah" buzzer for wrong answer
+      [310, 245, 195].forEach((freq, i) => {
+        const osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = 'sawtooth';
+        const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 720;
+        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+        osc.frequency.linearRampToValueAtTime(freq - 22, now + i * 0.14 + 0.14);
+        g.gain.setValueAtTime(0.08, now + i * 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.2);
+        osc.connect(lp); lp.connect(g); g.connect(ctx.destination);
+        osc.start(now + i * 0.14); osc.stop(now + i * 0.14 + 0.22);
+      });
+    }
+  } catch {}
+}
+
+function triggerAnswerCelebration(isRight, cardId) {
+  playAnswerSound(isRight);
+  if (isRight) {
+    fireConfetti();
+    toast(state.ui.lang === 'hi' ? '👏 शानदार! बिल्कुल सही उत्तर (+2.50 अंक)!' : '👏 Bravo! Spot-on UPSC answer (+2.50 Marks)!', 'green');
+  } else {
+    const card = document.getElementById(cardId);
+    if (card) {
+      card.classList.remove('q-wrong-flash');
+      void card.offsetWidth;
+      card.classList.add('q-wrong-flash');
+      setTimeout(() => card.classList.remove('q-wrong-flash'), 650);
+    }
+    toast(state.ui.lang === 'hi' ? '😅 गलत उत्तर (−0.833) — नीचे UPSC ट्रैप ज़रूर पढ़ें!' : '😅 Tricky UPSC Trap (−0.833) — check the analysis below!', 'amber');
+  }
+}
+
+/* ==================== 5. SECRET ADMIN UNLOCK (5-TAP ON APFC BADGE) ==================== */
+const SECRET_ADMIN_PIN = '2026';
+let brandTapCount = 0;
+let brandTapTimer = null;
+
+function syncAdminAccessUI() {
+  const isAdmin = !!lsGet('secret_admin_unlocked', false);
+  document.body.classList.toggle('is-admin', isAdmin);
+  if (!isAdmin && state.activeTab === 'bank') switchTab('home');
+}
+
+function onBrandBadgeSecretTap() {
+  brandTapCount++;
+  clearTimeout(brandTapTimer);
+  brandTapTimer = setTimeout(() => { brandTapCount = 0; }, 2400);
+  if (brandTapCount >= 5) {
+    brandTapCount = 0;
+    openSecretAdminModal();
+  }
+}
+
+function openSecretAdminModal() {
+  const isAdmin = !!lsGet('secret_admin_unlocked', false);
+  setText('secretAdminTitle', isAdmin ? '👑 Admin Mode Active' : '🔐 Admin Access');
+  setText('secretAdminDesc', isAdmin
+    ? 'Sync, AI Generator & Hosting privileges are unlocked on this device.'
+    : 'Enter your secret Admin PIN to unlock Sync & Hosting controls.');
+  const inp = document.getElementById('secretPinInput');
+  const uBtn = document.getElementById('btnSecretUnlock');
+  const lBtn = document.getElementById('btnSecretLock');
+  if (inp) { inp.value = ''; inp.style.display = isAdmin ? 'none' : 'block'; }
+  if (uBtn) uBtn.style.display = isAdmin ? 'none' : 'inline-flex';
+  if (lBtn) lBtn.style.display = isAdmin ? 'inline-flex' : 'none';
+  document.getElementById('secretAdminModal')?.classList.add('open');
+  if (!isAdmin) setTimeout(() => inp?.focus(), 140);
+}
+function closeSecretAdminModal() {
+  document.getElementById('secretAdminModal')?.classList.remove('open');
+}
+function verifySecretAdminPin() {
+  const pin = getVal('secretPinInput').trim();
+  if (pin === SECRET_ADMIN_PIN) {
+    lsSet('secret_admin_unlocked', true);
+    syncAdminAccessUI();
+    closeSecretAdminModal();
+    toast('👑 Admin privileges unlocked! Sync & Host controls are now visible.', 'green');
+  } else {
+    toast('❌ Incorrect PIN', 'amber');
+    setVal('secretPinInput', '');
+  }
+}
+function lockAdminMode() {
+  lsSet('secret_admin_unlocked', false);
+  syncAdminAccessUI();
+  closeSecretAdminModal();
+  toast('🔒 Admin Mode locked. Sync tab is now hidden.', 'amber');
+}
+
+/* ==================== 6. UNIQUE PERSONAL PROFILE & PERFORMANCE-BASED STATUS ==================== */
+function getPerformanceProfile() {
+  const c = state.stats.correct || 0;
+  const w = state.stats.wrong || 0;
+  const att = c + w;
+  const acc = att ? Math.round((c / att) * 100) : 0;
+  const xp = state.stats.xp || 0;
+  const streak = state.stats.streak || 1;
+  const rank = getRankInfo(xp);
+  let icon = '🌱', title = 'Fresh Explorer';
+  if (att >= 10 && acc >= 85) { icon = '🔥'; title = 'Elite Topper'; }
+  else if (att >= 5 && acc >= 70) { icon = '🎯'; title = 'Sharp Contender'; }
+  else if (att >= 5 && acc >= 50) { icon = '📈'; title = 'Steady Climber'; }
+  else if (att >= 1) { icon = '💪'; title = 'Practice Grinder'; }
+  return {
+    name: state.profile.name || getSavedGuestName() || 'Aspirant',
+    icon, title, badge: `${icon} ${title}`,
+    rankName: rank.name, acc, att, xp, streak
+  };
+}
+
+function updatePersonalProfileBadgeUI() {
+  const pf = getPerformanceProfile();
+  const pill = document.getElementById('homeProfilePill');
+  if (pill) {
+    const hasName = !!(state.profile.name && state.profile.name !== 'Admin');
+    pill.textContent = hasName ? `👤 ${pf.name} • ${pf.badge}` : `👤 Set My Name • ${pf.badge}`;
+  }
+}
+
+function openUserProfileModal() {
+  const pf = getPerformanceProfile();
+  setText('upPerfBadge', `${pf.badge} • ${pf.rankName}`);
+  setText('upTitle', pf.name);
+  setText('upStatsLine', `${pf.acc}% Accuracy • ${pf.xp} XP • 🔥 ${pf.streak} Day Streak`);
+  const av = document.getElementById('upAvatarBig');
+  if (av) { av.textContent = getInitials(pf.name); av.style.background = getAvatarGradient(pf.name); }
+  setVal('upNameInput', state.profile.name || getSavedGuestName() || '');
+  const score = ((state.stats.correct || 0) * 2.5 - (state.stats.wrong || 0) * 0.833).toFixed(2);
+  document.getElementById('upPerfBreakdown').innerHTML = `
+    <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>Total Attempted</span><b>${pf.att} Qs</b></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>Accuracy Status</span><b>${pf.acc}% (${pf.badge})</b></div>
+    <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span>Net UPSC Score</span><b>${score} Marks</b></div>
+    <div style="display:flex;justify-content:space-between;"><span>Current Rank</span><b>🎖️ ${esc(pf.rankName)}</b></div>`;
+  document.getElementById('userProfileModal')?.classList.add('open');
+}
+function closeUserProfileModal() {
+  document.getElementById('userProfileModal')?.classList.remove('open');
+}
+function savePersonalProfile() {
+  const nm = getVal('upNameInput').trim();
+  if (!nm) { toast('Please enter your name!', 'amber'); return; }
+  state.profile.name = nm;
+  lsSet('profile', state.profile);
+  saveGuestName(nm);
+  setVal('profNameInput', nm);
+  setVal('hostNameInput', nm);
+  setVal('dirJoinNameInput', nm);
+  setVal('guestNameInput', nm);
+  updateCountdown();
+  updatePersonalProfileBadgeUI();
+  closeUserProfileModal();
+  toast(`👤 Welcome, ${nm}! Your profile & stats are synced.`, 'green');
+}
+
+
 (function initApp() {
   const savedTheme = lsGet('theme', 'light');
   document.documentElement.setAttribute('data-theme', savedTheme);
@@ -7235,9 +8498,12 @@ document.addEventListener('keydown', e => {
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
   loadUserProgress();
+  syncAdminAccessUI();
+  attachPipDoubleTap(document.getElementById('localVideoTile'), 'local');
   syncLangToggleButtons();
   setChatLanguage(state.ui.lang, true);
   loadProfileUI();
+  updatePersonalProfileBadgeUI();
   applyUiLanguage(state.ui.lang);
   loadGhConfigUI();
   loadGemConfigUI();
