@@ -3,7 +3,7 @@
   "subjectName": "Population, Development & Globalisation",
   "shortName": "Pop & Dev",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "PD001",
@@ -54,6 +54,206 @@
       "keyTakeaway": "HDI = Health + Education + GNI(PPP); India MPI = 12 indicators; WTO Boxes: Green = Permitted, Amber = Trade-distorting (MSP), Blue = Production-limiting.",
       "trapAlert": "Thinking NITI Aayog's National MPI has only 10 indicators like Global MPI—it has 12 (adds Maternal Health & Bank Accounts).",
       "memoryTrick": "Green = Go (No cap) | Amber = Slow (MSP/Distorting) | Blue = Limits production."
+    },
+    {
+      "id": "PD003",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Census 2011 Key Demographic Milestones",
+      "difficulty": "Hard",
+      "question": "With reference to India's Census 2011 data, consider the following statements:\n1. The overall literacy rate of India was 74.04% (calculated for population aged 7 years and above), with Kerala recording the highest literacy rate and Bihar the lowest.\n2. India's overall Sex Ratio stood at 943 females per 1,000 males, while the Child Sex Ratio (0–6 years) declined to 919.\n3. Population density of India was 382 persons per sq. km, with Bihar having the highest density among States and Arunachal Pradesh the lowest.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—India density = 382/km^2; Highest State = Bihar (1,106), Lowest State = Arunachal Pradesh (17).",
+        "Incorrect: Statement 1 is exact—Literacy age cutoff is 7+ years (NOT 5+ or 6+); 74.04% overall (Male 82.14%, Female 65.46%).",
+        "Incorrect: Statement 2 is exact—Overall SR = 943 (up from 933), Child SR (0–6) = 919 (down from 927).",
+        "Correct: All three Census 2011 benchmarks are completely accurate."
+      ],
+      "keyTakeaway": "Census 2011: Pop 121.08 Cr; Growth 17.7%; Literacy 74.04% (7+ yrs); Density 382 (Bihar max, Arunachal min); Sex Ratio 943 (Child 919); Urbanisation 31.16%.",
+      "trapAlert": "Thinking literacy is calculated on total population—it is calculated ONLY on population aged 7 years and above!",
+      "memoryTrick": "2011: 74% Lit (7+) | 943 SR (919 Child) | 382 Density | 31.2% Urban."
+    },
+    {
+      "id": "PD004",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Demographic History: Year of Great Divide",
+      "difficulty": "Medium",
+      "question": "In India's demographic history, why is the Census year **1921** famously called the 'Year of the Great Divide'?",
+      "options": [
+        "India's urban population exceeded its rural population for the first time in 1921.",
+        "The decade 1911–1921 was the ONLY census decade in independent/modern Indian history to record a negative population growth rate (-0.31%), after which India's population grew steadily every decade.",
+        "India's Total Fertility Rate fell below the replacement level of 2.1 in 1921.",
+        "The first synchronous all-India Census was conducted in 1921."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: India's population is still majority rural (~68.8% in Census 2011).",
+        "Correct: Due to the 1918 Spanish Flu pandemic and famines, 1911–21 saw negative growth (-0.31%); post-1921, mortality fell and population rose continuously.",
+        "Incorrect: India's TFR fell below 2.1 only recently (NFHS-5: 2.0).",
+        "Incorrect: First non-synchronous Census was 1872 (Lord Mayo); first synchronous Census was 1881 (Lord Ripon)."
+      ],
+      "keyTakeaway": "1872 = First Census (Mayo); 1881 = First Synchronous Census (Ripon); 1921 = Year of Great Divide (-0.31% growth); 1951 = Year of Small Divide (sharp fall in death rate -> pop explosion).",
+      "trapAlert": "Confusing 1921 (Great Divide — shift from stagnant/negative to steady growth) with 1951 (Small Divide — population explosion phase).",
+      "memoryTrick": "1881=Synchronous | 1921=Great Divide (-0.31%) | 1951=Pop Explosion."
+    },
+    {
+      "id": "PD005",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Poverty Estimation Committees in India",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Indian Poverty Estimation Committees and their hallmark recommendations:\n1. Alagh Committee (1979) — Defined poverty line using calorie norms (2,400 kcal/day rural, 2,100 kcal/day urban)\n2. Tendulkar Committee (2009) — Moved away from pure calorie norms to a uniform Mixed Reference Period (MRP) basket including health and education expenditure\n3. Rangarajan Committee (2014) — Raised the poverty line using Modified Mixed Reference Period (MMRP) and separate rural/urban consumption baskets\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three landmark poverty committees are accurately matched!",
+        "Correct: Alagh (1979: 2400/2100 kcal) -> Lakdawala (1993: State-specific CPI) -> Tendulkar (2009: 21.9% poverty in 2011-12, MRP) -> Rangarajan (2014: 29.5% poverty, MMRP).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Alagh (2400R/2100U kcal) -> Lakdawala (State CPI) -> Tendulkar (MRP, 21.9% in 2011-12) -> Rangarajan (MMRP, 29.5%, added protein/fat norms).",
+      "trapAlert": "Swapping rural vs urban calorie norms—RURAL is HIGHER (2,400 kcal) than URBAN (2,100 kcal) due to manual farm labour!",
+      "memoryTrick": "Alagh=2400R/2100U | Tendulkar=21.9%(MRP) | Rangarajan=29.5%(MMRP)."
+    },
+    {
+      "id": "PD006",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Inequality: Lorenz Curve, Gini & Kuznets Curve",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Development Economics concepts and their accurate meanings:\n1. Lorenz Curve — Graphical plot of cumulative population share against cumulative income/wealth share; closer to the 45° diagonal means greater equality\n2. Gini Coefficient — Numerical index from 0 (perfect equality) to 1 (complete inequality) derived from the Lorenz Curve\n3. Kuznets Curve — Inverted U-shaped hypothesis suggesting income inequality initially rises during early industrialisation and declines at advanced stages of development\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three development economics curves/indices are exact!",
+        "Correct: Lorenz Curve (graph) -> Gini Coefficient (0=equal, 1=unequal) -> Kuznets Curve (inverted-U inequality/environment vs per capita income).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Lorenz = Income distribution graph; Gini = 0 (equal) to 1 (unequal); Kuznets = Inverted-U (inequality rises then falls with growth); Laffer Curve = Inverted-U (tax rate vs tax revenue).",
+      "trapAlert": "Confusing Kuznets Curve (inequality vs income) with Laffer Curve (tax rate vs tax revenue) or Phillips Curve (inflation vs unemployment).",
+      "memoryTrick": "Kuznets=Inequality | Laffer=Tax Revenue | Phillips=Inflation vs Unemployment."
+    },
+    {
+      "id": "PD007",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Sustainable Development Goals (SDGs 2030)",
+      "difficulty": "Medium",
+      "question": "With reference to the United Nations 2030 Agenda for Sustainable Development (SDGs, adopted in 2015), consider the following pairs:\n1. SDG 1 — No Poverty\n2. SDG 5 — Gender Equality\n3. SDG 8 — Decent Work and Economic Growth\n4. SDG 13 — Climate Action\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four SDG numbers are exact!",
+        "Correct: Total 17 SDGs & 169 targets (replacing 8 MDGs). Note SDG 8 ('Decent Work and Economic Growth') is directly tied to ILO & APFC labour mandate!",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "Key APFC SDGs: SDG 1 (No Poverty), SDG 3 (Health), SDG 4 (Education), SDG 5 (Gender Equality), SDG 8 (Decent Work & Growth), SDG 10 (Reduced Inequalities), SDG 13 (Climate Action). NITI Aayog tracks India's SDG Index.",
+      "trapAlert": "Forgetting SDG 8 (Decent Work & Economic Growth)—the core SDG for labour and social security exams!",
+      "memoryTrick": "17 SDGs / 169 Targets | SDG 8 = Decent Work (APFC Core)."
+    },
+    {
+      "id": "PD008",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Globalisation: FDI vs FPI & Bretton Woods Twins",
+      "difficulty": "Medium",
+      "question": "With reference to Globalisation and International Financial Institutions, consider the following statements:\n1. Foreign Direct Investment (FDI) involves lasting management interest (generally ≥10% voting equity stake) and is more stable, whereas Foreign Portfolio Investment (FPI) involves short-term financial market holdings ('hot money').\n2. The International Monetary Fund (IMF) and the World Bank (IBRD) are known as the 'Bretton Woods Twins', established in 1944 with headquarters in Washington, D.C.\n3. The World Trade Organization (WTO, established 1995 under the Marrakesh Agreement) is headquartered in New York.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: FDI (≥10% equity, stable, technology transfer) vs FPI (<10%, volatile); IMF & World Bank = Bretton Woods 1944, Washington D.C.",
+        "Incorrect: Statement 3 is FALSE—the WTO is headquartered in GENEVA, Switzerland (alongside ILO and WHO), NOT New York!",
+        "Incorrect: Statement 3 gives the wrong WTO headquarters.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "FDI ≥10% equity (stable) vs FPI <10% (volatile); IMF & World Bank = Washington D.C. (1944); WTO (1995, Marrakesh) & ILO (1919) = Geneva, Switzerland.",
+      "trapAlert": "Mixing up Washington D.C. (IMF/World Bank) with Geneva (WTO/ILO/WHO).",
+      "memoryTrick": "IMF + WB = Washington DC | WTO + ILO + WHO = Geneva."
+    },
+    {
+      "id": "PD009",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Globalisation: WTO Principles (MFN, National Treatment, TRIPS)",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of World Trade Organization (WTO) principles/agreements and their accurate meanings:\n1. Most-Favoured-Nation (MFN) Principle — Non-discrimination among trading partners: any tariff concession granted to one WTO member must be extended to all WTO members\n2. National Treatment Principle — Imported goods, once they enter the domestic market after paying customs duty, must be treated no less favourably than locally produced goods\n3. TRIPS Agreement — Covers global minimum standards for Intellectual Property Rights (patents, copyrights, trademarks, geographical indications)\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three WTO pillars are accurately defined!",
+        "Correct: MFN (equal treatment between foreign partners; exceptions: FTAs/GSP), National Treatment (foreign vs domestic goods inside border), TRIPS (IPR standards).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "MFN = treat all foreign nations equally (FTA/Customs Union is a valid exception); National Treatment = treat imports equal to domestic goods after border; TRIPS = IPR; TRIMs = Investment measures.",
+      "trapAlert": "Thinking MFN means giving special extra favours to ONE favourite country—it actually means treating ALL WTO members equally!",
+      "memoryTrick": "MFN = Equal to All Foreigners | National Treatment = Foreign = Domestic inside border."
+    },
+    {
+      "id": "PD010",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Urbanisation & Migration Concepts",
+      "difficulty": "Medium",
+      "question": "With reference to Urbanisation and Internal Migration in India, consider the following statements:\n1. Under Census of India criteria, a 'Census Town' must have a minimum population of 5,000, at least 75% of male main working population engaged in non-agricultural pursuits, and a population density of at least 400 persons per sq. km.\n2. According to Census 2011, rural-to-rural migration (largely driven by marriage among women) formed the single largest stream of internal migration in India.\n3. 'Statutory Towns' are places with a municipality, corporation, cantonment board, or notified town area committee regardless of demographic criteria.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Statutory Towns (like Cantonment Boards, e.g., Jabalpur Cantt!) are notified by state/central law.",
+        "Incorrect: Statement 1 is the exact 3-part Census Town definition (5,000 pop + ≥75% MALE non-farm workers + ≥400/km^2 density).",
+        "Incorrect: Statement 2 is exact—contrary to popular perception, rural-to-rural migration is India's largest internal migration stream!",
+        "Correct: All three urbanisation and migration facts are exact."
+      ],
+      "keyTakeaway": "Census Town 3-Part Rule: Pop ≥5,000 + ≥75% MALE main workers non-agricultural + Density ≥400/km^2. Largest migration stream = Rural-to-Rural.",
+      "trapAlert": "Thinking '75% of ALL workers' (it is specifically 75% of MALE main workers) or thinking rural-to-urban is the largest migration stream!",
+      "memoryTrick": "Census Town = 5,000 + 75% MALE Non-Farm + 400/km^2."
     }
   ],
   "flashcards": [
