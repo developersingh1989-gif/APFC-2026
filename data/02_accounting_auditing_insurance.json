@@ -3,7 +3,7 @@
   "subjectName": "Accounting, Auditing & Insurance",
   "shortName": "Accounts & Ins",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "AA001",
@@ -154,6 +154,656 @@
       "keyTakeaway": "Receipts & Payments = Cash basis, Real A/c, Capital+Revenue. Income & Expenditure = Accrual basis, Nominal A/c, Revenue only.",
       "trapAlert": "Swapping Real vs Nominal account nature for NPO statements.",
       "memoryTrick": "R&P = Real/Cash/All | I&E = Nominal/Accrual/Revenue only."
+    },
+    {
+      "id": "AA007",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Accounting Conventions & Concepts",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Fundamental Accounting Concepts/Conventions and their practical applications:\n1. Business Entity Concept — Proprietor's capital is shown as a Liability in the Balance Sheet of the business\n2. Money Measurement Concept — High morale and technical skill of a company's workforce are excluded from the Balance Sheet\n3. Going Concern Concept — Fixed assets are valued at historical cost less depreciation rather than forced liquidation value\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three pairs are textbook applications of GAAP concepts!",
+        "Correct: Entity separates owner from firm; Money Measurement records only monetary events; Going Concern assumes indefinite continuity.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Entity = Capital is Liability; Money Measurement = Qualitative HR excluded; Going Concern = Historical cost minus depreciation (not scrap value).",
+      "trapAlert": "Confusing Going Concern with Conservatism (which governs closing stock at lower of Cost or NRV).",
+      "memoryTrick": "Entity=Capital Liability | Money=No Morale | Going Concern=Cost-Dep."
+    },
+    {
+      "id": "AA008",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Golden Rules & Classification of Accounts",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Ledger Accounts and their classification under the Traditional Approach:\n1. Outstanding Salaries Account — Representative Personal Account\n2. Goodwill and Patents Account — Intangible Real Account\n3. Discount Allowed Account — Nominal Account\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is correctly classified.",
+        "Incorrect: All three classifications are exact!",
+        "Correct: Any prefix/suffix like Outstanding, Prepaid, Accrued, or Unearned turns a Nominal account into a Representative Personal Account. Goodwill = Intangible Real. Discount = Nominal.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Rule: Salary = Nominal, but Outstanding/Prepaid Salary = Representative Personal Account! Goodwill/Patents = Real Account.",
+      "trapAlert": "Classifying Outstanding Rent or Prepaid Insurance as Nominal—any accrual/prepayment prefix makes it a Representative Personal Account!",
+      "memoryTrick": "Prefix (Outstanding/Prepaid/Accrued/Unearned) -> Representative PERSONAL."
+    },
+    {
+      "id": "AA009",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Bank Reconciliation Statement (BRS)",
+      "difficulty": "Hard",
+      "question": "When starting a Bank Reconciliation Statement (BRS) with a favourable (Debit) balance as per the Cash Book to arrive at the Pass Book balance, which of the following items should be ADDED?\n1. Cheques issued to suppliers but not yet presented for payment at the bank.\n2. Interest directly credited by the bank in the Pass Book, not yet recorded in the Cash Book.\n3. Bank charges debited by the bank in the Pass Book, not yet entered in the Cash Book.\n\nSelect the correct answer:",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Unpresented cheques kept Pass Book higher (+), and direct bank interest increased Pass Book (+) — both are ADDED to Cash Book balance.",
+        "Incorrect: Bank charges REDUCED the Pass Book balance, so they must be SUBTRACTED from Cash Book balance.",
+        "Incorrect: Statement 3 must be deducted, not added.",
+        "Incorrect: Statement 3 reduces Pass Book balance."
+      ],
+      "keyTakeaway": "Cash Book (Dr) -> Pass Book (Cr): ADD items that make Pass Book higher (cheques issued not presented, direct customer deposits, bank interest); SUBTRACT items that make Pass Book lower (cheques deposited not cleared, bank charges).",
+      "trapAlert": "Reversing + and - when starting from an Overdraft (Credit Cash Book) balance.",
+      "memoryTrick": "Cash -> Pass: Do whatever the PASS BOOK did (Pass up -> Add, Pass down -> Less)."
+    },
+    {
+      "id": "AA010",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Depreciation: SLM vs WDV & Provisions",
+      "difficulty": "Hard",
+      "question": "With reference to Depreciation and Reserves in financial accounting, consider the following statements:\n1. Depreciation is a charge against profits (mandatory even in a loss year), whereas creating a General Reserve is an appropriation of profits.\n2. A Provision is created for a known liability whose exact amount cannot be determined with certainty, whereas a Reserve is set aside out of profits to strengthen financial position.\n3. Secret Reserves can be created by overvaluing closing stock and undercharging depreciation.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Charge vs Appropriation and Provision vs Reserve distinctions are textbook accounting principles.",
+        "Incorrect: Statement 3 is REVERSED—Secret Reserves (hidden profits) are created by UNDERVALUING stock/assets or OVERCHARGING depreciation (charging capital items to revenue), not overvaluing stock.",
+        "Incorrect: Overvaluing stock inflates reported profit (window dressing), the opposite of a Secret Reserve.",
+        "Incorrect: Statement 3 describes window dressing, not Secret Reserve."
+      ],
+      "keyTakeaway": "Charge against profit (mandatory) = Depreciation/Provisions; Appropriation (only if profit) = Reserves/Dividends. Secret Reserve = understate assets/overstate liabilities.",
+      "trapAlert": "Confusing Window Dressing (inflating profit/assets) with Secret Reserve (hiding profit/understating assets).",
+      "memoryTrick": "Secret Reserve = Hide Profit (Undervalue Stock) | Window Dressing = Show Fake Profit."
+    },
+    {
+      "id": "AA011",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Inventory Valuation: FIFO vs LIFO in Inflation",
+      "difficulty": "Hard",
+      "question": "During a period of continuously RISING prices (inflation), compare the First-In, First-Out (FIFO) method and the Last-In, First-Out (LIFO) method of inventory valuation:\n1. FIFO results in a higher value of closing inventory and higher reported gross profit than LIFO.\n2. Under Indian Accounting Standard Ind AS 2 (and AS 2), the LIFO method is NOT permitted for inventory valuation.\n3. Weighted Average Cost method yields closing inventory values between FIFO and LIFO.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Weighted Average smooths costs between the two extremes.",
+        "Incorrect: Statement 1 is exact—in inflation, FIFO charges older cheaper costs to COGS, leaving newer expensive items in closing stock -> higher profit.",
+        "Incorrect: Statement 2 is exact—AS 2 and Ind AS 2 allow ONLY FIFO and Weighted Average (plus Specific Identification), barring LIFO.",
+        "Correct: All three inventory valuation statements are completely accurate."
+      ],
+      "keyTakeaway": "In Inflation: FIFO -> Lower COGS, Higher Closing Stock, Higher Profit & Tax. AS 2 / Ind AS 2 allow FIFO & Weighted Average ONLY (LIFO prohibited).",
+      "trapAlert": "Thinking LIFO is permitted under Indian Accounting Standards (AS 2 / Ind AS 2)—only US GAAP allows LIFO!",
+      "memoryTrick": "Inflation + FIFO = High Stock, High Profit | India AS 2 = No LIFO."
+    },
+    {
+      "id": "AA012",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Accounting Ratios: Liquidity & Solvency",
+      "difficulty": "Medium",
+      "question": "With reference to Financial Ratio Analysis, consider the following statements:\n1. Quick Ratio (Acid-Test Ratio) equals (Current Assets - Inventory - Prepaid Expenses) divided by Current Liabilities.\n2. The traditional ideal benchmark for Current Ratio is 2:1 and for Quick Ratio is 1:1.\n3. Debt-Equity Ratio is a Short-Term Liquidity Ratio.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Quick Assets exclude Inventory and Prepaid Expenses; ideal benchmarks are 2:1 (Current) and 1:1 (Quick).",
+        "Incorrect: Statement 3 is FALSE—Debt-Equity Ratio (Long-term Debt / Shareholders' Funds) is a LONG-TERM SOLVENCY ratio, not a liquidity ratio.",
+        "Incorrect: Statement 3 misclassifies Debt-Equity Ratio.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Liquidity Ratios = Current (2:1) & Quick (1:1, excludes stock & prepaids). Solvency Ratios = Debt-Equity, Proprietary, Interest Coverage.",
+      "trapAlert": "Forgetting to exclude Prepaid Expenses (alongside Inventory) when computing Quick Assets.",
+      "memoryTrick": "Quick = CA - Stock - Prepaid (1:1) | Debt-Equity = Long-Term Solvency."
+    },
+    {
+      "id": "AA013",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Partnership Accounts: Absence of Deed",
+      "difficulty": "Medium",
+      "question": "Under the Indian Partnership Act, 1932, in the ABSENCE of an express Partnership Deed, which of the following rules apply?\n1. Profits and losses are shared equally among all partners regardless of capital contributed.\n2. Interest on partner's capital is allowed at 6% per annum.\n3. Interest on a loan advanced by a partner to the firm is payable at 6% per annum even if the firm incurs a loss.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Statement 2 is FALSE—NO interest on capital, NO interest on drawings, and NO salary/commission are allowed without a deed!",
+        "Incorrect: Statement 2 wrongly applies the 6% loan rate to capital.",
+        "Correct: Without a deed: Equal profit-sharing + 6% p.a. interest ONLY on Partner's Loan (charge against profit); zero interest on capital/drawings and zero salary.",
+        "Incorrect: Statement 2 is false."
+      ],
+      "keyTakeaway": "No Partnership Deed: Equal P/L + 6% p.a. on Partner's LOAN only. No Interest on Capital, No Interest on Drawings, No Partner Salary.",
+      "trapAlert": "Applying the 6% interest rule to Partner's Capital instead of Partner's Loan!",
+      "memoryTrick": "No Deed = Equal Share + 6% on LOAN ONLY (Zero on Capital/Drawings/Salary)."
+    },
+    {
+      "id": "AA014",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Partnership: Garner vs Murray & Sacrificing Ratio",
+      "difficulty": "Hard",
+      "question": "With reference to Partnership Accounting, consider the following statements:\n1. At the time of admission of a new partner, goodwill brought in by the incoming partner is shared by existing partners in their Sacrificing Ratio.\n2. Sacrificing Ratio = Old Profit-Sharing Ratio minus New Profit-Sharing Ratio.\n3. Under the Garner v. Murray rule upon insolvency of a partner during dissolution, solvent partners bear the capital deficiency in their profit-sharing ratio.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Admission goodwill goes in Sacrificing Ratio (Old - New); Retirement goodwill is compensated in Gaining Ratio (New - Old).",
+        "Incorrect: Statement 3 is FALSE—under Garner v. Murray, solvent partners bear the insolvent partner's deficiency in the ratio of their LAST AGREED CAPITALS (not profit-sharing ratio), and bring realisation loss in cash.",
+        "Incorrect: Statement 3 states the wrong ratio for Garner v. Murray.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Admission = Sacrificing Ratio (Old - New); Retirement = Gaining Ratio (New - Old); Garner v. Murray = Deficiency borne in Capital Ratio (not P/L ratio).",
+      "trapAlert": "Mixing up Capital Ratio vs Profit-Sharing Ratio in Garner v. Murray.",
+      "memoryTrick": "Admit=Sacrifice(O-N) | Retire=Gain(N-O) | Garner v Murray = CAPITAL Ratio."
+    },
+    {
+      "id": "AA015",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Company Accounts: Shares, Forfeiture & Securities Premium",
+      "difficulty": "Hard",
+      "question": "With reference to Company Accounts under the Companies Act, 2013, consider the following statements:\n1. Under Section 53, a company is prohibited from issuing shares at a discount, except Sweat Equity Shares issued to employees/directors.\n2. Under Section 52, Securities Premium Reserve can be utilised to pay cash dividends to equity shareholders.\n3. Upon reissue of forfeited shares, any remaining credit balance in the Share Forfeiture Account relating to reissued shares is transferred to Capital Reserve.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Statement 2 is FALSE—Section 52 strictly prohibits using Securities Premium for paying cash dividends (it can be used for fully-paid bonus shares, buyback, writing off preliminary expenses/commission, or preference redemption premium).",
+        "Incorrect: Statement 2 is illegal under Section 52.",
+        "Correct: Sec 53 bars discount issue (except sweat equity), and profit on reissue of forfeited shares goes to Capital Reserve.",
+        "Incorrect: Statement 2 is false."
+      ],
+      "keyTakeaway": "Sec 53: No issue at discount (except Sweat Equity). Sec 52: Securities Premium CANNOT pay cash dividends (Bonus shares & Buyback OK). Forfeiture gain -> Capital Reserve.",
+      "trapAlert": "Thinking Securities Premium can be distributed as cash dividend—it is a capital receipt, so cash dividend is strictly barred.",
+      "memoryTrick": "Sec 53 = Sweat Only | Sec 52 = Bonus/Buyback (NO Dividend) | Forfeiture -> Cap Reserve."
+    },
+    {
+      "id": "AA016",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Cash Flow Statement (AS 3 / Ind AS 7)",
+      "difficulty": "Hard",
+      "question": "Under Accounting Standard 3 (AS 3 — Cash Flow Statements) for a NON-FINANCIAL manufacturing enterprise, consider the following classifications:\n1. Interest paid on debentures and Dividends paid to shareholders — Financing Activities\n2. Interest received on investments and Dividends received on shares held — Investing Activities\n3. Purchase of machinery by issuing equity shares directly to the vendor — Operating Activity\n\nWhich of the classifications given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: For non-financial firms under AS 3, interest/dividends PAID are Financing, and interest/dividends RECEIVED are Investing.",
+        "Incorrect: Statement 3 is FALSE—acquiring an asset by issuing shares is a NON-CASH transaction and is excluded from the Cash Flow Statement (disclosed only in notes).",
+        "Incorrect: Non-cash transactions never appear in Operating, Investing, or Financing cash flows.",
+        "Incorrect: Statement 3 is a classic non-cash trap."
+      ],
+      "keyTakeaway": "AS 3 (Non-Financial): Paid interest/div = Financing; Received interest/div = Investing; Depreciation/Share-for-Asset = Non-cash (excluded from direct cash flows).",
+      "trapAlert": "Putting non-cash transactions (bonus issue, conversion of debentures to shares, buying asset for shares) inside Financing or Investing activities.",
+      "memoryTrick": "Non-Cash (Bonus/Shares-for-Asset) = NEVER in Cash Flow Statement."
+    },
+    {
+      "id": "AA017",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Bills of Exchange & Promissory Notes",
+      "difficulty": "Medium",
+      "question": "With reference to Bills of Exchange under the Negotiable Instruments Act, 1881, consider the following statements:\n1. Every bill of exchange payable after a specified period (usance bill) is entitled to 3 days of grace for calculating the maturity date.\n2. If the maturity date falls on a public holiday, the bill becomes due on the PRECEDING business day; if it falls on an emergency/unforeseen holiday, it falls due on the SUCCEEDING business day.\n3. A Promissory Note requires formal acceptance by the drawee before it becomes valid.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 3 days of grace apply to time bills (not 'at sight'/demand bills), and the public vs emergency holiday rule is exact.",
+        "Incorrect: Statement 3 is FALSE—a Promissory Note is made and signed directly by the debtor (maker), so it NEVER requires acceptance (only a Bill of Exchange needs acceptance).",
+        "Incorrect: Statement 3 confuses Bill of Exchange (3 parties, needs acceptance) with Promissory Note (2 parties, no acceptance).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Bill of Exchange = 3 parties, needs acceptance; Promissory Note = 2 parties, no acceptance. Public holiday -> Preceding day; Emergency holiday -> Next day.",
+      "trapAlert": "Mixing up Public Holiday (preceding day) vs Emergency Holiday (succeeding day).",
+      "memoryTrick": "Public = Previous | Emergency = Next | Promissory Note = No Acceptance."
+    },
+    {
+      "id": "AA018",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Consignment & Joint Venture Accounting",
+      "difficulty": "Medium",
+      "question": "With reference to Special Business Transactions in accounting, consider the following statements:\n1. In a Consignment, the relationship between Consignor and Consignee is that of Principal and Agent, and ownership of goods remains with the Consignor until sold.\n2. Del-credere commission is paid by the Consignor to the Consignee to protect the Consignor against bad debts on credit sales.\n3. Normal loss in consignment (such as natural evaporation) is debited to the Profit and Loss Account separately.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Consignment = Principal-Agent (not buyer-seller), and Del-credere commission shifts bad-debt risk to the Consignee.",
+        "Incorrect: Statement 3 is FALSE—Normal loss is absorbed automatically by the remaining good units (inflating unit cost, NO separate accounting entry); only ABNORMAL loss is valued and transferred to P&L.",
+        "Incorrect: Statement 3 confuses Normal Loss with Abnormal Loss.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Del-credere commission = bad debt protection; Normal loss = absorbed by good units (no separate entry); Abnormal loss = valued & debited to P&L.",
+      "trapAlert": "Making a separate P&L entry for Normal Loss—only Abnormal Loss gets a separate entry!",
+      "memoryTrick": "Del-credere = Bad Debt Shield | Normal Loss = No Entry | Abnormal = P&L."
+    },
+    {
+      "id": "AA019",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Cost Accounting: Break-Even & Marginal Costing",
+      "difficulty": "Hard",
+      "question": "A manufacturing unit sells a product at ₹100 per unit with a Variable Cost of ₹60 per unit and total Fixed Costs of ₹2,00,000. Consider the following statements:\n1. The Contribution per unit is ₹40 and the P/V Ratio (Profit-Volume Ratio) is 40%.\n2. The Break-Even Point (BEP) is 5,000 units (or ₹5,00,000 in sales).\n3. At the Break-Even Point, Contribution equals Fixed Cost and Profit is zero.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—at BEP, Total Revenue = Total Cost, so Contribution = Fixed Cost and Profit = 0.",
+        "Incorrect: Statement 1 is exact—Contribution = 100 - 60 = ₹40; P/V Ratio = (40/100) x 100 = 40%.",
+        "Incorrect: Statement 2 is exact—BEP (units) = Fixed Cost / Contribution per unit = 2,00,000 / 40 = 5,000 units (₹5,00,000).",
+        "Correct: All three marginal costing calculations and definitions are exact."
+      ],
+      "keyTakeaway": "Contribution = Sales - VC; P/V Ratio = Contribution / Sales; BEP (units) = FC / Contribution per unit; Margin of Safety = Actual Sales - BEP Sales.",
+      "trapAlert": "Dividing Fixed Cost by Selling Price (₹100) instead of Contribution (₹40) to find BEP units.",
+      "memoryTrick": "BEP Units = FC / (SP - VC) | At BEP: Contribution = Fixed Cost."
+    },
+    {
+      "id": "AA020",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Types of Audit",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Audit types and their exact scope:\n1. Continuous Audit — Detailed examination of books conducted at regular or irregular intervals throughout the financial year\n2. Interim Audit — Audit conducted between two annual audits to determine interim profit/dividend\n3. Cost Audit (Section 148, Companies Act 2013) — Verification of cost accounting records conducted by a Cost Accountant in practice\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three audit types are accurately defined!",
+        "Correct: Continuous = year-round; Interim = mid-year (for interim dividend); Cost Audit (Sec 148) = by Cost Accountant (CMA, NOT statutory CA).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Statutory Financial Audit (Sec 139) = CA; Cost Audit (Sec 148) = CMA (Cost Accountant); Secretarial Audit (Sec 204) = CS (Company Secretary).",
+      "trapAlert": "Thinking the Statutory Auditor (CA) can also be appointed as the Cost Auditor of the same company—Section 148 explicitly PROHIBITS this!",
+      "memoryTrick": "Sec 139 Financial=CA | Sec 148 Cost=CMA | Sec 204 Secretarial=CS."
+    },
+    {
+      "id": "AA021",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Statutory Auditor Appointment & Rotation",
+      "difficulty": "Hard",
+      "question": "With reference to Statutory Auditors under Section 139 of the Companies Act, 2013, consider the following statements:\n1. A non-government company appoints its subsequent statutory auditor at the Annual General Meeting (AGM) for a term of 5 consecutive years.\n2. In a Government Company, the Comptroller and Auditor General (CAG) appoints the auditor within 180 days from the commencement of the financial year.\n3. For listed and prescribed companies, an individual auditor cannot serve more than one term of 5 years, and an audit firm cannot serve more than two terms of 5 consecutive years (with a 5-year cooling-off period).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact under Section 139(2) mandatory rotation (1x5 yrs individual; 2x5 yrs firm; 5-yr cooling-off).",
+        "Incorrect: Statement 1 is exact (5-year tenure from conclusion of 1st AGM to 6th AGM).",
+        "Incorrect: Statement 2 is exact (CAG appoints Govt company auditor within 180 days; first auditor within 60 days).",
+        "Correct: All three statutory audit governance rules under Section 139 are exact."
+      ],
+      "keyTakeaway": "Sec 139: Non-Govt AGM term = 5 yrs; Govt Company = CAG appoints (60d first, 180d subsequent); Rotation = Individual 1x5y, Firm 2x5y, Cooling-off 5 yrs.",
+      "trapAlert": "Swapping individual auditor rotation (5 yrs) with audit firm rotation (10 yrs).",
+      "memoryTrick": "Rotation: Ind = 5y | Firm = 10y | Cooling = 5y | CAG = 60d/180d."
+    },
+    {
+      "id": "AA022",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Prohibited Services & Disqualifications",
+      "difficulty": "Hard",
+      "question": "Under Section 141 and Section 144 of the Companies Act, 2013, which of the following statements regarding auditor independence are correct?\n1. A statutory auditor is prohibited from rendering non-audit services such as accounting/book-keeping, internal audit, or investment banking to the audited company.\n2. A person who is indebted to the company (or its subsidiary/holding company) for an amount exceeding ₹5,00,000 is disqualified from being appointed as its auditor.\n3. A statutory auditor can simultaneously serve as the Internal Auditor of the same company with Board approval.\n\nSelect the correct answer:",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Section 144 bars bookkeeping/internal audit/actuarial/investment advisory; Section 141(3) sets ₹5 lakh indebtedness disqualification (₹1 lakh guarantee).",
+        "Incorrect: Statement 3 is FALSE—Internal Audit is explicitly prohibited under Section 144(b) for the company's statutory auditor.",
+        "Incorrect: Statement 3 violates Section 144 auditor independence.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Sec 144 bars Statutory Auditor from doing Internal Audit, Bookkeeping, Actuarial, or Investment Advisory. Sec 141 bars >₹5L debt or >₹1L guarantee; max 20 company audits per CA.",
+      "trapAlert": "Thinking Board approval can override Section 144 prohibited services—it CANNOT.",
+      "memoryTrick": "Sec 144 = NO Internal Audit/Bookkeeping | Debt >₹5L | Guarantee >₹1L | Max 20 Audits."
+    },
+    {
+      "id": "AA023",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Audit Risk, Materiality & Sampling",
+      "difficulty": "Hard",
+      "question": "With reference to Standards on Auditing (SAs), consider the following statements:\n1. Audit Risk = Inherent Risk × Control Risk × Detection Risk.\n2. An auditor can directly control Inherent Risk and Control Risk, whereas Detection Risk is outside the auditor's control.\n3. In the famous Kingston Cotton Mill Case (1896), the court famously held that 'an auditor is a watchdog, not a bloodhound'.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Statement 2 is REVERSED—Inherent Risk and Control Risk belong to the CLIENT entity (outside auditor's control); ONLY Detection Risk is controlled by the auditor via audit procedures!",
+        "Incorrect: Statement 2 swaps auditor-controlled vs entity-level risks.",
+        "Correct: Audit Risk = IR x CR x DR, and Kingston Cotton Mill (1896) established the iconic 'watchdog, not a bloodhound' doctrine.",
+        "Incorrect: Statement 2 is reversed."
+      ],
+      "keyTakeaway": "Audit Risk = Inherent x Control x Detection. Auditor controls ONLY Detection Risk. Kingston Cotton Mill = 'Watchdog, not a bloodhound'.",
+      "trapAlert": "Reversing which risk the auditor controls—Detection Risk is the ONLY one the auditor adjusts by increasing sample size/testing.",
+      "memoryTrick": "AR = IR x CR x DR | Auditor controls DR only | Watchdog = Kingston Cotton Mill."
+    },
+    {
+      "id": "AA024",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Internal Check vs Internal Audit",
+      "difficulty": "Medium",
+      "question": "With reference to Internal Control systems in auditing, consider the following statements:\n1. 'Internal Check' is an arrangement of staff duties whereby no single person handles a transaction from start to finish, so one employee's work is automatically verified by another.\n2. 'Teeming and Lading' (lapping) is a cash fraud where cash stolen from Customer A is concealed by crediting cash received later from Customer B, prevented effectively by strong Internal Check.\n3. 'Window Dressing' refers to making the financial statements appear healthier than actual reality (e.g., recording next year's sales early).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—window dressing artificially improves liquidity/profitability ratios.",
+        "Incorrect: Statement 1 is the exact definition of Internal Check (preventive, continuous, automatic).",
+        "Incorrect: Statement 2 is the exact definition of Teeming and Lading (cash lapping).",
+        "Correct: All three auditing concepts are exact and frequently tested in UPSC APFC."
+      ],
+      "keyTakeaway": "Internal Check = automatic cross-verification via division of work; Teeming & Lading = rolling cash misappropriation across debtors; Window Dressing = artificially inflating health.",
+      "trapAlert": "Confusing Internal Check (routine division of work among staff) with Internal Audit (independent post-facto review by an internal auditor).",
+      "memoryTrick": "Internal Check = Auto Cross-Check | Teeming & Lading = Rolling Debtor Cash Theft."
+    },
+    {
+      "id": "AA025",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Auditing: Working Papers & Fraud Reporting (Sec 143)",
+      "difficulty": "Hard",
+      "question": "With reference to Audit Documentation (SA 230) and Fraud Reporting under Section 143(12) of the Companies Act, 2013, consider the following statements:\n1. Audit working papers are the exclusive property of the auditor (not the client) and must generally be retained for at least 7 years from the date of the auditor's report.\n2. If an auditor detects a fraud involving an amount of ₹1 crore or more committed by officers/employees against the company, the auditor must report it to the Central Government.\n3. CARO (Companies Auditor's Report Order) requires reporting on physical verification of fixed assets, statutory dues like PF/ESI, and default in loan repayments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—CARO 2020 specifically checks timely deposit of undisputed statutory dues including Provident Fund and ESI!",
+        "Incorrect: Statement 1 is exact under SA 230 (working papers = auditor's property; 7-year retention under SQC 1).",
+        "Incorrect: Statement 2 is exact under Sec 143(12) & Rule 13 (≥₹1 crore -> Central Govt; <₹1 crore -> Audit Committee/Board).",
+        "Correct: All three statutory auditing rules are accurate."
+      ],
+      "keyTakeaway": "Working papers = Auditor's property (retain 7 yrs); Fraud ≥₹1 Cr -> Central Govt (<₹1 Cr -> Board/Audit Comm); CARO covers PF/ESI statutory dues.",
+      "trapAlert": "Thinking working papers belong to the client because the client pays the audit fee—they belong strictly to the AUDITOR.",
+      "memoryTrick": "Working Papers = Auditor's (7 yrs) | Fraud ≥₹1 Cr = Central Govt."
+    },
+    {
+      "id": "AA026",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Insurance: Utmost Good Faith & Indemnity",
+      "difficulty": "Hard",
+      "question": "With reference to the fundamental Principles of Insurance, consider the following statements:\n1. Insurance contracts are contracts of Uberrimae Fidei (Utmost Good Faith), requiring both parties to voluntarily disclose all material facts.\n2. The Principle of Indemnity ensures the insured is restored to the same financial position as before the loss and cannot make a profit out of insurance.\n3. The Principle of Indemnity applies equally to Life Insurance, Fire Insurance, and Marine Insurance.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Uberrimae Fidei applies to ALL insurance contracts; Indemnity prevents profiteering from loss.",
+        "Incorrect: Statement 3 is FALSE—Indemnity does NOT apply to Life Insurance (human life cannot be valued in monetary terms; life insurance is a 'contract of assurance' paying a fixed sum).",
+        "Incorrect: Statement 3 falsely extends Indemnity to Life Insurance.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Uberrimae Fidei applies to ALL insurance; Indemnity (plus Subrogation & Contribution) applies to General Insurance (Fire/Marine) ONLY—NOT Life Insurance.",
+      "trapAlert": "Applying Indemnity, Subrogation, or Contribution to Life Insurance policies.",
+      "memoryTrick": "Good Faith = ALL | Indemnity/Subrogation/Contribution = General ONLY (No Life)."
+    },
+    {
+      "id": "AA027",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Insurance: Contribution, Mitigation & Average Clause",
+      "difficulty": "Hard",
+      "question": "With reference to Fire and General Insurance claims, consider the following statements:\n1. Under the Average Clause in a fire insurance policy, if property worth ₹10 lakh is insured for only ₹6 lakh (under-insurance) and suffers an actual fire loss of ₹5 lakh, the insurer pays only ₹3 lakh.\n2. Under the Principle of Contribution, if the same factory is insured with two insurers for the same risk, the insured can claim the full loss amount separately from both insurers.\n3. Under the Principle of Mitigation of Loss, the insured must take all reasonable steps to minimise damage when an insured peril occurs.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Statement 2 is FALSE—Contribution bars double recovery; the two insurers share the actual loss proportionally!",
+        "Incorrect: Statement 2 contradicts the Principle of Indemnity/Contribution.",
+        "Correct: Average Clause Claim = (Sum Insured / Actual Value) x Loss = (6/10) x 5 = ₹3 lakh; Mitigation requires reasonable steps to limit damage.",
+        "Incorrect: Statement 2 is false."
+      ],
+      "keyTakeaway": "Average Clause (penalises under-insurance): Claim = (Policy Value / Actual Value) x Loss. Contribution prevents double claiming across multiple policies.",
+      "trapAlert": "Paying the full ₹5 lakh loss when an Average Clause is active under under-insurance.",
+      "memoryTrick": "Average Claim = (Insured / Value) x Loss | Contribution = Share, No Double Pay."
+    },
+    {
+      "id": "AA028",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Insurance: IRDAI, Reinsurance & Double Insurance",
+      "difficulty": "Medium",
+      "question": "With reference to the Indian insurance sector and terminology, consider the following statements:\n1. The Insurance Regulatory and Development Authority of India (IRDAI) is a statutory body constituted under the IRDA Act, 1999 (following the Malhotra Committee recommendations) with headquarters in Hyderabad.\n2. 'Reinsurance' occurs when an insurance company transfers part of its risk to another insurer (e.g., GIC Re), whereas 'Double Insurance' occurs when the policyholder insures the same risk with multiple insurers.\n3. 'Actuary' is a specialist who uses mathematics and statistics to assess risk and calculate insurance premiums and reserves.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Actuaries price risk, mortality tables, and pension liabilities.",
+        "Incorrect: Statement 1 is exact—IRDAI HQ is in Hyderabad (not Mumbai!), set up on R.N. Malhotra Committee (1993) advice.",
+        "Incorrect: Statement 2 is exact—Reinsurance = insurer insuring with reinsurer (GIC Re); Double Insurance = customer buying multiple policies.",
+        "Correct: All three insurance sector facts are accurate."
+      ],
+      "keyTakeaway": "IRDAI: Statutory (1999), Malhotra Committee, HQ = Hyderabad. Reinsurance = Insurer-to-Insurer (GIC Re); Double Insurance = Insured-to-Multiple Insurers.",
+      "trapAlert": "Assuming IRDAI headquarters is in Mumbai (like RBI/SEBI)—IRDAI is headquartered in HYDERABAD!",
+      "memoryTrick": "RBI/SEBI = Mumbai | IRDAI = Hyderabad | PFRDA = New Delhi."
+    },
+    {
+      "id": "AA029",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Insurance: Life Insurance Policies & Surrender Value",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Life Insurance concepts and their meanings:\n1. Term Insurance — Pure risk protection cover for a fixed period with no maturity benefit if the policyholder survives the term\n2. Endowment Policy — Pays the sum assured either upon death during the term OR upon survival at maturity\n3. Surrender Value — Cash amount paid by the insurer if the policyholder voluntarily terminates a policy before maturity after acquiring paid-up value\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three life insurance product terms are accurately matched!",
+        "Correct: Term = pure protection (lowest premium); Endowment = protection + savings; Surrender Value = cash payout on early exit.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Term = pure death cover; Whole Life = lifelong; Endowment = death or maturity; Annuity = regular pension payout; Nominee = receives claim on death (Sec 39 Insurance Act).",
+      "trapAlert": "Confusing Assignment (transfers ownership/title of policy) with Nomination (merely designates recipient on death).",
+      "memoryTrick": "Nomination = Recipient on Death | Assignment = Ownership Transfer."
+    },
+    {
+      "id": "AA030",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Marine Insurance: General Average vs Particular Average",
+      "difficulty": "Hard",
+      "question": "With reference to Marine Insurance terminology, consider the following statements:\n1. 'Jettison' refers to deliberately throwing cargo overboard to lighten a ship in danger so as to save the vessel and remaining cargo.\n2. 'General Average Loss' is a voluntary sacrifice made for the common safety of ship and cargo, and is shared proportionally by ALL parties whose property was saved.\n3. 'Particular Average Loss' is an accidental partial loss to a specific ship or cargo that is borne exclusively by the owner/insurer of that particular damaged item.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Particular Average affects only the damaged party.",
+        "Incorrect: Statement 1 is the exact maritime definition of Jettison.",
+        "Incorrect: Statement 2 is exact—General Average (like jettison) is shared across all saved interests.",
+        "Correct: All three marine insurance concepts are accurately defined."
+      ],
+      "keyTakeaway": "Jettison = intentional cargo throw to save ship -> General Average (shared by all). Accidental partial damage -> Particular Average (borne by owner alone).",
+      "trapAlert": "Swapping General Average (voluntary, shared by all) with Particular Average (accidental, borne individually).",
+      "memoryTrick": "General = Group shares (Voluntary/Jettison) | Particular = Personal (Accidental)."
+    },
+    {
+      "id": "AA031",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Accounting: Rectification & Suspense Account",
+      "difficulty": "Medium",
+      "question": "With reference to the Suspense Account in financial accounting, consider the following statements:\n1. A Suspense Account is a temporary account opened to artificially tally a disagreeing Trial Balance so final accounts are not delayed.\n2. Once all one-sided accounting errors are located and rectified, the Suspense Account automatically closes with a zero balance.\n3. A compensating error (where two independent errors cancel each other's debit/credit effect) requires a Suspense Account entry for rectification.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Suspense Account holds one-sided Trial Balance differences temporarily and zeroes out once all one-sided errors are fixed.",
+        "Incorrect: Statement 3 is FALSE—Compensating errors do NOT disturb the Trial Balance, so their rectification never involves the Suspense Account.",
+        "Incorrect: Two-sided errors (including compensating errors) are fixed via journal entries between the affected accounts directly.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Suspense Account fixes ONE-SIDED errors only. Two-sided errors (Omission, Principle, Compensating) never touch the Suspense Account.",
+      "trapAlert": "Using Suspense Account to rectify an Error of Principle or Compensating Error.",
+      "memoryTrick": "One-Sided Error -> Suspense A/c | Two-Sided Error -> No Suspense A/c."
+    },
+    {
+      "id": "AA032",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Accounting Standards: AS vs Ind AS & IFRS",
+      "difficulty": "Medium",
+      "question": "With reference to Accounting Standards in India, consider the following statements:\n1. Indian Accounting Standards (Ind AS) are converged with International Financial Reporting Standards (IFRS) and notified by the Ministry of Corporate Affairs (MCA) in consultation with NFRA.\n2. The National Financial Reporting Authority (NFRA) was constituted under Section 132 of the Companies Act, 2013 to oversee auditing and accounting quality of public interest entities.\n3. In India, all small sole-proprietorship shops are mandatorily required to prepare accounts under Ind AS.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Ind AS = IFRS-converged standards notified by MCA; NFRA (Sec 132) is India's independent audit regulator.",
+        "Incorrect: Statement 3 is FALSE—Ind AS applies to listed companies and large companies (net worth ≥ ₹250 crore), NOT small proprietorships.",
+        "Incorrect: Statement 3 overstates Ind AS applicability.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Ind AS = IFRS-converged (notified by MCA for listed & ≥₹250 Cr net worth firms); NFRA (Sec 132, Companies Act 2013) oversees audit quality.",
+      "trapAlert": "Thinking ICAI alone notifies Ind AS legally—ICAI drafts them, NFRA reviews, and MCA notifies them under the Companies Act.",
+      "memoryTrick": "Draft=ICAI | Oversee=NFRA (Sec 132) | Notify=MCA | Threshold=Listed / ≥₹250 Cr."
     }
   ],
   "flashcards": [
