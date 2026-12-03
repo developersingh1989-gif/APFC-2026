@@ -358,6 +358,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1796289077987",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Atal Pension Yojana (APY)",
+      "back": "Guaranteed minimum pension of ₹1,000 to ₹5,000/month for subscribers aged 60, based on contributions made from age 18-40.",
+      "hint": "Age 18-40 entry, 20 years minimum contribution, Govt co-contribution historical limit.",
+      "tag": "Social Security",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Launched on June 1, 2015 (succeeding Swavalamban Yojana), APY is a guaranteed pension scheme administered by PFRDA targeted mainly at workers in the unorganized sector to create a universal social security net.",
+        "keyProvisions": [
+          "Eligibility: Indian citizens aged 18 to 40 years having a bank/post office savings account.",
+          "Pension Slabs: Fixed monthly pension options of ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000 guaranteed for life after attaining age 60.",
+          "Return of Corpus: Upon subscriber's death, the pension is payable to the spouse, and upon the death of both, the accumulated pension corpus is returned to the nominee.",
+          "Government Co-contribution: Originally included a 50% govt co-contribution for eligible subscribers who joined by a specific deadline, now restricted to non-income tax payers joining prior to specific cutoffs."
+        ],
+        "apfcRelevance": "Directly maps to the UPSC EPFO syllabus under 'Industrial Relations and Labour Laws' and 'Social Security in India', making statutory social security schemes high-yield areas.",
+        "examTrap": "UPSC often misleads aspirants by stating that the Central Government guarantees a fixed return on investment instead of guaranteeing the *minimum pension amount*, or confuses the entry age limits (18-40 vs 18-60)."
+      }
+    },
+    {
       "id": "FC_CA_1796235358479",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
