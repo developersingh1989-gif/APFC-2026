@@ -3,7 +3,7 @@
   "subjectName": "Governance & Constitution of India",
   "shortName": "Polity",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "PO001",
@@ -79,6 +79,331 @@
       "keyTakeaway": "CAG (Art 148): 6/65 yrs, no further govt office. Finance Commission (Art 280): Advisory. Local body polls: State Election Commission.",
       "trapAlert": "Crediting ECI with Panchayat/Municipal polls or calling Finance Commission recommendations binding.",
       "memoryTrick": "CAG = 6/65 + Barred | FC = Advisory | Local Polls = SEC."
+    },
+    {
+      "id": "PO004",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Fundamental Rights: Citizens Only vs All Persons",
+      "difficulty": "Hard",
+      "question": "Which of the following Fundamental Rights under Part III of the Constitution of India are available ONLY to citizens of India and NOT to foreigners?\n1. Article 15 (Prohibition of discrimination on grounds of religion, race, caste, sex, or place of birth)\n2. Article 16 (Equality of opportunity in public employment)\n3. Article 19 (Six freedoms including freedom to form associations/unions)\n4. Article 21 (Protection of life and personal liberty)\n\nSelect the correct answer:",
+      "options": [
+        "1, 2, and 3 only",
+        "2, 3, and 4 only",
+        "1 and 3 only",
+        "1, 2, 3, and 4"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Articles 15, 16, 19, 29, and 30 are exclusively for Indian citizens.",
+        "Incorrect: Article 21 (Right to Life & Personal Liberty) applies to ALL persons, including foreigners.",
+        "Incorrect: Article 16 is also exclusive to Indian citizens.",
+        "Incorrect: Article 21 is available to non-citizens as well."
+      ],
+      "keyTakeaway": "Citizen-only Fundamental Rights: Articles 15, 16, 19, 29, and 30. Articles 14, 20, 21, 21A, 22, 23, 24, 25–28 apply to both citizens and foreigners.",
+      "trapAlert": "Forgetting that Article 14 (Equality before Law) and Article 21 (Life) protect foreigners too.",
+      "memoryTrick": "Citizens ONLY = 15, 16, 19, 29, 30."
+    },
+    {
+      "id": "PO005",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Fundamental Duties (Part IVA)",
+      "difficulty": "Medium",
+      "question": "With reference to Fundamental Duties under Article 51A of the Constitution of India, consider the following statements:\n1. Fundamental Duties were inserted by the 42nd Constitutional Amendment Act, 1976 based on the recommendations of the Swaran Singh Committee.\n2. The 11th Fundamental Duty (providing education opportunities to children aged 6–14 years) was added by the 86th Constitutional Amendment Act, 2002.\n3. Like Fundamental Rights, Fundamental Duties are directly enforceable by courts through writ petitions without enabling legislation.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 42nd Amendment (1976, Swaran Singh Committee) added 10 duties; 86th Amendment (2002) added the 11th duty (Art 51A(k)).",
+        "Incorrect: Statement 3 is FALSE—Fundamental Duties are non-justiciable (cannot be directly enforced via writs unless Parliament passes a specific law).",
+        "Incorrect: Statement 3 wrongly calls Fundamental Duties directly writ-enforceable.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Art 51A (Part IVA): 10 duties by 42nd Amend (1976, Swaran Singh Comm, inspired by USSR) + 11th duty by 86th Amend (2002); non-justiciable; apply to citizens only.",
+      "trapAlert": "Thinking 'duty to pay taxes' is in Article 51A—Swaran Singh Committee recommended it, but Parliament did NOT include it!",
+      "memoryTrick": "42nd=10 Duties | 86th=11th Duty | Paying Tax = NOT in Art 51A."
+    },
+    {
+      "id": "PO006",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Parliament: Money Bill vs Financial Bill",
+      "difficulty": "Hard",
+      "question": "With reference to Money Bills under Article 110 of the Constitution of India, consider the following statements:\n1. A Money Bill can be introduced ONLY in the Lok Sabha and ONLY with the prior recommendation of the President.\n2. The decision of the Speaker of the Lok Sabha on whether a bill is a Money Bill is final.\n3. The Rajya Sabha can amend or reject a Money Bill, and a Joint Sitting under Article 108 can be summoned to resolve any deadlock over it.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Money Bill (Art 110) starts only in Lok Sabha with President's prior recommendation; Speaker certifies it.",
+        "Incorrect: Statement 3 is FALSE—Rajya Sabha can ONLY make recommendations within 14 days (cannot amend or reject), and there is NO Joint Sitting for Money Bills or Constitutional Amendment Bills!",
+        "Incorrect: Statement 3 falsely allows Joint Sitting for a Money Bill.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Money Bill (Art 110): Lok Sabha only, President's prior nod, Speaker's decision final, Rajya Sabha max 14 days (advisory), NO Joint Sitting.",
+      "trapAlert": "Allowing a Joint Sitting (Art 108) for Money Bills or Constitutional Amendment Bills (Art 368)—Joint Sitting applies ONLY to Ordinary & Financial Bills!",
+      "memoryTrick": "No Joint Sitting for Money (110) & Amendment (368) Bills | RS gets 14 days."
+    },
+    {
+      "id": "PO007",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Tribunals: Articles 323A & 323B",
+      "difficulty": "Hard",
+      "question": "With reference to Tribunals under Part XIVA of the Constitution of India (inserted by the 42nd Amendment Act, 1976), consider the following statements:\n1. Article 323A empowers ONLY Parliament to establish Administrative Tribunals for public service matters (such as CAT).\n2. Article 323B empowers BOTH Parliament and State Legislatures to establish tribunals for matters including industrial and labour disputes, taxation, and land reforms.\n3. In L. Chandra Kumar v. Union of India (1997), the Supreme Court ruled that decisions of tribunals under Articles 323A and 323B remain subject to judicial review by High Courts under Article 226/227.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—L. Chandra Kumar (1997) held judicial review is part of Basic Structure, so High Court writ jurisdiction cannot be ousted.",
+        "Incorrect: Statement 1 is exact—Art 323A is exclusively Parliament's domain (public services only).",
+        "Incorrect: Statement 2 is exact—Art 323B covers Parliament & States across specified domains including industrial & labour disputes.",
+        "Correct: All three statements accurately capture India's constitutional tribunal framework."
+      ],
+      "keyTakeaway": "Part XIVA (42nd Amend): Art 323A (Parliament ONLY, Public Services/CAT); Art 323B (Parliament + States, Labour/Tax/Elections); L. Chandra Kumar = HC judicial review intact.",
+      "trapAlert": "Thinking State Legislatures can create tribunals under Article 323A—ONLY Parliament can!",
+      "memoryTrick": "323A = Admin/Services (Parliament ONLY) | 323B = Broad/Labour (Both) | Chandra Kumar = HC Review."
+    },
+    {
+      "id": "PO008",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Emergency Provisions (Articles 352, 356, 360)",
+      "difficulty": "Hard",
+      "question": "With reference to National Emergency under Article 352 of the Constitution of India, consider the following statements:\n1. The 44th Constitutional Amendment Act, 1978 replaced the ground 'internal disturbance' with 'armed rebellion' and required written recommendation of the Union Cabinet.\n2. Fundamental Rights under Articles 20 and 21 can NEVER be suspended even during a National Emergency.\n3. Financial Emergency under Article 360 has been proclaimed twice in India—in 1962 and 1991.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 44th Amendment (1978) introduced 'armed rebellion', written Cabinet advice, and made Articles 20 & 21 non-suspendable (Art 359).",
+        "Incorrect: Statement 3 is FALSE—Financial Emergency (Art 360) has NEVER been declared in India (not even in 1991!).",
+        "Incorrect: Statement 3 is historically false.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Art 352 (44th Amend): 'armed rebellion' + written Cabinet advice + 1-month parliamentary approval (special majority); Art 20 & 21 NEVER suspended; Art 360 NEVER invoked.",
+      "trapAlert": "Thinking India declared Financial Emergency during the 1991 BoP crisis—it has NEVER been proclaimed.",
+      "memoryTrick": "Art 352 = 3 times (1962, 71, 75) | Art 360 = ZERO times | Art 20 & 21 = Unbreakable."
+    },
+    {
+      "id": "PO009",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Anti-Defection Law (Tenth Schedule)",
+      "difficulty": "Medium",
+      "question": "With reference to the Tenth Schedule (Anti-Defection Law, added by the 52nd Amendment Act, 1985), consider the following statements:\n1. A nominated member of a House is disqualified if they join any political party AFTER the expiry of 6 months from taking their seat.\n2. Under the 91st Amendment Act, 2003, a 'merger' of a political party requires at least two-thirds (2/3rd) of its legislators to agree, and the earlier one-third 'split' exemption was deleted.\n3. The Presiding Officer's decision on disqualification under the Tenth Schedule is completely immune from judicial review.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Nominated member has 6 months to join a party; 91st Amendment deleted 1/3rd split and kept 2/3rd merger.",
+        "Incorrect: Statement 3 is FALSE—in Kihoto Hollohan (1992), the Supreme Court held that the Speaker/Chairman's decision under the 10th Schedule IS subject to judicial review on grounds of mala fides or perversity.",
+        "Incorrect: Statement 3 ignores the landmark Kihoto Hollohan ruling.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "10th Schedule (52nd Amend 1985): Independent joining party = instant disqualification; Nominated = 6 months window; Merger = 2/3rd (91st Amend); Judicial Review applies (Kihoto Hollohan).",
+      "trapAlert": "Believing the Speaker's anti-defection decision is final and immune from courts—Kihoto Hollohan established judicial review.",
+      "memoryTrick": "52nd=10th Sch | 91st=2/3 Merger (No 1/3 Split) | Kihoto Hollohan = Judicial Review."
+    },
+    {
+      "id": "PO010",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Panchayati Raj (73rd Amendment) & PESA 1996",
+      "difficulty": "Medium",
+      "question": "With reference to Local Self-Government in India, consider the following statements:\n1. The 73rd Constitutional Amendment Act, 1992 inserted Part IX and the Eleventh Schedule containing 29 functional items for Panchayats.\n2. Mandatory provisions under the 73rd Amendment include direct elections to all three tiers, a 5-year tenure, State Finance Commission every 5 years, and at least one-third reservation for women.\n3. Under the PESA Act, 1996 (extending Part IX to Fifth Schedule tribal areas), the Gram Sabha is empowered to approve development plans and manage minor forest produce.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—PESA 1996 (Bhuria Committee) empowers Gram Sabhas in Fifth Schedule areas of 10 States (including Madhya Pradesh!).",
+        "Incorrect: Statement 1 is exact (Part IX, 11th Schedule = 29 subjects; 74th Amend = Part IXA, 12th Schedule = 18 subjects).",
+        "Incorrect: Statement 2 lists compulsory provisions (whereas OBC reservation & MP/MLA voting rights are voluntary/State-discretionary).",
+        "Correct: All three Panchayati Raj & PESA provisions are completely accurate."
+      ],
+      "keyTakeaway": "73rd Amend = Part IX, 11th Sch (29 items), min age 21 yrs, ≥1/3 women, SEC & SFC. 74th Amend = Part IXA, 12th Sch (18 items). PESA 1996 = Fifth Schedule Gram Sabha empowerment.",
+      "trapAlert": "Confusing 11th Schedule (29 items — Panchayats) with 12th Schedule (18 items — Municipalities), or thinking minimum contest age is 25 (it is 21!).",
+      "memoryTrick": "73rd/11th=29 | 74th/12th=18 | Min Age=21 | PESA=5th Schedule Gram Sabha."
+    },
+    {
+      "id": "PO011",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional vs Statutory Bodies",
+      "difficulty": "Medium",
+      "question": "Which of the following institutions in India are CONSTITUTIONAL bodies (explicitly created by an Article of the Constitution) rather than statutory or executive bodies?\n1. Goods and Services Tax (GST) Council\n2. National Commission for Backward Classes (NCBC)\n3. Central Vigilance Commission (CVC)\n4. National Human Rights Commission (NHRC)\n\nSelect the correct answer:",
+      "options": [
+        "1 and 2 only",
+        "1, 2, and 3 only",
+        "2 and 4 only",
+        "1, 3, and 4 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: GST Council (Art 279A — 101st Amend) and NCBC (Art 338B — 102nd Amend) are Constitutional bodies.",
+        "Incorrect: CVC is a STATUTORY body (CVC Act, 2003, Santhanam Committee).",
+        "Incorrect: NHRC is a STATUTORY body (Protection of Human Rights Act, 1993).",
+        "Incorrect: Both CVC and NHRC are statutory, not constitutional."
+      ],
+      "keyTakeaway": "Constitutional: ECI(324), UPSC(315), CAG(148), FC(280), GST Council(279A), NCSC(338), NCST(338A), NCBC(338B). Statutory: NHRC, CVC, Lokpal, SEBI, IRDAI, EPFO, RBI. Extra-Constitutional: NITI Aayog.",
+      "trapAlert": "Mistaking NHRC or CVC for Constitutional bodies, or forgetting NCBC became constitutional via the 102nd Amendment (Art 338B).",
+      "memoryTrick": "Constitutional = 279A(GST), 338/A/B(SC/ST/BC) | Statutory = NHRC/CVC/Lokpal | Executive = NITI Aayog."
+    },
+    {
+      "id": "PO012",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Basic Structure Doctrine & Landmark Amendments",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Constitutional Amendments and their landmark provisions:\n1. 42nd Amendment Act, 1976 — Added 'Socialist', 'Secular', and 'Integrity' to the Preamble and shifted Education and Forests to the Concurrent List\n2. 44th Amendment Act, 1978 — Removed Right to Property from Fundamental Rights and made it a legal right under Article 300A\n3. 61st Amendment Act, 1988 — Lowered the voting age for Lok Sabha and State Assembly elections from 21 years to 18 years\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three landmark amendments are accurately matched!",
+        "Correct: 42nd ('Mini-Constitution': 3 Preamble words + 5 subjects to Concurrent List), 44th (Art 300A Property), 61st (Voting age 21 -> 18).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "42nd (1976): Preamble + Duties + 5 Concurrent subjects (Education, Forests, Weights, Wildlife, Admin of Justice). 44th (1978): Art 300A. 61st (1988): Age 21->18. Kesavananda Bharati (1973): Basic Structure.",
+      "trapAlert": "Thinking 'Integrity' was already in the original 1950 Preamble—all three (Socialist, Secular, Integrity) were added by the 42nd Amendment.",
+      "memoryTrick": "42nd=SSI+5 Conc | 44th=300A | 61st=18yrs | 101st=GST | 103rd=10% EWS | 106th=33% Women."
+    },
+    {
+      "id": "PO013",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "President's Ordinance Power & Veto",
+      "difficulty": "Hard",
+      "question": "With reference to the Ordinance-making power of the President under Article 123 of the Constitution of India, consider the following statements:\n1. An Ordinance can be promulgated ONLY when at least one House of Parliament is NOT in session.\n2. Every Ordinance must be approved by Parliament within 6 weeks of its reassembly, giving a maximum possible life of 6 months and 6 weeks without parliamentary approval.\n3. An Ordinance can be issued to amend the Constitution of India during parliamentary recess.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Art 123 works when either or both Houses are not in session; max life = 6 months (max gap between sessions) + 6 weeks.",
+        "Incorrect: Statement 3 is FALSE—an Ordinance is co-extensive with Parliament's ordinary law-making power and can NEVER amend the Constitution!",
+        "Incorrect: Statement 3 violates Article 368.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Ordinance: President (Art 123), Governor (Art 213). Valid max 6 months + 6 weeks; CANNOT amend the Constitution; subject to judicial review (Cooper case 1970).",
+      "trapAlert": "Thinking BOTH Houses must be out of session—even if ONE House is not in session, an Ordinance can be issued (since law requires both Houses).",
+      "memoryTrick": "123 Pres / 213 Gov | Max 6m + 6w | Never Amends Constitution."
+    },
+    {
+      "id": "PO014",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Parliamentary Committees: PAC, Estimates & CoPU",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs regarding Financial Committees of Parliament:\n1. Public Accounts Committee (PAC) — 22 members (15 Lok Sabha + 7 Rajya Sabha); examines CAG's audit reports; conventionally chaired by an Opposition member\n2. Estimates Committee — 30 members drawn exclusively from the Lok Sabha; largest parliamentary committee\n3. Committee on Public Undertakings (CoPU) — 22 members (15 LS + 7 RS); Ministers can serve as ex-officio members\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: PAC (15+7=22, CAG is 'friend, philosopher & guide') and Estimates Committee (30 LS only) are exact.",
+        "Incorrect: Pair 3 is WRONG—NO Minister can be a member of ANY of the three Financial Committees (PAC, Estimates, or CoPU)!",
+        "Incorrect: Pair 3 violates the strict no-minister rule for Financial Committees.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "PAC = 22 (15 LS + 7 RS); CoPU = 22 (15 LS + 7 RS); Estimates = 30 (LS ONLY). NO Minister can be a member of any of these three; term = 1 year.",
+      "trapAlert": "Putting Rajya Sabha members in the Estimates Committee or allowing Ministers into PAC/CoPU.",
+      "memoryTrick": "Estimates = 30 LS ONLY | PAC & CoPU = 15+7 | ZERO Ministers."
+    },
+    {
+      "id": "PO015",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Centre-State Relations & Inter-State Council",
+      "difficulty": "Medium",
+      "question": "With reference to Federalism and Centre-State Relations in India, consider the following statements:\n1. Under Article 248, residuary powers of legislation (subjects not in any of the three Lists) are vested exclusively in Parliament.\n2. The Inter-State Council constituted under Article 263 is chaired by the Prime Minister of India.\n3. Zonal Councils established under the States Reorganisation Act, 1956 are constitutional bodies chaired by the President.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Residuary powers belong to Parliament (Canadian model), and the Inter-State Council (Art 263, set up 1990 on Sarkaria Commission advice) is chaired by the PM.",
+        "Incorrect: Statement 3 is FALSE—Zonal Councils are STATUTORY bodies (States Reorganisation Act, 1956) and are chaired by the UNION HOME MINISTER, not the President.",
+        "Incorrect: Statement 3 misstates both the status and Chairperson of Zonal Councils.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Inter-State Council (Art 263) = Constitutional, PM chairs. Zonal Councils (1956 Act) = Statutory, Union Home Minister chairs. Residuary powers (Art 248) = Parliament.",
+      "trapAlert": "Confusing Inter-State Council (Constitutional, PM) with Zonal Councils (Statutory, Home Minister).",
+      "memoryTrick": "ISC (263) = PM | Zonal (1956 Statutory) = Home Minister."
+    },
+    {
+      "id": "PO016",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Schedules of the Constitution",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Schedules of the Constitution of India and their subject matter:\n1. Fifth Schedule — Administration and control of Scheduled Areas and Scheduled Tribes in states other than Assam, Meghalaya, Tripura, and Mizoram\n2. Sixth Schedule — Administration of Tribal Areas in Assam, Meghalaya, Tripura, and Mizoram (Autonomous District Councils)\n3. Eighth Schedule — Allocation of seats in the Rajya Sabha among States and Union Territories\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 5th Schedule = Scheduled Areas (10 States); 6th Schedule = AMTM tribal areas (Assam, Meghalaya, Tripura, Mizoram — NOT Manipur!).",
+        "Incorrect: Pair 3 is WRONG—Allocation of Rajya Sabha seats is the FOURTH Schedule; the EIGHTH Schedule lists the 22 officially recognised languages.",
+        "Incorrect: Pair 3 swaps the 4th and 8th Schedules.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "4th Sch = RS seats; 5th Sch = Scheduled Areas; 6th Sch = AMTM (Assam, Meghalaya, Tripura, Mizoram); 7th Sch = 3 Lists; 8th Sch = 22 Languages; 10th Sch = Anti-defection.",
+      "trapAlert": "Including Manipur or Nagaland inside the 6th Schedule—it covers ONLY AMTM (Assam, Meghalaya, Tripura, Mizoram)!",
+      "memoryTrick": "6th Schedule = AMTM (No Manipur/Nagaland) | 4th=RS Seats | 8th=22 Languages."
     }
   ],
   "flashcards": [
