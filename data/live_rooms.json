@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T10:58:00.077Z",
+  "updatedAt": "2026-12-03T11:08:12.082Z",
   "rooms": {
     "APFC-9137": {
       "roomCode": "APFC-9137",
@@ -11,6 +11,17 @@
       "timeFactor": 120,
       "requireApproval": false,
       "updatedAt": 1796295480077
+    },
+    "APFC-3188": {
+      "roomCode": "APFC-3188",
+      "hostName": "D Singh",
+      "status": "lobby",
+      "playerCount": 1,
+      "qIndex": 1,
+      "qTotal": 10,
+      "timeFactor": 120,
+      "requireApproval": false,
+      "updatedAt": 1796296092082
     }
   }
 }
