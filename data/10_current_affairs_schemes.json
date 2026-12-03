@@ -358,6 +358,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1796289111066",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Atal Pension Yojana (APY)",
+      "back": "Guaranteed minimum pension of ₹1,000 to ₹5,000/month for subscribers aged 60+, based on contribution.",
+      "hint": "Age 18-40 entry, administered by PFRDA",
+      "tag": "Social Security",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Launched in May 2015 to create a universal social security system for all Indians, especially the unorganized sector, replacing the previous Swavalamban scheme. It is administered by the Pension Fund Regulatory and Development Authority (PFRDA).",
+        "keyProvisions": [
+          "Eligibility: Any Indian citizen aged between 18 and 40 years having a bank account.",
+          "Pension Amount: Guaranteed slabs of ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000 per month after attaining age 60.",
+          "Government Co-contribution: Initially available for 5 years for eligible subscribers who joined by Dec 2015 (now discontinued for new entrants).",
+          "Exit/Default: Spouses have the right to receive pension upon subscriber's death; corpus returned to nominee after both pass away."
+        ],
+        "apfcRelevance": "Directly falls under 'Social Security in India' and 'Labour Laws/Industrial Relations' syllabus of UPSC EPFO APFC, focusing on unorganized sector welfare.",
+        "examTrap": "UPSC often traps aspirants by stating that the government still provides a co-contribution to all new subscribers, or confusing the entry age (18-40) with the retirement age (60)."
+      }
+    },
+    {
       "id": "FC_CA_1796289077987",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
