@@ -3,7 +3,7 @@
   "subjectName": "Indian Economy & Fiscal Policy",
   "shortName": "Economy",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "EC001",
@@ -79,6 +79,331 @@
       "keyTakeaway": "MPC = 6 members (3 RBI + 3 Govt), RBI Governor = Chair + casting vote; Target = CPI(C) 4% +/- 2%.",
       "trapAlert": "Confusing CPI-Combined (NSO) with CPI-IW (Labour Bureau) or WPI (DPIIT, Ministry of Commerce).",
       "memoryTrick": "CPI-C = NSO (MPC Target) | CPI-IW = Labour Bureau (DA) | WPI = DPIIT."
+    },
+    {
+      "id": "EC004",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "National Income: GDP, GNP & GDP Deflator",
+      "difficulty": "Hard",
+      "question": "With reference to National Income accounting in India, consider the following statements:\n1. Gross National Product (GNP) = Gross Domestic Product (GDP) + Net Factor Income from Abroad (NFIA).\n2. Net Domestic Product (NDP) is obtained by subtracting Depreciation (Consumption of Fixed Capital) from GDP.\n3. GDP Deflator = (Nominal GDP / Real GDP) × 100, and unlike CPI, it covers all domestically produced goods and services including capital goods (while excluding imports).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—GDP Deflator excludes imports (whereas CPI includes imported consumer goods).",
+        "Incorrect: Statement 1 is exact (Domestic + NFIA = National).",
+        "Incorrect: Statement 2 is exact (Gross - Depreciation = Net).",
+        "Correct: All three national income identities are completely accurate."
+      ],
+      "keyTakeaway": "Gross - Depreciation = Net; Domestic + NFIA = National; Factor Cost + Net Indirect Taxes = Market Price; GDP Deflator = (Nominal/Real) x 100 (excludes imports).",
+      "trapAlert": "Thinking GDP Deflator includes imported consumer goods—only CPI includes imports!",
+      "memoryTrick": "G-Dep=N | D+NFIA=Nat | Deflator = Nominal/Real (No Imports)."
+    },
+    {
+      "id": "EC005",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "RBI Monetary Instruments: Repo, SDF & MSF",
+      "difficulty": "Hard",
+      "question": "With reference to the Reserve Bank of India's Liquidity Adjustment Facility (LAF) corridor, consider the following statements:\n1. Standing Deposit Facility (SDF) allows banks to park overnight surplus funds with RBI WITHOUT requiring government securities as collateral, and forms the FLOOR of the LAF corridor.\n2. Marginal Standing Facility (MSF) is an emergency overnight borrowing window for scheduled banks at a penal rate above the Repo Rate, forming the CEILING of the LAF corridor.\n3. Under Cash Reserve Ratio (CRR), banks must maintain liquid reserves with RBI on which RBI pays market-linked interest.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: LAF Corridor runs from SDF (floor, collateral-free) -> Repo Rate (policy rate) -> MSF / Bank Rate (ceiling).",
+        "Incorrect: Statement 3 is FALSE—RBI pays ZERO interest on CRR balances maintained by commercial banks!",
+        "Incorrect: Statement 3 falsely states banks earn interest on CRR (banks earn interest on SLR bonds, NOT CRR cash).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "LAF Corridor: SDF (Floor, no collateral) < Repo < MSF (Ceiling). CRR = cash with RBI, earns ZERO interest. SLR = cash/gold/G-Secs held by bank itself, earns return.",
+      "trapAlert": "Thinking RBI pays interest on CRR, or thinking SDF requires collateral like Reverse Repo.",
+      "memoryTrick": "SDF (Floor, No Collateral) < Repo < MSF (Ceiling) | CRR = 0% Interest."
+    },
+    {
+      "id": "EC006",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Inflation Types: Demand-Pull, Cost-Push & Core",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of inflation terms and their accurate definitions:\n1. Core Inflation — Headline inflation excluding volatile food and fuel prices\n2. Stagflation — Simultaneous occurrence of high inflation, stagnant economic growth, and high unemployment\n3. Disinflation — A fall in the general price level below zero (negative inflation rate)\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Core = Headline minus Food & Fuel; Stagflation = Stagnation + Inflation + Unemployment.",
+        "Incorrect: Pair 3 is WRONG—'Disinflation' means a SLOWING in the rate of inflation (e.g., from 7% down to 4%, prices still rising slower); negative inflation (falling prices) is 'DEFLATION'!",
+        "Incorrect: Pair 3 confuses Disinflation with Deflation.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Disinflation = inflation rate falls (e.g. 6% -> 4%, still positive). Deflation = general price level falls (<0%). Core = Headline - Food & Fuel. Phillips Curve = inverse trade-off between inflation & unemployment.",
+      "trapAlert": "Confusing Disinflation (slower positive inflation) with Deflation (negative inflation).",
+      "memoryTrick": "Disinflation = Slowing (6%->4%) | Deflation = Negative (<0%)."
+    },
+    {
+      "id": "EC007",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Balance of Payments (BoP): Current vs Capital Account",
+      "difficulty": "Hard",
+      "question": "In India's Balance of Payments (BoP) accounting, which of the following transactions are recorded under the CURRENT Account (rather than the Capital Account)?\n1. Merchandise exports and imports (Trade Balance)\n2. Software/IT services exports and inward private remittances from the Indian diaspora\n3. Foreign Direct Investment (FDI) and External Commercial Borrowings (ECB)\n\nSelect the correct answer:",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Current Account covers Visibles (goods) + Invisibles (services like IT, investment income/interest/dividends, and unilateral transfers/remittances).",
+        "Incorrect: Statement 3 (FDI, FPI, ECB, NRI deposits) alters foreign assets/liabilities and belongs to the CAPITAL Account!",
+        "Incorrect: FDI and ECB are Capital Account items.",
+        "Incorrect: Statement 3 is Capital Account."
+      ],
+      "keyTakeaway": "Current Account = Goods + Services + Income (Interest/Dividends) + Transfers (Remittances). Capital Account = FDI, FPI, ECBs, External Assistance, NRI Deposits.",
+      "trapAlert": "Putting Remittances in the Capital Account or putting FDI in the Current Account!",
+      "memoryTrick": "Current = Goods + Services + Income + Remittances | Capital = FDI/FPI/Loans."
+    },
+    {
+      "id": "EC008",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Union Budget: Revenue vs Capital Receipts & Expenditure",
+      "difficulty": "Hard",
+      "question": "In the Union Budget of India, consider the following pairs of budgetary items and their correct classification:\n1. Disinvestment proceeds from sale of PSU shares and Market Borrowings — Capital Receipts\n2. Interest payments, Subsidies, and Grants-in-aid to States — Revenue Expenditure\n3. GST, Corporate Tax, and Dividends received from RBI/PSUs — Capital Receipts\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Capital receipts either create a liability (borrowings) or reduce an asset (disinvestment); interest & subsidies are Revenue Expenditure.",
+        "Incorrect: Pair 3 is WRONG—Taxes (GST, Income/Corporate Tax) and RBI/PSU dividends neither create a liability nor reduce assets, so they are REVENUE Receipts!",
+        "Incorrect: Pair 3 misclassifies Revenue Receipts as Capital Receipts.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Capital Receipt = creates liability (loans) OR reduces asset (disinvestment/loan recovery). Revenue Receipt = Taxes + Non-Tax (Dividends/Fees). Grants to States = Revenue Expenditure.",
+      "trapAlert": "Classifying Disinvestment (asset sale -> Non-Debt Capital Receipt) or Grants to States (always Revenue Expenditure) wrongly.",
+      "memoryTrick": "Capital = Changes Assets/Liabilities | Disinvestment = Non-Debt Capital Receipt."
+    },
+    {
+      "id": "EC009",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Taxation: Progressive, Regressive & GST",
+      "difficulty": "Medium",
+      "question": "With reference to India's taxation structure, consider the following statements:\n1. Income Tax is a Direct and Progressive tax (effective tax rate rises with higher income), whereas GST is an Indirect tax whose burden is relatively regressive on lower-income households.\n2. Under the 101st Constitutional Amendment Act, 2016, Petroleum crude, high-speed diesel, petrol, natural gas, aviation turbine fuel (ATF), and alcohol for human consumption remain outside current GST levy.\n3. In the GST Council (Article 279A), the Central Government has 1/3rd voting weightage and States collectively have 2/3rd weightage, with decisions requiring a 3/4th majority of weighted votes.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Centre = 1/3rd, States = 2/3rd, Decision threshold = 3/4th (75%), meaning neither Centre nor States alone can pass a resolution!",
+        "Incorrect: Statement 1 is exact (Direct/Progressive vs Indirect/Regressive).",
+        "Incorrect: Statement 2 is exact—5 petro products are deferred and alcohol for human consumption is constitutionally outside GST.",
+        "Correct: All three taxation & GST Council facts are exact."
+      ],
+      "keyTakeaway": "GST Council (Art 279A): Union FM chairs; Centre = 1/3 vote, States = 2/3 vote; Majority needed = 3/4 (75%). Alcohol & 5 petro items outside GST.",
+      "trapAlert": "Swapping Centre's vote weight (1/3) with States' (2/3) or forgetting the 3/4th majority threshold.",
+      "memoryTrick": "GST Votes: Centre 1/3 | States 2/3 | Pass = 3/4 (Mutual Veto)."
+    },
+    {
+      "id": "EC010",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Types of Unemployment in India",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Unemployment types and their exact economic descriptions:\n1. Disguised Unemployment — Marginal productivity of extra workers (especially in Indian agriculture) is zero or near-zero\n2. Structural Unemployment — Mismatch between workers' existing skills and the new skills demanded by changing technology/industry\n3. Frictional Unemployment — Temporary short-term unemployment while a worker transitions between two jobs\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three unemployment concepts are accurately defined!",
+        "Correct: Disguised (zero marginal product, common in rural farms), Structural (skill/location mismatch), Frictional (job-switch transition), Cyclical (recession downturn).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Disguised = Marginal Productivity = 0; Structural = Skill mismatch; Frictional = Between jobs; Cyclical = Economic downturn.",
+      "trapAlert": "Confusing Structural (long-term skill mismatch) with Cyclical (temporary demand recession).",
+      "memoryTrick": "Disguised=Zero MP | Structural=Skill Gap | Frictional=Job Switch | Cyclical=Recession."
+    },
+    {
+      "id": "EC011",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Capital Market & Money Market (SEBI vs RBI)",
+      "difficulty": "Medium",
+      "question": "With reference to Indian Financial Markets, consider the following statements:\n1. Money Market deals in short-term debt instruments with maturity up to 1 year (such as Treasury Bills, Commercial Paper, and Certificates of Deposit) and is primarily regulated by the RBI.\n2. Treasury Bills (T-Bills) are zero-coupon short-term securities issued ONLY by the Central Government (91-day, 182-day, and 364-day tenors), NOT by State Governments.\n3. SEBI (Securities and Exchange Board of India) became a statutory body in 1992 and regulates the equity, bond, and mutual fund markets.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—SEBI was formed in 1988 (non-statutory) and given statutory status via SEBI Act, 1992.",
+        "Incorrect: Statement 1 is exact—Money Market ≤ 1 year (RBI); Capital Market > 1 year (SEBI).",
+        "Incorrect: Statement 2 is exact—State Govts issue State Development Loans (SDLs, long-term), NEVER Treasury Bills!",
+        "Correct: All three financial market statements are completely accurate."
+      ],
+      "keyTakeaway": "Money Market (≤1 yr, RBI): T-Bills (Centre ONLY: 91/182/364d, zero-coupon), Commercial Paper, CDs, Call Money. Capital Market (>1 yr, SEBI): Shares, Bonds, Mutual Funds.",
+      "trapAlert": "Thinking State Governments can issue Treasury Bills—ONLY the Central Government issues T-Bills!",
+      "memoryTrick": "T-Bills = Centre ONLY (91/182/364d, Discount/Zero-Coupon) | States = SDLs only."
+    },
+    {
+      "id": "EC012",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Banking: NPA, Priority Sector Lending & DICGC",
+      "difficulty": "Hard",
+      "question": "With reference to Indian Banking regulations, consider the following statements:\n1. A bank loan is generally classified as a Non-Performing Asset (NPA) when interest or principal instalment remains overdue for more than 90 days.\n2. Under RBI's Priority Sector Lending (PSL) norms, domestic scheduled commercial banks must lend 40% of Adjusted Net Bank Credit (ANBC) to priority sectors (Agriculture, MSMEs, Education, Housing, Weaker Sections).\n3. The Deposit Insurance and Credit Guarantee Corporation (DICGC, a wholly owned subsidiary of RBI) insures bank deposits up to ₹5 lakh per depositor per bank.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—DICGC cover was raised from ₹1 lakh to ₹5 lakh (covering principal + interest, paid within 90 days of moratorium).",
+        "Incorrect: Statement 1 is exact (90+ days overdue; for short-duration farm crops, 2 crop seasons).",
+        "Incorrect: Statement 2 is exact (40% for domestic commercial banks; 75% for RRBs and Small Finance Banks).",
+        "Correct: All three Indian banking regulatory norms are exact."
+      ],
+      "keyTakeaway": "NPA = >90 days overdue; PSL = 40% (Commercial banks), 75% (RRBs & SFBs); DICGC insurance = ₹5 lakh/depositor/bank (subsidiary of RBI).",
+      "trapAlert": "Quoting old ₹1 lakh DICGC limit or assuming Small Finance Banks also have a 40% PSL target (SFBs & RRBs have 75%!).",
+      "memoryTrick": "NPA >90d | PSL 40% (SFB/RRB 75%) | DICGC = ₹5 Lakh."
+    },
+    {
+      "id": "EC013",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Forex Reserves & Exchange Rate",
+      "difficulty": "Medium",
+      "question": "With reference to India's Foreign Exchange Reserves held by the RBI, consider the following statements:\n1. India's Forex Reserves consist of four components: Foreign Currency Assets (FCA), Gold, Special Drawing Rights (SDRs), and Reserve Tranche Position (RTP) with the IMF.\n2. Foreign Currency Assets (FCA) form the largest component of India's Forex Reserves.\n3. When the Indian Rupee DEPRECIATES against the US Dollar (e.g., from ₹82/$ to ₹86/$), Indian exports generally become more price-competitive abroad while imports become costlier.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—weaker Rupee makes Indian goods cheaper in dollar terms (aids exporters) and oil/electronics imports costlier in rupee terms.",
+        "Incorrect: Statement 1 lists the exact 4 components of India's Forex Reserves.",
+        "Incorrect: Statement 2 is exact—FCA accounts for >80% of India's forex reserves.",
+        "Correct: All three external sector facts are accurate."
+      ],
+      "keyTakeaway": "Forex 4 Components: FCA (largest) + Gold + SDR (IMF paper gold) + IMF Reserve Tranche. Rupee Depreciation helps Exporters, hurts Importers.",
+      "trapAlert": "Thinking Rupee depreciation makes imports cheaper—it makes IMPORTS costlier and EXPORTS cheaper/more competitive.",
+      "memoryTrick": "Forex = FCA + Gold + SDR + RTP | Weak Rupee -> Exports Up, Imports Costly."
+    },
+    {
+      "id": "EC014",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "FRBM Act & Fiscal Consolidation",
+      "difficulty": "Hard",
+      "question": "With reference to the Fiscal Responsibility and Budget Management (FRBM) Act, 2003 and the N. K. Singh FRBM Review Committee, consider the following statements:\n1. The FRBM Act aims to ensure inter-generational equity in fiscal management and long-term macroeconomic stability by capping fiscal deficits and public debt.\n2. The N. K. Singh Committee recommended a Debt-to-GDP ratio target of 60% for general government (40% Centre + 20% States) and an Escape Clause permitting a 0.5 percentage point deviation during emergencies/structural reforms.\n3. Under the FRBM Act, the RBI is mandatorily required to subscribe directly to all primary issuances of Central Government securities.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: FRBM goals and N.K. Singh Committee targets (60% debt: 40% Centre + 20% States; 0.5% escape clause) are exact.",
+        "Incorrect: Statement 3 is FALSE—FRBM explicitly PROHIBITED RBI from participating in primary auctions of Central Government securities (ending automatic deficit monetisation), except under narrow escape-clause triggers.",
+        "Incorrect: Statement 3 reverses a core FRBM reform.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "FRBM 2003 stopped RBI primary monetisation; N.K. Singh Committee = 60% General Govt Debt (40% Centre + 20% States) + 0.5% Escape Clause.",
+      "trapAlert": "Thinking RBI routinely buys government bonds directly in primary auctions—FRBM barred it to curb inflation!",
+      "memoryTrick": "N.K. Singh = 40%+20%=60% Debt | Escape ±0.5% | No Direct RBI Monetisation."
+    },
+    {
+      "id": "EC015",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Agriculture: MSP & CACP",
+      "difficulty": "Medium",
+      "question": "With reference to Minimum Support Price (MSP) in India, consider the following statements:\n1. MSP is recommended by the Commission for Agricultural Costs and Prices (CACP) and finally approved by the Cabinet Committee on Economic Affairs (CCEA) chaired by the Prime Minister.\n2. MSP is announced for 22 mandated agricultural crops (plus Fair and Remunerative Price — FRP — for sugarcane).\n3. Currently, MSP is calculated using the C2 + 50% formula (including imputed rent on owned land and interest on owned capital) as the statutory baseline.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: CACP recommends, CCEA approves; 22 MSP crops (14 Kharif, 6 Rabi, 2 commercial) + FRP for sugarcane.",
+        "Incorrect: Statement 3 is FALSE—the Government sets MSP at 1.5x (at least 50% return over) **A2 + FL** (paid-out costs + imputed value of family labour), NOT C2 + 50% (which was the Swaminathan Commission demand).",
+        "Incorrect: Statement 3 confuses A2+FL (official government formula) with C2 (Swaminathan formula).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "MSP: CACP recommends, CCEA approves; 22 crops + Sugarcane FRP; Official formula = 1.5x of (A2 + FL), NOT C2.",
+      "trapAlert": "Confusing A2+FL (paid costs + family labour = current official formula) with C2 (adds land rent & capital interest).",
+      "memoryTrick": "22 MSP + 1 FRP (Sugarcane) | CACP->CCEA | Formula = 1.5x (A2 + FL)."
+    },
+    {
+      "id": "EC016",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Five-Year Plans, NITI Aayog & LPG 1991",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs from India's economic planning history:\n1. First Five-Year Plan (1951–56) — Based on Harrod-Domar Model; focused on agriculture and irrigation\n2. Second Five-Year Plan (1956–61) — Based on P. C. Mahalanobis Model; focused on rapid heavy industrialisation\n3. NITI Aayog (formed 1 Jan 2015) — Constitutional body empowered to allocate Plan funds to States under Article 282\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 1st FYP = Harrod-Domar (Agriculture); 2nd FYP = Mahalanobis (Heavy Industry); 5th FYP = Garibi Hatao.",
+        "Incorrect: Pair 3 is WRONG—NITI Aayog is a NON-CONSTITUTIONAL, NON-STATUTORY executive think-tank with NO financial fund-allocation power (unlike the old Planning Commission)!",
+        "Incorrect: Pair 3 misstates both the status and powers of NITI Aayog.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "1st FYP = Harrod-Domar (Agri); 2nd FYP = Mahalanobis (Heavy Industry); NITI Aayog (Jan 2015) = Executive think-tank, NO fund allocation power (Finance Ministry allocates funds).",
+      "trapAlert": "Calling NITI Aayog a constitutional/statutory body or giving it fund-allocation authority.",
+      "memoryTrick": "1st=Harrod-Domar | 2nd=Mahalanobis | NITI Aayog = Executive Think-Tank (No Funds)."
     }
   ],
   "flashcards": [
