@@ -1163,6 +1163,46 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   </div>
 </div>
 
+<!-- Microphone & Camera Permission Prompt + Mobile Fix Guide Modal -->
+<div class="modal-bg" id="mediaPermModal" role="dialog" aria-modal="true" aria-labelledby="mediaPermTitle" onclick="if(event.target===this)closeMediaPermModal()">
+  <div class="modal-sheet" style="max-width:480px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="pill accent" id="mpMicBadge">🎙️ Mic: Checking</span>
+        <span class="pill accent" id="mpCamBadge">📹 Camera: Checking</span>
+      </div>
+      <button class="icon-btn" aria-label="Close permission popup" onclick="closeMediaPermModal()">✕</button>
+    </div>
+    <h2 class="h2" id="mediaPermTitle" style="margin-bottom:6px;">🎙️📹 Allow Microphone & Camera</h2>
+    <p class="muted" id="mediaPermDesc" style="margin:0 0 12px;">Tap <b>Allow Mic & Video</b> below so your browser shows the Allow popup and connects you to the live room call.</p>
+
+    <!-- In-App Browser (WhatsApp/Instagram/Telegram) Warning Box -->
+    <div class="insight-box trap" id="mpWebViewWarn" style="display:none;margin-bottom:12px;">
+      <div class="insight-head" style="color:var(--amber);margin-bottom:4px;"><span id="mpWvHead">⚠️ In-App Browser Detected</span></div>
+      <div class="tiny" id="mpWvText" style="color:var(--text);margin-bottom:8px;">WhatsApp / Instagram in-app browsers often block Microphone & Camera. Open this link in <b>Google Chrome</b> (Android) or <b>Safari</b> (iPhone).</div>
+      <button class="btn btn-sm" onclick="copyCurrentRoomUrlForBrowser()">📋 Copy Link to Open in Chrome / Safari</button>
+    </div>
+
+    <!-- Blocked / Permission Denied 2-Step Unlock Box -->
+    <div class="card-soft" id="mpBlockedGuide" style="display:none;margin-bottom:12px;border-color:var(--red-border);background:var(--red-bg);">
+      <div style="font-weight:800;font-size:0.84rem;color:var(--red);margin-bottom:5px;" id="mpBlockedTitle">🔒 Browser Blocked Mic / Camera Permission</div>
+      <div class="tiny" id="mpBlockedSteps" style="color:var(--text);line-height:1.58;">
+        <b>Android Chrome:</b> Tap the <b>⚙️ / 🔒 icon</b> next to the website URL at the top → <b>Permissions</b> → turn ON <b>Microphone</b> & <b>Camera</b> → tap <b>Allow Mic & Video</b> below.<br>
+        <b>iPhone Safari:</b> Tap <b>AA / Settings icon</b> in address bar → <b>Website Settings</b> → set Microphone & Camera to <b>Allow</b>.<br>
+        <b>Phone Settings:</b> Make sure Chrome/Safari has Mic & Camera allowed in Mobile App Permissions.
+      </div>
+    </div>
+
+    <div class="btn-row" style="gap:8px;margin-bottom:8px;">
+      <button class="btn btn-primary" style="flex:1;min-height:46px;" id="btnMpAllowBoth" onclick="grantMediaFromModal(true)">✅ Allow Mic & Video</button>
+      <button class="btn btn-indigo" style="min-height:46px;" id="btnMpAllowMic" onclick="grantMediaFromModal(false)">🎙️ Mic Only</button>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn btn-sm" id="btnMpSkip" onclick="closeMediaPermModal()">Skip for Now (Quiz Only)</button>
+    </div>
+  </div>
+</div>
+
 <div class="app-shell">
   <!-- Persistent Desktop Sidebar (Collapses automatically in Focus Mode) -->
   <aside class="sidebar" aria-label="Primary Navigation">
@@ -1709,7 +1749,11 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           </div>
           <h2 class="h2" id="guestJoinTitle" style="margin-bottom:4px;">Join Live Study Room</h2>
           <p class="muted" id="guestRoomText" style="margin:0 0 14px;">Enter your name once and tap Join to enter immediately.</p>
-          <input class="field" id="guestNameInput" placeholder="Your Name (e.g., Rahul)" style="margin-bottom:12px;" onkeydown="if(event.key==='Enter')joinRoomAsGuest(false)">
+          <input class="field" id="guestNameInput" placeholder="Your Name (e.g., Rahul)" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter')joinRoomAsGuest(false)">
+          <label style="display:flex;align-items:center;gap:7px;font-size:0.81rem;font-weight:700;cursor:pointer;margin-bottom:12px;padding:8px 10px;border-radius:10px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);">
+            <input type="checkbox" id="chkGuestAutoMedia" checked>
+            <span id="lblGuestAutoMedia">🎙️📹 Allow Mic & Video automatically when joining</span>
+          </label>
           <div class="btn-row" style="gap:8px;">
             <button class="btn btn-primary" style="flex:1;min-height:46px;font-size:0.94rem;" id="btnGuestConnect" onclick="joinRoomAsGuest(false)">🚀 Join Room Now</button>
             <button class="btn btn-indigo" id="btnGuestRejoin" style="display:none;min-height:46px;" onclick="joinRoomAsGuest(true)">🔄 Rejoin</button>
@@ -2163,7 +2207,7 @@ const state = {
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, timer: 120, timerInt: null, frozen: false, myAnswer: null, myReady: false,
     history: [], heartbeatInt: null, reconnectTimer: null, backoffStep: 0,
-    commsLayout: 'docked', commsExpanded: false, localStream: null, micOn: true, camOn: false, mediaCalls: {}, remoteStreams: {}, mediaMeta: {}, connectTimeout: null, mentorBusy: false,
+    commsLayout: 'docked', commsExpanded: false, localStream: null, micOn: true, camOn: false, mediaCalls: {}, remoteStreams: {}, mediaMeta: {}, permPromptedRoom: '', connectTimeout: null, mentorBusy: false,
     tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null,
     squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadChat: 0, unreadDoubts: 0, replyTo: null,
     liveDirectory: {}
@@ -3152,7 +3196,9 @@ const UI_HI_EXACT = {
   'Stats': 'आंकड़े',
   'Cards': 'कार्ड्स',
   'Room': 'रूम',
-  'Sync': 'सिंक'
+  'Sync': 'सिंक',
+  '🎙️📹 Allow Mic & Video automatically when joining': '🎙️📹 रूम में जुड़ते ही माइक और वीडियो Allow करें',
+  '📋 Copy Link to Open in Chrome / Safari': '📋 Chrome / Safari में खोलने के लिए लिंक कॉपी करें'
 };
 
 const UI_PH_HI = {
@@ -5213,6 +5259,7 @@ function initHostPeer(code, name, pKey, isRestore) {
       toast(`🔄 Admin ownership recovered for ${code}!`, 'green');
     } else {
       showArenaPanel('lobby'); renderLobbyPlayers();
+      if (!state.arena.localStream) setTimeout(() => maybePromptRoomMedia(code), 500);
       toast(isRestore ? `🔄 Re-hosted Room ${code}!` : `Room ${shortCodeDisplay(code)} is LIVE! Opponents can join with 1 tap.`, 'green');
       if (!isRestore) logActivity('⚔️', `Created Live Study Room ${code}`);
     }
@@ -5511,6 +5558,11 @@ async function joinRoomAsGuest(isRejoin = false, explicitKnock = false, keepBack
   const code = normalizeRoomCode(state.arena.roomCode || state.arena.lastRoomCode);
   if (!code) { toast('Enter a 4-digit Room Code first!', 'amber'); return; }
   const pKey = state.arena.playerKey || getOrCreatePlayerKey();
+  // Request Mic & Video permission IMMEDIATELY inside user tap gesture if checkbox is ticked!
+  const autoMediaChk = document.getElementById('chkGuestAutoMedia');
+  if (!keepBackoff && autoMediaChk && autoMediaChk.checked && !state.arena.localStream && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+    preAcquireRoomMedia(true).catch(() => {});
+  }
   clearTimeout(state.arena.reconnectTimer);
   clearTimeout(state.arena.connectTimeout);
   unmarkRoomClosedTombstone(code);
@@ -5644,7 +5696,8 @@ function handleGuestData(msg) {
     setText('lobbyTimeBadge', `⏱️ ${msg.timeFactor}s / Q`);
     setText('btnEndLobby', '🚪 Leave Room'); setText('btnEndMatch', '🚪 Leave');
     setArenaConnStatus('🟢 Online', 'green'); renderLobbyPlayers(); updateSquadBadges(); saveArenaSession();
-    if (state.arena.localStream) setTimeout(() => syncMediaMesh(false), 350);
+    if (state.arena.localStream) setTimeout(() => syncMediaMesh(true), 350);
+    else setTimeout(() => maybePromptRoomMedia(msg.roomCode), 450);
     toast(`✅ Joined Room ${shortCodeDisplay(msg.roomCode)}!`, 'green');
   } else if (msg.type === 'REJOIN_LIVE_SYNC') {
     clearTimeout(state.arena.connectTimeout);
@@ -5661,7 +5714,8 @@ function handleGuestData(msg) {
     const curQ = msg.queue[msg.idx];
     if (curQ && Array.isArray(msg.chatThread)) state.chat.threads['arena_' + state.arena.roomCode + '_' + curQ.id] = msg.chatThread;
     setText('btnEndMatch', '🚪 Leave'); showArenaPanel('live'); renderRestoredArenaQuestion(); updateSquadBadges(); saveArenaSession();
-    if (state.arena.localStream) setTimeout(() => syncMediaMesh(false), 350);
+    if (state.arena.localStream) setTimeout(() => syncMediaMesh(true), 350);
+    else setTimeout(() => maybePromptRoomMedia(msg.roomCode), 450);
     toast('🔄 Rejoined live study room!', 'green');
   } else if (msg.type === 'PLAYERS_SYNC') {
     state.arena.players = msg.players;
@@ -6596,8 +6650,8 @@ function showArenaPanel(which) {
 
 function resetArenaUI() {
   clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
-  state.arena.status = 'idle'; state.arena.waitingApproval = false;
-  state.arena.pendingKnocks = {}; renderAdminKnockUI();
+  state.arena.status = 'idle'; state.arena.waitingApproval = false; state.arena.permPromptedRoom = '';
+  state.arena.pendingKnocks = {}; renderAdminKnockUI(); closeMediaPermModal();
   stopMedia(); closeSquadDrawer();
   showArenaPanel('idle');
   syncAutoFocus(); updateFabNext(); checkSavedArenaBanner();
@@ -6844,16 +6898,149 @@ function syncMediaMesh(forceRenegotiate = false) {
   broadcastMyMediaState(true);
 }
 
-async function joinVoiceVideo(withVideo) {
+function isInAppWebView() {
+  const ua = navigator.userAgent || '';
+  return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|Snapchat|; wv\)/i.test(ua);
+}
+
+async function queryMediaPermState(name) {
+  try {
+    if (!navigator.permissions || !navigator.permissions.query) return 'prompt';
+    const r = await navigator.permissions.query({ name });
+    return r.state || 'prompt';
+  } catch { return 'prompt'; }
+}
+
+async function openMediaPermModal(showBlockedHelp = false, errorMsg = '') {
+  const modal = document.getElementById('mediaPermModal');
+  if (!modal) return;
+  const isHi = state.ui.lang === 'hi';
+  const [micSt, camSt] = await Promise.all([queryMediaPermState('microphone'), queryMediaPermState('camera')]);
+  const mapLbl = (st) => {
+    if (st === 'granted') return isHi ? 'अनुमत ✅' : 'Allowed ✅';
+    if (st === 'denied') return isHi ? 'ब्लॉक ❌' : 'Blocked ❌';
+    return isHi ? 'अनुमति दें' : 'Tap Allow';
+  };
+  const micBadge = document.getElementById('mpMicBadge');
+  const camBadge = document.getElementById('mpCamBadge');
+  if (micBadge) { micBadge.textContent = (isHi ? '🎙️ माइक: ' : '🎙️ Mic: ') + mapLbl(micSt); micBadge.className = 'pill ' + (micSt==='granted'?'green':(micSt==='denied'?'red':'accent')); }
+  if (camBadge) { camBadge.textContent = (isHi ? '📹 कैमरा: ' : '📹 Camera: ') + mapLbl(camSt); camBadge.className = 'pill ' + (camSt==='granted'?'green':(camSt==='denied'?'red':'accent')); }
+
+  setText('mediaPermTitle', isHi ? '🎙️📹 माइक्रोफ़ोन और कैमरा की अनुमति दें' : '🎙️📹 Allow Microphone & Camera');
+  setText('mediaPermDesc', isHi
+    ? 'नीचे "माइक व वीडियो Allow करें" पर टैप करें ताकि मोबाइल ब्राउज़र का Allow पॉप-अप खुले और आप रूम कॉल से जुड़ सकें।'
+    : 'Tap "Allow Mic & Video" below so your mobile browser shows the Allow popup and connects you to the live room call.');
+  setText('btnMpAllowBoth', isHi ? '✅ माइक व वीडियो Allow करें' : '✅ Allow Mic & Video');
+  setText('btnMpAllowMic', isHi ? '🎙️ केवल माइक' : '🎙️ Mic Only');
+  setText('btnMpSkip', isHi ? 'अभी छोड़ें (केवल क्विज़)' : 'Skip for Now (Quiz Only)');
+
+  const wvBox = document.getElementById('mpWebViewWarn');
+  const insecureOrWv = isInAppWebView() || !window.isSecureContext || !navigator.mediaDevices;
+  if (wvBox) {
+    wvBox.style.display = insecureOrWv ? 'block' : 'none';
+    if (insecureOrWv) {
+      setText('mpWvHead', !window.isSecureContext
+        ? (isHi ? '⚠️ HTTPS लिंक ज़रूरी है' : '⚠️ Secure HTTPS Link Required')
+        : (isHi ? '⚠️ इन-ऐप ब्राउज़र मिला' : '⚠️ In-App Browser Detected'));
+      const txtEl = document.getElementById('mpWvText');
+      if (txtEl) txtEl.innerHTML = isHi
+        ? 'WhatsApp या अन्य ऐप के अंदर का ब्राउज़र माइक/कैमरा ब्लॉक कर देता है। कृपया इस लिंक को कॉपी करके सीधे <b>Google Chrome</b> (Android) या <b>Safari</b> (iPhone) में खोलें।'
+        : 'WhatsApp / in-app browsers often block Microphone & Camera. Copy this room link and open it directly in <b>Google Chrome</b> (Android) or <b>Safari</b> (iPhone).';
+    }
+  }
+
+  const blkBox = document.getElementById('mpBlockedGuide');
+  const isBlocked = showBlockedHelp || micSt === 'denied' || camSt === 'denied';
+  if (blkBox) {
+    blkBox.style.display = isBlocked ? 'block' : 'none';
+    if (isBlocked) {
+      setText('mpBlockedTitle', isHi
+        ? ('🔒 अनुमति ब्लॉक है' + (errorMsg ? ' (' + errorMsg + ')' : ''))
+        : ('🔒 Permission Denied / Blocked' + (errorMsg ? ' (' + errorMsg + ')' : '')));
+      const stEl = document.getElementById('mpBlockedSteps');
+      if (stEl) stEl.innerHTML = isHi
+        ? '<b>Android Chrome:</b> ऊपर वेबसाइट लिंक के पास <b>⚙️ या 🔒 आइकन</b> पर टैप करें → <b>Permissions</b> → <b>Microphone</b> और <b>Camera</b> को <b>Allow</b> करें → फिर नीचे Allow बटन दबाएँ।<br><b>iPhone Safari:</b> एड्रेस बार में <b>AA / सेटिंग आइकन</b> → <b>Website Settings</b> → Mic व Camera को <b>Allow</b> करें।<br><b>फ़ोन सेटिंग्स:</b> मोबाइल की App Permissions में Chrome/Safari को Mic व Camera की अनुमति दें।'
+        : '<b>Android Chrome:</b> Tap the <b>⚙️ / 🔒 icon</b> next to the URL bar at the top → <b>Permissions</b> → turn ON <b>Microphone</b> & <b>Camera</b> → tap <b>Allow Mic & Video</b> below.<br><b>iPhone Safari:</b> Tap <b>AA / Settings icon</b> in address bar → <b>Website Settings</b> → set Microphone & Camera to <b>Allow</b>.<br><b>Phone Settings:</b> Ensure Chrome/Safari has Mic & Camera allowed in Mobile App Permissions.';
+    }
+  }
+  modal.classList.add('open');
+}
+
+function closeMediaPermModal() {
+  document.getElementById('mediaPermModal')?.classList.remove('open');
+}
+
+function copyCurrentRoomUrlForBrowser() {
+  const code = state.arena.roomCode || state.arena.lastRoomCode;
+  const url = code ? `${location.origin}${location.pathname}?room=${code}` : location.href;
+  navigator.clipboard?.writeText(url).then(() => {
+    toast(state.ui.lang === 'hi' ? '📋 लिंक कॉपी हो गया! अब Chrome या Safari में पेस्ट करें।' : '📋 Room link copied! Paste it in Chrome or Safari.', 'green');
+  }).catch(() => toast(url, 'amber'));
+}
+
+function maybePromptRoomMedia(roomCode) {
+  if (!roomCode || state.arena.localStream) return;
+  if (state.arena.permPromptedRoom === roomCode) return;
+  if (state.arena.status !== 'lobby' && state.arena.status !== 'live') return;
+  state.arena.permPromptedRoom = roomCode;
+  openMediaPermModal(false);
+}
+
+async function grantMediaFromModal(withVideo) {
+  const ok = await joinVoiceVideo(withVideo, { fromModal: true });
+  if (ok) closeMediaPermModal();
+}
+
+async function preAcquireRoomMedia(withVideo = true) {
+  const ok = await joinVoiceVideo(withVideo, { silentIfDenied: false, fromJoinTap: true });
+  if (ok && state.arena.roomCode) state.arena.permPromptedRoom = state.arena.roomCode;
+  return ok;
+}
+
+async function joinVoiceVideo(withVideo, opts = {}) {
+  const isHi = state.ui.lang === 'hi';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    openMediaPermModal(true, 'HTTPS / Chrome-Safari required');
+    return false;
+  }
   try {
     if (state.arena.localStream) {
       state.arena.localStream.getTracks().forEach(t => t.stop());
     }
-    const stream = await navigator.mediaDevices.getUserMedia({
-      audio: { echoCancellation:true, noiseSuppression:true },
-      video: withVideo ? { width:320, height:240, frameRate:15, facingMode:'user' } : false
-    });
-    state.arena.localStream = stream; state.arena.micOn = true; state.arena.camOn = !!withVideo;
+    let stream = null;
+    let videoActive = !!withVideo;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true },
+        video: withVideo ? { width:{ ideal:320 }, height:{ ideal:240 }, frameRate:{ ideal:15 }, facingMode:'user' } : false
+      });
+    } catch (firstErr) {
+      // If Video failed (camera missing, busy, or camera denied while mic may work), try Audio-Only fallback!
+      if (withVideo && firstErr && !['NotAllowedError','PermissionDeniedError'].includes(firstErr.name)) {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+        videoActive = false;
+        toast(isHi ? '📹 कैमरा उपलब्ध नहीं — वॉइस कॉल चालू कर दिया गया!' : '📹 Camera unavailable — connected with Voice only!', 'amber');
+      } else if (withVideo && firstErr && ['NotAllowedError','PermissionDeniedError'].includes(firstErr.name)) {
+        // Check if Microphone alone is allowed even when Camera is blocked
+        try {
+          const micSt = await queryMediaPermState('microphone');
+          if (micSt === 'granted') {
+            stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+            videoActive = false;
+            toast(isHi ? '📹 कैमरा ब्लॉक था, इसलिए केवल माइक चालू किया गया।' : '📹 Camera blocked — connected with Microphone only.', 'amber');
+          } else {
+            throw firstErr;
+          }
+        } catch {
+          throw firstErr;
+        }
+      } else {
+        throw firstErr;
+      }
+    }
+
+    state.arena.localStream = stream; state.arena.micOn = true; state.arena.camOn = videoActive;
+    if (state.arena.roomCode) state.arena.permPromptedRoom = state.arena.roomCode;
     const panel = document.getElementById('arenaCommsPanel');
     panel.classList.add('show');
     const pref = sessionStorage.getItem('apfc_pip_layout') || state.profile.defaultPip || 'docked';
@@ -6862,8 +7049,20 @@ async function joinVoiceVideo(withVideo) {
     updateLocalTileUI();
     updateMediaButtons();
     syncMediaMesh(true);
-    toast(withVideo ? '📹 Multi-party Video docked at top header!' : '🎙️ Multi-party Voice docked at top header!', 'green');
-  } catch (e) { toast('Mic/Camera permission needed: ' + e.message, 'amber'); }
+    toast(videoActive
+      ? (isHi ? '📹 वीडियो और माइक चालू हो गया!' : '📹 Multi-party Video docked at top header!')
+      : (isHi ? '🎙️ वॉइस कॉल चालू हो गया!' : '🎙️ Multi-party Voice docked at top header!'), 'green');
+    return true;
+  } catch (e) {
+    const errName = e?.name || '';
+    const isPermErr = ['NotAllowedError', 'PermissionDeniedError', 'SecurityError'].includes(errName) || /denied|permission/i.test(e?.message || '');
+    if (isPermErr) {
+      openMediaPermModal(true, e?.message || 'Permission denied');
+    } else {
+      toast((isHi ? 'माइक/कैमरा त्रुटि: ' : 'Mic/Camera error: ') + (e?.message || errName), 'amber');
+    }
+    return false;
+  }
 }
 
 function handleIncomingCall(call) {
