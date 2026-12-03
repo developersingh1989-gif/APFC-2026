@@ -2323,7 +2323,10 @@ function syncAutoFocus() {
   }
   document.body.classList.toggle('focus-active', shouldFocus);
   const btn = document.getElementById('btnSoloFocusToggle');
-  if (btn) btn.textContent = state.ui.focusEnabled ? (shouldFocus ? '🎯 Focus: ON' : '🎯 Focus: Auto') : '🎯 Focus: Off';
+  const isHi = state.ui.lang === 'hi';
+  if (btn) btn.textContent = state.ui.focusEnabled
+    ? (shouldFocus ? (isHi ? '🎯 फोकस: चालू' : '🎯 Focus: ON') : (isHi ? '🎯 फोकस: ऑटो' : '🎯 Focus: Auto'))
+    : (isHi ? '🎯 फोकस: बंद' : '🎯 Focus: Off');
 }
 function toggleFocusMode(forceVal) {
   if (typeof forceVal === 'boolean') {
@@ -2829,6 +2832,451 @@ function speakChatMessage(idx) {
   if (list[idx]) speakText((list[idx].showingHi && list[idx].hiText) ? list[idx].hiText : list[idx].text, 'Reading AI Mentor');
 }
 
+
+/* ==================== FULL APP UI BILINGUAL (EN / हिंदी) LOCALIZATION ENGINE ==================== */
+const HI_MODULES = {
+  ir_labour: { short:'औद्योगिक संबंध व श्रम', name:'औद्योगिक संबंध, श्रम संहिताएँ एवं सामाजिक सुरक्षा' },
+  accounts_audit: { short:'लेखांकन व बीमा', name:'लेखांकन, अंकेक्षण (ऑडिटिंग) एवं बीमा' },
+  english: { short:'सामान्य अंग्रेज़ी', name:'सामान्य अंग्रेज़ी एवं बोधगम्यता' },
+  maths_stats: { short:'गणित व सांख्यिकी', name:'मात्रात्मक अभियोग्यता, सांख्यिकी एवं मानसिक योग्यता' },
+  polity: { short:'राजव्यवस्था', name:'भारतीय शासन एवं संविधान' },
+  economy: { short:'अर्थव्यवस्था', name:'भारतीय अर्थव्यवस्था एवं राजकोषीय नीति' },
+  history: { short:'इतिहास व संस्कृति', name:'संस्कृति, विरासत एवं स्वतंत्रता आंदोलन' },
+  science_comp: { short:'विज्ञान व कंप्यूटर', name:'सामान्य विज्ञान एवं कंप्यूटर अनुप्रयोग' },
+  pop_dev: { short:'जनसंख्या व विकास', name:'जनसंख्या, विकास एवं वैश्वीकरण' },
+  current_schemes: { short:'योजनाएँ व करेंट अफेयर्स', name:'समसामयिक घटनाएँ एवं सरकारी नीतियाँ/योजनाएँ' }
+};
+function modShort(m) {
+  if (!m) return '';
+  if (state.ui.lang === 'hi' && HI_MODULES[m.id]) return HI_MODULES[m.id].short;
+  return m.short || m.shortName || m.id;
+}
+function modName(m) {
+  if (!m) return '';
+  if (state.ui.lang === 'hi' && HI_MODULES[m.id]) return HI_MODULES[m.id].name;
+  return m.name || m.subjectName || m.short || m.id;
+}
+function qSubjLabel(q) {
+  if (!q) return '';
+  if (state.ui.lang === 'hi' && q.subjectId && HI_MODULES[q.subjectId]) return HI_MODULES[q.subjectId].short;
+  return q.shortSubject || q.subject || '';
+}
+
+const UI_HI_EXACT = {
+  'Reading...': 'पढ़ा जा रहा है...',
+  'APFC AI Mentor': 'APFC AI मेंटर',
+  'Continuous doubt chat • Gemini Ready': 'लगातार डाउट चैट • Gemini तैयार',
+  'Context: UPSC EPFO APFC 2026': 'संदर्भ: UPSC EPFO APFC 2026',
+  'Policy Analysis': 'नीति विश्लेषण',
+  '🔊 Listen': '🔊 सुनें',
+  '📌 Key Provisions & Numbers': '📌 प्रमुख प्रावधान एवं आंकड़े',
+  '💬 Continue Chat with AI Mentor →': '💬 AI मेंटर से चैट जारी रखें →',
+  'Opponents Chat & Peer Doubts': 'साथी चैट एवं डाउट बोर्ड',
+  'Live Room Discussion • Ask Opponents • Raise Hand': 'लाइव रूम चर्चा • साथियों से पूछें • हाथ उठाएँ',
+  '✋ Raise Hand': '✋ हाथ उठाएँ',
+  '🟢 Room Participants': '🟢 रूम के प्रतिभागी',
+  '💬 Opponents Chat': '💬 साथी चैट',
+  '🙋 Doubts & Hands': '🙋 डाउट एवं हाथ',
+  'Replying...': 'जवाब लिख रहे हैं...',
+  '📌 Tag Current Q': '📌 वर्तमान प्रश्न टैग करें',
+  '👍 Great point': '👍 बढ़िया बिंदु',
+  '🔥 Ready!': '🔥 तैयार!',
+  '💡 Explain?': '💡 समझाएँ?',
+  '👏 Well solved': '👏 बहुत बढ़िया हल',
+  'Ask a doubt to all opponents in this room:': 'इस रूम के सभी साथियों से अपना डाउट पूछें:',
+  '🙋 Ask': '🙋 पूछें',
+  'Session Summary': 'सत्र सारांश',
+  'Review your answers or exit to Live Study Rooms.': 'अपने उत्तर देखें या लाइव स्टडी रूम पर वापस जाएँ।',
+  '📖 View Results & Answers': '📖 परिणाम व उत्तर देखें',
+  '🔄 Request Rejoin': '🔄 पुनः जुड़ें',
+  '✕ Close & Exit Room': '✕ बंद करें व बाहर निकलें',
+  'UPSC EPFO • 20 Dec 2026': 'UPSC EPFO • 20 दिसं 2026',
+  'Study Workspace': 'अध्ययन कार्यक्षेत्र',
+  '🏠 Dashboard': '🏠 डैशबोर्ड',
+  '🎓 Practice & Mock Tests': '🎓 अभ्यास व मॉक टेस्ट',
+  '📈 Performance & Weak Topics': '📈 प्रदर्शन व कमज़ोर विषय',
+  '🃏 Cards & Live Resources': '🃏 फ्लैशकार्ड व लाइव संसाधन',
+  '⚔️ Live Study Rooms': '⚔️ लाइव स्टडी रूम',
+  'Tools & Account': 'टूल्स एवं खाता',
+  '🤖 AI Tutor Chat': '🤖 AI ट्यूटर चैट',
+  '⚙️ Profile, Settings & DB Sync': '⚙️ प्रोफ़ाइल, सेटिंग्स व DB सिंक',
+  '"Small steps every day lead to big results."': '"हर दिन के छोटे कदम बड़े परिणाम लाते हैं।"',
+  '— APFC 2026 Mission': '— APFC 2026 मिशन',
+  'Target Exam Date': 'लक्ष्य परीक्षा तिथि',
+  '20 Dec 2026': '20 दिसंबर 2026',
+  'You': 'आप',
+  '🎙️ Room Call Live': '🎙️ रूम कॉल लाइव',
+  '⚙️ Controls ▾': '⚙️ कंट्रोल ▾',
+  '🎙️ On': '🎙️ माइक चालू',
+  '📹 Off': '📹 कैमरा बंद',
+  '🔊 Speaker': '🔊 स्पीकर',
+  '🔄 Sync': '🔄 सिंक',
+  '📵 Leave': '📵 कॉल छोड़ें',
+  'Dock Top': 'शीर्ष पिन',
+  'Side Stack': 'साइड पैनल',
+  '3/4 PiP': '3/4 व्यू',
+  'Compact': 'कॉम्पैक्ट',
+  'Min': 'मिनिमाइज़',
+  'Discipline Today | Success Tomorrow': 'आज का अनुशासन | कल की सफलता',
+  'Install on iPhone:': 'iPhone पर इंस्टॉल करें:',
+  'Tap': 'टैप करें',
+  'Share': 'शेयर',
+  'Add to Home Screen': 'होम स्क्रीन में जोड़ें',
+  'for fullscreen PWA.': 'फुलस्क्रीन ऐप के लिए।',
+  '⚔️ Active Study Room Saved': '⚔️ सक्रिय स्टडी रूम सुरक्षित है',
+  'Switched apps or received a call? Tap Rejoin Room to restore your exact live session.': 'ऐप बदला या कॉल आया? अपना लाइव सत्र वापस पाने के लिए पुनः जुड़ें।',
+  '🔄 Rejoin Room': '🔄 रूम में पुनः जुड़ें',
+  'Dismiss': 'हटाएँ',
+  '📘 Unfinished Mock Test Saved': '📘 अधूरा मॉक टेस्ट सुरक्षित है',
+  'Your test progress was automatically saved before refresh.': 'रिफ्रेश से पहले आपकी प्रगति अपने-आप सुरक्षित हो गई थी।',
+  '▶ Resume Test': '▶ टेस्ट जारी रखें',
+  'Discard': 'हटाएँ',
+  'Official Marking:': 'आधिकारिक अंकन:',
+  'Correct |': 'सही |',
+  'Wrong • Distraction-free Focus Mode & 10 Modular DBs.': 'गलत • फोकस मोड एवं 10 मॉड्यूलर डेटाबेस।',
+  '20 December 2026 Exam Countdown': '20 दिसंबर 2026 परीक्षा काउंटडाउन',
+  'Days': 'दिन',
+  'Hours': 'घंटे',
+  'Mins': 'मिनट',
+  'Secs': 'सेकंड',
+  'Continue Learning • Recommended Next': 'अध्ययन जारी रखें • अगला सुझाव',
+  '⚔️ Study Room': '⚔️ स्टडी रूम',
+  'Start Practice →': 'अभ्यास शुरू करें →',
+  '🏆 Zero-Unseen Milestone Unlocked!': '🏆 सभी अनदेखे प्रश्न पूर्ण!',
+  'You conquered every unseen UPSC question in your modular bank!': 'आपने अपने प्रश्न बैंक के सभी अनदेखे UPSC प्रश्न हल कर लिए हैं!',
+  '🎁 Claim +100 Bonus XP': '🎁 +100 बोनस XP प्राप्त करें',
+  'Unseen Queue': 'अनदेखे प्रश्न',
+  'Accuracy': 'सटीकता',
+  'Net UPSC Score': 'शुद्ध UPSC स्कोर',
+  'Cards Mastered': 'मास्टर्ड कार्ड्स',
+  'Live APFC Current Affairs & Govt Policies': 'लाइव APFC करेंट अफेयर्स व सरकारी नीतियाँ',
+  'PM-VBRY/ELI, EPFO 3.0, Labour Codes, PM-SYM, UPS & Live News Flashcards with Deep Analysis.': 'PM-VBRY/ELI, EPFO 3.0, श्रम संहिताएँ, PM-SYM, UPS व लाइव समाचार फ्लैशकार्ड विस्तृत विश्लेषण के साथ।',
+  'Open Live Pulse →': 'लाइव पल्स खोलें →',
+  'Upcoming & Quick Mock Tests': 'त्वरित मॉक टेस्ट एवं अभ्यास सेट',
+  'All mocks auto-enable Distraction-Free Focus Mode and auto-save progress': 'सभी मॉक में फोकस मोड और ऑटो-सेव अपने-आप चालू रहते हैं',
+  '📈 Full Performance →': '📈 पूरा प्रदर्शन देखें →',
+  '10 Qs': '10 प्रश्न',
+  '15 Qs': '15 प्रश्न',
+  '20 Qs': '20 प्रश्न',
+  '30 Qs': '30 प्रश्न',
+  '40 Qs': '40 प्रश्न',
+  '20 min': '20 मिनट',
+  '40 min': '40 मिनट',
+  'Daily Focus Sprint': 'दैनिक फोकस स्प्रिंट',
+  'Fresh unseen mix across all 10 modules': 'सभी 10 मॉड्यूल से नए अनदेखे प्रश्न',
+  'Start Sprint': 'स्प्रिंट शुरू करें',
+  'High-Weightage Core': 'उच्च-महत्व कोर सेट',
+  'IR, Labour Codes, Accounts & Auditing': 'श्रम संहिता, औद्योगिक संबंध, लेखांकन व ऑडिटिंग',
+  'Start Core': 'कोर शुरू करें',
+  'Mistakes': 'गलतियाँ',
+  'Revision': 'पुनरावृत्ति',
+  'Incorrect & Bookmarked': 'गलत एवं बुकमार्क प्रश्न',
+  'Quick revision of wrong & marked Qs': 'गलत व चिह्नित प्रश्नों का त्वरित रिवीजन',
+  'Revise Now': 'रिवीजन करें',
+  'Live P2P': 'लाइव P2P',
+  'Multiplayer': 'मल्टीप्लेयर',
+  'Live Study Room': 'लाइव स्टडी रूम',
+  'Voice/Video + Shared Host AI Mentor': 'वॉइस/वीडियो + शेयर्ड AI मेंटर',
+  'Open Arena': 'रूम खोलें',
+  '⚠️ Weak Topics & Smart Suggestions': '⚠️ कमज़ोर विषय एवं स्मार्ट सुझाव',
+  'Automatically ranked by accuracy & unseen pool': 'सटीकता व अनदेखे प्रश्नों के आधार पर स्वतः क्रमबद्ध',
+  'Drill Weak →': 'कमज़ोर अभ्यास →',
+  '🕒 Recent Activity': '🕒 हाल की गतिविधि',
+  'Your latest mock attempts & revisions': 'आपके नवीनतम मॉक प्रयास एवं रिवीजन',
+  '📰 Live Schemes': '📰 लाइव योजनाएँ',
+  'Subject-Wise Syllabus Mastery (10 Modules)': 'विषय-वार पाठ्यक्रम प्रगति (10 मॉड्यूल)',
+  'Tap any module to start focused practice immediately': 'तुरंत अभ्यास शुरू करने के लिए किसी भी विषय पर टैप करें',
+  '🔖 Revision Queue': '🔖 रिवीजन कतार',
+  '⚡ Full 10-Module Mock': '⚡ पूर्ण 10-मॉड्यूल मॉक',
+  '⚙️ Configure': '⚙️ सेटिंग्स',
+  '🔄 New Set': '🔄 नया सेट',
+  '👨‍🏫 Teacher Mode (Instant Analysis)': '👨‍🏫 टीचर मोड (तुरंत विश्लेषण)',
+  '⏱️ Timed Simulator (120s/Q)': '⏱️ टाइमर मॉक (120 सेकंड/प्र.)',
+  '❌ Incorrect Answers Only': '❌ केवल गलत उत्तर',
+  '🔖 Bookmarked & Marked for Review': '🔖 बुकमार्क एवं रिव्यू प्रश्न',
+  'Select APFC Syllabus Modules:': 'APFC पाठ्यक्रम मॉड्यूल चुनें:',
+  'All 10 Modules': 'सभी 10 मॉड्यूल',
+  'Weak Areas Only': 'केवल कमज़ोर विषय',
+  '10 Questions': '10 प्रश्न',
+  '20 Questions': '20 प्रश्न',
+  '40 Questions': '40 प्रश्न',
+  'Full 120 Qs': 'पूर्ण 120 प्रश्न',
+  'Apply & Start Focus Mock': 'लागू करें व फोकस मॉक शुरू करें',
+  'QUESTION PALETTE': 'प्रश्न पैलेट',
+  '🟢 Correct': '🟢 सही',
+  '🔴 Wrong': '🔴 गलत',
+  '🟣 Review': '🟣 रिव्यू',
+  '🟠 Bookmarked': '🟠 बुकमार्क',
+  'All Questions in This Filter Completed!': 'इस फ़िल्टर के सभी प्रश्न पूर्ण हो गए!',
+  'Claim your +100 Bonus XP, switch mode/subject, unlock seen questions, or generate new UPSC questions via AI.': '+100 बोनस XP लें, विषय/मोड बदलें, देखे हुए प्रश्न अनलॉक करें या AI से नए UPSC प्रश्न बनाएँ।',
+  '🔄 Unlock All Questions': '🔄 सभी प्रश्न अनलॉक करें',
+  '✨ Generate via AI': '✨ AI से प्रश्न बनाएँ',
+  '🔊 Read': '🔊 पढ़ें',
+  '📊 Answer Analysis': '📊 उत्तर विश्लेषण',
+  '🔊 Listen Full': '🔊 पूरा सुनें',
+  '💬 Ask AI Chat': '💬 AI से पूछें',
+  '🃏 Save Card': '🃏 कार्ड सेव करें',
+  '❌ Why Other Options Are Incorrect': '❌ अन्य विकल्प गलत क्यों हैं',
+  'Tap to collapse': 'छुपाने के लिए टैप करें',
+  '💬 Ask AI Mentor': '💬 AI मेंटर से पूछें',
+  '🎯 Refocus': '🎯 पुनः फोकस',
+  '← Previous': '← पिछला',
+  'Next Question (Focus ON) →': 'अगला प्रश्न (फोकस चालू) →',
+  'Skip & View Analysis': 'छोड़ें व विश्लेषण देखें',
+  'Next →': 'अगला →',
+  '📈 Performance Analytics & Weak Topic Tracker': '📈 प्रदर्शन विश्लेषण एवं कमज़ोर विषय ट्रैकर',
+  'Track your UPSC EPFO APFC accuracy, net score, weak modules, and mistakes': 'अपनी सटीकता, शुद्ध स्कोर, कमज़ोर मॉड्यूल और गलतियों को ट्रैक करें',
+  '❌ Revise Mistakes': '❌ गलतियाँ दोहराएँ',
+  '🎯 Practice Weakest Subject': '🎯 सबसे कमज़ोर विषय अभ्यास करें',
+  'Total Attempted': 'कुल प्रयास',
+  'Across 10 Modules': 'सभी 10 मॉड्यूल में',
+  'Correct / Wrong': 'सही / गलत',
+  'Accuracy:': 'सटीकता:',
+  'Revision Queue': 'रिवीजन कतार',
+  'Bookmarks + Review + Wrong': 'बुकमार्क + रिव्यू + गलत',
+  'Subject-Wise Accuracy Chart': 'विषय-वार सटीकता चार्ट',
+  'Smart Revision Suggestions': 'स्मार्ट रिवीजन सुझाव',
+  '🃏 Study Deck': '🃏 स्टडी डेक',
+  '📰 Live News & Schemes': '📰 लाइव न्यूज़ व योजनाएँ',
+  '🏆 Mastered Vault': '🏆 मास्टर्ड वॉल्ट',
+  'All 10 APFC Modules': 'सभी 10 APFC मॉड्यूल',
+  '🏆 Include Mastered': '🏆 मास्टर्ड भी दिखाएँ',
+  '➕ Add Card': '➕ नया कार्ड',
+  '🎯 From Mistakes': '🎯 गलतियों से बनाएँ',
+  '✨ AI New Cards': '✨ AI नए कार्ड्स',
+  'Save Card to Subject DB': 'विषय डेटाबेस में सेव करें',
+  '📰 Live APFC Current Affairs & Govt Policies': '📰 लाइव APFC करेंट अफेयर्स व सरकारी नीतियाँ',
+  'Fetches live EPFO, Labour Code, RBI, Budget & Yojana headlines with tap-to-read Deep Analysis': 'लाइव EPFO, श्रम संहिता, RBI, बजट व योजनाओं की सुर्खियाँ गहन विश्लेषण के साथ लाएँ',
+  '🔄 Fetch Live News': '🔄 लाइव समाचार लाएँ',
+  '✨ AI Policy Flashcard': '✨ AI नीति फ्लैशकार्ड',
+  '⚡ Live Fetched Headlines': '⚡ ताज़ा लाइव सुर्खियाँ',
+  '🏛️ APFC Schemes & Policy Flashcards': '🏛️ APFC योजनाएँ एवं नीति फ्लैशकार्ड्स',
+  '🏆 Interactive Mastered Vault': '🏆 इंटरैक्टिव मास्टर्ड वॉल्ट',
+  'Filtered out of Study Deck by default. Tap any mastered card to reveal, listen, read Detailed Analysis, or move back.': 'ये कार्ड स्टडी डेक से अलग रखे गए हैं। उत्तर देखने, सुनने या विस्तृत विश्लेषण पढ़ने के लिए किसी भी कार्ड पर टैप करें।',
+  'Join Live Study Room': 'लाइव स्टडी रूम में जुड़ें',
+  'Enter your name once and tap Join to enter immediately.': 'अपना नाम लिखें और तुरंत जुड़ने के लिए टैप करें।',
+  '🚀 Join Room Now': '🚀 अभी रूम में जुड़ें',
+  '🔄 Rejoin': '🔄 पुनः जुड़ें',
+  '🟢 Other Live Rooms': '🟢 अन्य लाइव रूम',
+  '🏠 Open Full App': '🏠 पूरा ऐप खोलें',
+  'Waiting for Admin to Allow...': 'एडमिन की अनुमति का इंतज़ार...',
+  'Admin has been notified. You will enter automatically the moment they tap Allow.': 'एडमिन को सूचना भेज दी गई है। अनुमति मिलते ही आप स्वतः प्रवेश कर लेंगे।',
+  'Notifying Room Admin...': 'रूम एडमिन को सूचित किया जा रहा है...',
+  '🔄 Resend': '🔄 फिर भेजें',
+  '✕ Cancel': '✕ रद्द करें',
+  '🟢 Join a Live Study Room': '🟢 लाइव स्टडी रूम में जुड़ें',
+  'Tap any verified live room below or type the 4-digit Room Code (e.g.': 'नीचे किसी भी लाइव रूम पर टैप करें या 4-अंकीय रूम कोड दर्ज करें (जैसे',
+  '🔄 Refresh': '🔄 रिफ्रेश',
+  '🚀 Join': '🚀 जुड़ें',
+  '🔄 Rejoin Now': '🔄 अभी पुनः जुड़ें',
+  '⚔️ Host a New Study Room': '⚔️ नया स्टडी रूम होस्ट करें',
+  '1-click room creation • Easy 4-digit code • Opponents Chat, Raise Hand & Non-Blocking PiP': '1-क्लिक रूम • आसान 4-अंकीय कोड • साथी चैट, हाथ उठाना व PiP कॉल',
+  '⚙️ Customize': '⚙️ कस्टमाइज़',
+  '🚀 Create Room': '🚀 रूम बनाएँ',
+  '🔒 Lock Lobby (Ask Admin Permission before joining lobby; live matches always ask)': '🔒 लॉबी लॉक करें (जुड़ने से पहले एडमिन की अनुमति आवश्यक)',
+  'Time Factor per Question (Default 120s):': 'प्रति प्रश्न समय (डिफ़ॉल्ट 120 सेकंड):',
+  '30s': '30 से.',
+  '60s (1m)': '60 से. (1 मि.)',
+  '90s': '90 से.',
+  '120s (2m)': '120 से. (2 मि.)',
+  '180s (3m)': '180 से. (3 मि.)',
+  'Manual seconds:': 'कस्टम सेकंड:',
+  'Select Subject Modules:': 'विषय मॉड्यूल चुनें:',
+  '💬 Chat': '💬 चैट',
+  '🛑 End Hosting': '🛑 होस्टिंग बंद करें',
+  'Tell opponent this': 'अपने साथी को यह',
+  '4-Digit Code': '4-अंकीय कोड',
+  'or share link (1-tap easy join):': 'बताएँ या लिंक शेयर करें (1-टैप जॉइन):',
+  '🔒 Lock Lobby (Approval)': '🔒 लॉबी लॉक (अनुमति)',
+  '🔢 Copy Code': '🔢 कोड कॉपी',
+  '📋 Copy Link': '📋 लिंक कॉपी',
+  '💬 WhatsApp': '💬 व्हाट्सऐप',
+  'Participants in Study Room': 'स्टडी रूम के प्रतिभागी',
+  '🎙️ Voice': '🎙️ वॉइस कॉल',
+  '📹 Video + Voice': '📹 वीडियो + वॉइस',
+  '▶ Start Live Match': '▶ लाइव मैच शुरू करें',
+  '🎯 Focus': '🎯 फोकस',
+  '🛑 End': '🛑 समाप्त',
+  'LIVE SYNCHRONIZED MOCK': 'लाइव सिंक्रनाइज़्ड मॉक',
+  '🔊 Read Q': '🔊 प्रश्न पढ़ें',
+  '🙋 Ask Opponents': '🙋 साथियों से पूछें',
+  '📊 Live Match Answer Analysis': '📊 लाइव मैच उत्तर विश्लेषण',
+  '👥 Ask Opponents': '👥 साथियों से पूछें',
+  '🤖 Shared Room AI Chat': '🤖 शेयर्ड रूम AI चैट',
+  'Tap to toggle': 'बदलने के लिए टैप करें',
+  '👥 Ask Opponents / ✋ Raise Hand': '👥 साथियों से पूछें / ✋ हाथ उठाएँ',
+  '🤖 Shared Room AI': '🤖 शेयर्ड रूम AI',
+  '✋ Ready for Next →': '✋ अगले के लिए तैयार →',
+  '🏁 Match Results & Full Answer Review': '🏁 मैच परिणाम एवं संपूर्ण उत्तर समीक्षा',
+  'Complete scoreboard, your picks, correct answers, and explanations': 'पूर्ण स्कोरबोर्ड, आपके उत्तर, सही उत्तर और विस्तृत व्याख्या',
+  '✓ Exit to Live Rooms': '✓ लाइव रूम पर वापस जाएँ',
+  '👤 Student Profile & Learning Preferences': '👤 छात्र प्रोफ़ाइल एवं अध्ययन प्राथमिकताएँ',
+  'Customize Focus Mode, Desktop Zoom, Audio Reading, and default Study Room PiP': 'फोकस मोड, डेस्कटॉप ज़ूम, ऑडियो रीडिंग और डिफ़ॉल्ट PiP लेआउट कस्टमाइज़ करें',
+  'Student Name': 'छात्र का नाम',
+  'Default PiP Layout': 'डिफ़ॉल्ट PiP लेआउट',
+  'Docked at Top (Question Scrolls Behind)': 'शीर्ष पर पिन (प्रश्न पीछे स्क्रॉल होगा)',
+  'Side Stack (75% Question / 25% Video)': 'साइड स्टैक (75% प्रश्न / 25% वीडियो)',
+  '3/4th Expanded PiP (Discussion View)': '3/4 विस्तारित PiP (चर्चा व्यू)',
+  'Compact Corner PiP (Resizable)': 'कॉम्पैक्ट कॉर्नर PiP (रीसाइज़ेबल)',
+  'Minimized Audio Pill': 'मिनिमाइज़्ड ऑडियो पिल',
+  'Interface Zoom (Desktop)': 'इंटरफ़ेस ज़ूम (डेस्कटॉप)',
+  'Reset 100%': 'रीसेट 100%',
+  '🎯 Auto-Enable Focus Mode During Mocks': '🎯 मॉक के दौरान फोकस मोड स्वतः चालू करें',
+  '🌓 Toggle Light / Dark Theme': '🌓 लाइट / डार्क थीम बदलें',
+  '📦 10 Modular Subject Databases (data/*.json)': '📦 10 मॉड्यूलर विषय डेटाबेस (data/*.json)',
+  'Lightweight HTML pulls data automatically from 10 subject files + data/db_index.json': 'हल्का ऐप 10 विषय फ़ाइलों व data/db_index.json से स्वतः डेटा लोड करता है',
+  '🔄 Reload DB': '🔄 DB रीलोड',
+  '☁️ Push Modified to GitHub': '☁️ GitHub पर पुश करें',
+  '📂 Load Local data/*.json': '📂 लोकल data/*.json लोड करें',
+  '⬇️ Export Full Backup JSON': '⬇️ पूर्ण बैकअप JSON एक्सपोर्ट',
+  '☁️ GitHub Direct Auto-Push (Zero Data Loss)': '☁️ GitHub डायरेक्ट ऑटो-पुश (शून्य डेटा हानि)',
+  'AI-generated questions, schemes & flashcards push directly to APFC-2026/data/*.json': 'AI द्वारा बनाए गए प्रश्न, योजनाएँ व कार्ड सीधे APFC-2026/data/*.json में सेव होते हैं',
+  'Save': 'सेव करें',
+  '⚡ Auto-Push to GitHub right after AI Generate': '⚡ AI जनरेट के तुरंत बाद GitHub पर ऑटो-पुश',
+  '🧪 Test GitHub Connection': '🧪 GitHub कनेक्शन जाँचें',
+  '🔑 Gemini AI Engine (AQ. & AIza Ready)': '🔑 Gemini AI इंजन (AQ. एवं AIza तैयार)',
+  'Supports live streaming chat, Shared Room AI Mentor (no Guest API needed), and Question Generation': 'लाइव स्ट्रीमिंग चैट, शेयर्ड रूम AI मेंटर (गेस्ट API की ज़रूरत नहीं) व प्रश्न निर्माण सपोर्ट',
+  'Auto (Best Free Flash-Lite)': 'ऑटो (सर्वश्रेष्ठ मुफ़्त Flash-Lite)',
+  '🧪 Test API Key': '🧪 API कुंजी जाँचें',
+  '✨ AI UPSC APFC Question Generator': '✨ AI UPSC APFC प्रश्न जनरेटर',
+  'Generates multi-statement UPSC questions directly into the selected subject\'s JSON database.': 'चयनित विषय के JSON डेटाबेस में सीधे बहु-कथन UPSC प्रश्न बनाता है।',
+  '3 Questions': '3 प्रश्न',
+  '5 Questions': '5 प्रश्न',
+  '⚡ Generate & Save': '⚡ बनाएँ व सेव करें',
+  '📥 Paste JSON Batch & Auto-Route to Subject DBs': '📥 JSON बैच पेस्ट करें व विषय DB में मर्ज करें',
+  'Paste any array of UPSC questions to auto-merge without duplicates, then Push to GitHub.': 'बिना डुप्लीकेट के मर्ज करने के लिए UPSC प्रश्नों का JSON पेस्ट करें, फिर GitHub पर पुश करें।',
+  '➕ Merge into Subject DBs': '➕ विषय DB में मर्ज करें',
+  '🔄 Reset Seen History': '🔄 देखे गए प्रश्न रीसेट करें',
+  'Home': 'होम',
+  'Mock': 'मॉक',
+  'Stats': 'आंकड़े',
+  'Cards': 'कार्ड्स',
+  'Room': 'रूम',
+  'Sync': 'सिंक'
+};
+
+const UI_PH_HI = {
+  'Ask a follow-up doubt in Hindi, Hinglish, or English...': 'हिंदी या अंग्रेज़ी में अपना डाउट पूछें...',
+  'Chat with opponents in this room...': 'इस रूम के साथियों से चैट करें...',
+  'Type your doubt (e.g., Why is Statement 2 incorrect?)...': 'अपना डाउट लिखें (जैसे: कथन 2 गलत क्यों है?)...',
+  'Front: Concept / Policy / Formula': 'सामने: अवधारणा / नीति / सूत्र',
+  'Back: Crisp UPSC answer & numbers': 'पीछे: सटीक UPSC उत्तर व आंकड़े',
+  'Optional memory hint': 'वैकल्पिक याद रखने का संकेत',
+  'Any Yojana / Policy (e.g., PM Vishwakarma, EPFO 3.0, UPS)...': 'कोई भी योजना / नीति (जैसे PM विश्वकर्मा, EPFO 3.0, UPS)...',
+  'Your Name (e.g., Rahul)': 'आपका नाम (जैसे राहुल)',
+  'Your Name': 'आपका नाम',
+  '4-Digit Code (e.g. 4821)': '4-अंकीय कोड (जैसे 4821)',
+  'Host Name': 'होस्ट का नाम',
+  'e.g., Dongar Singh': 'जैसे डोंगर सिंह',
+  'Owner (developersingh1989-gif)': 'ओनर (developersingh1989-gif)',
+  'Repo (APFC-2026)': 'रिपॉज़िटरी (APFC-2026)',
+  'Branch': 'ब्रांच',
+  'GitHub Fine-Grained PAT (Contents: Read & Write)': 'GitHub टोकन (Contents: Read & Write)',
+  'Paste Gemini API Key (AQ.... or AIza...)': 'Gemini API कुंजी पेस्ट करें (AQ.... या AIza...)'
+};
+
+const UI_SKIP_CONTAINERS = new Set([
+  'soloQBody', 'soloOpts', 'arenaQBody', 'arenaOpts', 'chatMessages', 'squadChatMessages', 'squadDoubtsList',
+  'soloVerdict', 'soloSummaryGrid', 'soloWrongList', 'soloConcept', 'soloTrap', 'soloTrick',
+  'arenaVerdict', 'arenaSummaryGrid', 'arenaWrongList', 'arenaConcept', 'arenaTrap', 'arenaTrick',
+  'arenaFullReviewList', 'fcDeckArea', 'schemeCardsGrid', 'vaultGrid', 'liveNewsGrid', 'liveRoomsGrid',
+  'homeSubjGrid', 'homeWeakList', 'homeActivityList', 'analyticsBarChart', 'analyticsSuggestions',
+  'dbFilesTable', 'lobbyPlayersList', 'arenaScoreboard', 'arenaFinalBoard', 'soloSubjChips', 'arenaSubjChips',
+  'toastStack', 'adminKnockBar', 'lobbyPendingKnocks', 'liveHandAlertStrip', 'lobbyHandStrip', 'commsVideos'
+]);
+const UI_DYNAMIC_IDS = new Set([
+  'hdrCountdown', 'hdrXp', 'sidebarCountdown', 'sidebarDbStatus', 'heroGreeting', 'homeRankPill',
+  'homeStreakPill', 'homeDbSummary', 'xpRankLabel', 'xpProgressText', 'kpiUnseen', 'kpiCompletedPct',
+  'kpiAcc', 'kpiCounts', 'kpiScore', 'kpiCards', 'kpiBookmarks', 'nextUpTitle', 'nextUpDesc',
+  'soloActiveSummary', 'btnSoloFocusToggle', 'soloQNum', 'soloQSubj', 'soloQTopic', 'soloQDiff',
+  'btnSoloReview', 'btnSoloBookmark', 'soloTimerPill', 'arenaQNum', 'arenaQSubj', 'arenaTimerPill',
+  'arenaConnBadge', 'lobbyRoomBadge', 'lobbyTimeBadge', 'lobbyConnBadge', 'btnEndLobby', 'btnEndMatch',
+  'btnLiveRaiseHand', 'btnLobbyRaiseHand', 'btnDrawerRaiseHand', 'fabNext', 'schemeCountPill',
+  'vaultCountPill', 'liveRoomsHint', 'hostSetupSummary', 'quickRejoinLastRoomText', 'guestRoomPill',
+  'guestLiveCheckPill', 'guestJoinTitle', 'guestRoomText', 'btnGuestConnect', 'chatTitle', 'chatSubtitle',
+  'chatContextPill', 'commsSummaryText', 'commsExpandArrow', 'btnMicToggle', 'btnCamToggle',
+  'resumeBannerTitle', 'resumeBannerDesc', 'soloResumeTitle', 'soloResumeDesc', 'zoomValLabel'
+]);
+
+function isInsideSkippedUiNode(el) {
+  let cur = el;
+  while (cur && cur !== document.body) {
+    if (cur.tagName === 'SCRIPT' || cur.tagName === 'STYLE' || cur.tagName === 'SVG' || cur.tagName === 'CODE') return true;
+    if (cur.classList && cur.classList.contains('lang-toggle')) return true;
+    if (cur.id && (UI_SKIP_CONTAINERS.has(cur.id) || UI_DYNAMIC_IDS.has(cur.id))) return true;
+    cur = cur.parentElement;
+  }
+  return false;
+}
+
+function applyUiLanguage(lang) {
+  const isHi = (lang === 'hi');
+  // 1. Static text nodes across entire app UI (reversible EN <-> हिंदी)
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    const parent = node.parentElement;
+    if (!parent || isInsideSkippedUiNode(parent)) continue;
+    if (node._origEn === undefined) {
+      const raw = node.nodeValue || '';
+      const norm = raw.replace(/\s+/g, ' ').trim();
+      if (!norm || !UI_HI_EXACT[norm]) continue;
+      node._origEn = raw;
+      node._normEn = norm;
+    }
+    if (isHi) {
+      const hiVal = UI_HI_EXACT[node._normEn];
+      if (hiVal) {
+        const lead = (node._origEn.match(/^\s*/) || [''])[0];
+        const trail = (node._origEn.match(/\s*$/) || [''])[0];
+        node.nodeValue = lead + hiVal + trail;
+      }
+    } else {
+      node.nodeValue = node._origEn;
+    }
+  }
+
+  // 2. Placeholders
+  document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    if (el.id === 'aiChatInput') return; // Handled by updateChatQuickChips
+    if (el.dataset.enPh === undefined) el.dataset.enPh = el.getAttribute('placeholder') || '';
+    const enPh = el.dataset.enPh;
+    el.setAttribute('placeholder', isHi ? (UI_PH_HI[enPh] || enPh) : enPh);
+  });
+
+  // 3. Static <option> elements
+  document.querySelectorAll('select option').forEach(opt => {
+    const sel = opt.parentElement;
+    if (sel && ['fcSubjFilter', 'newCardSubj', 'aiGenSubj'].includes(sel.id)) return; // Handled by renderFilterChips
+    if (opt.dataset.enOpt === undefined) opt.dataset.enOpt = opt.textContent.trim();
+    const enTxt = opt.dataset.enOpt;
+    opt.textContent = isHi ? (UI_HI_EXACT[enTxt] || enTxt) : enTxt;
+  });
+
+  // 4. Refresh ALL dynamic UI sections in chosen language!
+  updateCountdown();
+  refreshAllUI();
+  syncAutoFocus();
+  updateFabNext();
+  updateHostSetupSummary();
+  renderQuickRejoinBar();
+  checkSavedArenaBanner();
+  checkSavedSoloBanner();
+  updateSquadBadges();
+  updateCommsSummaryBar();
+  if (state.arena.status === 'idle') renderLiveRoomsDirectory();
+  if (state.arena.status === 'lobby') renderLobbyPlayers();
+  if (state.arena.status === 'live') renderArenaScoreboard();
+  // Update sidebar/home DB status pill
+  const dbMsg = isHi
+    ? `✅ ${state.modules.length} मॉड्यूल • ${state.questions.length} प्रश्न • ${state.flashcards.length} कार्ड्स`
+    : `✅ ${state.modules.length} Modules • ${state.questions.length} Qs • ${state.flashcards.length} Cards`;
+  if (state.questions.length) {
+    setText('homeDbSummary', dbMsg);
+    setText('sidebarDbStatus', dbMsg);
+  }
+}
+
 /* ==================== PER-USER BILINGUAL (EN / हिंदी) TRANSLATION ENGINE & SHIMMER LOADERS ==================== */
 function getQuestionShimmerHTML(includeOptions = true) {
   let out = `<div class="shimmer-wrap" aria-label="Loading question">
@@ -3023,19 +3471,18 @@ function setAppLanguage(lang) {
   state.ui.lang = next;
   if (next === 'hi') state.hiFailedIds.clear();
   lsSet('pref_lang', next);
-  // Also sync default AI chat language with user's choice
+  // Sync default AI chat language with user's choice
   setChatLanguage(next, true);
   syncLangToggleButtons();
-  toast(next === 'hi' ? '🇮🇳 आपकी भाषा हिंदी सेट हो गई है (बाकी सब अपनी भाषा में देख सकते हैं)' : '🌐 Your display language is now English (independent for each user)', 'green');
+  applyUiLanguage(next);
+  toast(next === 'hi' ? '🇮🇳 पूरा UI और प्रश्न अब हिंदी में दिख रहे हैं (बाकी सब अपनी भाषा चुन सकते हैं)' : '🌐 Full UI & questions switched to English (independent for each user)', 'green');
 
-  if (state.activeTab === 'solo' && state.solo.queue.length) renderSoloQuestion();
-  if (state.activeTab === 'arena') {
-    if (state.arena.status === 'live') {
-      renderArenaQuestionUI();
-      if (state.arena.frozen) freezeAndRevealArena(true);
-    } else if (state.arena.status === 'finished' || state.arena.status === 'ended') {
-      renderFullReviewList();
-    }
+  if (state.solo.queue.length) renderSoloQuestion();
+  if (state.arena.status === 'live') {
+    renderArenaQuestionUI();
+    if (state.arena.frozen) freezeAndRevealArena(true);
+  } else if (state.arena.status === 'finished' || state.arena.status === 'ended') {
+    renderFullReviewList();
   }
 }
 
@@ -3176,15 +3623,19 @@ function updateCountdown() {
   const h = Math.floor((diff % 86400000) / 3600000);
   const m = Math.floor((diff % 3600000) / 60000);
   const s = Math.floor((diff % 60000) / 1000);
-  setText('hdrCountdown', `⏳ ${d}d ${h}h`);
-  setText('sidebarCountdown', `${d} Days, ${h} Hrs Left`);
+  const isHi = state.ui.lang === 'hi';
+  setText('hdrCountdown', isHi ? `⏳ ${d}दिन ${h}घं` : `⏳ ${d}d ${h}h`);
+  setText('sidebarCountdown', isHi ? `${d} दिन, ${h} घंटे शेष` : `${d} Days, ${h} Hrs Left`);
   setText('cdDays', String(d).padStart(2, '0'));
   setText('cdHours', String(h).padStart(2, '0'));
   setText('cdMins', String(m).padStart(2, '0'));
   setText('cdSecs', String(s).padStart(2, '0'));
   const hr = new Date().getHours();
   const who = state.profile.name && state.profile.name !== 'Admin' ? `, ${state.profile.name}` : '';
-  setText('heroGreeting', (hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening') + who + '! Keep Going 🔥');
+  const greet = isHi
+    ? (hr < 12 ? 'सुप्रभात' : hr < 17 ? 'नमस्कार' : 'शुभ संध्या') + who + '! तैयारी जारी रखें 🔥'
+    : (hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening') + who + '! Keep Going 🔥';
+  setText('heroGreeting', greet);
 }
 function addXp(amount, label) {
   state.stats.xp = (state.stats.xp || 0) + amount;
@@ -3193,11 +3644,12 @@ function addXp(amount, label) {
   if (label) toast(`+${amount} XP — ${label}`, 'green');
 }
 function getRankInfo(xp) {
-  if (xp >= 2500) return { lvl:5, name:'APFC Commissioner', next:5000 };
-  if (xp >= 1200) return { lvl:4, name:'Enforcement Officer', next:2500 };
-  if (xp >= 600) return { lvl:3, name:'Labour Code Scholar', next:1200 };
-  if (xp >= 250) return { lvl:2, name:'UPSC Contender', next:600 };
-  return { lvl:1, name:'APFC Aspirant', next:250 };
+  const hi = state.ui.lang === 'hi';
+  if (xp >= 2500) return { lvl:5, name: hi ? 'APFC कमिश्नर' : 'APFC Commissioner', next:5000 };
+  if (xp >= 1200) return { lvl:4, name: hi ? 'प्रवर्तन अधिकारी' : 'Enforcement Officer', next:2500 };
+  if (xp >= 600) return { lvl:3, name: hi ? 'श्रम संहिता विशेषज्ञ' : 'Labour Code Scholar', next:1200 };
+  if (xp >= 250) return { lvl:2, name: hi ? 'UPSC दावेदार' : 'UPSC Contender', next:600 };
+  return { lvl:1, name: hi ? 'APFC अभ्यर्थी' : 'APFC Aspirant', next:250 };
 }
 function claimMilestoneBonus() {
   const now = Date.now();
@@ -3249,6 +3701,7 @@ function getModuleStatsList() {
 }
 
 function renderXpAndHome() {
+  const isHi = state.ui.lang === 'hi';
   const totalQ = state.questions.length;
   const unseenCount = state.questions.filter(q => !state.seenIds.has(q.id)).length;
   const completedPct = totalQ ? Math.round(((totalQ - unseenCount) / totalQ) * 100) : 0;
@@ -3259,19 +3712,19 @@ function renderXpAndHome() {
 
   setText('hdrXp', `⚡ ${state.stats.xp} XP`);
   setText('homeRankPill', `🎖️ ${rank.name}`);
-  setText('homeStreakPill', `🔥 ${state.stats.streak || 1} Day Streak`);
-  setText('xpRankLabel', `Level ${rank.lvl} • ${rank.name}`);
+  setText('homeStreakPill', isHi ? `🔥 ${state.stats.streak || 1} दिन की स्ट्रीक` : `🔥 ${state.stats.streak || 1} Day Streak`);
+  setText('xpRankLabel', isHi ? `स्तर ${rank.lvl} • ${rank.name}` : `Level ${rank.lvl} • ${rank.name}`);
   setText('xpProgressText', `${state.stats.xp} / ${rank.next} XP`);
   const fill = document.getElementById('xpBarFill');
   if (fill) fill.style.width = Math.min(100, Math.round((state.stats.xp / rank.next) * 100)) + '%';
 
   setText('kpiUnseen', `${unseenCount} / ${totalQ}`);
-  setText('kpiCompletedPct', `${completedPct}% Completed`);
+  setText('kpiCompletedPct', isHi ? `${completedPct}% पूर्ण` : `${completedPct}% Completed`);
   setText('kpiAcc', `${acc}%`);
   setText('kpiCounts', `${state.stats.correct}✓ / ${state.stats.wrong}✗`);
   setText('kpiScore', netScore);
   setText('kpiCards', `${state.masteredIds.size} / ${state.flashcards.length}`);
-  setText('kpiBookmarks', `${state.bookmarks.size} Bookmarked • ${state.reviewIds.size} Review`);
+  setText('kpiBookmarks', isHi ? `${state.bookmarks.size} बुकमार्क • ${state.reviewIds.size} रिव्यू` : `${state.bookmarks.size} Bookmarked • ${state.reviewIds.size} Review`);
 
   const ms = document.getElementById('milestoneCard');
   if (ms) ms.style.display = (totalQ > 0 && unseenCount === 0) ? 'block' : 'none';
@@ -3280,8 +3733,8 @@ function renderXpAndHome() {
   const sortedWeak = [...modStats].filter(m => m.total > 0).sort((a, b) => b.weakness - a.weakness);
   if (sortedWeak[0]) {
     state.ui.recommendedSubj = sortedWeak[0].id;
-    setText('nextUpTitle', `${sortedWeak[0].short} (${sortedWeak[0].uns} Unseen Qs)`);
-    setText('nextUpDesc', `Accuracy ${sortedWeak[0].acc}% • Practice ${sortedWeak[0].name} next.`);
+    setText('nextUpTitle', isHi ? `${modShort(sortedWeak[0])} (${sortedWeak[0].uns} अनदेखे प्रश्न)` : `${modShort(sortedWeak[0])} (${sortedWeak[0].uns} Unseen Qs)`);
+    setText('nextUpDesc', isHi ? `सटीकता ${sortedWeak[0].acc}% • आगे ${modName(sortedWeak[0])} का अभ्यास करें।` : `Accuracy ${sortedWeak[0].acc}% • Practice ${modName(sortedWeak[0])} next.`);
   }
 
   // Home Weak Topics List (Top 3)
@@ -3290,11 +3743,11 @@ function renderXpAndHome() {
     weakEl.innerHTML = sortedWeak.slice(0, 3).map(m => `
       <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;cursor:pointer;" onclick="practiceModule('${m.id}')">
         <div>
-          <div style="font-weight:800;font-size:0.86rem;">${MODULE_ICONS[m.id]||'📘'} ${esc(m.short)}</div>
-          <div class="tiny">${m.att ? `Accuracy: ${m.acc}%` : 'Not attempted yet'} • ${m.uns} Unseen</div>
+          <div style="font-weight:800;font-size:0.86rem;">${MODULE_ICONS[m.id]||'📘'} ${esc(modShort(m))}</div>
+          <div class="tiny">${m.att ? (isHi ? `सटीकता: ${m.acc}%` : `Accuracy: ${m.acc}%`) : (isHi ? 'अभी प्रयास नहीं' : 'Not attempted yet')} • ${m.uns} ${isHi ? 'अनदेखे' : 'Unseen'}</div>
         </div>
-        <span class="pill ${m.att && m.acc < 60 ? 'red' : 'amber'}">Drill →</span>
-      </div>`).join('') || '<div class="tiny">Load modules to view weak topic insights.</div>';
+        <span class="pill ${m.att && m.acc < 60 ? 'red' : 'amber'}">${isHi ? 'अभ्यास →' : 'Drill →'}</span>
+      </div>`).join('') || `<div class="tiny">${isHi ? 'कमज़ोर विषय देखने के लिए मॉड्यूल लोड करें।' : 'Load modules to view weak topic insights.'}</div>`;
   }
 
   // Recent Activity Feed
@@ -3302,7 +3755,7 @@ function renderXpAndHome() {
   if (actEl) {
     actEl.innerHTML = state.activities.length
       ? state.activities.slice(0, 4).map(a => `<div class="card-soft" style="padding:8px 11px;display:flex;justify-content:space-between;gap:8px;font-size:0.8rem;"><span>${a.icon} ${esc(a.text)}</span><span class="tiny">${esc(a.time)}</span></div>`).join('')
-      : `<div class="card-soft tiny">No recent activity yet. Start a Daily Focus Sprint to begin tracking!</div>`;
+      : `<div class="card-soft tiny">${isHi ? 'अभी कोई हाल की गतिविधि नहीं। ट्रैकिंग शुरू करने के लिए दैनिक फोकस स्प्रिंट चलाएँ!' : 'No recent activity yet. Start a Daily Focus Sprint to begin tracking!'}</div>`;
   }
 
   // Syllabus Grid
@@ -3313,10 +3766,10 @@ function renderXpAndHome() {
         <div class="subj-ic" style="background:${m.color}1c;color:${m.color};">${MODULE_ICONS[m.id] || '📘'}</div>
         <div style="flex:1;min-width:0;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span style="font-weight:800;font-size:0.89rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.short)}</span>
-            <span class="tiny" style="font-weight:700;">${m.done}/${m.total} Qs • ${m.acc}%</span>
+            <span style="font-weight:800;font-size:0.89rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(modShort(m))}</span>
+            <span class="tiny" style="font-weight:700;">${m.done}/${m.total} ${isHi ? 'प्र.' : 'Qs'} • ${m.acc}%</span>
           </div>
-          <div class="tiny" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px;">${esc(m.name)}</div>
+          <div class="tiny" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px;">${esc(modName(m))}</div>
           <div class="prog-bar"><div class="prog-fill" style="width:${m.pct}%;background:${m.color || '#0f766e'};"></div></div>
         </div>
         <span style="color:var(--muted);font-weight:800;">›</span>
@@ -3332,12 +3785,13 @@ function renderAnalyticsView() {
   setText('anAtt', att); setText('anCW', `${state.stats.correct} / ${state.stats.wrong}`);
   setText('anAcc', acc + '%'); setText('anScore', score); setText('anRevCount', revSet.size);
 
+  const isHi = state.ui.lang === 'hi';
   const modStats = getModuleStatsList();
   const chart = document.getElementById('analyticsBarChart');
   if (chart) {
     chart.innerHTML = modStats.map(m => `
       <div class="chart-row">
-        <span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(m.short)}</span>
+        <span style="font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(modShort(m))}</span>
         <div class="chart-track"><div class="chart-fill" style="width:${m.acc}%;background:${m.acc>=75?'#059669':m.acc>=50?'#d97706':'#dc2626'};"></div></div>
         <span style="font-weight:800;text-align:right;">${m.acc}%</span>
       </div>`).join('');
@@ -3348,10 +3802,10 @@ function renderAnalyticsView() {
     sug.innerHTML = weak.map(m => `
       <div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
         <div>
-          <div style="font-weight:800;font-size:0.86rem;">${MODULE_ICONS[m.id]||'📘'} Focus on ${esc(m.short)}</div>
-          <div class="tiny">${m.uns} unseen Qs left • Current accuracy ${m.acc}% (Exam weight ~${m.weight}%)</div>
+          <div style="font-weight:800;font-size:0.86rem;">${MODULE_ICONS[m.id]||'📘'} ${isHi ? `${esc(modShort(m))} पर ध्यान दें` : `Focus on ${esc(modShort(m))}`}</div>
+          <div class="tiny">${isHi ? `${m.uns} अनदेखे प्रश्न शेष • सटीकता ${m.acc}% (परीक्षा भार ~${m.weight}%)` : `${m.uns} unseen Qs left • Current accuracy ${m.acc}% (Exam weight ~${m.weight}%)`}</div>
         </div>
-        <button class="btn btn-primary btn-sm" onclick="practiceModule('${m.id}')">Practice</button>
+        <button class="btn btn-primary btn-sm" onclick="practiceModule('${m.id}')">${isHi ? 'अभ्यास' : 'Practice'}</button>
       </div>`).join('');
   }
 }
@@ -3432,15 +3886,16 @@ function practiceWrongSolo() {
 }
 
 function renderFilterChips() {
+  const isHi = state.ui.lang === 'hi';
   const soloWrap = document.getElementById('soloSubjChips');
   const arenaWrap = document.getElementById('arenaSubjChips');
-  if (soloWrap) soloWrap.innerHTML = state.modules.map(m => `<button class="chip ${state.solo.selectedSubjs.has(m.id)?'active':''}" onclick="toggleSubjChip('solo','${m.id}')">${esc(m.short)}</button>`).join('');
-  if (arenaWrap) arenaWrap.innerHTML = state.modules.map(m => `<button class="chip ${state.arena.selectedSubjs.has(m.id)?'active':''}" onclick="toggleSubjChip('arena','${m.id}')">${esc(m.short)}</button>`).join('');
+  if (soloWrap) soloWrap.innerHTML = state.modules.map(m => `<button class="chip ${state.solo.selectedSubjs.has(m.id)?'active':''}" onclick="toggleSubjChip('solo','${m.id}')">${esc(modShort(m))}</button>`).join('');
+  if (arenaWrap) arenaWrap.innerHTML = state.modules.map(m => `<button class="chip ${state.arena.selectedSubjs.has(m.id)?'active':''}" onclick="toggleSubjChip('arena','${m.id}')">${esc(modShort(m))}</button>`).join('');
   ['fcSubjFilter', 'newCardSubj', 'aiGenSubj'].forEach(id => {
     const el = document.getElementById(id); if (!el) return;
     const prev = el.value;
-    el.innerHTML = (id === 'fcSubjFilter' ? '<option value="all">All 10 APFC Modules</option>' : '') +
-      state.modules.map(m => `<option value="${m.id}">${esc(m.short)} — ${esc(m.name)}</option>`).join('');
+    el.innerHTML = (id === 'fcSubjFilter' ? `<option value="all">${isHi ? 'सभी 10 APFC मॉड्यूल' : 'All 10 APFC Modules'}</option>` : '') +
+      state.modules.map(m => `<option value="${m.id}">${esc(modShort(m))} — ${esc(modName(m))}</option>`).join('');
     if (prev) el.value = prev;
   });
 }
@@ -3485,9 +3940,12 @@ function buildSoloSession(showToast = false) {
   state.solo.queue = filtered.slice(0, count);
   state.solo.idx = 0; state.solo.answers = {}; state.solo.paused = false; state.ui.focusManualOff = false;
 
-  const names = state.solo.selectedSubjs.size === state.modules.length ? 'All 10 Modules' : [...state.solo.selectedSubjs].map(id => state.modules.find(m => m.id === id)?.short).join(', ');
-  const mLabel = { teacher:'Teacher Mode', timed:'Timed Simulator', wrong:'Incorrect Revision', revision:'Bookmarked & Review' }[state.solo.mode] || 'Practice';
-  setText('soloActiveSummary', `${names} • ${mLabel} • ${filtered.length} Available`);
+  const isHi = state.ui.lang === 'hi';
+  const names = state.solo.selectedSubjs.size === state.modules.length ? (isHi ? 'सभी 10 मॉड्यूल' : 'All 10 Modules') : [...state.solo.selectedSubjs].map(id => modShort(state.modules.find(m => m.id === id))).join(', ');
+  const mLabel = isHi
+    ? ({ teacher:'टीचर मोड', timed:'टाइमर मॉक', wrong:'गलत प्रश्न रिवीजन', revision:'बुकमार्क व रिव्यू' }[state.solo.mode] || 'अभ्यास')
+    : ({ teacher:'Teacher Mode', timed:'Timed Simulator', wrong:'Incorrect Revision', revision:'Bookmarked & Review' }[state.solo.mode] || 'Practice');
+  setText('soloActiveSummary', `${names} • ${mLabel} • ${filtered.length} ${isHi ? 'उपलब्ध' : 'Available'}`);
 
   renderSoloQuestion();
   if (state.solo.queue.length) {
@@ -3531,14 +3989,15 @@ function renderSoloQuestion() {
   const ans = state.solo.answers[q.id];
   const answered = ans !== undefined;
 
-  setText('soloQNum', `Question ${state.solo.idx + 1} / ${state.solo.queue.length}`);
-  setText('soloQSubj', q.shortSubject || q.subject);
-  setText('soloQTopic', q.topic || 'Core');
+  const _hi = state.ui.lang === 'hi';
+  setText('soloQNum', _hi ? `प्रश्न ${state.solo.idx + 1} / ${state.solo.queue.length}` : `Question ${state.solo.idx + 1} / ${state.solo.queue.length}`);
+  setText('soloQSubj', qSubjLabel(q));
+  setText('soloQTopic', q.topic || (_hi ? 'मुख्य' : 'Core'));
   setText('soloQDiff', q.difficulty || 'UPSC');
   const prog = document.getElementById('soloSetProg');
   if (prog) prog.style.width = Math.round(((state.solo.idx + 1) / state.solo.queue.length) * 100) + '%';
-  setText('btnSoloBookmark', state.bookmarks.has(q.id) ? '🔖 Saved' : '🔖');
-  setText('btnSoloReview', state.reviewIds.has(q.id) ? '🚩 Marked' : '🚩');
+  setText('btnSoloBookmark', state.bookmarks.has(q.id) ? (_hi ? '🔖 सेव' : '🔖 Saved') : '🔖');
+  setText('btnSoloReview', state.reviewIds.has(q.id) ? (_hi ? '🚩 चिह्नित' : '🚩 Marked') : '🚩');
 
   const bodyEl = document.getElementById('soloQBody');
   const optsEl = document.getElementById('soloOpts');
@@ -4099,20 +4558,23 @@ function exportFullBackup() {
 /* ==================== FLOATING NEXT / READY BUTTON ==================== */
 function updateFabNext() {
   const fab = document.getElementById('fabNext'); if (!fab) return;
+  const isHi = state.ui.lang === 'hi';
   fab.classList.remove('show', 'urgent');
   if (state.chat.open) return;
   if (state.activeTab === 'solo' && state.solo.queue.length) {
     const q = state.solo.queue[state.solo.idx];
     if (q && state.solo.answers[q.id] !== undefined) {
-      fab.textContent = (state.solo.idx + 1 < state.solo.queue.length) ? 'Next Question →' : 'Finish & New Set →';
+      fab.textContent = (state.solo.idx + 1 < state.solo.queue.length)
+        ? (isHi ? 'अगला प्रश्न →' : 'Next Question →')
+        : (isHi ? 'पूर्ण करें व नया सेट →' : 'Finish & New Set →');
       fab.classList.add('show');
     }
   } else if (state.activeTab === 'arena' && state.arena.status === 'live' && state.arena.frozen) {
     const others = Object.entries(state.arena.players).filter(([k]) => k !== state.arena.playerKey);
     const readyOpp = others.find(([, p]) => p.ready);
-    if (state.arena.myReady) { fab.textContent = '✅ Ready! Waiting for opponent...'; fab.classList.add('show'); }
-    else if (readyOpp) { fab.textContent = `⚡ ${readyOpp[1].name} is Ready! Tap to Advance →`; fab.classList.add('show', 'urgent'); }
-    else { fab.textContent = '✋ Ready for Next →'; fab.classList.add('show'); }
+    if (state.arena.myReady) { fab.textContent = isHi ? '✅ तैयार! साथी का इंतज़ार...' : '✅ Ready! Waiting for opponent...'; fab.classList.add('show'); }
+    else if (readyOpp) { fab.textContent = isHi ? `⚡ ${readyOpp[1].name} तैयार हैं! आगे बढ़ें →` : `⚡ ${readyOpp[1].name} is Ready! Tap to Advance →`; fab.classList.add('show', 'urgent'); }
+    else { fab.textContent = isHi ? '✋ अगले के लिए तैयार →' : '✋ Ready for Next →'; fab.classList.add('show'); }
   }
 }
 function onFabNextClick() {
@@ -4169,7 +4631,10 @@ function toggleHostAdvanced() {
 function updateHostSetupSummary() {
   const sec = parseInt(getVal('arenaManualSec') || '120', 10);
   const cnt = state.arena.selectedSubjs.size;
-  setText('hostSetupSummary', `⏱️ ${sec}s/Q • ${cnt === state.modules.length ? 'All 10 Modules' : cnt + ' Modules'}`);
+  const isHi = state.ui.lang === 'hi';
+  setText('hostSetupSummary', isHi
+    ? `⏱️ ${sec}से./प्र. • ${cnt === state.modules.length ? 'सभी 10 मॉड्यूल' : cnt + ' मॉड्यूल'}`
+    : `⏱️ ${sec}s/Q • ${cnt === state.modules.length ? 'All 10 Modules' : cnt + ' Modules'}`);
 }
 function toggleGuestBrowseRooms() {
   const dir = document.getElementById('liveRoomsDirectoryCard');
@@ -4403,7 +4868,7 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
   if (!codes.length) {
     renderLiveRoomsDirectory();
     if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh'; }
-    if (hint) hint.textContent = 'No live rooms right now. Enter a 4-digit Room Code above or host a new room below.';
+    if (hint) hint.textContent = state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है। ऊपर 4-अंकीय रूम कोड दर्ज करें या नीचे नया रूम बनाएँ।' : 'No live rooms right now. Enter a 4-digit Room Code above or host a new room below.';
     if (showFeedback) toast('No active live rooms right now.', 'amber');
     return;
   }
@@ -4515,8 +4980,9 @@ function renderLiveRoomsDirectory() {
   const grid = document.getElementById('liveRoomsGrid');
   if (!grid) return;
   const list = Object.values(state.arena.liveDirectory || {}).filter(r => r && r.verifiedLive && !r.offline);
+  const isHi = state.ui.lang === 'hi';
   if (!list.length) {
-    grid.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:14px;">No active study rooms right now. Enter a 4-digit code above or host a new room below.</div>`;
+    grid.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:14px;">${isHi ? 'अभी कोई सक्रिय स्टडी रूम नहीं है। ऊपर 4-अंकीय कोड दर्ज करें या नीचे नया रूम होस्ट करें।' : 'No active study rooms right now. Enter a 4-digit code above or host a new room below.'}</div>`;
     return;
   }
   grid.innerHTML = list.map(r => {
@@ -5780,10 +6246,11 @@ function renderRestoredArenaQuestion() {
 }
 function renderArenaQuestionUI() {
   const q = state.arena.queue[state.arena.idx]; if (!q) return;
-  setText('arenaQNum', `Q ${state.arena.idx + 1} / ${state.arena.queue.length}`);
-  setText('arenaQSubj', q.shortSubject || q.subject);
-  setText('btnArenaBookmark', state.bookmarks.has(q.id) ? '🔖 Saved' : '🔖');
-  setText('btnArenaReview', state.reviewIds.has(q.id) ? '🚩 Marked' : '🚩');
+  const _hiA = state.ui.lang === 'hi';
+  setText('arenaQNum', _hiA ? `प्र. ${state.arena.idx + 1} / ${state.arena.queue.length}` : `Q ${state.arena.idx + 1} / ${state.arena.queue.length}`);
+  setText('arenaQSubj', qSubjLabel(q));
+  setText('btnArenaBookmark', state.bookmarks.has(q.id) ? (_hiA ? '🔖 सेव' : '🔖 Saved') : '🔖');
+  setText('btnArenaReview', state.reviewIds.has(q.id) ? (_hiA ? '🚩 चिह्नित' : '🚩 Marked') : '🚩');
   document.getElementById('arenaAnalysisCard').style.display = 'none';
   document.getElementById('arenaWaitNotice').style.display = state.arena.myAnswer !== null && !state.arena.frozen ? 'block' : 'none';
 
@@ -6572,6 +7039,7 @@ document.addEventListener('keydown', e => {
   syncLangToggleButtons();
   setChatLanguage(state.ui.lang, true);
   loadProfileUI();
+  applyUiLanguage(state.ui.lang);
   loadGhConfigUI();
   loadGemConfigUI();
   initDuplicateTabGuard();
