@@ -1136,6 +1136,75 @@ html[data-theme="dark"] .paper-viewport { background: #0c1722; }
 }
 #sharedPaperCanvas.pan-mode { cursor: grab; touch-action: pan-y; }
 
+/* ==================== ULTRA-CLEAN ROOM SCREEN (MINIMALIST HERO + LIVE FETCHED ROOMS) ==================== */
+.cleanroom-stage {
+  min-height: calc(var(--app-vh) - 210px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 20px 10px 28px; text-align: center;
+}
+.cleanroom-stage.has-live-rooms {
+  justify-content: flex-start;
+  padding-top: 14px;
+}
+.cleanroom-hero {
+  width: 100%; max-width: 420px;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 8px 6px 14px;
+}
+.cleanroom-illus {
+  width: 152px; height: 122px; margin-bottom: 14px;
+  display: grid; place-items: center;
+  animation: qGlideIn 0.36s cubic-bezier(.22,.68,.36,1);
+}
+.cleanroom-title {
+  font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em;
+  margin: 0 0 8px; color: var(--text);
+}
+.cleanroom-sub {
+  font-size: 0.9rem; color: var(--muted); line-height: 1.5;
+  margin: 0 0 24px; max-width: 310px;
+}
+.cleanroom-cta {
+  width: 100%; max-width: 330px; min-height: 54px; padding: 13px 24px;
+  border-radius: 16px; border: none;
+  background: linear-gradient(135deg, #0b6e66, #0f766e 55%, #0d9488);
+  color: #ffffff; font-weight: 800; font-size: 0.98rem; letter-spacing: 0.01em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+  box-shadow: 0 12px 28px rgba(15, 118, 110, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+.cleanroom-cta:hover { filter: brightness(1.06); transform: translateY(-1px); box-shadow: 0 16px 32px rgba(15, 118, 110, 0.34); }
+.cleanroom-cta:active { transform: scale(0.975); }
+.cleanroom-sub-actions {
+  margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+}
+.cleanroom-ghost-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 13px; border-radius: 999px;
+  font-size: 0.77rem; font-weight: 700; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--border);
+  transition: 0.15s;
+}
+.cleanroom-ghost-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cleanroom-live-wrap {
+  width: 100%; max-width: 520px; margin-top: 24px; text-align: left;
+  animation: fadeIn 0.25s ease;
+}
+.cleanroom-live-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 10px; padding: 0 4px;
+}
+.cleanroom-live-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 13px 15px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  box-shadow: var(--shadow-sm); transition: 0.16s;
+}
+.cleanroom-live-card:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+.cleanroom-status-foot {
+  margin-top: 14px; font-size: 0.74rem; color: var(--muted); opacity: 0.85;
+}
+
 /* ==================== IN-APP LIVE YOUTUBE STREAMER ==================== */
 .yt-frame-wrap {
   position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
@@ -1497,6 +1566,91 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
       <button class="btn btn-primary" id="btnSecretUnlock" onclick="verifySecretAdminPin()">🔓 Unlock Admin</button>
       <button class="btn btn-danger" id="btnSecretLock" style="display:none;" onclick="lockAdminMode()">🔒 Lock Admin Mode</button>
       <button class="btn" onclick="closeSecretAdminModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pop-Up Create Study Room Screen -->
+<div class="modal-bg" id="createRoomModal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle" onclick="if(event.target===this)closeCreateRoomModal()">
+  <div class="modal-sheet" style="max-width:500px;">
+    <div class="section-head" style="margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="pill accent">⚔️ New Study Room</span>
+        <span class="tiny" id="hostSetupSummary">⏱️ 120s/Q • All 10 Modules</span>
+      </div>
+      <button class="icon-btn" aria-label="Close create room modal" onclick="closeCreateRoomModal()">✕</button>
+    </div>
+    <h2 class="h2" id="crModalTitle" style="margin-bottom:4px;">Create Live Study Room</h2>
+    <p class="muted" style="margin:0 0 14px;">Start a synced UPSC APFC room with voice/video, shared paper canvas & live YouTube.</p>
+
+    <div style="display:grid;gap:10px;margin-bottom:12px;">
+      <div>
+        <div class="tiny" style="margin-bottom:4px;font-weight:700;">Your Host Name</div>
+        <input class="field" id="hostNameInput" placeholder="Your Name (Host)" onkeydown="if(event.key==='Enter')createArenaRoom()">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+        <div>
+          <div class="tiny" style="margin-bottom:4px;font-weight:700;">Number of Questions</div>
+          <select class="field" id="arenaQCount">
+            <option value="10">10 Questions</option>
+            <option value="15">15 Questions</option>
+            <option value="20">20 Questions</option>
+            <option value="30">30 Questions</option>
+          </select>
+        </div>
+        <button class="btn btn-sm" style="min-height:42px;" onclick="toggleHostAdvanced()">⚙️ Customize</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:7px;font-size:0.81rem;font-weight:700;cursor:pointer;padding:8px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);">
+        <input type="checkbox" id="chkRequireApproval">
+        <span>🔒 Lock Lobby (Approve opponents before entry)</span>
+      </label>
+    </div>
+
+    <!-- Collapsible Time & Subject Modules -->
+    <div id="hostAdvancedDrawer" style="display:none;margin-bottom:14px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+      <div style="margin-bottom:10px;">
+        <div class="tiny" style="margin-bottom:6px;font-weight:700;">Time per Question (Default 120s):</div>
+        <div class="chip-wrap" style="margin-bottom:8px;" id="timePresetRow">
+          <button class="chip" onclick="setArenaTime(30,this)">30s</button>
+          <button class="chip" onclick="setArenaTime(60,this)">60s (1m)</button>
+          <button class="chip" onclick="setArenaTime(90,this)">90s</button>
+          <button class="chip active" onclick="setArenaTime(120,this)">120s (2m)</button>
+          <button class="chip" onclick="setArenaTime(180,this)">180s (3m)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="tiny">Manual seconds:</span>
+          <input type="number" class="field" id="arenaManualSec" value="120" min="15" max="600" style="width:105px;padding:7px 10px;" onchange="updateHostSetupSummary()">
+        </div>
+      </div>
+      <div>
+        <div class="tiny" style="margin-bottom:6px;font-weight:700;">Select Subject Modules:</div>
+        <div class="chip-wrap" id="arenaSubjChips"></div>
+      </div>
+    </div>
+
+    <div class="btn-row" style="gap:8px;">
+      <button class="btn btn-primary" style="flex:1;min-height:46px;font-size:0.94rem;" onclick="createArenaRoom()">🚀 Create & Start Room</button>
+      <button class="btn" style="min-height:46px;" onclick="closeCreateRoomModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compact Pop-Up Join by 4-Digit Room Code Screen -->
+<div class="modal-bg" id="joinCodeModal" role="dialog" aria-modal="true" aria-labelledby="jcModalTitle" onclick="if(event.target===this)closeJoinCodeModal()">
+  <div class="modal-sheet" style="max-width:420px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <span class="pill accent">🔑 Join by Code</span>
+      <button class="icon-btn" aria-label="Close join by code modal" onclick="closeJoinCodeModal()">✕</button>
+    </div>
+    <h2 class="h2" id="jcModalTitle" style="margin-bottom:4px;">Enter 4-Digit Room Code</h2>
+    <p class="muted" style="margin:0 0 14px;">Enter your name and the 4-digit code shared by the room host.</p>
+    <div style="display:grid;gap:10px;margin-bottom:14px;">
+      <input class="field" id="dirJoinNameInput" placeholder="Your Name" onchange="saveGuestName(this.value)">
+      <input class="field" id="dirJoinCodeInput" placeholder="4-Digit Code (e.g. 4821)" style="text-transform:uppercase;letter-spacing:2px;font-weight:800;" onkeydown="if(event.key==='Enter')requestJoinFromDirectoryInput()">
+    </div>
+    <div class="btn-row" style="gap:8px;">
+      <button class="btn btn-primary" style="flex:1;min-height:44px;" onclick="requestJoinFromDirectoryInput()">🚀 Join Room</button>
+      <button class="btn" style="min-height:44px;" onclick="closeJoinCodeModal()">Cancel</button>
     </div>
   </div>
 </div>
@@ -2146,75 +2300,56 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           </div>
         </div>
 
-        <!-- Card 1: Easy 1-Tap Join & Verified Live Study Rooms -->
-        <div class="card" id="liveRoomsDirectoryCard">
-          <div class="section-head">
-            <div>
-              <h2 class="h2">🟢 Join a Live Study Room</h2>
-              <div class="tiny">Tap any verified live room below or type the 4-digit Room Code (e.g. <b>4821</b>)</div>
+        <!-- Ultra-Clean Room Home Screen (Matches Cleanroom Mockup + Live Fetched Rooms) -->
+        <div class="cleanroom-stage" id="liveRoomsDirectoryCard">
+          <div class="cleanroom-hero">
+            <div class="cleanroom-illus" aria-hidden="true">
+              <svg viewBox="0 0 180 140" width="152" height="122" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M35 88C24 62 42 26 76 18C110 10 132 28 142 56C152 84 140 116 106 118C72 120 46 114 35 88Z" fill="#0f766e" fill-opacity="0.11"/>
+                <path d="M22 117H158" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-opacity="0.55"/>
+                <rect x="52" y="42" width="44" height="75" rx="8" stroke="#0f766e" stroke-width="4" fill="#ffffff" fill-opacity="0.85"/>
+                <rect x="64" y="50" width="46" height="67" rx="7" fill="#0f766e"/>
+                <path d="M98 83H104M101 80V86" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="111" cy="104" r="18" fill="#ffffff"/>
+                <circle cx="111" cy="104" r="14.5" fill="#0f766e"/>
+                <path d="M111 97V111M104 104H118" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M134 52L141 44M139 68L149 66M136 82L143 87" stroke="#0d9488" stroke-width="3.4" stroke-linecap="round"/>
+              </svg>
             </div>
-            <button class="btn btn-sm" id="btnRefreshRooms" onclick="refreshLiveRoomsDirectory(true)">🔄 Refresh</button>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:10px;" id="quickJoinRow">
-            <input class="field" id="dirJoinNameInput" placeholder="Your Name" onchange="saveGuestName(this.value)">
-            <input class="field" id="dirJoinCodeInput" placeholder="4-Digit Code (e.g. 4821)" style="text-transform:uppercase;" onkeydown="if(event.key==='Enter')requestJoinFromDirectoryInput()">
-            <button class="btn btn-primary" onclick="requestJoinFromDirectoryInput()">🚀 Join</button>
-          </div>
-          <div id="quickRejoinLastRoomBar" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:var(--indigo-soft);border:1.5px solid color-mix(in srgb,var(--indigo) 40%,transparent);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-            <div style="font-size:0.83rem;font-weight:700;" id="quickRejoinLastRoomText">🔄 Accidentally exited? Rejoin your previous room immediately.</div>
-            <button class="btn btn-indigo btn-sm" onclick="quickRejoinLastRoom()">🔄 Rejoin Now</button>
-          </div>
-          <div class="live-rooms-grid" id="liveRoomsGrid"></div>
-          <div class="tiny" id="liveRoomsHint" style="margin-top:8px;">Checking verified live rooms...</div>
-        </div>
+            <h2 class="cleanroom-title" id="cleanroomTitle">Join a Live Study Room</h2>
+            <p class="cleanroom-sub" id="cleanroomSub">Create a room or tap any live session below to study together.</p>
 
-        <!-- Card 2: Simplified Host Setup Panel (Admin Only) -->
-        <div class="card" id="arenaHostSetup">
-          <div class="section-head">
-            <div>
-              <h2 class="h2">⚔️ Host a New Study Room</h2>
-              <div class="tiny">1-click room creation • Easy 4-digit code • Opponents Chat, Raise Hand & Non-Blocking PiP</div>
+            <button class="cleanroom-cta" id="btnOpenCreateRoom" onclick="openCreateRoomModal()">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+              </svg>
+              <span>Create Room</span>
+            </button>
+
+            <div class="cleanroom-sub-actions">
+              <button class="cleanroom-ghost-btn" onclick="openJoinCodeModal()">🔑 Join with Code</button>
+              <button class="cleanroom-ghost-btn" id="btnRefreshRooms" onclick="refreshLiveRoomsDirectory(true)">🔄 Refresh Live</button>
             </div>
-            <button class="btn btn-sm" onclick="toggleHostAdvanced()">⚙️ Customize</button>
-          </div>
-          <div style="display:grid;grid-template-columns:1fr 140px auto;gap:8px;align-items:center;margin-top:8px;" id="quickHostRow">
-            <input class="field" id="hostNameInput" placeholder="Your Name (Host)">
-            <select class="field" id="arenaQCount">
-              <option value="10">10 Qs</option>
-              <option value="15">15 Qs</option>
-              <option value="20">20 Qs</option>
-              <option value="30">30 Qs</option>
-            </select>
-            <button class="btn btn-primary" onclick="createArenaRoom()">🚀 Create Room</button>
+
+            <!-- Quick Rejoin Pill (Only visible if user exited an active room recently) -->
+            <div id="quickRejoinLastRoomBar" style="display:none;width:100%;max-width:440px;margin-top:16px;padding:10px 13px;border-radius:14px;background:var(--indigo-soft);border:1.5px solid color-mix(in srgb,var(--indigo) 38%,transparent);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;text-align:left;">
+              <div style="font-size:0.8rem;font-weight:700;flex:1;" id="quickRejoinLastRoomText">🔄 Rejoin your previous room immediately.</div>
+              <button class="btn btn-indigo btn-sm" onclick="quickRejoinLastRoom()">🔄 Rejoin</button>
+            </div>
+
+            <div class="cleanroom-status-foot" id="liveRoomsHint">Checking live rooms...</div>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;">
-            <label style="display:flex;align-items:center;gap:6px;font-size:0.81rem;font-weight:700;cursor:pointer;">
-              <input type="checkbox" id="chkRequireApproval"> 🔒 Lock Lobby (Ask Admin Permission before joining lobby; live matches always ask)
-            </label>
-            <span class="tiny" id="hostSetupSummary">⏱️ 120s/Q • All 10 Modules</span>
-          </div>
-
-          <!-- Collapsible Advanced Settings (Time & Subjects) -->
-          <div id="hostAdvancedDrawer" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
-            <div style="margin-bottom:10px;">
-              <div class="tiny" style="margin-bottom:6px;font-weight:700;">Time Factor per Question (Default 120s):</div>
-              <div class="chip-wrap" style="margin-bottom:8px;" id="timePresetRow">
-                <button class="chip" onclick="setArenaTime(30,this)">30s</button>
-                <button class="chip" onclick="setArenaTime(60,this)">60s (1m)</button>
-                <button class="chip" onclick="setArenaTime(90,this)">90s</button>
-                <button class="chip active" onclick="setArenaTime(120,this)">120s (2m)</button>
-                <button class="chip" onclick="setArenaTime(180,this)">180s (3m)</button>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="tiny">Manual seconds:</span>
-                <input type="number" class="field" id="arenaManualSec" value="120" min="15" max="600" style="width:105px;padding:7px 10px;" onchange="updateHostSetupSummary()">
-              </div>
+          <!-- Live Fetched Rooms List (Appears cleanly ONLY when live rooms are available!) -->
+          <div class="cleanroom-live-wrap" id="liveRoomsSection" style="display:none;">
+            <div class="cleanroom-live-head">
+              <span style="font-weight:800;font-size:0.85rem;display:inline-flex;align-items:center;gap:7px;">
+                <span class="live-dot"></span>
+                <span id="liveRoomsCountLabel">Live Rooms Now</span>
+              </span>
+              <span class="tiny">1-tap join</span>
             </div>
-            <div>
-              <div class="tiny" style="margin-bottom:6px;font-weight:700;">Select Subject Modules:</div>
-              <div class="chip-wrap" id="arenaSubjChips"></div>
-            </div>
+            <div class="live-rooms-grid" id="liveRoomsGrid" style="margin-top:0;"></div>
           </div>
         </div>
 
@@ -3611,7 +3746,16 @@ const UI_HI_EXACT = {
   '👑 Host': '👑 होस्ट',
   '👑 Transfer Hosting Privilege': '👑 होस्टिंग अधिकार ट्रांसफर करें',
   '🛑 End Room for Everyone': '🛑 सभी के लिए रूम बंद करें',
-  '🛑 End / Leave': '🛑 बंद / छोड़ें'
+  '🛑 End / Leave': '🛑 बंद / छोड़ें',
+  'Create Room': 'नया रूम बनाएँ',
+  'Create a room or tap any live session below to study together.': 'नया रूम बनाएँ या साथ पढ़ने के लिए नीचे किसी लाइव रूम पर टैप करें।',
+  '🔑 Join with Code': '🔑 कोड से जुड़ें',
+  '🔄 Refresh Live': '🔄 रिफ्रेश',
+  'Create Live Study Room': 'लाइव स्टडी रूम बनाएँ',
+  '🚀 Create & Start Room': '🚀 रूम बनाएँ व शुरू करें',
+  'Enter 4-Digit Room Code': '4-अंकीय रूम कोड दर्ज करें',
+  '🚀 Join Room': '🚀 रूम में जुड़ें',
+  '🔒 Lock Lobby (Approve opponents before entry)': '🔒 लॉबी लॉक करें (प्रवेश से पहले अनुमति दें)'
 };
 
 const UI_PH_HI = {
@@ -5109,7 +5253,7 @@ function toggleGuestBrowseRooms() {
   const dir = document.getElementById('liveRoomsDirectoryCard');
   if (!dir) return;
   const show = dir.style.display === 'none';
-  dir.style.display = show ? 'block' : 'none';
+  dir.style.display = show ? 'flex' : 'none';
   if (show) refreshLiveRoomsDirectory(false);
 }
 
@@ -5337,13 +5481,14 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
 
   if (!codes.length) {
     renderLiveRoomsDirectory();
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh'; }
-    if (hint) hint.textContent = state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है। ऊपर 4-अंकीय रूम कोड दर्ज करें या नीचे नया रूम बनाएँ।' : 'No live rooms right now. Enter a 4-digit Room Code above or host a new room below.';
+    if (btn) { btn.disabled = false; btn.textContent = state.ui.lang === 'hi' ? '🔄 रिफ्रेश' : '🔄 Refresh Live'; }
+    if (hint) hint.textContent = state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है' : 'No live rooms right now';
     if (showFeedback) toast('No active live rooms right now.', 'amber');
     return;
   }
 
-  if (grid) grid.innerHTML = `<div class="card-soft" style="padding:12px;"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">⏳ Verifying ${codes.length} live room(s)...</div>${getInlineShimmerHTML(2)}</div>`;
+  const sec = document.getElementById('liveRoomsSection'); if (sec) sec.style.display = 'block';
+  if (grid) grid.innerHTML = `<div class="cleanroom-live-card" style="display:block;"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">⏳ Checking ${codes.length} live room(s)...</div>${getInlineShimmerHTML(2)}</div>`;
 
   // Strictly verify EVERY candidate via live PeerJS PROBE_ROOM — dead/ended rooms are pruned automatically!
   const peerTargets = {}; codes.forEach(c => { peerTargets[c] = candidates[c]?.hostPeerId || c; });
@@ -5361,12 +5506,12 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
   }
 
   renderLiveRoomsDirectory();
-  if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh'; }
+  if (btn) { btn.disabled = false; btn.textContent = state.ui.lang === 'hi' ? '🔄 रिफ्रेश' : '🔄 Refresh Live'; }
   const liveCount = Object.keys(verified).length;
   if (hint) {
     hint.textContent = liveCount
-      ? `✅ ${liveCount} verified live room(s) in session — tap Join to enter!`
-      : 'No live rooms in session right now. Enter a 4-digit code above or create a new room below.';
+      ? ''
+      : (state.ui.lang === 'hi' ? 'अभी कोई लाइव रूम नहीं है' : 'No live rooms right now');
   }
   if (showFeedback) toast(liveCount ? `Found ${liveCount} live room(s)!` : 'No active rooms right now.', liveCount ? 'green' : 'amber');
 }
@@ -5450,31 +5595,40 @@ async function checkGuestInviteRoomLive(code) {
 
 function renderLiveRoomsDirectory() {
   const grid = document.getElementById('liveRoomsGrid');
+  const sec = document.getElementById('liveRoomsSection');
+  const stage = document.getElementById('liveRoomsDirectoryCard');
   if (!grid) return;
   const list = Object.values(state.arena.liveDirectory || {}).filter(r => r && r.verifiedLive && !r.offline);
   const isHi = state.ui.lang === 'hi';
   if (!list.length) {
-    grid.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:14px;">${isHi ? 'अभी कोई सक्रिय स्टडी रूम नहीं है। ऊपर 4-अंकीय कोड दर्ज करें या नीचे नया रूम होस्ट करें।' : 'No active study rooms right now. Enter a 4-digit code above or host a new room below.'}</div>`;
+    grid.innerHTML = '';
+    if (sec) sec.style.display = 'none';
+    stage?.classList.remove('has-live-rooms');
     return;
   }
+  if (sec) sec.style.display = 'block';
+  stage?.classList.add('has-live-rooms');
+  setText('liveRoomsCountLabel', isHi ? `${list.length} लाइव रूम अभी सक्रिय` : `${list.length} Live Room${list.length > 1 ? 's' : ''} Active Now`);
   grid.innerHTML = list.map(r => {
     const isLiveMatch = r.status === 'live';
     const isRejoin = (r.roomCode === state.arena.lastRoomCode);
     const needsApproval = isLiveMatch || !!r.requireApproval;
     const statusBadge = isLiveMatch
-      ? `<span class="pill amber"><span class="live-dot" style="background:#f59e0b;"></span> Live Match • Q ${r.qIndex||1}/${r.qTotal||10}</span>`
-      : `<span class="pill green"><span class="live-dot"></span> Open in Lobby</span>`;
-    const btnLabel = isRejoin ? '🔄 Rejoin' : (needsApproval ? '✋ Ask to Join' : '🚀 Join Now');
-    return `<div class="room-dir-card live-now">
-      <div style="display:flex;flex-direction:column;gap:4px;">
-        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
-          <b style="font-size:0.96rem;">Code: ${esc(shortCodeDisplay(r.roomCode))}</b>
-          <span class="tiny">(${esc(r.roomCode)})</span>
-          ${statusBadge}
+      ? `<span class="pill amber" style="font-size:0.68rem;padding:3px 8px;">🔥 Q ${r.qIndex||1}/${r.qTotal||10}</span>`
+      : `<span class="pill green" style="font-size:0.68rem;padding:3px 8px;">🟢 Lobby</span>`;
+    const btnLabel = isRejoin ? '🔄 Rejoin' : (needsApproval ? '✋ Ask' : 'Join →');
+    return `<div class="cleanroom-live-card">
+      <div style="display:flex;align-items:center;gap:11px;min-width:0;">
+        <div class="pip-avatar" style="width:38px;height:38px;font-size:0.84rem;background:${getAvatarGradient(r.hostName || r.roomCode)};flex-shrink:0;">${esc(getInitials(r.hostName || 'H'))}</div>
+        <div style="min-width:0;">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <b style="font-size:0.94rem;">Room ${esc(shortCodeDisplay(r.roomCode))}</b>
+            ${statusBadge}
+          </div>
+          <div class="tiny" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(r.hostName || 'Host')} • 👥 ${r.playerCount || 1} • ⏱️ ${r.timeFactor || 120}s</div>
         </div>
-        <div class="tiny">Host: <b>${esc(r.hostName || 'Admin')}</b> • 👥 ${r.playerCount || 1} online • ⏱️ ${r.timeFactor || 120}s/Q • ${needsApproval ? '🔒 Admin approves' : '⚡ Instant join'}</div>
       </div>
-      <button class="btn ${isRejoin ? 'btn-indigo' : 'btn-primary'} btn-sm" onclick="knockRoomByCode('${esc(r.roomCode)}', ${isRejoin}, '${esc(r.hostPeerId || r.roomCode)}')">${btnLabel}</button>
+      <button class="btn ${isRejoin ? 'btn-indigo' : 'btn-primary'} btn-sm" style="flex-shrink:0;min-height:36px;padding:6px 14px;border-radius:10px;" onclick="knockRoomByCode('${esc(r.roomCode)}', ${isRejoin}, '${esc(r.hostPeerId || r.roomCode)}')">${btnLabel}</button>
     </div>`;
   }).join('');
 }
@@ -5486,6 +5640,7 @@ function requestJoinFromDirectoryInput() {
   saveGuestName(name);
   setVal('guestNameInput', name);
   setVal('dirJoinNameInput', name);
+  closeJoinCodeModal();
   knockRoomByCode(code, code === state.arena.lastRoomCode);
 }
 
@@ -5620,6 +5775,7 @@ function toggleRoomApprovalMode(val) {
 
 /* ==================== HOST CREATION & SMART PERMISSION ENGINE ==================== */
 async function createArenaRoom(restoreData = null) {
+  closeCreateRoomModal();
   try {
     await loadPeerJs();
     const code = restoreData ? restoreData.roomCode : ('APFC-' + Math.floor(1000 + Math.random() * 9000));
@@ -7076,8 +7232,28 @@ function exitGuestModeToApp() {
   toast('Opened full APFC 2026 Pro workspace!', 'green');
 }
 
+function openCreateRoomModal() {
+  const saved = state.profile.name || getSavedGuestName() || '';
+  if (saved && !getVal('hostNameInput')) setVal('hostNameInput', saved);
+  updateHostSetupSummary();
+  document.getElementById('createRoomModal')?.classList.add('open');
+  setTimeout(() => document.getElementById('hostNameInput')?.focus(), 140);
+}
+function closeCreateRoomModal() {
+  document.getElementById('createRoomModal')?.classList.remove('open');
+}
+function openJoinCodeModal() {
+  const saved = state.profile.name || getSavedGuestName() || '';
+  if (saved && !getVal('dirJoinNameInput')) setVal('dirJoinNameInput', saved);
+  document.getElementById('joinCodeModal')?.classList.add('open');
+  setTimeout(() => document.getElementById('dirJoinCodeInput')?.focus(), 140);
+}
+function closeJoinCodeModal() {
+  document.getElementById('joinCodeModal')?.classList.remove('open');
+}
+
 function showArenaPanel(which) {
-  ['arenaGuestJoin','arenaWaitingApproval','liveRoomsDirectoryCard','arenaHostSetup','arenaLobby','arenaLive','arenaFinishCard'].forEach(id => {
+  ['arenaGuestJoin','arenaWaitingApproval','liveRoomsDirectoryCard','arenaLobby','arenaLive','arenaFinishCard'].forEach(id => {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
   syncRoomHostClass();
@@ -7087,12 +7263,12 @@ function showArenaPanel(which) {
       setText('guestRoomPill', '⚔️ ROOM: ' + shortCodeDisplay(state.arena.lastRoomCode));
       checkGuestInviteRoomLive(state.arena.lastRoomCode);
     } else {
-      document.getElementById('liveRoomsDirectoryCard').style.display = 'block';
-      document.getElementById('arenaHostSetup').style.display = 'block';
+      const stage = document.getElementById('liveRoomsDirectoryCard');
+      if (stage) stage.style.display = 'flex';
     }
     return;
   }
-  const map = { guest:'arenaGuestJoin', waiting:'arenaWaitingApproval', setup:'arenaHostSetup', lobby:'arenaLobby', live:'arenaLive', finish:'arenaFinishCard' };
+  const map = { guest:'arenaGuestJoin', waiting:'arenaWaitingApproval', lobby:'arenaLobby', live:'arenaLive', finish:'arenaFinishCard' };
   const t = document.getElementById(map[which]); if (t) t.style.display = 'block';
 }
 
