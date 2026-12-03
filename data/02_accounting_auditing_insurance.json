@@ -808,6 +808,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_AA003",
+      "subjectId": "accounts_audit",
+      "subject": "Accounts & Ins",
+      "front": "Auditing Standards (SA 705): With reference to Independent Auditor's Opinions under Standard on Auditing (SA) 705, consider the following statements:",
+      "back": "1, 2, and 3 — SA 705 Matrix: Material only = Qualified; Material & Pervasive Misstatement = Adverse; Material & Pervasive Scope Limitation = Disclaimer.",
+      "hint": "No Evidence + Pervasive = Disclaimer; Bad Evidence + Pervasive = Adverse; Not Pervasive = Qualified.",
+      "tag": "From Mistake",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "SA 705 Matrix: Material only = Qualified; Material & Pervasive Misstatement = Adverse; Material & Pervasive Scope Limitation = Disclaimer.",
+        "keyProvisions": [
+          "Incorrect: Statement 3 is also exact under SA 705.",
+          "Incorrect: Statement 1 is also exact (Material + Pervasive misstatement = Adverse).",
+          "Incorrect: Statement 2 is also exact (Unable to get evidence + Pervasive = Disclaimer).",
+          "Correct: All three statements accurately summarise the SA 705 Modified Opinion matrix."
+        ],
+        "apfcRelevance": "Direct practice concept from Accounting, Auditing & Insurance.",
+        "examTrap": "Swapping Adverse Opinion (evidence proves major error) with Disclaimer (lack of evidence)."
+      }
+    },
+    {
       "id": "FC_AA01",
       "subjectId": "accounts_audit",
       "subject": "Accounts & Ins",
