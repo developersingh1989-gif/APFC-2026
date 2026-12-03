@@ -808,6 +808,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_AA017",
+      "subjectId": "accounts_audit",
+      "subject": "Accounts & Ins",
+      "front": "Bills of Exchange & Promissory Notes: With reference to Bills of Exchange under the Negotiable Instruments Act, 1881, consider the following statements:",
+      "back": "1 and 2 only — Bill of Exchange = 3 parties, needs acceptance; Promissory Note = 2 parties, no acceptance. Public holiday -> Preceding day; Emergency holiday -> Next day.",
+      "hint": "Public = Previous | Emergency = Next | Promissory Note = No Acceptance.",
+      "tag": "From Mock",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Bill of Exchange = 3 parties, needs acceptance; Promissory Note = 2 parties, no acceptance. Public holiday -> Preceding day; Emergency holiday -> Next day.",
+        "keyProvisions": [
+          "Correct: 3 days of grace apply to time bills (not 'at sight'/demand bills), and the public vs emergency holiday rule is exact.",
+          "Incorrect: Statement 3 is FALSE—a Promissory Note is made and signed directly by the debtor (maker), so it NEVER requires acceptance (only a Bill of Exchange needs acceptance).",
+          "Incorrect: Statement 3 confuses Bill of Exchange (3 parties, needs acceptance) with Promissory Note (2 parties, no acceptance).",
+          "Incorrect: Statement 3 is false."
+        ],
+        "apfcRelevance": "Accounting, Auditing & Insurance",
+        "examTrap": "Mixing up Public Holiday (preceding day) vs Emergency Holiday (succeeding day)."
+      }
+    },
+    {
       "id": "FC_W_AA003",
       "subjectId": "accounts_audit",
       "subject": "Accounts & Ins",
