@@ -3,7 +3,7 @@
   "subjectName": "Quant, Statistics & Mental Ability",
   "shortName": "Maths & Stats",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "MS001",
@@ -104,6 +104,406 @@
       "keyTakeaway": "2-year CI - SI = P(R/100)^2; Effective discount = a + b - ab/100; Price up 1/n -> Qty down 1/(n+1).",
       "trapAlert": "Simply adding successive percentage discounts without subtracting (ab/100).",
       "memoryTrick": "CI-SI (2yr) = P(R%)^2 | Discount = a + b - ab/100."
+    },
+    {
+      "id": "MS005",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Number System: Divisibility & Unit Digit",
+      "difficulty": "Medium",
+      "question": "Consider the following mathematical statements:\n1. The unit digit of (237)^143 is 3.\n2. If the 6-digit number 47X256 is divisible by 9, the digit X must be 3.\n3. Every prime number greater than 3 can be expressed in the form 6k + 1 or 6k - 1 (for some positive integer k).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is a classic number theory theorem (since 6k, 6k+2, 6k+3, 6k+4 are all divisible by 2 or 3).",
+        "Incorrect: Statement 1 is exact—cyclicity of 7 is 4 (7,9,3,1); 143 = 4(35)+3 -> 7^3 = 343 -> unit digit 3.",
+        "Incorrect: Statement 2 is exact—digit sum = 4+7+X+2+5+6 = 24+X; nearest multiple of 9 is 27 -> X = 3.",
+        "Correct: All three statements are mathematically verified."
+      ],
+      "keyTakeaway": "Unit digit cyclicity of 2,3,7,8 is 4; Divisibility by 9 = digit sum multiple of 9; All primes >3 are 6k ± 1.",
+      "trapAlert": "Assuming the converse of Statement 3 (not every 6k ± 1 is prime, e.g., 25 = 6(4)+1).",
+      "memoryTrick": "7^3 ends in 3 | Div by 9 -> Digit Sum | Prime >3 -> 6k ± 1."
+    },
+    {
+      "id": "MS006",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "HCF, LCM & Remainder Problems",
+      "difficulty": "Medium",
+      "question": "What is the least positive integer which, when divided by 12, 15, 20, and 24, leaves a remainder of 5 in each case, and is also completely divisible by 7?",
+      "options": [
+        "125",
+        "245",
+        "365",
+        "485"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: 125 = 120 + 5, but 125 / 7 leaves remainder 6 (not divisible by 7).",
+        "Correct: LCM(12,15,20,24) = 120. Number = 120k + 5. Test k=1 -> 125 (no); k=2 -> 245 = 7 x 35 (exact!).",
+        "Incorrect: 365 / 7 leaves remainder 1.",
+        "Incorrect: 485 / 7 leaves remainder 2."
+      ],
+      "keyTakeaway": "Number leaving same remainder r when divided by divisors = k * LCM + r; test small k=1,2,3... for the extra divisibility condition.",
+      "trapAlert": "Adding 5 only to k=1 (125) without verifying divisibility by 7.",
+      "memoryTrick": "Format = k * LCM + r -> Test k = 1, 2, 3..."
+    },
+    {
+      "id": "MS007",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Ratio, Mixture & Alligation",
+      "difficulty": "Medium",
+      "question": "A 60-litre mixture of milk and water contains milk and water in the ratio 3 : 2. How many litres of pure water must be added to this mixture so that the new ratio of milk to water becomes 3 : 4?",
+      "options": [
+        "12 litres",
+        "18 litres",
+        "24 litres",
+        "30 litres"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Adding 12L water makes 36 : 36 (1 : 1).",
+        "Incorrect: Adding 18L water makes 36 : 42 (6 : 7).",
+        "Correct: Initial Milk = (3/5)*60 = 36L, Water = 24L. Milk stays 36L (3 parts -> 1 part = 12L). New Water needed = 4 parts = 48L. Water to add = 48 - 24 = 24L.",
+        "Incorrect: Adding 30L makes 36 : 54 (2 : 3)."
+      ],
+      "keyTakeaway": "When ONLY water is added, Milk quantity remains constant! Keep Milk's ratio parts equal (3:2 -> 3:4 -> +2 parts = 2 x 12 = 24L).",
+      "trapAlert": "Changing the total base to 60 after adding water instead of anchoring on the unchanged component (Milk).",
+      "memoryTrick": "Anchor the Unchanged Ingredient: 3:2 -> 3:4 = +2 parts = 24L."
+    },
+    {
+      "id": "MS008",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Profit, Loss & Dishonest Dealer",
+      "difficulty": "Hard",
+      "question": "A shopkeeper sells two articles for ₹1,200 each. On the first article he gains 20%, and on the second article he suffers a loss of 20%. What is his overall profit or loss in the entire transaction?",
+      "options": [
+        "No profit, no loss",
+        "Loss of ₹100",
+        "Gain of ₹100",
+        "Loss of ₹96"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: 'No profit, no loss' happens ONLY when COST prices are equal—here SELLING prices are equal!",
+        "Correct: When SP is equal with +x% and -x%, there is ALWAYS a loss of (x^2/100)% = 4%. Total SP = ₹2,400 = 96% of Total CP -> Total CP = ₹2,500 -> Loss = ₹100.",
+        "Incorrect: Equal SP with equal % gain and loss ALWAYS yields a net LOSS.",
+        "Incorrect: 4% of ₹2,400 is ₹96, but loss % is calculated on Cost Price (₹2,500), giving ₹100."
+      ],
+      "keyTakeaway": "Equal SP with +x% gain and -x% loss -> ALWAYS Loss of (x^2 / 100)%. Here 4% loss means SP (2400) = 96% of CP (2500) -> Loss = ₹100.",
+      "trapAlert": "Calculating 4% of Selling Price (₹96) instead of Cost Price (₹100)!",
+      "memoryTrick": "Same SP, ±x% -> Always Loss (x^2/100)% ON CP!"
+    },
+    {
+      "id": "MS009",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Time, Speed, Distance & Average Speed",
+      "difficulty": "Medium",
+      "question": "A commuter rides from Jabalpur Cantt to South Avenue at 30 km/h and returns along the exact same route at 60 km/h. Consider the following statements:\n1. The average speed for the entire round trip is 45 km/h.\n2. The harmonic mean formula 2xy / (x + y) gives the exact average speed for equal distances, which is 40 km/h.\n3. A train 180 m long running at 72 km/h crosses a stationary electric pole in 9 seconds.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "2 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Statement 1 takes the arithmetic mean (45), which is WRONG for equal distances.",
+        "Correct: Avg speed = 2(30)(60)/(30+60) = 3600/90 = 40 km/h. Also 72 km/h = 72*(5/18) = 20 m/s -> Time = 180/20 = 9 seconds.",
+        "Incorrect: Statement 3 is also mathematically exact.",
+        "Incorrect: Statements 1 and 2 contradict each other; only 2 is right."
+      ],
+      "keyTakeaway": "Equal distance average speed = Harmonic Mean 2xy/(x+y) (always < Arithmetic Mean). Convert km/h to m/s by multiplying by 5/18.",
+      "trapAlert": "Taking simple average (30+60)/2 = 45 km/h instead of 2xy/(x+y) = 40 km/h.",
+      "memoryTrick": "Equal Dist -> 2xy/(x+y) | km/h x 5/18 = m/s."
+    },
+    {
+      "id": "MS010",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Permutations & Combinations",
+      "difficulty": "Hard",
+      "question": "Consider the following counting statements:\n1. The number of ways to select a 3-member committee from 5 men and 4 women such that at least 1 woman is included is 74.\n2. The number of distinct permutations of the letters of the word 'APPLE' is 60.\n3. In a round-table meeting of 6 officers, the number of distinct circular seating arrangements is 120.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—circular permutations of n distinct items = (n-1)! = 5! = 120.",
+        "Incorrect: Statement 1 is exact—Total C(9,3) = 84 minus all-men C(5,3) = 10 -> 84 - 10 = 74.",
+        "Incorrect: Statement 2 is exact—5! / 2! = 120 / 2 = 60 (dividing by 2! for the repeated 'P').",
+        "Correct: All three P&C calculations are exact."
+      ],
+      "keyTakeaway": "'At least 1' = Total - None; Repeated letters = n! / (p! q!); Circular seating = (n - 1)!.",
+      "trapAlert": "Forgetting to subtract 1 in circular permutations (using 6! = 720 instead of 5! = 120).",
+      "memoryTrick": "At least 1 = Total - None | Circle = (n-1)!."
+    },
+    {
+      "id": "MS011",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Probability: Independent Events & Complementary Rule",
+      "difficulty": "Hard",
+      "question": "The probability that Candidate A clears an exam is 3/5 and the probability that Candidate B clears the exam independently is 2/3. What is the probability that AT LEAST ONE of them clears the exam?",
+      "options": [
+        "13/15",
+        "11/15",
+        "2/5",
+        "7/15"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: P(neither) = (1 - 3/5) * (1 - 2/3) = (2/5) * (1/3) = 2/15. Therefore P(at least one) = 1 - 2/15 = 13/15.",
+        "Incorrect: Check P(A U B) = 3/5 + 2/3 - (3/5)*(2/3) = 9/15 + 10/15 - 6/15 = 13/15.",
+        "Incorrect: 2/5 = 6/15 is the probability that BOTH clear it.",
+        "Incorrect: Recalculate 1 - (2/5)*(1/3) = 13/15."
+      ],
+      "keyTakeaway": "For independent events: P(at least one) = 1 - P(none) = 1 - (1 - p1)(1 - p2).",
+      "trapAlert": "Simply adding 3/5 + 2/3 = 19/15 (>1, impossible!) without subtracting P(A and B).",
+      "memoryTrick": "P(At least 1) = 1 - P(All Fail)."
+    },
+    {
+      "id": "MS012",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Statistics: Mean, Median, Mode & Properties",
+      "difficulty": "Hard",
+      "question": "With reference to Measures of Central Tendency in Elementary Statistics, consider the following statements:\n1. The algebraic sum of deviations of all observations from their Arithmetic Mean is always zero.\n2. The Median is unaffected by extreme outlier values, making it suitable for skewed income distributions.\n3. For any set of positive numbers, Arithmetic Mean (AM) ≥ Geometric Mean (GM) ≥ Harmonic Mean (HM), and (GM)^2 = AM × HM for two positive numbers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is a fundamental inequality in statistics (AM ≥ GM ≥ HM; for 2 numbers, GM = √(AM x HM)).",
+        "Incorrect: Statement 1 is a core mathematical property of Arithmetic Mean (Σ(x - x̄) = 0).",
+        "Incorrect: Statement 2 is exact—Median is a positional average resistant to extreme outliers.",
+        "Correct: All three central tendency properties are completely accurate."
+      ],
+      "keyTakeaway": "Σ(x - Mean) = 0; Σ(x - Mean)^2 is minimum; Median resists outliers; AM ≥ GM ≥ HM and GM^2 = AM x HM (for 2 values).",
+      "trapAlert": "Reversing the inequality or thinking Mean is unaffected by extreme outliers.",
+      "memoryTrick": "AM ≥ GM ≥ HM | GM^2 = AM * HM | Median Ignores Outliers."
+    },
+    {
+      "id": "MS013",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Statistics: Correlation & Regression",
+      "difficulty": "Hard",
+      "question": "With reference to Correlation and Regression analysis in Statistics, consider the following statements:\n1. Karl Pearson's Correlation Coefficient (r) always lies between -1 and +1, and is independent of change of BOTH origin and scale.\n2. Regression coefficients (b_yx and b_xy) are independent of change of origin, but NOT independent of change of scale.\n3. The correlation coefficient r is the geometric mean of the two regression coefficients (r = ±√(b_yx × b_xy)), and both regression coefficients must have the same algebraic sign.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—if b_yx and b_xy are both negative, r is also negative!",
+        "Incorrect: Statement 1 is exact—r is pure dimensionless (-1 ≤ r ≤ +1), unaffected by shifting or scaling.",
+        "Incorrect: Statement 2 is exact—regression slope changes when X or Y is multiplied by a constant.",
+        "Correct: All three statistical theorems are APFC favourites."
+      ],
+      "keyTakeaway": "Correlation r ∈ [-1, +1]: independent of Origin & Scale. Regression b_yx: independent of Origin ONLY. r = ±√(b_yx * b_xy), same sign as b.",
+      "trapAlert": "Claiming regression coefficients are independent of scale, or giving opposite signs to b_yx and b_xy.",
+      "memoryTrick": "r = Free of Origin & Scale | b = Free of Origin ONLY | r = ±√(b1*b2)."
+    },
+    {
+      "id": "MS014",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Statistics: Standard Deviation & Skewness",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Dispersion and Skewness:\n1. For a positively (right) skewed distribution, Mean > Median > Mode.\n2. If all observations in a data set are identical (e.g., 7, 7, 7, 7), both Range and Standard Deviation are equal to zero.\n3. The Standard Deviation of the first 5 natural numbers (1, 2, 3, 4, 5) is √2.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Mean = 3; squared deviations = 4+1+0+1+4 = 10; Variance = 10/5 = 2 -> SD = √2 (formula √((n^2-1)/12)).",
+        "Incorrect: Statement 1 is exact—right tail pulls Mean highest (Mean > Median > Mode).",
+        "Incorrect: Statement 2 is exact—zero spread means Range = SD = Variance = 0.",
+        "Correct: All three statistical facts and calculations are exact."
+      ],
+      "keyTakeaway": "Right/Positively Skewed: Mean > Median > Mode; Left/Negatively Skewed: Mean < Median < Mode. SD of first n natural numbers = √((n^2 - 1) / 12).",
+      "trapAlert": "Reversing Mean > Median > Mode for positively skewed distributions.",
+      "memoryTrick": "Right Skew = Mean Pulled Right (Mean > Med > Mode) | SD(1..n) = √((n^2-1)/12)."
+    },
+    {
+      "id": "MS015",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Ages & Linear Equations",
+      "difficulty": "Medium",
+      "question": "Six years ago, the ratio of the ages of A and B was 3 : 2. Four years from now, the ratio of their ages will be 8 : 7. What is A's present age?",
+      "options": [
+        "12 years",
+        "14 years",
+        "16 years",
+        "18 years"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Let ages 6 yrs ago be 3x and 2x. After 10 years (i.e. 4 yrs from now): (3x+10)/(2x+10) = 8/7 -> 21x+70 = 16x+80 -> 5x = 10 -> x = 2. Age 6 yrs ago = 6 -> Present age of A = 6 + 6 = 12 years.",
+        "Incorrect: If A = 14 now, 6 yrs ago A = 8 (not a multiple of 3).",
+        "Incorrect: Check ratio: if A = 12 now, B = 10 now -> 6 yrs ago 6:4 (3:2); 4 yrs later 16:14 (8:7).",
+        "Incorrect: Does not satisfy the future ratio 8:7."
+      ],
+      "keyTakeaway": "Gap between '6 years ago' and '4 years hence' is 10 years! Ratio jump 3:2 -> 8:7 is +5 parts = 10 yrs -> 1 part = 2 yrs -> Present A = 3(2)+6 = 12.",
+      "trapAlert": "Using a 4-year gap instead of 10-year gap (6 ago + 4 hence), or forgetting to add back 6 years for present age.",
+      "memoryTrick": "Past to Future = Add Years (6+4=10); Ratio Diff +5 parts = 10y -> 1 part = 2y."
+    },
+    {
+      "id": "MS016",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Mensuration: Percentage Change in Area & Volume",
+      "difficulty": "Medium",
+      "question": "Consider the following geometric statements:\n1. If the radius of a circle is increased by 10%, its area increases by 21%.\n2. If the length of a rectangle is increased by 20% and its breadth is decreased by 20%, its area decreases by 4%.\n3. If each edge of a cube is doubled, its volume becomes 4 times the original volume.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Circle area scales as r^2 -> 10 + 10 + (10*10)/100 = +21%. Rectangle: +20 - 20 - (20*20)/100 = -4%.",
+        "Incorrect: Statement 3 is FALSE—volume scales as the CUBE of the edge (2^3 = 8 times, not 4 times; 4x is surface area).",
+        "Incorrect: Statement 3 confuses Surface Area (2^2 = 4x) with Volume (2^3 = 8x).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "2D Area scales as k^2 (net % = a + b + ab/100); 3D Volume scales as k^3 (doubling edge -> 8x volume, 4x surface area).",
+      "trapAlert": "Confusing Surface Area scaling (k^2) with Volume scaling (k^3).",
+      "memoryTrick": "Area -> Square (k^2) | Volume -> Cube (k^3)."
+    },
+    {
+      "id": "MS017",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Venn Diagrams & Set Theory",
+      "difficulty": "Medium",
+      "question": "In a survey of 100 UPSC aspirants, 65 study Labour Laws, 55 study Accounting, and 10 study neither of the two subjects. How many aspirants study BOTH Labour Laws and Accounting?",
+      "options": [
+        "20",
+        "25",
+        "30",
+        "35"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Remember 10 study NEITHER, so n(A U B) = 100 - 10 = 90 (not 100).",
+        "Incorrect: Check 65 + 55 - 90 = 30.",
+        "Correct: Those studying at least one = 100 - 10 = 90. Using n(A ∩ B) = n(A) + n(B) - n(A U B) = 65 + 55 - 90 = 30.",
+        "Incorrect: 35 would leave only 85 in the union."
+      ],
+      "keyTakeaway": "Always subtract 'Neither' from Total first to get n(A U B), then Both = n(A) + n(B) - n(A U B).",
+      "trapAlert": "Forgetting to subtract the 10 'neither' students (getting 65 + 55 - 100 = 20 instead of 30).",
+      "memoryTrick": "Union = Total - Neither | Both = A + B - Union."
+    },
+    {
+      "id": "MS018",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Logical Reasoning: Syllogism & Blood Relations",
+      "difficulty": "Medium",
+      "question": "Read the following statements and conclusions carefully:\nStatements:\n- All Auditors are Accountants.\n- Some Accountants are Lawyers.\nConclusions:\n1. Some Auditors are definitely Lawyers.\n2. Some Accountants are Auditors.\n\nWhich of the conclusions logically follows?",
+      "options": [
+        "Only conclusion 1 follows",
+        "Only conclusion 2 follows",
+        "Both 1 and 2 follow",
+        "Neither 1 nor 2 follows"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Conclusion 1 is only a possibility, NOT definite—the Lawyer circle can touch Accountants without touching Auditors.",
+        "Correct: 'All A are B' ALWAYS guarantees its converse 'Some B are A' (Some Accountants are Auditors).",
+        "Incorrect: Conclusion 1 does not definitely follow.",
+        "Incorrect: Conclusion 2 definitely follows."
+      ],
+      "keyTakeaway": "From 'All A are B', ONLY 'Some B are A' is 100% certain. Two disconnected circles touching a middle circle have NO definite relation.",
+      "trapAlert": "Treating a possible overlap ('Some Auditors MAY be Lawyers') as a definite conclusion.",
+      "memoryTrick": "All A are B -> Always 'Some B are A'; Never force unlinked circles to touch."
+    },
+    {
+      "id": "MS019",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Clocks & Calendars",
+      "difficulty": "Hard",
+      "question": "Consider the following reasoning statements:\n1. At 3:30, the acute angle between the hour hand and the minute hand of a standard clock is 75°.\n2. The year 1900 was a leap year because it is divisible by 4.\n3. In 12 hours, the hour hand and minute hand of a clock coincide (overlap) 11 times.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Statement 2 is FALSE—century years (ending in 00) are leap years ONLY if divisible by 400 (so 2000 was leap, 1900 was NOT).",
+        "Incorrect: Statement 2 ignores the 400-year Gregorian century rule.",
+        "Correct: Angle = |30H - 5.5M| = |30(3) - 5.5(30)| = |90 - 165| = 75°. Hands coincide 11 times in 12 hours (22 times in 24 hours).",
+        "Incorrect: Statement 2 is false."
+      ],
+      "keyTakeaway": "Clock Angle = |30H - 5.5M|. Coincide = 11 times/12h (22/day); Right angles = 22/12h (44/day). Century leap year needs ÷ 400.",
+      "trapAlert": "Calling 1900 or 2100 a leap year—century years must be divisible by 400!",
+      "memoryTrick": "Angle = |30H - 5.5M| | Century Leap ÷ 400 | Coincide 11/12h."
+    },
+    {
+      "id": "MS020",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Simple & Compound Interest: Doubling & Installments",
+      "difficulty": "Medium",
+      "question": "A sum of money invested at Compound Interest (compounded annually) doubles itself in 5 years. In how many years will it become 8 times itself at the same rate of interest?",
+      "options": [
+        "15 years",
+        "20 years",
+        "35 years",
+        "40 years"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Under Compound Interest, money multiplies by the same factor in equal time intervals: 2x in 5 yrs -> 4x (2^2) in 10 yrs -> 8x (2^3) in 15 yrs.",
+        "Incorrect: 20 years would make it 2^4 = 16 times.",
+        "Incorrect: 35 years is the SIMPLE INTEREST answer (adding 1P every 5 yrs -> 7P interest takes 35 yrs).",
+        "Incorrect: 40 years is incorrect."
+      ],
+      "keyTakeaway": "Compound Interest multiplies geometrically: if k times in t years, then k^m times in m * t years (here 2^3 = 8x in 3 * 5 = 15 yrs).",
+      "trapAlert": "Applying the Simple Interest formula ((8-1)*5 = 35 yrs) to a Compound Interest problem!",
+      "memoryTrick": "CI Doubling: 2^m times = m x t years | SI: (n-1) x t years."
     }
   ],
   "flashcards": [
