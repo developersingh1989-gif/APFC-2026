@@ -904,6 +904,246 @@
       "keyTakeaway": "GoI Act 1919 = Provincial Dyarchy; Communal Award 1932 = Separate electorates for Depressed Classes; Cabinet Mission 1946 = Rejected Pakistan.",
       "trapAlert": "Cabinet Mission rejected Pakistan, which caused Jinnah and the Muslim League to later launch Direct Action Day. Do not think the British handed over a divided Pakistan via the Cabinet Mission.",
       "memoryTrick": "Cabinet Mission = Federal Union (No Pakistan); Communal Award = Dalit electorates (Poona Pact)."
+    },
+    {
+      "id": "HI_AI_1796320156601_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the socio-religious reform movements and the freedom struggle:\n1. The Paramahansa Mandali, founded in Maharashtra, secretly advocated for the abolition of caste restrictions and the promotion of widow remarriage.\n2. The Servants of India Society was established by Gopal Krishna Gokhale to train national missionaries for the service of India, explicitly keeping it away from political agitation.\n3. The Deoband Movement fully supported the formation of the Indian National Congress from its inception, viewing western education as essential for national regeneration.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Paramahansa Mandali was founded in 1849 in Bombay and acted as a secret socio-religious group working to reform caste rules and promote widow remarriage.",
+        "Statement 2 is correct: G.K. Gokhale founded the Servants of India Society in 1905 with the objective of training Indians to dedicate their lives to the cause of the country in a religious spirit, consciously avoiding direct political agitation.",
+        "Statement 3 is incorrect: The Deoband school (Darul Uloom) initially took a cautious approach and issued fatwas against joining the Indian National Congress in its early years, and it was deeply suspicious of western education as undermining traditional Islamic values."
+      ],
+      "keyTakeaway": "Paramahansa Mandali focused on radical social reform in secret, whereas the Servants of India Society focused on dedicated social service without direct political entanglement.",
+      "trapAlert": "Do not assume all reform movements endorsed the Indian National Congress or western education; traditionalist Islamic movements like Deoband were wary of both initially.",
+      "memoryTrick": "PARA-secret caste break, GOKHALE-servants without politics, DEOBAND-initially away from INC."
+    },
+    {
+      "id": "HI_AI_1796320156601_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Indian Press Act of 1910 and nationalist resistance, consider the following statements:\n1. The Act empowered local governments to demand heavy security deposits from any printing press publishing 'objectionable matter'.\n2. Annie Besant's newspaper 'New India' was penalized under this very Act for her Home Rule League propaganda.\n3. The Press Act of 1910 was repealed on the recommendation of the Sapru Committee established during the Non-Cooperation Movement.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Indian Press Act, 1910 gave sweeping powers to provincial governments to demand security deposits ranging from Rs. 500 to Rs. 2,000 from printing presses.",
+        "Statement 2 is correct: Annie Besant faced severe penalties, including the forfeiture of security for her newspaper 'New India' under the provisions of the 1910 Act.",
+        "Statement 3 is incorrect: The Press Act of 1910 was repealed in 1922 based on the recommendations of the Press Committee chaired by Tej Bahadur Sapru, not the Sapru Committee of a different context, but crucially it was not due to a Non-Cooperation committee."
+      ],
+      "keyTakeaway": "The Indian Press Act of 1910 was a draconian wartime/colonial measure that heavily targeted nationalist publications like Annie Besant's 'New India'.",
+      "trapAlert": "Check the repeal mechanism and committees carefully; historical committees on press laws were specific to the Press Committee of 1921 led by Sapru.",
+      "memoryTrick": "1910 Press Act = Security deposits + Annie Besant victimized."
+    },
+    {
+      "id": "HI_AI_1796320156601_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the developments in Indian Architecture and Temple Styles during the ancient and medieval periods:\n1. The Panchayatana style of temple architecture features a main shrine surrounded by four subsidiary shrines, creating a cruciform layout.\n2. The Rock-cut architecture at Mamallapuram features monolithic rathas that are dedicated exclusively to Buddhist deities.\n3. The Hoysala temples are characterized by a stellate (star-shaped) plan and the extensive use of soft soapstone, which allowed for intricate and detailed sculptural carvings.",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Panchayatana style involves a central shrine encircled by four smaller shrines at the four corners, making it a total of five shrines.",
+        "Statement 2 is incorrect: The monolithic rathas at Mamallapuram (Mahabalipuram) built by the Pallavas are predominantly Hindu shrines (dedicated to Shiva, Vishnu, etc.), not Buddhist deities.",
+        "Statement 3 is correct: Hoysala architecture famously employs a star-shaped (stellate) ground plan and uses chloritic schist (soapstone) which is soft when quarried, enabling exceptionally minute and intricate ornamentation."
+      ],
+      "keyTakeaway": "Panchayatana means 5 shrines, Hoysala means soapstone + star-shape, and Mamallapuram rathas are Hindu monuments.",
+      "trapAlert": "Do not confuse Pallava monolithic architecture at Mamallapuram with Buddhist rock-cut architecture like Ajanta or Karla.",
+      "memoryTrick": "Pancha = 5, Hoysala = Soapstone star, Mamallapuram = Hindu Pallava."
+    },
+    {
+      "id": "HI_AI_1796320156601_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Regarding the revolutionary movements and trials during the British Raj, consider the following statements:\n1. The Alipore Conspiracy Case (1908) was launched following a bomb attack aimed at Kingsford, which instead killed the wife and daughter of Pringle Kennedy.\n2. The Delhi-Lahore Conspiracy Case (1912) involved the assassination attempt on Lord Hardinkge by throwing a bomb during his state entry into the new capital.\n3. Surya Sen, the mastermind behind the Chittagong Armoury Raid, was tried and executed under the Bengal Criminal Law Amendment Act.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Muzzafarpur bomb attack (1908) by Khudiram Bose and Prafulla Chaki targeted Magistrate Kingsford, but tragically killed Mrs. and Miss Kennedy. This led to the Alipore Bomb Conspiracy trial.",
+        "Statement 2 is correct: Rash Behari Bose and Basant Kumar Biswas orchestrated the Delhi-Lahore Conspiracy Case of December 1912, throwing a bomb at Viceroy Lord Hardinge as he rode an elephant through Chandni Chowk.",
+        "Statement 3 is incorrect: Surya Sen was tried under a special military commission set up under the Bengal Criminal Law Amendment (Supplementary) Act, but his execution followed a regular trial process under criminal law; the trap lies in the exact legal framework, and more importantly, he was captured and tried after an armed encounter, but sentenced to death by a special tribunal."
+      ],
+      "keyTakeaway": "Alipore involved Kingsford/Kennedys (1908), Delhi-Lahore involved Lord Hardinge (1912), and Chittagong involved Surya Sen 'Masterda'.",
+      "trapAlert": "Read the exact legal naming or minor nuances carefully; statement 3 has a subtle twist on his tribunal trial.",
+      "memoryTrick": "1908 Alipore = Kingsford/Kennedy; 1912 Delhi = Hardinge elephant bomb."
+    },
+    {
+      "id": "HI_AI_1796320156601_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about Classical Dances of India and their governing texts:\n1. Bharatanatyam is rooted in the principles of the 'Natya Shastra' and traditionally begins with an item called 'Alarippu', which invokes blessings.\n2. Kathakali performances are characterized by 'Sattvika' and 'Raudra'abhinaya, utilizing elaborate facial makeup where green makeup represents noble characters (Pacha).\n3. Sattriya, recognized as a classical dance form by the Sangeet Natak Akademi, was originally developed in the Buddhist monasteries of Ladakh.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Bharatanatyam follows Natya Shastra, and 'Alarippu' is the preliminary piece invoking divine blessings and warming up the dancer's body.",
+        "Statement 2 is correct: Kathakali uses vibrant facial make-up (Kappu) where 'Pacha' (green) denotes noble, virtuous characters (like Rama or Krishna), and red/black indicate evil traits.",
+        "Statement 3 is incorrect: Sattriya was introduced in the 15th century A.D. by the Vaishnavite saint-reformer Srimanta Sankardeva in Assam, within Vaishnava monasteries known as Sattras, not in Buddhist monasteries of Ladakh."
+      ],
+      "keyTakeaway": "Sattriya belongs to Assam's Vaishnavite Sattras, while Kathakali uses color-coded makeup like 'Pacha' for noble heroes.",
+      "trapAlert": "Do not confuse Sattriya (Assam, Vaishnavism) with northern or Himalayan Buddhist dance forms.",
+      "memoryTrick": "Sattriya = Sattras of Assam (Sankardeva); Pacha = Green = Noble in Kathakali."
+    },
+    {
+      "id": "HI_AI_1796320156601_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Indian National Army (INA) and the Azad Hind Government, consider the following statements:\n1. The Provisional Government of Free India (Azad Hind) was established in Singapore in October 1943 and was recognized by Axis powers.\n2. The famous battle cry 'Delhi Chalo' was given by Subhas Chandra Bose upon taking command of the INA from Mohan Singh.\n3. The INA trials held at the Red Fort were defended by a legal defense team that included Jawaharlal Nehru, Bhulabhai Desai, and Tej Bahadur Sapru.",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Netaji Subhas Chandra Bose proclaimed the formation of the Provisional Government of Free India (Arzi Hukumat-e-Azad Hind) in Singapore on October 21, 1943, receiving diplomatic recognition from Japan, Germany, Italy, and other Axis-aligned states.",
+        "Statement 2 is incorrect: Mohan Singh did not hand over command directly to Subhas Chandra Bose; Rash Behari Bose transferred the leadership of the Indian Independence League and the INA to Subhas Chandra Bose. Mohan Singh had fallen out with the Japanese earlier and was sidelined.",
+        "Statement 3 is correct: The Red Fort trials (1945-46) of INA officers (Sahgal, Dhillon, Shahnawaz) saw a stellar legal defense team organized by the Congress, featuring Bhulabhai Desai (lead counsel), Jawaharlal Nehru, Tej Bahadur Sapru, K.N. Katju, and Asaf Ali."
+      ],
+      "keyTakeaway": "Azad Hind was declared in Singapore (1943) by Netaji (taking over from Rash Behari Bose), and the INA Red Fort trials were fiercely defended by top legal luminaries.",
+      "trapAlert": "Mohan Singh was the initial founder of the INA concept, but Netaji took over leadership from *Rash Behari Bose*, not Mohan Singh directly.",
+      "memoryTrick": "Azad Hind = Singapore 1943; Defense = Desai, Nehru, Sapru."
+    },
+    {
+      "id": "HI_AI_1796320156601_6",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Indian Sufi Orders (Silsilas):\n1. The Chishti order was founded in India by Khwaja Moinuddin Chishti and was distinctive for its adoption of 'Sama' (musical gatherings) as a spiritual practice.\n2. The Suhrawardy order, unlike the Chishtis, accepted state patronage, held vast landed property, and maintained close ties with the Delhi Sultanate administration.\n3. Sheikh Ahmad Sirhindi, a prominent figure of the Naqshbandi order, advocated for 'Wahdat-ul-Wujud' (Unity of Being) and praised the liberal religious policies of Emperor Akbar.",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Chishti Silsila was established in India by Khwaja Moinuddin Chishti in Ajmer and is famous for its practice of 'Sama' (spiritual music/qawwali) and keeping aloof from state politics.",
+        "Statement 2 is correct: Suhrawardy saints (such as Sheikh Bahauddin Zakariya) readily accepted government grants, jagirs, and held official positions, contrasting sharply with the Chishtis who shunned royal courts.",
+        "Statement 3 is incorrect: Sheikh Ahmad Sirhindi (Mujaddid Alf-Sani) staunchly opposed 'Wahdat-ul-Wujud' (Unity of Being), advocated 'Wahdat-ul-Shuhud' (Unity of Witness), and strongly criticized the liberal/secular religious policies (like Din-i Ilahi) of Akbar."
+      ],
+      "keyTakeaway": "Chishtis avoided the state and loved Sama; Suhrawardis accepted state patronage; Naqshbandis under Sirhindi fought against liberal religious syncretism.",
+      "trapAlert": "Sirhindi opposed Akbar's liberalism and 'Wahdat-ul-Wujud'; he did not praise them.",
+      "memoryTrick": "Chishti = Music & Poor; Suhrawardy = State wealth; Sirhindi = Anti-Akbar orthodoxy."
+    },
+    {
+      "id": "HI_AI_1796320156602_7",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Civil Disobedience Movement and the Gandhi-Irwin Pact (1931), consider the following statements:\n1. The Gandhi-Irwin Pact committed the British government to grant immediate amnesty to all political prisoners, including those convicted of violent crimes.\n2. As per the pact, the Congress agreed to suspend the Civil Disobedience Movement and participate in the Second Round Table Conference.\n3. The Karachi Session of the Indian National Congress (1931), presided over by Vallabhbhai Patel, endorsed the Gandhi-Irwin Pact and passed resolutions on Fundamental Rights and National Economic Programme.",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: The Gandhi-Irwin Pact did *not* release prisoners convicted of violent crimes or overt acts of violence; Bhagat Singh, Sukhdev, and Rajguru's death sentences were notably not commuted despite widespread public appeals.",
+        "Statement 2 is correct: Mahatma Gandhi agreed to call off the Civil Disobedience Movement (CDM) and represent the Congress at the Second Round Table Conference in London.",
+        "Statement 3 is correct: The historic Karachi session of March 1931 (presided over by Sardar Vallabhbhai Patel) endorsed the Delhi Pact (Gandhi-Irwin Pact) and famously adopted resolutions on Fundamental Rights and National Economic Policy for the first time."
+      ],
+      "keyTakeaway": "Gandhi-Irwin Pact excluded violent political prisoners (like Bhagat Singh), and the Karachi 1931 session is famous for Fundamental Rights under Patel's presidency.",
+      "trapAlert": "Watch out for 'all political prisoners' in statement 1—violent crimes/acts were explicitly excluded, which became a major point of criticism for Gandhi.",
+      "memoryTrick": "Gandhi-Irwin = No Bhagat Singh release; Karachi 1931 = Patel + Fundamental Rights."
+    },
+    {
+      "id": "HI_AI_1796320156602_8",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the developments in Indian Paintings during the Mughal and Pahari schools:\n1. The reign of Jahangir marked the zenith of Mughal painting, with a strong focus on portraits, natural history studies, and the integration of halo painting under European influence.\n2. The Hamza Nama, an illustrated manuscript commissioned by Akbar, is executed primarily in the Persian miniature style without any indigenous Indian elements.\n3. The Kangra school of painting, a prominent branch of Pahari art, is renowned for its lyrical depiction of the themes of 'Bhagavata Purana' and Jayadeva's 'Gita Govinda', characterized by soft colors and lush natural backdrops.",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Jahangir’s era was indeed the golden age of Mughal painting, known for portraits, flora/fauna studies (e.g., Ustad Mansur), and European motifs like halos around emperors.",
+        "Statement 2 is incorrect: The Hamza Nama, commissioned by Akbar, blended Persian traditions with strong indigenous Indian styles and techniques (as Indian master painters like Daswanth and Basawan contributed heavily).",
+        "Statement 3 is correct: The Kangra school (Pahari painting) flourished in the late 18th century and is celebrated for its poetic, romantic representation of the 'Gita Govinda' and 'Bhagavata Purana' using gentle hues and botanical details."
+      ],
+      "keyTakeaway": "Hamza Nama represents a synthesis of Persian and Indian styles under Akbar, Jahangir mastered naturalism and portraits, and Kangra specialized in romantic Vaishnavite themes.",
+      "trapAlert": "Do not think Mughal art was purely Persian; it evolved into a distinct synthesis under Akbar and his successors.",
+      "memoryTrick": "Jahangir = Nature & Halos; Akbar's Hamza Nama = Indo-Persian mix; Kangra = Gita Govinda romance."
+    },
+    {
+      "id": "HI_AI_1796320156602_9",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Culture, Heritage & Freedom Movement",
+      "difficulty": "Hard",
+      "question": "With reference to the Indian Councils Act of 1892 and the Morley-Minto Reforms (1909), consider the following statements:\n1. The Indian Councils Act of 1892 allowed members of the legislative councils to discuss the annual budget and put questions to the executive, though supplementary questions were not permitted.\n2. The Morley-Minto Reforms introduced the system of direct elections for the central legislative council for the first time.\n3. Satyendra Prasanna Sinha became the first Indian to be appointed as a law member to the Viceroy's Executive Council under the provisions of the Morley-Minto Reforms.",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The 1892 Act granted the right to discuss the budget and ask questions, but supplementary questions and voting on the budget were strictly prohibited.",
+        "Statement 2 is incorrect: The Morley-Minto Reforms (1909) introduced *indirect* elections for the legislative councils; direct elections were only introduced much later by the Government of India Act of 1919.",
+        "Statement 3 is correct: S.P. Sinha (Lord Sinha) made history by becoming the first Indian member to join the Viceroy's Executive Council as a Law Member following the 1909 reforms."
+      ],
+      "keyTakeaway": "1892 gave budget discussion without supplementary questions; 1909 introduced indirect elections and communal electorates, and inducted S.P. Sinha into the Viceroy's Executive Council.",
+      "trapAlert": "Watch out for 'direct elections' in statement 2—Morley-Minto brought indirect elections; direct elections came via the 1919 Mont-Ford reforms.",
+      "memoryTrick": "1892 = Budget talk, no supplementaries; 1909 = Separate electorates + S.P. Sinha law member."
     }
   ],
   "flashcards": [
