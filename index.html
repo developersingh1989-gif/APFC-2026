@@ -88,7 +88,7 @@ html, body {
   margin: 0; padding: 0;
   background: var(--bg); color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Noto Sans Devanagari", sans-serif;
-  line-height: 1.56; min-height: var(--app-vh); overflow-x: hidden;
+  line-height: 1.56; min-height: var(--app-vh); overflow-x: clip;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 input, select, textarea, button { font: inherit; color: inherit; }
@@ -605,41 +605,87 @@ details.acc-panel summary::-webkit-details-marker { display: none; }
   background: var(--surface); display: flex; gap: 8px; align-items: center;
 }
 
-/* ==================== NON-INTRUSIVE PiP & ARENA COMMS (ALL 7 MODES) ==================== */
-.arena-workspace { display: flex; flex-direction: column; gap: 14px; }
+/* ==================== NON-INTRUSIVE PiP & ARENA COMMS (TOP-DOCKED, QUESTION SCROLLS BEHIND) ==================== */
+.arena-workspace { display: flex; flex-direction: column; gap: 14px; position: relative; }
 .arena-workspace.layout-stacked { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .arena-workspace.layout-pip75 { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
 .arena-comms-panel {
   background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 15px; padding: 10px 12px; box-shadow: var(--shadow-sm);
-  display: none; flex-direction: column; gap: 9px; position: relative;
+  border-radius: 15px; padding: 9px 12px; box-shadow: var(--shadow-sm);
+  display: none; flex-direction: column; gap: 8px; position: relative;
 }
 .arena-comms-panel.show { display: flex; }
 
-/* Mode 1: Docked (below/top strip, never covers question) */
+/* Mode 1: Docked at TOP — stays pinned at top while Question card scrolls smoothly behind it! */
+.arena-comms-panel.mode-docked,
+.arena-comms-panel.mode-minimized {
+  order: -1;
+  position: sticky;
+  top: calc(56px + var(--safe-top));
+  z-index: 44;
+  background: color-mix(in srgb, var(--surface) 93%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(15, 31, 36, 0.14);
+}
+body.focus-active .arena-comms-panel.mode-docked,
+body.focus-active .arena-comms-panel.mode-minimized {
+  top: calc(8px + var(--safe-top));
+}
 .arena-comms-panel.mode-docked .comms-videos { display: flex; gap: 8px; align-items: center; overflow-x: auto; }
-.arena-comms-panel.mode-docked .comms-vid { width: 88px; height: 66px; border-radius: 9px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); }
+.arena-comms-panel.mode-docked .comms-vid { width: 88px; height: 64px; border-radius: 9px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); flex-shrink: 0; }
 
 /* Mode 2: Stacked Side Panel (75% Question / 25% Comms on desktop) */
 .arena-comms-panel.mode-stacked .comms-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
 .arena-comms-panel.mode-stacked .comms-vid { width: 100%; aspect-ratio: 4/3; border-radius: 11px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); }
 
-/* Mode 3: 3/4th PiP Expanded View (75% PiP / 25% Question side-by-side on desktop; tall clean stack on mobile — ZERO overlap!) */
+/* Mode 3: 3/4th PiP Expanded View (75% PiP / 25% Question side-by-side on desktop; tall clean stack on mobile) */
 .arena-comms-panel.mode-pip75 .comms-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .arena-comms-panel.mode-pip75 .comms-vid { width: 100%; min-height: 220px; max-height: 54dvh; border-radius: 13px; object-fit: cover; background: #071018; border: 2px solid var(--accent); }
 
-/* Mode 4: Compact Floating PiP (Draggable + Resizable in unused corner) */
+/* Mode 4: Compact Floating PiP (Anchored Top-Right, Draggable + Resizable) */
 .arena-comms-panel.mode-compact {
-  position: fixed; right: 14px; bottom: calc(var(--nav-h) + 76px + var(--safe-bottom));
+  position: fixed; right: 14px; top: calc(64px + var(--safe-top)); bottom: auto;
   width: 232px; min-width: 190px; max-width: 420px; z-index: 56;
   box-shadow: var(--shadow-lg); touch-action: none; resize: both; overflow: auto;
 }
 .arena-comms-panel.mode-compact .comms-videos { display: flex; gap: 6px; justify-content: center; }
 .arena-comms-panel.mode-compact .comms-vid { width: 96px; height: 74px; border-radius: 9px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); }
 
-/* Mode 5: Minimized PiP Pill */
+/* Mode 5: Minimized PiP Top Pill */
+.arena-comms-panel.mode-minimized { padding: 7px 12px; gap: 6px; }
 .arena-comms-panel.mode-minimized .comms-videos { display: none; }
+
+/* Live Raised-Hand Alert Strip & Enhanced Chat Reply Styling */
+.live-hand-strip {
+  display: none; flex-direction: column; gap: 7px; margin-bottom: 12px;
+}
+.live-hand-strip.show { display: flex; }
+.hand-alert-item {
+  background: linear-gradient(120deg, var(--amber-bg), var(--surface));
+  border: 1.5px solid var(--amber-border); border-radius: 13px;
+  padding: 9px 13px; display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; flex-wrap: wrap; box-shadow: var(--shadow-sm); animation: fadeIn 0.2s ease;
+}
+.hand-alert-item.accepted {
+  background: linear-gradient(120deg, var(--indigo-soft), var(--surface));
+  border-color: color-mix(in srgb, var(--indigo) 45%, transparent);
+}
+.hand-btn-active {
+  background: linear-gradient(135deg, #d97706, #b45309) !important;
+  color: #fff !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #f59e0b 45%, transparent);
+}
+.chat-reply-quote {
+  font-size: 0.75rem; padding: 5px 8px; border-radius: 8px; margin-bottom: 6px;
+  border-left: 3px solid currentColor; background: rgba(0, 0, 0, 0.08); opacity: 0.9;
+}
+.chat-reply-preview {
+  display: none; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 12px; background: var(--accent-soft); border-top: 1px solid var(--border);
+  font-size: 0.76rem; color: var(--accent); font-weight: 700;
+}
+.chat-reply-preview.show { display: flex; }
 
 /* Banners */
 .resume-banner {
@@ -871,6 +917,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
       </div>
     </div>
 
+    <div class="chat-context-pill" id="squadOnlineRoster" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+      <span>🟢 Room Participants</span>
+      <span class="tiny" id="squadRosterCount">1 online</span>
+    </div>
     <div style="padding:8px 12px 0;background:var(--surface-2);border-bottom:1px solid var(--border);">
       <div class="seg-bar" style="margin-bottom:8px;">
         <button class="seg-btn active" id="squadTabChatBtn" onclick="setSquadTab('chat')">💬 Opponents Chat <span id="squadChatUnread"></span></button>
@@ -881,7 +931,12 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
     <!-- Pane 1: Live Opponents Group Chat -->
     <div id="squadPaneChat" style="display:flex;flex-direction:column;flex:1;min-height:0;">
       <div class="chat-messages" id="squadChatMessages" aria-live="polite"></div>
+      <div class="chat-reply-preview" id="squadReplyPreview">
+        <span id="squadReplyText" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Replying...</span>
+        <button class="btn btn-sm" style="min-height:24px;padding:1px 7px;" onclick="clearSquadReply()">✕</button>
+      </div>
       <div class="chat-quick-bar">
+        <button class="chip" onclick="insertCurrentQTag()">📌 Tag Current Q</button>
         <button class="chip" onclick="sendSquadChat('👍 Great point!')">👍 Great point</button>
         <button class="chip" onclick="sendSquadChat('🔥 Ready for the next question!')">🔥 Ready!</button>
         <button class="chip" onclick="sendSquadChat('💡 Can someone explain this option?')">💡 Explain?</button>
@@ -1553,6 +1608,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           <!-- Admin Pending Knock Requests inside Lobby -->
           <div id="lobbyPendingKnocks" class="admin-only" style="display:none;margin:10px 0;"></div>
 
+          <div class="live-hand-strip" id="lobbyHandStrip"></div>
           <div style="margin:12px 0;">
             <div class="h3" style="margin-bottom:8px;">Participants in Study Room</div>
             <div id="lobbyPlayersList" style="display:grid;gap:8px;"></div>
@@ -1560,7 +1616,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           <div class="btn-row">
             <button class="btn btn-indigo" onclick="joinVoiceVideo(false)">🎙️ Voice</button>
             <button class="btn btn-indigo" onclick="joinVoiceVideo(true)">📹 Video + Voice</button>
-            <button class="btn btn-amber" onclick="raiseHandInRoom()">✋ Raise Hand</button>
+            <button class="btn btn-amber" id="btnLobbyRaiseHand" onclick="raiseHandInRoom()">✋ Raise Hand</button>
             <button class="btn btn-primary admin-only" id="btnStartMatch" onclick="hostStartMatch()">▶ Start Live Match</button>
           </div>
         </div>
@@ -1578,7 +1634,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <div class="btn-row" style="gap:6px;">
                 <button class="btn btn-sm" onclick="toggleFocusMode()">🎯 Focus</button>
                 <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Chat <span class="unread-badge" id="liveSquadBadge" style="display:none;">0</span></button>
-                <button class="btn btn-amber btn-sm" onclick="raiseHandInRoom()">✋ Hand <span id="liveHandCount"></span></button>
+                <button class="btn btn-amber btn-sm" id="btnLiveRaiseHand" onclick="raiseHandInRoom()">✋ Hand <span id="liveHandCount"></span></button>
                 <button class="btn btn-sm" onclick="joinVoiceVideo(false)">🎙️</button>
                 <button class="btn btn-sm" onclick="joinVoiceVideo(true)">📹</button>
                 <button class="btn btn-sm" title="Rejoin / Sync Room" onclick="reconnectArenaNow()">🔄</button>
@@ -1588,6 +1644,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <div id="arenaScoreboard" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
           </div>
 
+          <div class="live-hand-strip" id="liveHandAlertStrip"></div>
           <div class="arena-workspace" id="arenaWorkspace">
             <!-- Primary Question + 9-Point Analysis Column (Always 100% Unobstructed!) -->
             <div class="card focus-card-elevated" style="margin-bottom:0;">
@@ -1642,7 +1699,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;cursor:grab;" id="commsDragHandle">
                 <span style="font-size:0.78rem;font-weight:800;color:var(--accent);">🎙️ Room Comms</span>
                 <div class="btn-row" style="gap:4px;">
-                  <button class="chip active" id="cmDockedBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('docked')">Dock</button>
+                  <button class="chip active" id="cmDockedBtn" style="padding:3px 7px;font-size:0.68rem;" title="Dock at Top (Question scrolls behind)" onclick="setCommsLayout('docked')">Dock Top</button>
                   <button class="chip" id="cmStackBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('stacked')">Side Stack</button>
                   <button class="chip" id="cmPip75Btn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('pip75')">3/4 PiP</button>
                   <button class="chip" id="cmCompactBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('compact')">Compact</button>
@@ -1696,7 +1753,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <div>
               <div class="tiny" style="margin-bottom:4px;">Default PiP Layout</div>
               <select class="field" id="profPipDefault" onchange="saveProfilePrefs()">
-                <option value="docked">Docked Strip (Non-Blocking)</option>
+                <option value="docked">Docked at Top (Question Scrolls Behind)</option>
                 <option value="stacked">Side Stack (75% Question / 25% Video)</option>
                 <option value="pip75">3/4th Expanded PiP (Discussion View)</option>
                 <option value="compact">Compact Corner PiP (Resizable)</option>
@@ -1890,7 +1947,7 @@ const state = {
     history: [], heartbeatInt: null, reconnectTimer: null, backoffStep: 0,
     commsLayout: 'docked', localStream: null, micOn: true, camOn: false, mentorBusy: false,
     tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null,
-    squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadSquad: 0,
+    squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadChat: 0, unreadDoubts: 0, replyTo: null,
     liveDirectory: {}
   },
   deferredPrompt: null,
@@ -4072,7 +4129,7 @@ async function createArenaRoom(restoreData = null) {
     state.arena.players = restoreData ? restoreData.players : {};
     state.arena.squadMessages = restoreData?.squadMessages || [];
     state.arena.peerDoubts = restoreData?.peerDoubts || [];
-    state.arena.unreadSquad = 0;
+    state.arena.unreadChat = 0; state.arena.unreadDoubts = 0; state.arena.replyTo = null;
     if (restoreData) {
       state.arena.queue = restoreData.queue || []; state.arena.idx = restoreData.idx || 0;
       state.arena.frozen = !!restoreData.frozen; state.arena.myAnswer = restoreData.myAnswer;
@@ -4348,6 +4405,7 @@ function handleHostData(conn, msg) {
       id:'SC_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
       sender: p ? p.name : (msg.sender || 'Opponent'), isHost: !!(p && p.isHost),
       text: String(msg.text || '').trim().slice(0, 500),
+      replyTo: msg.replyTo ? { sender: String(msg.replyTo.sender || '').slice(0, 40), text: String(msg.replyTo.text || '').slice(0, 100) } : null,
       time: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
     };
     if (!item.text) return;
@@ -4356,7 +4414,7 @@ function handleHostData(conn, msg) {
     broadcastArena({ type:'SQUAD_CHAT_EVENT', item });
     handleSquadChatEvent(item);
     saveArenaSession();
-  } else if (msg.type === 'DOUBT_POST' || msg.type === 'DOUBT_ACCEPT' || msg.type === 'DOUBT_ANSWER' || msg.type === 'DOUBT_UPVOTE' || msg.type === 'DOUBT_RESOLVE') {
+  } else if (msg.type === 'DOUBT_POST' || msg.type === 'DOUBT_LOWER' || msg.type === 'DOUBT_ACCEPT' || msg.type === 'DOUBT_ANSWER' || msg.type === 'DOUBT_UPVOTE' || msg.type === 'DOUBT_RESOLVE') {
     handleHostDoubtAction(pKey, msg);
   }
 }
@@ -4545,13 +4603,13 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('online', () => { if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) reconnectArenaNow(); });
 window.addEventListener('beforeunload', () => { saveSoloProgress(); saveArenaSession(); });
 
-/* ==================== OPPONENTS PEER CHAT + ASK OPPONENTS DOUBTS + RAISE HAND ==================== */
+/* ==================== OPPONENTS PEER CHAT + ASK OPPONENTS DOUBTS + RAISE HAND (REFINED) ==================== */
 function openSquadDrawer(tab = 'chat') {
   state.arena.squadOpen = true;
-  state.arena.unreadSquad = 0;
   setSquadTab(tab);
   document.getElementById('squadChatModal').classList.add('open');
   syncAutoFocus();
+  renderSquadOnlineRoster();
   updateSquadBadges();
   const q = state.arena.queue[state.arena.idx];
   setText('doubtContextLabel', (state.arena.status === 'live' && q)
@@ -4566,12 +4624,49 @@ function closeSquadDrawer() {
 }
 function setSquadTab(tab) {
   state.arena.squadTab = tab;
+  if (tab === 'chat') state.arena.unreadChat = 0;
+  else state.arena.unreadDoubts = 0;
   document.getElementById('squadTabChatBtn')?.classList.toggle('active', tab === 'chat');
   document.getElementById('squadTabDoubtsBtn')?.classList.toggle('active', tab === 'doubts');
   document.getElementById('squadPaneChat').style.display = tab === 'chat' ? 'flex' : 'none';
   document.getElementById('squadPaneDoubts').style.display = tab === 'doubts' ? 'flex' : 'none';
   if (tab === 'chat') renderSquadChat();
   else renderPeerDoubts();
+  updateSquadBadges();
+}
+
+function renderSquadOnlineRoster() {
+  const el = document.getElementById('squadOnlineRoster');
+  if (!el) return;
+  const active = Object.values(state.arena.players || {}).filter(p => p.status !== 'left' && (p.online !== false || p.isHost));
+  const names = active.map(p => (p.isHost ? '👑 ' : '') + p.name).join(', ') || (state.arena.myName || 'You');
+  el.innerHTML = `<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">🟢 ${esc(names)}</span><span class="tiny" style="flex-shrink:0;">${active.length || 1} online</span>`;
+}
+
+function insertCurrentQTag() {
+  const inp = document.getElementById('squadChatInput');
+  if (!inp) return;
+  const q = state.arena.queue[state.arena.idx];
+  const tag = (state.arena.status === 'live' && q) ? `[Q${state.arena.idx + 1} • ${q.shortSubject}] ` : `[Room ${shortCodeDisplay(state.arena.roomCode)}] `;
+  if (!inp.value.startsWith(tag)) inp.value = tag + inp.value;
+  inp.focus();
+}
+
+function setSquadReply(msgId) {
+  const m = (state.arena.squadMessages || []).find(x => x.id === msgId);
+  if (!m) return;
+  state.arena.replyTo = { sender: m.sender, text: m.text.slice(0, 90) };
+  setText('squadReplyText', `↩️ Replying to ${m.sender}: "${m.text.slice(0, 58)}"`);
+  document.getElementById('squadReplyPreview')?.classList.add('show');
+  document.getElementById('squadChatInput')?.focus();
+}
+function clearSquadReply() {
+  state.arena.replyTo = null;
+  document.getElementById('squadReplyPreview')?.classList.remove('show');
+}
+function speakSquadMsg(msgId) {
+  const m = (state.arena.squadMessages || []).find(x => x.id === msgId);
+  if (m) speakText(`${m.sender} said: ${m.text}`, 'Reading Opponent Chat');
 }
 
 function sendSquadChat(preset) {
@@ -4579,12 +4674,16 @@ function sendSquadChat(preset) {
   const text = (preset || (inp ? inp.value : '')).trim();
   if (!text) return;
   if (!preset && inp) inp.value = '';
+  const replyTo = state.arena.replyTo ? { ...state.arena.replyTo } : null;
+  clearSquadReply();
+
   if (state.arena.isGuest) {
     if (!state.arena.hostConn || !state.arena.hostConn.open) { toast('Not connected to room host.', 'amber'); return; }
-    state.arena.hostConn.send({ type:'SQUAD_CHAT_SEND', text, sender:state.arena.myName, playerKey:state.arena.playerKey });
+    state.arena.hostConn.send({ type:'SQUAD_CHAT_SEND', text, replyTo, sender:state.arena.myName, playerKey:state.arena.playerKey });
   } else {
     const item = {
-      id:'SC_'+Date.now(), sender:state.arena.myName || 'Admin', isHost:true, text,
+      id:'SC_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
+      sender:state.arena.myName || 'Admin', isHost:true, text, replyTo,
       time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
     };
     state.arena.squadMessages.push(item);
@@ -4602,8 +4701,9 @@ function handleSquadChatEvent(item) {
   }
   if (!state.arena.squadOpen || state.arena.squadTab !== 'chat') {
     if (item.sender !== state.arena.myName) {
-      state.arena.unreadSquad++;
-      toast(`💬 ${item.sender}: ${item.text.slice(0, 60)}`, 'green');
+      state.arena.unreadChat = (state.arena.unreadChat || 0) + 1;
+      toast(`💬 ${item.sender}: ${item.text.slice(0, 65)}`, 'green');
+      playNotifyChime('msg');
     }
   } else {
     renderSquadChat();
@@ -4613,33 +4713,49 @@ function handleSquadChatEvent(item) {
 function renderSquadChat() {
   const box = document.getElementById('squadChatMessages');
   if (!box) return;
+  renderSquadOnlineRoster();
   if (!state.arena.squadMessages.length) {
     box.innerHTML = `<div class="card-soft" style="text-align:center;margin:auto 0;padding:20px;">
       <div style="font-size:28px;margin-bottom:6px;">💬</div>
       <div style="font-weight:800;">Opponents Group Chat</div>
-      <div class="tiny" style="margin-top:4px;">Discuss questions, share shortcuts, or switch to the <b>🙋 Doubts & Hands</b> tab to ask a structured doubt!</div>
+      <div class="tiny" style="margin-top:4px;">Chat live with opponents, tag the current question, reply to messages, or switch to <b>🙋 Doubts & Hands</b>!</div>
     </div>`;
     return;
   }
   box.innerHTML = state.arena.squadMessages.map(m => {
     const isMe = m.sender === state.arena.myName;
+    const replyHtml = m.replyTo
+      ? `<div class="chat-reply-quote"><b>↩️ ${esc(m.replyTo.sender)}:</b> ${esc(m.replyTo.text)}</div>`
+      : '';
     return `<div class="chat-msg ${isMe ? 'user' : 'ai'}">
       <div class="chat-msg-meta">
-        <span>${m.isHost ? '👑' : '👤'} ${esc(m.sender)} ${m.isHost ? '(Admin)' : ''}</span>
-        <span>${esc(m.time || '')}</span>
+        <span>${m.isHost ? '👑' : '👤'} ${esc(m.sender)} ${m.isHost ? '(Admin)' : ''} • ${esc(m.time || '')}</span>
+        <span style="display:inline-flex;gap:4px;">
+          <button style="font-size:0.72rem;padding:1px 5px;border-radius:6px;background:rgba(128,128,128,0.18);color:inherit;" title="Reply" onclick="setSquadReply('${esc(m.id)}')">↩️</button>
+          <button style="font-size:0.72rem;padding:1px 5px;border-radius:6px;background:rgba(128,128,128,0.18);color:inherit;" title="Listen" onclick="speakSquadMsg('${esc(m.id)}')">🔊</button>
+        </span>
       </div>
+      ${replyHtml}
       <div>${esc(m.text)}</div>
     </div>`;
   }).join('');
   box.scrollTop = box.scrollHeight;
 }
 
+/* Smart Toggle Raise / Lower Hand + Ask Opponents Doubt Board */
+function getMyActiveRaisedHand() {
+  return (state.arena.peerDoubts || []).find(d => d.askerKey === state.arena.playerKey && d.isHand && (d.status === 'open' || d.status === 'accepted'));
+}
+function hasRaisedHandForPlayer(pKey) {
+  return (state.arena.peerDoubts || []).some(d => d.askerKey === pKey && (d.status === 'open' || d.status === 'accepted'));
+}
+
 function postPeerDoubt(isHandOnly = false) {
   const inp = document.getElementById('peerDoubtInput');
   const q = state.arena.queue[state.arena.idx];
-  const qLabel = (state.arena.status === 'live' && q) ? `Q${state.arena.idx + 1} • ${q.shortSubject}` : 'General APFC Doubt';
+  const qLabel = (state.arena.status === 'live' && q) ? `Q${state.arena.idx + 1} • ${q.shortSubject}` : 'Study Room';
   const text = isHandOnly
-    ? `✋ Raised hand on ${qLabel} — looking for an opponent to explain!`
+    ? `✋ Raised hand on ${qLabel} — need help or want to discuss!`
     : (inp ? inp.value : '').trim();
   if (!text) { toast('Type your doubt first, or tap ✋ Raise Hand!', 'amber'); return; }
   if (!isHandOnly && inp) inp.value = '';
@@ -4655,16 +4771,29 @@ function postPeerDoubt(isHandOnly = false) {
     handleHostDoubtAction(state.arena.playerKey, payload);
   }
 }
+
 function raiseHandInRoom() {
+  const myHand = getMyActiveRaisedHand();
+  if (myHand) {
+    lowerMyHand(myHand.id);
+    return;
+  }
   postPeerDoubt(true);
-  if (!state.arena.squadOpen) openSquadDrawer('doubts');
-  else setSquadTab('doubts');
 }
-function acceptPeerDoubt(doubtId) {
+
+function lowerMyHand(doubtId) {
+  const payload = { type:'DOUBT_LOWER', doubtId, playerKey:state.arena.playerKey, sender:state.arena.myName || 'Participant' };
+  if (state.arena.isGuest) state.arena.hostConn?.send(payload);
+  else handleHostDoubtAction(state.arena.playerKey, payload);
+}
+
+function acceptPeerDoubt(doubtId, openDrawerAfter = false) {
   const payload = { type:'DOUBT_ACCEPT', doubtId, playerKey:state.arena.playerKey, sender:state.arena.myName || 'Opponent' };
   if (state.arena.isGuest) state.arena.hostConn?.send(payload);
   else handleHostDoubtAction(state.arena.playerKey, payload);
-  setTimeout(() => document.getElementById('ansInput_' + doubtId)?.focus(), 140);
+  if (openDrawerAfter && !state.arena.squadOpen) openSquadDrawer('doubts');
+  else if (openDrawerAfter) setSquadTab('doubts');
+  setTimeout(() => document.getElementById('ansInput_' + doubtId)?.focus(), 180);
 }
 function submitPeerDoubtAnswer(doubtId) {
   const inp = document.getElementById('ansInput_' + doubtId);
@@ -4694,19 +4823,27 @@ function handleHostDoubtAction(pKey, msg) {
   if (msg.type === 'DOUBT_POST') {
     const d = {
       id:'DB_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
-      askerKey:pKey, asker:actor, qLabel:msg.qLabel || 'Room Doubt',
+      askerKey:pKey, asker:actor, qLabel:msg.qLabel || 'Study Room',
       text:String(msg.text || '').slice(0, 400), isHand:!!msg.isHand,
       status:'open', acceptedBy:'', acceptedKey:'', answers:[],
       time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
     };
     state.arena.peerDoubts.unshift(d);
     state.arena.peerDoubts = state.arena.peerDoubts.slice(0, 40);
-    announce = { text: d.isHand ? `✋ ${actor} raised hand (${d.qLabel}) — tap Doubts to Accept & Answer!` : `🙋 ${actor} asked a doubt (${d.qLabel}) — tap to Accept & Answer!`, tone:'amber', chime:'hand' };
+    announce = { text: d.isHand ? `✋ ${actor} raised hand (${d.qLabel}) — tap Accept & Answer!` : `🙋 ${actor} asked a doubt (${d.qLabel}) — tap to Accept & Answer!`, tone:'amber', chime:'hand', actorKey:pKey };
+  } else if (msg.type === 'DOUBT_LOWER') {
+    const idx = state.arena.peerDoubts.findIndex(x => x.id === msg.doubtId && (x.askerKey === pKey || !state.arena.isGuest));
+    if (idx >= 0) {
+      const removed = state.arena.peerDoubts[idx];
+      if ((removed.answers || []).length === 0) state.arena.peerDoubts.splice(idx, 1);
+      else removed.status = 'resolved';
+      announce = { text:`✋ ${actor} lowered hand.`, tone:'', actorKey:pKey };
+    }
   } else if (msg.type === 'DOUBT_ACCEPT') {
     const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
     if (d && d.status !== 'resolved') {
       d.status = 'accepted'; d.acceptedBy = actor; d.acceptedKey = pKey;
-      announce = { text:`🤝 ${actor} accepted ${d.asker}'s doubt & is answering...`, tone:'green' };
+      announce = { text:`🤝 ${actor} accepted ${d.asker}'s hand/doubt & is answering...`, tone:'green', actorKey:pKey };
     }
   } else if (msg.type === 'DOUBT_ANSWER') {
     const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
@@ -4717,7 +4854,7 @@ function handleHostDoubtAction(pKey, msg) {
         time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
       });
       d.status = 'answered';
-      announce = { text:`💡 ${actor} answered ${d.asker}'s doubt! Everyone can view it now.`, tone:'green', chime:'msg' };
+      announce = { text:`💡 ${actor} answered ${d.asker}'s doubt! Everyone can view it now.`, tone:'green', chime:'msg', actorKey:pKey };
     }
   } else if (msg.type === 'DOUBT_UPVOTE') {
     const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
@@ -4730,7 +4867,7 @@ function handleHostDoubtAction(pKey, msg) {
     const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
     if (d) {
       d.status = 'resolved';
-      announce = { text:`✅ ${d.asker}'s doubt marked Resolved!`, tone:'green' };
+      announce = { text:`✅ ${d.asker}'s doubt marked Resolved!`, tone:'green', actorKey:pKey };
     }
   }
 
@@ -4743,14 +4880,46 @@ function handleDoubtsSync(doubts, announce) {
   state.arena.peerDoubts = Array.isArray(doubts) ? doubts : [];
   if (announce && announce.text) {
     toast(announce.text, announce.tone || 'amber');
-    if (announce.chime) playNotifyChime(announce.chime);
+    if (announce.chime && announce.actorKey !== state.arena.playerKey) playNotifyChime(announce.chime);
   }
   if (!state.arena.squadOpen || state.arena.squadTab !== 'doubts') {
-    if (announce) state.arena.unreadSquad++;
+    if (announce && announce.actorKey !== state.arena.playerKey && announce.chime) {
+      state.arena.unreadDoubts = (state.arena.unreadDoubts || 0) + 1;
+    }
   } else {
     renderPeerDoubts();
   }
+  renderLiveHandStrips();
+  renderLobbyPlayers();
+  renderArenaScoreboard();
   updateSquadBadges();
+}
+
+/* Persistent On-Screen Raised-Hand Alert Banner (Never missed during live match!) */
+function renderLiveHandStrips() {
+  const openItems = (state.arena.peerDoubts || []).filter(d => d.status === 'open' || d.status === 'accepted').slice(0, 3);
+  const htmlStr = openItems.map(d => {
+    const isMe = d.askerKey === state.arena.playerKey;
+    const isAcc = d.status === 'accepted';
+    return `<div class="hand-alert-item ${isAcc ? 'accepted' : ''}">
+      <div style="font-size:0.83rem;line-height:1.35;">
+        <b>${d.isHand ? '✋' : '🙋'} ${esc(d.asker)}</b> <span class="tiny">(${esc(d.qLabel)})</span>
+        <div class="tiny" style="color:var(--text);">${isAcc ? `🤝 <b>${esc(d.acceptedBy)}</b> accepted & is typing an answer...` : esc(d.text)}</div>
+      </div>
+      <div class="btn-row" style="gap:5px;">
+        ${(!isMe && !isAcc) ? `<button class="btn btn-primary btn-sm" style="min-height:30px;padding:4px 10px;" onclick="acceptPeerDoubt('${esc(d.id)}', true)">🤝 Accept & Answer</button>` : ''}
+        ${isMe ? `<button class="btn btn-sm" style="min-height:30px;padding:4px 9px;" onclick="lowerMyHand('${esc(d.id)}')">✋ Lower Hand</button>` : ''}
+        <button class="btn btn-sm" style="min-height:30px;padding:4px 9px;" onclick="openSquadDrawer('doubts')">👁️ Open</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  ['liveHandAlertStrip', 'lobbyHandStrip'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.innerHTML = htmlStr;
+    el.classList.toggle('show', openItems.length > 0);
+  });
 }
 
 function renderPeerDoubts() {
@@ -4760,7 +4929,7 @@ function renderPeerDoubts() {
     box.innerHTML = `<div class="card-soft" style="text-align:center;margin:auto 0;padding:20px;">
       <div style="font-size:28px;margin-bottom:6px;">🙋</div>
       <div style="font-weight:800;">No Peer Doubts or Raised Hands Yet</div>
-      <div class="tiny" style="margin-top:4px;">Ask a doubt above or tap <b>✋ Raise Hand</b>. Any opponent in the room can click <b>🤝 Accept & Answer</b> and share the explanation with everyone!</div>
+      <div class="tiny" style="margin-top:4px;">Type a doubt above or tap <b>✋ Raise Hand</b>. Any opponent can tap <b>🤝 Accept & Answer</b> and share the explanation with everyone!</div>
     </div>`;
     return;
   }
@@ -4792,14 +4961,15 @@ function renderPeerDoubts() {
     const showComposer = (d.status !== 'resolved') && (isAcceptedByMe || d.status === 'answered');
     return `<div class="doubt-card ${cardCls}">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-        <span class="pill">${esc(d.qLabel)}</span>
+        <span class="pill">${esc(d.qLabel)} • ${esc(d.time || '')}</span>
         ${stPill}
       </div>
       <div style="font-weight:800;font-size:0.88rem;">${d.isHand ? '✋' : '🙋'} ${esc(d.asker)}: <span style="font-weight:600;">${esc(d.text)}</span></div>
       ${ansHtml}
       <div class="btn-row" style="gap:6px;">
-        ${(!isAsker && d.status === 'open') ? `<button class="btn btn-primary btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}')">🤝 Accept & Answer</button>` : ''}
-        ${(!isAsker && d.status === 'accepted' && !isAcceptedByMe) ? `<button class="btn btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}')">➕ Help Answer Too</button>` : ''}
+        ${(!isAsker && d.status === 'open') ? `<button class="btn btn-primary btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}', false)">🤝 Accept & Answer</button>` : ''}
+        ${(!isAsker && d.status === 'accepted' && !isAcceptedByMe) ? `<button class="btn btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}', false)">➕ Help Answer Too</button>` : ''}
+        ${(isAsker && d.isHand && (d.status === 'open' || d.status === 'accepted')) ? `<button class="btn btn-sm" onclick="lowerMyHand('${esc(d.id)}')">✋ Lower Hand</button>` : ''}
         ${(canResolve && d.status !== 'resolved') ? `<button class="btn btn-sm" onclick="resolvePeerDoubt('${esc(d.id)}')">✅ Mark Resolved</button>` : ''}
       </div>
       ${showComposer ? `<div style="display:flex;gap:6px;margin-top:4px;">
@@ -4825,16 +4995,38 @@ function speakReviewItem(idx) {
 }
 function updateSquadBadges() {
   const openCount = (state.arena.peerDoubts || []).filter(d => d.status === 'open' || d.status === 'accepted').length;
-  const unread = state.arena.unreadSquad || 0;
+  const unreadTotal = (state.arena.unreadChat || 0) + (state.arena.unreadDoubts || 0);
+  const myHandUp = !!getMyActiveRaisedHand();
+
   ['lobbySquadBadge', 'liveSquadBadge'].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
-    if (unread > 0) { el.textContent = unread; el.style.display = 'inline-flex'; }
+    if (unreadTotal > 0) { el.textContent = unreadTotal; el.style.display = 'inline-flex'; }
     else el.style.display = 'none';
   });
-  setText('liveHandCount', openCount ? `(${openCount})` : '');
-  setText('arenaDoubtBadge', state.arena.peerDoubts.length ? `(${state.arena.peerDoubts.length})` : '');
+
+  setText('squadChatUnread', state.arena.unreadChat ? `(${state.arena.unreadChat})` : '');
   setText('squadDoubtsCount', openCount ? `(${openCount})` : '');
+  setText('arenaDoubtBadge', state.arena.peerDoubts.length ? `(${state.arena.peerDoubts.length})` : '');
+  setText('liveHandCount', openCount ? `(${openCount})` : '');
+
+  // Highlight Raise Hand buttons when user's hand is raised (toggle to Lower!)
+  const bLive = document.getElementById('btnLiveRaiseHand');
+  if (bLive) {
+    bLive.classList.toggle('hand-btn-active', myHandUp);
+    bLive.innerHTML = (myHandUp ? '✋ Hand Up ' : '✋ Hand ') + `<span id="liveHandCount">${openCount ? '(' + openCount + ')' : ''}</span>`;
+  }
+  const bLobby = document.getElementById('btnLobbyRaiseHand');
+  if (bLobby) {
+    bLobby.classList.toggle('hand-btn-active', myHandUp);
+    bLobby.textContent = myHandUp ? '✋ Hand Raised (Lower)' : '✋ Raise Hand';
+  }
+  const bDrawer = document.getElementById('btnDrawerRaiseHand');
+  if (bDrawer) {
+    bDrawer.classList.toggle('hand-btn-active', myHandUp);
+    bDrawer.textContent = myHandUp ? '✋ Lower Hand' : '✋ Raise Hand';
+  }
+  renderLiveHandStrips();
 }
 
 /* ==================== ARENA SHARED ROOM AI MENTOR ==================== */
@@ -5021,26 +5213,30 @@ function checkAllReadyHost() {
 
 function renderLobbyPlayers() {
   const el = document.getElementById('lobbyPlayersList'); if (!el) return;
-  el.innerHTML = Object.values(state.arena.players).map(p => {
+  el.innerHTML = Object.entries(state.arena.players).map(([pk, p]) => {
     const cls = p.status === 'left' ? 'red' : (p.online === false ? 'amber' : 'green');
     const txt = p.status === 'left' ? 'Left Room' : (p.online === false ? 'Away (Preserved)' : 'Ready');
-    return `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;">
+    const handTag = hasRaisedHandForPlayer(pk) ? '<span class="pill amber" style="margin-right:5px;">✋ Hand Up</span>' : '';
+    return `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;gap:8px;flex-wrap:wrap;">
       <b>${esc(p.name)} ${p.isHost ? '(Admin Host)' : ''}</b>
-      <span class="pill ${cls}">${txt}</span>
+      <div>${handTag}<span class="pill ${cls}">${txt}</span></div>
     </div>`;
   }).join('');
+  if (state.arena.squadOpen) renderSquadOnlineRoster();
 }
 function renderArenaScoreboard() {
   const el = document.getElementById('arenaScoreboard'); if (!el) return;
   const letters = ['A', 'B', 'C', 'D'];
-  el.innerHTML = Object.values(state.arena.players).map(p => {
+  el.innerHTML = Object.entries(state.arena.players).map(([pk, p]) => {
     let badge = p.status === 'left' ? '🚪 Left' : (p.online === false ? '📱 Away' : '🤔 Thinking');
     if (p.status !== 'left') {
       if (p.ready) badge = '✅ Ready';
       else if (p.answer !== null) badge = state.arena.frozen ? `Pick: ${p.answer>=0?letters[p.answer]:'Skip'}` : '🔒 Locked';
     }
-    return `<span class="pill ${p.status==='left'?'red':(p.ready?'green':(p.answer!==null?'amber':''))}">${esc(p.name)}: <b>${p.score}</b> • ${badge}</span>`;
+    const handIc = hasRaisedHandForPlayer(pk) ? '✋ ' : '';
+    return `<span class="pill ${p.status==='left'?'red':(handIc?'amber':(p.ready?'green':(p.answer!==null?'amber':'')))}">${handIc}${esc(p.name)}: <b>${p.score}</b> • ${badge}</span>`;
   }).join('');
+  if (state.arena.squadOpen) renderSquadOnlineRoster();
 }
 
 function snapshotSeenArenaQuestions() {
@@ -5288,7 +5484,7 @@ async function joinVoiceVideo(withVideo) {
     lv.srcObject = stream; lv.style.display = withVideo ? 'block' : 'none';
     document.getElementById('arenaCommsPanel').classList.add('show');
     // Auto-place in unused screen area based on saved preference & device width
-    const pref = sessionStorage.getItem('apfc_pip_layout') || state.profile.defaultPip || (withVideo && window.innerWidth >= 1024 ? 'stacked' : 'docked');
+    const pref = sessionStorage.getItem('apfc_pip_layout') || state.profile.defaultPip || 'docked';
     setCommsLayout(pref);
     updateMediaButtons();
     const targets = state.arena.isGuest ? [state.arena.roomCode] : Object.keys(state.arena.conns);
