@@ -230,13 +230,125 @@ body.focus-active .focus-card-elevated {
   margin-left: auto; margin-right: auto;
 }
 .focus-exit-pill {
-  position: fixed; top: calc(11px + var(--safe-top)); right: 14px; z-index: 66;
-  display: none; align-items: center; gap: 6px;
-  padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800;
-  background: var(--surface); color: var(--accent);
-  border: 1.5px solid var(--accent); box-shadow: var(--shadow);
+  position: fixed; top: calc(12px + var(--safe-top)); right: 14px; z-index: 66;
+  display: none; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  color: var(--accent); border: 2px solid var(--accent);
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.28);
+  transition: transform 0.2s cubic-bezier(.22,1.25,.36,1), background 0.2s ease, box-shadow 0.2s ease;
+  animation: focusTargetPulse 2.4s infinite ease-in-out;
 }
+.focus-exit-pill:hover {
+  transform: scale(1.1);
+  background: var(--accent); color: #ffffff;
+  box-shadow: 0 8px 26px rgba(15, 118, 110, 0.44);
+}
+.focus-exit-pill:active { transform: scale(0.92); }
 body.focus-active .focus-exit-pill { display: inline-flex; }
+.focus-target-svg { display: block; overflow: visible; }
+.ft-ring-outer { transform-origin: 18px 18px; animation: ftSpinSlow 9s linear infinite; }
+.ft-ring-mid { transform-origin: 18px 18px; animation: ftBreath 2.4s ease-in-out infinite; }
+.ft-dot { transform-origin: 18px 18px; animation: ftDotBeat 1.8s ease-in-out infinite; }
+@keyframes focusTargetPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.42), 0 6px 18px rgba(15, 118, 110, 0.24); }
+  50% { box-shadow: 0 0 0 10px rgba(15, 118, 110, 0), 0 8px 22px rgba(15, 118, 110, 0.34); }
+}
+@keyframes ftSpinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ftBreath { 0%, 100% { opacity: 0.95; transform: scale(1); } 50% { opacity: 0.65; transform: scale(0.9); } }
+@keyframes ftDotBeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+
+/* ==================== BILINGUAL EN / हिंदी TOGGLE + SHIMMER & SMOOTH ANIMATIONS ==================== */
+.lang-toggle {
+  display: inline-flex; align-items: center; gap: 2px;
+  background: var(--surface-2); border: 1.5px solid color-mix(in srgb, var(--accent) 32%, var(--border));
+  border-radius: 999px; padding: 2px; flex-shrink: 0;
+}
+.lang-btn {
+  padding: 4px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 800;
+  color: var(--muted); transition: all 0.18s ease; line-height: 1.25; white-space: nowrap;
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active {
+  background: linear-gradient(135deg, #0f766e, #0d9488); color: #ffffff;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+}
+
+/* Shimmer Skeleton Loader (Smooth wave while loading / translating) */
+.shimmer-wrap { display: flex; flex-direction: column; gap: 11px; padding: 8px 2px; animation: fadeIn 0.2s ease; }
+.shimmer-bar {
+  position: relative; overflow: hidden; border-radius: 10px;
+  background: var(--bg-2); min-height: 16px;
+}
+.shimmer-bar::after {
+  content: ""; position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--surface) 78%, var(--accent-soft)) 48%, transparent 100%);
+  animation: shimmerSweep 1.35s infinite ease-in-out;
+}
+.shimmer-card { height: 52px; border-radius: 13px; }
+@keyframes shimmerSweep { 100% { transform: translateX(100%); } }
+
+/* Engaging Question, Statement, Option & Analysis Animations */
+.q-anim-enter { animation: qGlideIn 0.34s cubic-bezier(.22,.68,.36,1) both; }
+@keyframes qGlideIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.stmt-card { animation: stmtStagger 0.32s cubic-bezier(.22,.68,.36,1) both; }
+.stmt-card:nth-child(1) { animation-delay: 40ms; }
+.stmt-card:nth-child(2) { animation-delay: 85ms; }
+.stmt-card:nth-child(3) { animation-delay: 130ms; }
+.stmt-card:nth-child(4) { animation-delay: 175ms; }
+@keyframes stmtStagger {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.opt-btn {
+  position: relative; overflow: hidden;
+  transition: transform 0.16s cubic-bezier(.22,.68,.36,1), border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+.opt-btn.opt-enter { animation: optGlideIn 0.28s cubic-bezier(.22,.68,.36,1) both; }
+.opt-btn.opt-enter:nth-child(1) { animation-delay: 30ms; }
+.opt-btn.opt-enter:nth-child(2) { animation-delay: 75ms; }
+.opt-btn.opt-enter:nth-child(3) { animation-delay: 120ms; }
+.opt-btn.opt-enter:nth-child(4) { animation-delay: 165ms; }
+@keyframes optGlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.opt-btn:hover:not(:disabled) { transform: translateX(3px); box-shadow: 0 4px 14px rgba(15, 118, 110, 0.1); }
+.opt-btn:active:not(:disabled) { transform: scale(0.985); }
+.opt-btn.correct { animation: optCorrectPop 0.38s cubic-bezier(.22,1.25,.36,1); }
+.opt-btn.wrong { animation: optWrongShake 0.36s ease; }
+@keyframes optCorrectPop {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.018); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 24%, transparent); }
+  100% { transform: scale(1); }
+}
+@keyframes optWrongShake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-6px); }
+  48% { transform: translateX(5px); }
+  74% { transform: translateX(-3px); }
+}
+.analysis-shell { animation: analysisReveal 0.34s cubic-bezier(.22,.68,.36,1); }
+@keyframes analysisReveal {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.prog-fill { position: relative; overflow: hidden; }
+.prog-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.42), transparent);
+  transform: translateX(-100%); animation: shimmerSweep 2.4s infinite ease-in-out;
+}
+.kpi { transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease; }
+.kpi:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 42%, var(--border)); box-shadow: var(--shadow); }
+@media (prefers-reduced-motion: reduce) {
+  .focus-exit-pill, .ft-ring-outer, .ft-ring-mid, .ft-dot, .shimmer-bar::after, .q-anim-enter, .stmt-card, .opt-btn, .prog-fill::after { animation: none !important; transition: none !important; }
+}
 
 /* ==================== CONTENT, CARDS & GRIDS ==================== */
 .content {
@@ -896,7 +1008,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
 <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 
 <!-- Quick Exit Focus Mode Floating Pill -->
-<button class="focus-exit-pill" aria-label="Exit Focus Mode" onclick="toggleFocusMode(false)">🎯 Focus Mode ON • Exit (F)</button>
+<button class="focus-exit-pill" title="Focus Mode ON • Tap to Exit (F)" aria-label="Exit Focus Mode" onclick="toggleFocusMode(false)"><svg class="focus-target-svg" viewBox="0 0 36 36" width="24" height="24" aria-hidden="true"><circle class="ft-ring-outer" cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-dasharray="6 4"/><circle class="ft-ring-mid" cx="18" cy="18" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle class="ft-dot" cx="18" cy="18" r="3.2" fill="currentColor"/></svg></button>
 
 <!-- Global Audio Reading (TTS) Player Bar -->
 <div class="tts-bar" id="ttsBar" role="region" aria-label="Audio Reader Controls">
@@ -918,14 +1030,18 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           <div class="tiny" id="chatSubtitle">Continuous doubt chat • Gemini Ready</div>
         </div>
       </div>
-      <div class="btn-row" style="gap:5px;">
+      <div class="btn-row" style="gap:6px;flex-wrap:nowrap;">
+        <div class="lang-toggle" role="group" aria-label="AI Response Language">
+          <button class="lang-btn active" id="chatLangEnBtn" onclick="setChatLanguage('en')">EN</button>
+          <button class="lang-btn" id="chatLangHiBtn" onclick="setChatLanguage('hi')">हिंदी</button>
+        </div>
         <button class="icon-btn" title="Clear current conversation" aria-label="Clear chat" onclick="clearCurrentChat()">🗑️</button>
         <button class="icon-btn" title="Close chat (Esc)" aria-label="Close chat" onclick="closeAiChat()">✕</button>
       </div>
     </div>
     <div class="chat-context-pill" id="chatContextPill">Context: UPSC EPFO APFC 2026</div>
     <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-    <div class="chat-quick-bar" aria-label="Suggested follow-up questions">
+    <div class="chat-quick-bar" id="chatQuickBar" aria-label="Suggested follow-up questions">
       <button class="chip" onclick="sendAiChat('Explain this concept simply in Hinglish with a clear takeaway')">🇮🇳 Explain in Hinglish</button>
       <button class="chip" onclick="sendAiChat('Why are the other options wrong? Break down each option briefly')">🔍 Breakdown Options</button>
       <button class="chip" onclick="sendAiChat('Give a real-life Indian workplace example so I remember this forever')">💡 Real Example</button>
@@ -1134,6 +1250,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           <button class="zoom-btn" title="Zoom Out (Alt + -)" aria-label="Zoom out" onclick="adjustZoom(-10)">A−</button>
           <button class="zoom-val" id="zoomValLabel" title="Reset Zoom to 100% (Alt + 0)" onclick="applyZoom(100)">100%</button>
           <button class="zoom-btn" title="Zoom In (Alt + =)" aria-label="Zoom in" onclick="adjustZoom(10)">A+</button>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Question Display Language (Personal)">
+          <button class="lang-btn active" data-app-lang="en" onclick="setAppLanguage('en')">EN</button>
+          <button class="lang-btn" data-app-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
         </div>
         <span class="pill accent" id="hdrCountdown">⏳ --d</span>
         <span class="pill amber" id="hdrXp">⚡ 0 XP</span>
@@ -1409,6 +1529,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <span class="pill red" id="soloQDiff">Hard</span>
             </div>
             <div class="btn-row" style="gap:6px;">
+              <div class="lang-toggle" role="group" aria-label="Question Language">
+                <button class="lang-btn active" data-app-lang="en" onclick="setAppLanguage('en')">EN</button>
+                <button class="lang-btn" data-app-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
+              </div>
               <button class="btn btn-sm" title="Read Question & Options Aloud (R)" onclick="speakCurrentQuestion('solo')">🔊 Read</button>
               <button class="btn btn-sm" id="btnSoloReview" title="Mark for Review" onclick="toggleReviewCurrent('solo')">🚩</button>
               <button class="btn btn-sm" id="btnSoloBookmark" title="Bookmark Question" onclick="toggleBookmarkCurrent('solo')">🔖</button>
@@ -1761,6 +1885,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <div class="section-head" style="margin-bottom:6px;">
                 <span class="tiny" style="font-weight:800;">LIVE SYNCHRONIZED MOCK</span>
                 <div class="btn-row" style="gap:6px;">
+                  <div class="lang-toggle" role="group" aria-label="My Question Language">
+                    <button class="lang-btn active" data-app-lang="en" onclick="setAppLanguage('en')">EN</button>
+                    <button class="lang-btn" data-app-lang="hi" onclick="setAppLanguage('hi')">हिंदी</button>
+                  </div>
                   <button class="btn btn-sm" onclick="speakCurrentQuestion('arena')">🔊 Read Q</button>
                   <button class="btn btn-sm" title="Ask Opponents a Doubt" onclick="openSquadDrawer('doubts')">🙋 Ask Opponents</button>
                   <button class="btn btn-sm" id="btnArenaReview" onclick="toggleReviewCurrent('arena')">🚩</button>
@@ -2016,9 +2144,13 @@ const state = {
   activities: [],
   profile: { name: 'Admin', autoFocus: true, defaultPip: 'docked' },
   stats: { correct: 0, wrong: 0, xp: 0, bySubj: {}, wrongIds: [], milestoneClaimedAt: 0, streak: 1, lastActiveDay: '' },
-  ui: { zoom: 100, focusEnabled: true, focusManualOff: false, recommendedSubj: 'ir_labour', wakeLock: null },
+  ui: { zoom: 100, lang: 'en', focusEnabled: true, focusManualOff: false, recommendedSubj: 'ir_labour', wakeLock: null },
+  hiCache: {},
+  hiInFlight: {},
+  hiFailedIds: new Set(),
+  hiPendingSeq: { solo: 0, arena: 0 },
   tts: { active: false, paused: false, rate: 1.0, queue: [], idx: 0, activeEl: null },
-  chat: { open: false, mode: 'solo', key: '', contextText: '', threads: {}, busy: false, thinkInt: null },
+  chat: { open: false, mode: 'solo', key: '', lang: 'en', contextText: '', threads: {}, busy: false, thinkInt: null },
   solo: {
     mode: 'teacher', selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, answers: {}, timer: 120, timerInt: null, paused: false
@@ -2074,6 +2206,9 @@ function loadUserProgress() {
   const pr = lsGet('profile', null);
   if (pr) state.profile = { name:'Admin', autoFocus:true, defaultPip:'docked', ...pr };
   state.ui.focusEnabled = state.profile.autoFocus !== false;
+  state.ui.lang = lsGet('pref_lang', 'en') === 'hi' ? 'hi' : 'en';
+  state.chat.lang = state.ui.lang;
+  state.hiCache = lsGet('hi_q_cache_v1', {}) || {};
   state.arena.commsLayout = sessionStorage.getItem('apfc_pip_layout') || state.profile.defaultPip || 'docked';
   updateDailyStreak();
 }
@@ -2307,8 +2442,9 @@ function stopTts(cancelApi = true) {
 }
 
 function speakCurrentQuestion(mode) {
-  const q = mode === 'arena' ? state.arena.queue[state.arena.idx] : state.solo.queue[state.solo.idx];
-  if (!q) return;
+  const rawQ = mode === 'arena' ? state.arena.queue[state.arena.idx] : state.solo.queue[state.solo.idx];
+  if (!rawQ) return;
+  const q = getLocalizedQ(rawQ);
   const bodyEl = document.getElementById(mode + 'QBody');
   const optsEl = document.getElementById(mode + 'Opts');
   const segs = [];
@@ -2322,8 +2458,9 @@ function speakCurrentQuestion(mode) {
   speakQueue(segs, 'Reading Question');
 }
 function speakCurrentAnalysis(mode, part = 'all') {
-  const q = mode === 'arena' ? state.arena.queue[state.arena.idx] : state.solo.queue[state.solo.idx];
-  if (!q) return;
+  const rawQ = mode === 'arena' ? state.arena.queue[state.arena.idx] : state.solo.queue[state.solo.idx];
+  if (!rawQ) return;
+  const q = getLocalizedQ(rawQ);
   const letters = ['A', 'B', 'C', 'D'];
   const rightWhy = (q.rationale?.[q.answer] || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
   const segs = [];
@@ -2544,6 +2681,7 @@ function openAiChat(mode) {
   }
 
   state.chat.open = true;
+  setChatLanguage(state.chat.lang || state.ui.lang || 'en', true);
   syncAutoFocus();
   renderChatMessages();
   document.getElementById('aiChatModal').classList.add('open');
@@ -2582,11 +2720,11 @@ async function sendAiChat(presetText) {
         toast('Reconnecting to Host... tap 🔄 Rejoin and retry.', 'amber');
         return;
       }
-      state.arena.hostConn.send({ type:'MENTOR_ASK', query:text, qId:q.id, playerKey:state.arena.playerKey });
-      toast('📤 Sent your doubt to Host AI Mentor...', 'amber');
+      state.arena.hostConn.send({ type:'MENTOR_ASK', query:text, qId:q.id, lang:state.chat.lang, playerKey:state.arena.playerKey });
+      toast(state.chat.lang === 'hi' ? '📤 आपका डाउट हिंदी रिस्पॉन्स के लिए Host AI को भेज दिया गया...' : '📤 Sent your doubt to Host AI Mentor...', 'amber');
       return;
     } else {
-      processHostArenaMentor(state.arena.myName || 'Host', text, q.id);
+      processHostArenaMentor(state.arena.myName || 'Host', text, q.id, state.chat.lang);
       return;
     }
   }
@@ -2595,7 +2733,10 @@ async function sendAiChat(presetText) {
   state.chat.busy = true;
   renderChatMessages();
 
-  const sysPrompt = `You are a warm, crisp UPSC EPFO APFC 2026 mentor. Structure answers cleanly with short headings & bullet points. Do NOT use raw LaTeX dollar signs—use clean Unicode (₹, ≤, 7⁸⁶). Never hallucinate stats.\n\nContext:\n${state.chat.contextText}`;
+  const langDirective = state.chat.lang === 'hi'
+    ? 'LANGUAGE RULE: Respond STRICTLY in pure, natural Hindi written in Devanagari script (हिंदी फ़ॉन्ट में लिखें). Use clear Hindi headings and bullet points. You may include standard official Act names or acronyms like EPFO/APFC in brackets for exam clarity, but write all explanations in Devanagari Hindi—never Romanized Hinglish.'
+    : 'LANGUAGE RULE: Respond in crisp, clear English.';
+  const sysPrompt = `You are a warm, crisp UPSC EPFO APFC 2026 mentor. ${langDirective} Structure answers cleanly with short headings & bullet points. Do NOT use raw LaTeX dollar signs—use clean Unicode (₹, ≤, 7⁸⁶). Never hallucinate stats.\n\nContext:\n${state.chat.contextText}`;
   const history = state.chat.threads[key]
     .filter(m => m.status === 'done')
     .slice(-10)
@@ -2651,13 +2792,15 @@ function renderChatMessages() {
         </div>`;
       }
       const isErr = m.status === 'error';
+      const displayTxt = (m.showingHi && m.hiText) ? m.hiText : m.text;
       const body = isErr
         ? `<span style="color:var(--red)">❌ ${esc(m.text)}</span>${!state.arena.isGuest ? `<div style="margin-top:8px;"><button class="btn btn-sm" onclick="closeAiChat();switchTab('bank');">⚙️ Open API Settings</button></div>` : ''}`
-        : renderMentorMarkdown(m.text) + (m.status === 'streaming' ? ' <span class="tiny" style="color:var(--accent);">▍</span>' : '');
+        : renderMentorMarkdown(displayTxt) + (m.status === 'streaming' ? ' <span class="tiny" style="color:var(--accent);">▍</span>' : '');
+      const hasDev = /[ऀ-ॿ]/.test(m.text || '');
       return `<div class="chat-msg ai">
         <div class="chat-msg-meta">
           <span style="color:var(--accent);">🤖 ${esc(m.sender || 'AI Mentor')} ${m.model ? '• ' + esc(m.model) : ''}</span>
-          ${m.status === 'done' ? `<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:0.7rem;" onclick="speakChatMessage(${idx})">🔊 Listen</button>` : ''}
+          ${m.status === 'done' ? `<span style="display:inline-flex;gap:4px;">${!hasDev ? `<button class="btn btn-sm" style="min-height:24px;padding:2px 7px;font-size:0.68rem;" onclick="translateChatMessageInline(${idx})">${m.showingHi ? 'EN' : 'हिंदी'}</button>` : ''}<button class="btn btn-sm" style="min-height:24px;padding:2px 8px;font-size:0.7rem;" onclick="speakChatMessage(${idx})">🔊 Listen</button></span>` : ''}
         </div>
         <div>${body}</div>
       </div>`;
@@ -2683,7 +2826,269 @@ function renderChatMessages() {
 }
 function speakChatMessage(idx) {
   const list = state.chat.threads[state.chat.key] || [];
-  if (list[idx]) speakText(list[idx].text, 'Reading AI Mentor');
+  if (list[idx]) speakText((list[idx].showingHi && list[idx].hiText) ? list[idx].hiText : list[idx].text, 'Reading AI Mentor');
+}
+
+/* ==================== PER-USER BILINGUAL (EN / हिंदी) TRANSLATION ENGINE & SHIMMER LOADERS ==================== */
+function getQuestionShimmerHTML(includeOptions = true) {
+  let out = `<div class="shimmer-wrap" aria-label="Loading question">
+    <div class="shimmer-bar" style="height:20px;width:92%;"></div>
+    <div class="shimmer-bar" style="height:20px;width:78%;"></div>
+    <div class="shimmer-bar" style="height:44px;width:100%;border-radius:12px;"></div>
+    <div class="shimmer-bar" style="height:44px;width:100%;border-radius:12px;"></div>
+    <div class="shimmer-bar" style="height:16px;width:62%;"></div>
+  </div>`;
+  if (includeOptions) {
+    out += `<div class="shimmer-wrap" style="margin-top:8px;">
+      <div class="shimmer-bar shimmer-card"></div>
+      <div class="shimmer-bar shimmer-card"></div>
+      <div class="shimmer-bar shimmer-card"></div>
+      <div class="shimmer-bar shimmer-card"></div>
+    </div>`;
+  }
+  return out;
+}
+function getInlineShimmerHTML(lines = 3) {
+  const widths = ['92%', '78%', '64%', '85%'];
+  return `<div class="shimmer-wrap">${Array.from({ length: lines }, (_, i) => `<div class="shimmer-bar" style="height:15px;width:${widths[i % widths.length]};"></div>`).join('')}</div>`;
+}
+
+function saveHiCache() {
+  const keys = Object.keys(state.hiCache || {});
+  if (keys.length > 260) {
+    keys.slice(0, keys.length - 260).forEach(k => delete state.hiCache[k]);
+  }
+  lsSet('hi_q_cache_v1', state.hiCache);
+}
+
+function normalizeDevanagariStmtNums(text) {
+  const devMap = {'०':'0','१':'1','२':'2','३':'3','४':'4','५':'5','६':'6','७':'7','८':'8','९':'9'};
+  return String(text || '').split('\n').map(line => {
+    return line.replace(/^([०-९]+)\s*([.)])\s*/, (_, d, sep) => {
+      const ascii = d.split('').map(c => devMap[c] || c).join('');
+      return ascii + '. ';
+    });
+  }).join('\n');
+}
+
+async function translateTextToHindiFree(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return '';
+  // 1. Primary: Fast free Google Translate public GTX endpoint (zero API key needed for any Guest/Host!)
+  try {
+    const url = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=hi&dt=t&q=' + encodeURIComponent(clean);
+    const r = await fetch(url);
+    if (r.ok) {
+      const data = await r.json();
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        const out = data[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('');
+        if (out.trim()) return out.trim();
+      }
+    }
+  } catch {}
+  // 2. Fallback: Free MyMemory public translation API
+  try {
+    if (clean.length <= 490) {
+      const r2 = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(clean) + '&langpair=en|hi');
+      if (r2.ok) {
+        const d2 = await r2.json();
+        const t2 = d2?.responseData?.translatedText || '';
+        if (t2 && !t2.includes('MYMEMORY WARNING')) return t2.trim();
+      }
+    }
+  } catch {}
+  return '';
+}
+
+async function translateStringsBatchToHindi(arr) {
+  const nonEmptyIdx = [];
+  arr.forEach((s, i) => { if (String(s || '').trim()) nonEmptyIdx.push(i); });
+  if (!nonEmptyIdx.length) return arr.map(() => '');
+  const results = arr.map(s => String(s || ''));
+  // Run fast parallel translations (small chunks keep formatting exact and speed ~300ms!)
+  await Promise.all(nonEmptyIdx.map(async i => {
+    const tr = await translateTextToHindiFree(arr[i]);
+    if (tr) results[i] = tr;
+  }));
+  return results;
+}
+
+async function translateQuestionViaGemini(q) {
+  const prompt = `Translate this UPSC EPFO APFC question & analysis into crisp, accurate Devanagari Hindi (हिंदी). Keep statement numbers (1., 2., 3.) separated by \\n. Return STRICT JSON only:
+{"question":"...","options":["...","...","...","..."],"rationale":["...","...","...","..."],"keyTakeaway":"...","trapAlert":"...","memoryTrick":"..."}
+
+Source JSON:
+${JSON.stringify({ question:q.question, options:q.options, rationale:q.rationale||[], keyTakeaway:q.keyTakeaway||'', trapAlert:q.trapAlert||'', memoryTrick:q.memoryTrick||'' })}`;
+  const res = await callGemini(prompt, true);
+  const obj = JSON.parse(extractJson(res.text));
+  if (obj && obj.question && Array.isArray(obj.options) && obj.options.length === 4) {
+    obj.question = normalizeDevanagariStmtNums(obj.question);
+    return obj;
+  }
+  return null;
+}
+
+function getLocalizedQ(q) {
+  if (!q) return q;
+  if (state.ui.lang !== 'hi') return q;
+  if (q.hi && q.hi.question && Array.isArray(q.hi.options)) {
+    return { ...q, ...q.hi };
+  }
+  const cached = state.hiCache[q.id];
+  if (cached && cached.question && Array.isArray(cached.options)) {
+    return { ...q, ...cached };
+  }
+  return q;
+}
+
+function hasHindiReady(q) {
+  if (!q) return true;
+  if (q.hi && q.hi.question && Array.isArray(q.hi.options)) return true;
+  const c = state.hiCache[q.id];
+  return !!(c && c.question && Array.isArray(c.options));
+}
+
+async function ensureHindiForQuestion(q) {
+  if (!q || hasHindiReady(q)) return getLocalizedQ(q);
+  if (state.hiInFlight[q.id]) return state.hiInFlight[q.id];
+
+  const task = (async () => {
+    try {
+      // Translate question + 4 options + analysis fields in parallel via free instant translator (works for ALL guests & hosts!)
+      const qLines = formatMath(q.question).split('\n').map(l => l.trim()).filter(Boolean);
+      const [trLines, trOpts, trRat, trInsights] = await Promise.all([
+        translateStringsBatchToHindi(qLines),
+        translateStringsBatchToHindi((q.options || []).map(o => formatMath(o))),
+        translateStringsBatchToHindi((q.rationale || []).map(r => formatMath(r))),
+        translateStringsBatchToHindi([formatMath(q.keyTakeaway || ''), formatMath(q.trapAlert || ''), formatMath(q.memoryTrick || '')])
+      ]);
+      const trQ = normalizeDevanagariStmtNums(trLines.join('\n'));
+      const looksHindi = /[\u0900-\u097F]/.test(trQ + trOpts.join(''));
+      if (looksHindi) {
+        state.hiCache[q.id] = {
+          question: trQ,
+          options: trOpts,
+          rationale: trRat,
+          keyTakeaway: trInsights[0] || q.keyTakeaway || '',
+          trapAlert: trInsights[1] || q.trapAlert || '',
+          memoryTrick: trInsights[2] || q.memoryTrick || ''
+        };
+        saveHiCache();
+        return getLocalizedQ(q);
+      }
+      // Fallback: Gemini (if local key available)
+      if (getGemConfig().key) {
+        const gObj = await translateQuestionViaGemini(q);
+        if (gObj) {
+          state.hiCache[q.id] = gObj;
+          saveHiCache();
+          return getLocalizedQ(q);
+        }
+      }
+      // Fallback for Guest in Arena: ask Host to translate privately via Gemini relay
+      if (state.arena.isGuest && state.arena.hostConn?.open) {
+        state.arena.hostConn.send({ type:'TRANSLATE_Q_REQ', qId:q.id, q });
+      }
+      state.hiFailedIds.add(q.id);
+    } catch {
+      state.hiFailedIds.add(q.id);
+    }
+    return getLocalizedQ(q);
+  })();
+
+  state.hiInFlight[q.id] = task;
+  try { return await task; }
+  finally { delete state.hiInFlight[q.id]; }
+}
+
+function prefetchNextHindiQuestion(mode) {
+  if (state.ui.lang !== 'hi') return;
+  const list = mode === 'arena' ? state.arena.queue : state.solo.queue;
+  const idx = mode === 'arena' ? state.arena.idx : state.solo.idx;
+  const nxt = list[idx + 1];
+  if (nxt && !hasHindiReady(nxt)) ensureHindiForQuestion(nxt).catch(() => {});
+}
+
+function syncLangToggleButtons() {
+  const lang = state.ui.lang || 'en';
+  document.querySelectorAll('[data-app-lang]').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-app-lang') === lang);
+  });
+  document.documentElement.setAttribute('lang', lang === 'hi' ? 'hi' : 'en');
+}
+
+function setAppLanguage(lang) {
+  const next = lang === 'hi' ? 'hi' : 'en';
+  if (state.ui.lang === next) return;
+  state.ui.lang = next;
+  if (next === 'hi') state.hiFailedIds.clear();
+  lsSet('pref_lang', next);
+  // Also sync default AI chat language with user's choice
+  setChatLanguage(next, true);
+  syncLangToggleButtons();
+  toast(next === 'hi' ? '🇮🇳 आपकी भाषा हिंदी सेट हो गई है (बाकी सब अपनी भाषा में देख सकते हैं)' : '🌐 Your display language is now English (independent for each user)', 'green');
+
+  if (state.activeTab === 'solo' && state.solo.queue.length) renderSoloQuestion();
+  if (state.activeTab === 'arena') {
+    if (state.arena.status === 'live') {
+      renderArenaQuestionUI();
+      if (state.arena.frozen) freezeAndRevealArena(true);
+    } else if (state.arena.status === 'finished' || state.arena.status === 'ended') {
+      renderFullReviewList();
+    }
+  }
+}
+
+function setChatLanguage(lang, silent = false) {
+  const next = lang === 'hi' ? 'hi' : 'en';
+  state.chat.lang = next;
+  document.getElementById('chatLangEnBtn')?.classList.toggle('active', next === 'en');
+  document.getElementById('chatLangHiBtn')?.classList.toggle('active', next === 'hi');
+  updateChatQuickChips();
+  if (!silent) {
+    toast(next === 'hi' ? '🤖 AI रिस्पॉन्स अब हिंदी फ़ॉन्ट (देवनागरी) में आएंगे!' : '🤖 AI responses switched to English!', 'green');
+  }
+}
+
+function updateChatQuickChips() {
+  const bar = document.getElementById('chatQuickBar');
+  const inp = document.getElementById('aiChatInput');
+  if (!bar) return;
+  if (state.chat.lang === 'hi') {
+    if (inp) inp.placeholder = 'हिंदी या अंग्रेज़ी में अपना डाउट पूछें...';
+    bar.innerHTML = `
+      <button class="chip" onclick="sendAiChat('इस अवधारणा को सरल हिंदी में मुख्य निष्कर्ष के साथ समझाएँ')">🇮🇳 सरल हिंदी में समझाएँ</button>
+      <button class="chip" onclick="sendAiChat('अन्य विकल्प गलत क्यों हैं? प्रत्येक विकल्प को संक्षेप में समझाएँ')">🔍 विकल्पों का विश्लेषण</button>
+      <button class="chip" onclick="sendAiChat('भारत के वास्तविक कार्यस्थल का एक आसान उदाहरण दें ताकि यह हमेशा याद रहे')">💡 वास्तविक उदाहरण</button>
+      <button class="chip" onclick="sendAiChat('इस प्रश्न में UPSC का मुख्य ट्रैप क्या है और उससे कैसे बचें?')">⚠️ UPSC ट्रैप</button>
+      <button class="chip" onclick="sendAiChat('इसी विषय पर UPSC APFC स्तर का 1 बहु-कथन (multi-statement) MCQ उत्तर सहित बनाएँ')">📝 ऐसा ही 1 MCQ</button>`;
+  } else {
+    if (inp) inp.placeholder = 'Ask a follow-up doubt in English or Hindi...';
+    bar.innerHTML = `
+      <button class="chip" onclick="sendAiChat('Explain this concept simply with a crisp UPSC takeaway')">💡 Simple Concept</button>
+      <button class="chip" onclick="sendAiChat('Why are the other options wrong? Break down each option briefly')">🔍 Breakdown Options</button>
+      <button class="chip" onclick="sendAiChat('Give a real-life Indian workplace example so I remember this forever')">🇮🇳 Real Example</button>
+      <button class="chip" onclick="sendAiChat('What is the exact UPSC exam trap here and how do I avoid it?')">⚠️ Exam Trap</button>
+      <button class="chip" onclick="sendAiChat('Create 1 similar UPSC APFC multi-statement practice MCQ with answer')">📝 Similar MCQ</button>`;
+  }
+}
+
+async function translateChatMessageInline(idx) {
+  const list = state.chat.threads[state.chat.key] || [];
+  const m = list[idx];
+  if (!m || !m.text) return;
+  if (m.hiText && m.showingHi) {
+    m.showingHi = false; renderChatMessages(); return;
+  }
+  if (m.hiText && !m.showingHi) {
+    m.showingHi = true; renderChatMessages(); return;
+  }
+  toast('⏳ हिंदी में अनुवाद हो रहा है...', 'amber');
+  const lines = m.text.split('\n');
+  const tr = await translateStringsBatchToHindi(lines);
+  m.hiText = tr.join('\n');
+  m.showingHi = true;
+  renderChatMessages();
 }
 
 /* ==================== MATH & MARKDOWN FORMATTER ==================== */
@@ -3135,20 +3540,37 @@ function renderSoloQuestion() {
   setText('btnSoloBookmark', state.bookmarks.has(q.id) ? '🔖 Saved' : '🔖');
   setText('btnSoloReview', state.reviewIds.has(q.id) ? '🚩 Marked' : '🚩');
 
-  document.getElementById('soloQBody').innerHTML = renderQuestionHTML(q.question);
-
+  const bodyEl = document.getElementById('soloQBody');
+  const optsEl = document.getElementById('soloOpts');
   const letters = ['A', 'B', 'C', 'D'];
-  document.getElementById('soloOpts').innerHTML = q.options.map((op, i) => {
-    let cls = 'opt-btn', rightTag = '';
-    if (answered) {
-      if (i === q.answer) { cls += ' correct'; rightTag = '<span class="pill green" style="font-size:0.7rem;">✓ Correct</span>'; }
-      else if (i === ans) { cls += ' wrong'; rightTag = '<span class="pill red" style="font-size:0.7rem;">✕ Your Pick</span>'; }
-    }
-    return `<button class="${cls}" role="radio" aria-checked="${ans===i}" ${answered ? 'disabled' : ''} onclick="pickSoloOption(${i})">
-      <span class="opt-left"><span class="opt-letter">${letters[i]}</span><span>${esc(formatMath(op))}</span></span>
-      ${rightTag}
-    </button>`;
-  }).join('');
+  const isHi = state.ui.lang === 'hi';
+
+  if (isHi && !hasHindiReady(q) && !state.hiFailedIds.has(q.id)) {
+    const seq = ++state.hiPendingSeq.solo;
+    bodyEl.innerHTML = `<div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:4px;">🇮🇳 प्रश्न हिंदी में लोड हो रहा है...</div>` + getQuestionShimmerHTML(false);
+    optsEl.innerHTML = `<div class="shimmer-wrap"><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div></div>`;
+    ensureHindiForQuestion(q).then(() => {
+      if (state.hiPendingSeq.solo === seq && state.ui.lang === 'hi' && state.solo.queue[state.solo.idx]?.id === q.id) {
+        renderSoloQuestion();
+      }
+    });
+  } else {
+    const dq = getLocalizedQ(q);
+    bodyEl.classList.remove('q-anim-enter'); void bodyEl.offsetWidth; bodyEl.classList.add('q-anim-enter');
+    bodyEl.innerHTML = renderQuestionHTML(dq.question);
+    optsEl.innerHTML = (dq.options || q.options).map((op, i) => {
+      let cls = answered ? 'opt-btn' : 'opt-btn opt-enter', rightTag = '';
+      if (answered) {
+        if (i === q.answer) { cls += ' correct'; rightTag = `<span class="pill green" style="font-size:0.7rem;">${isHi ? '✓ सही' : '✓ Correct'}</span>`; }
+        else if (i === ans) { cls += ' wrong'; rightTag = `<span class="pill red" style="font-size:0.7rem;">${isHi ? '✕ आपका उत्तर' : '✕ Your Pick'}</span>`; }
+      }
+      return `<button class="${cls}" role="radio" aria-checked="${ans===i}" ${answered ? 'disabled' : ''} onclick="pickSoloOption(${i})">
+        <span class="opt-left"><span class="opt-letter">${letters[i]}</span><span>${esc(formatMath(op))}</span></span>
+        ${rightTag}
+      </button>`;
+    }).join('');
+    prefetchNextHindiQuestion('solo');
+  }
 
   if (answered) {
     setText('soloTimerPill', '⏸ Answered');
@@ -3207,19 +3629,34 @@ function pickSoloOption(choice) {
 
 /* ==================== 9-POINT STRUCTURED ANSWER ANALYSIS ==================== */
 function renderAnalysisBlock(prefix, q, chosen) {
+  const isHi = state.ui.lang === 'hi';
+  if (isHi && !hasHindiReady(q) && !state.hiFailedIds.has(q.id)) {
+    document.getElementById(prefix + 'Verdict').innerHTML = `<div class="card-soft"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">🇮🇳 उत्तर विश्लेषण हिंदी में तैयार हो रहा है...</div>${getInlineShimmerHTML(3)}</div>`;
+    ensureHindiForQuestion(q).then(() => {
+      if (state.ui.lang === 'hi') renderAnalysisBlock(prefix, q, chosen);
+    });
+    return;
+  }
+  const dq = getLocalizedQ(q);
+  const opts = dq.options || q.options || [];
+  const rats = dq.rationale || q.rationale || [];
   const letters = ['A', 'B', 'C', 'D'];
   const rLet = letters[q.answer];
-  const rOpt = formatMath(q.options[q.answer] || '');
-  const yourOpt = chosen >= 0 ? `${letters[chosen]} — ${formatMath(q.options[chosen] || '')}` : 'Unattempted';
-  const resText = chosen === q.answer ? '✅ Correct (+2.50)' : (chosen >= 0 ? '❌ Incorrect (−0.833)' : '⏱️ Unattempted (0)');
+  const rOpt = formatMath(opts[q.answer] || '');
+  const yourOpt = chosen >= 0 ? `${letters[chosen]} — ${formatMath(opts[chosen] || '')}` : (isHi ? 'अनुत्तरित' : 'Unattempted');
+  const resText = chosen === q.answer
+    ? (isHi ? '✅ सही (+2.50)' : '✅ Correct (+2.50)')
+    : (chosen >= 0 ? (isHi ? '❌ गलत (−0.833)' : '❌ Incorrect (−0.833)') : (isHi ? '⏱️ अनुत्तरित (0)' : '⏱️ Unattempted (0)'));
   const resCls = chosen === q.answer ? 'ok' : (chosen >= 0 ? 'no' : 'skip');
   const marksBadge = chosen === q.answer
-    ? '<span class="pill green">+2.50 Marks</span>'
-    : (chosen >= 0 ? '<span class="pill red">−0.833 Marks</span>' : '<span class="pill amber">0 Marks (Unattempted)</span>');
+    ? `<span class="pill green">+2.50 ${isHi ? 'अंक' : 'Marks'}</span>`
+    : (chosen >= 0 ? `<span class="pill red">−0.833 ${isHi ? 'अंक' : 'Marks'}</span>` : `<span class="pill amber">0 ${isHi ? 'अंक' : 'Marks'}</span>`);
   const verdictHead = chosen === q.answer
-    ? `✅ Correct Answer: ${rLet}, ${rOpt}`
-    : (chosen >= 0 ? `❌ You picked ${letters[chosen]} • Correct Answer: ${rLet}, ${rOpt}` : `⏱️ Unattempted • Correct Answer: ${rLet}, ${rOpt}`);
-  const rightReason = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
+    ? `${isHi ? '✅ सही उत्तर:' : '✅ Correct Answer:'} ${rLet}, ${rOpt}`
+    : (chosen >= 0
+      ? `${isHi ? `❌ आपने ${letters[chosen]} चुना • सही उत्तर:` : `❌ You picked ${letters[chosen]} • Correct Answer:`} ${rLet}, ${rOpt}`
+      : `${isHi ? '⏱️ अनुत्तरित • सही उत्तर:' : '⏱️ Unattempted • Correct Answer:'} ${rLet}, ${rOpt}`);
+  const rightReason = formatMath(rats[q.answer] || dq.keyTakeaway || '').replace(/^(?:Correct|सही):\s*/i, '');
 
   document.getElementById(prefix + 'Verdict').innerHTML = `
     <div class="verdict-card ${resCls}" id="${prefix}VerdictCard">
@@ -3227,21 +3664,21 @@ function renderAnalysisBlock(prefix, q, chosen) {
         <span>${esc(verdictHead)}</span>
         <div class="btn-row" style="gap:6px;">
           ${marksBadge}
-          <button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:0.72rem;" onclick="speakCurrentAnalysis('${prefix}','correct')">🔊 Listen</button>
+          <button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:0.72rem;" onclick="speakCurrentAnalysis('${prefix}','correct')">🔊 ${isHi ? 'सुनें' : 'Listen'}</button>
         </div>
       </div>
-      <div class="verdict-why"><b>Why Option ${rLet} is correct:</b> ${esc(rightReason)}</div>
+      <div class="verdict-why"><b>${isHi ? `विकल्प ${rLet} सही क्यों है:` : `Why Option ${rLet} is correct:`}</b> ${esc(rightReason)}</div>
     </div>`;
 
   document.getElementById(prefix + 'SummaryGrid').innerHTML = `
-    <div class="asum-box"><div class="asum-lbl">Your Answer</div><div class="asum-val">${esc(yourOpt)}</div></div>
-    <div class="asum-box ok"><div class="asum-lbl">Correct Answer</div><div class="asum-val">${esc(rLet + ' — ' + rOpt)}</div></div>
-    <div class="asum-box ${resCls}"><div class="asum-lbl">Result</div><div class="asum-val">${resText}</div></div>
-    <div class="asum-box"><div class="asum-lbl">Difficulty • Topic</div><div class="asum-val">${esc(q.difficulty || 'UPSC')} • ${esc(q.shortSubject)} (${esc(q.topic || 'Core')})</div></div>`;
+    <div class="asum-box"><div class="asum-lbl">${isHi ? 'आपका उत्तर' : 'Your Answer'}</div><div class="asum-val">${esc(yourOpt)}</div></div>
+    <div class="asum-box ok"><div class="asum-lbl">${isHi ? 'सही उत्तर' : 'Correct Answer'}</div><div class="asum-val">${esc(rLet + ' — ' + rOpt)}</div></div>
+    <div class="asum-box ${resCls}"><div class="asum-lbl">${isHi ? 'परिणाम' : 'Result'}</div><div class="asum-val">${resText}</div></div>
+    <div class="asum-box"><div class="asum-lbl">${isHi ? 'स्तर • विषय' : 'Difficulty • Topic'}</div><div class="asum-val">${esc(q.difficulty || 'UPSC')} • ${esc(q.shortSubject)} (${esc(q.topic || 'Core')})</div></div>`;
 
-  document.getElementById(prefix + 'WrongList').innerHTML = q.options.map((op, i) => {
+  document.getElementById(prefix + 'WrongList').innerHTML = opts.map((op, i) => {
     if (i === q.answer) return '';
-    const rText = formatMath((q.rationale && q.rationale[i]) || 'Incorrect option.').replace(/^Incorrect:\s*/i, '');
+    const rText = formatMath(rats[i] || (isHi ? 'गलत विकल्प।' : 'Incorrect option.')).replace(/^(?:Incorrect|गलत):\s*/i, '');
     return `<div class="wrong-row">
       <span class="wrong-badge">${letters[i]}</span>
       <div><b>${esc(formatMath(op))}</b><div class="tiny" style="color:var(--muted);margin-top:2px;">${esc(rText)}</div></div>
@@ -3250,21 +3687,21 @@ function renderAnalysisBlock(prefix, q, chosen) {
 
   document.getElementById(prefix + 'Concept').innerHTML = `
     <div class="insight-head" style="color:var(--accent);">
-      <span>💡 Concept Behind the Question</span>
+      <span>💡 ${isHi ? 'प्रश्न के पीछे की मुख्य अवधारणा' : 'Concept Behind the Question'}</span>
       <button class="btn btn-sm" style="min-height:25px;padding:2px 7px;font-size:0.7rem;" onclick="speakCurrentAnalysis('${prefix}','concept')">🔊</button>
     </div>
-    <div>${esc(formatMath(q.keyTakeaway || rightReason))}</div>`;
+    <div>${esc(formatMath(dq.keyTakeaway || rightReason))}</div>`;
 
   document.getElementById(prefix + 'Trap').innerHTML = `
     <div class="insight-head" style="color:var(--amber);">
-      <span>⚠️ Important Exam Tip & Trap</span>
+      <span>⚠️ ${isHi ? 'महत्वपूर्ण परीक्षा टिप और ट्रैप' : 'Important Exam Tip & Trap'}</span>
       <button class="btn btn-sm" style="min-height:25px;padding:2px 7px;font-size:0.7rem;" onclick="speakCurrentAnalysis('${prefix}','tip')">🔊</button>
     </div>
-    <div>${esc(formatMath(q.trapAlert || 'Carefully verify qualifiers like only, all, and statutory thresholds.'))}</div>`;
+    <div>${esc(formatMath(dq.trapAlert || (isHi ? 'कथनों में केवल, सभी और वैधानिक सीमाओं को ध्यान से जाँचें।' : 'Carefully verify qualifiers like only, all, and statutory thresholds.')))}</div>`;
 
   document.getElementById(prefix + 'Trick').innerHTML = `
-    <div class="insight-head" style="color:var(--purple);"><span>🧠 Memory Hook</span></div>
-    <div>${esc(formatMath(q.memoryTrick || 'Anchor statutory numbers to the specific Code/Act.'))}</div>`;
+    <div class="insight-head" style="color:var(--purple);"><span>🧠 ${isHi ? 'याद रखने की ट्रिक' : 'Memory Hook'}</span></div>
+    <div>${esc(formatMath(dq.memoryTrick || (isHi ? 'महत्वपूर्ण संख्याओं को संबंधित अधिनियम/कोड से जोड़कर याद रखें।' : 'Anchor statutory numbers to the specific Code/Act.')))}</div>`;
 }
 
 function soloStep(delta) {
@@ -3971,7 +4408,7 @@ async function refreshLiveRoomsDirectory(showFeedback = false) {
     return;
   }
 
-  if (grid) grid.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:12px;">⏳ Checking ${codes.length} room(s) to confirm who is live...</div>`;
+  if (grid) grid.innerHTML = `<div class="card-soft" style="padding:12px;"><div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:6px;">⏳ Verifying ${codes.length} live room(s)...</div>${getInlineShimmerHTML(2)}</div>`;
 
   // Strictly verify EVERY candidate via live PeerJS PROBE_ROOM — dead/ended rooms are pruned automatically!
   const verified = await probeLiveRoomsP2P(codes);
@@ -4548,7 +4985,13 @@ function handleHostData(conn, msg) {
     const p = state.arena.players[pKey];
     const qText = String(msg.query || '').trim(); if (!qText) return;
     if (state.arena.mentorBusy) { conn.send({ type:'ACTIVITY', text:'⏳ Room AI Mentor is answering another doubt...', tone:'amber' }); return; }
-    processHostArenaMentor(p ? p.name : 'Guest', qText, msg.qId);
+    processHostArenaMentor(p ? p.name : 'Guest', qText, msg.qId, msg.lang || 'en');
+  } else if (msg.type === 'TRANSLATE_Q_REQ') {
+    if (msg.q && getGemConfig().key) {
+      translateQuestionViaGemini(msg.q).then(hiObj => {
+        if (hiObj && conn.open) conn.send({ type:'TRANSLATE_Q_RES', qId:msg.qId || msg.q.id, hi:hiObj });
+      }).catch(() => {});
+    }
   } else if (msg.type === 'SQUAD_CHAT_SEND') {
     const p = state.arena.players[pKey];
     const item = {
@@ -4770,6 +5213,17 @@ function handleGuestData(msg) {
   else if (msg.type === 'NEXT_Q') { state.arena.players = msg.players; startArenaQuestion(msg.idx); }
   else if (msg.type === 'MATCH_END') { state.arena.players = msg.players; finishArenaMatch(); }
   else if (msg.type === 'MENTOR_LOADING' || msg.type === 'MENTOR_RESPONSE' || msg.type === 'MENTOR_ERROR') handleArenaMentorEvent(msg);
+  else if (msg.type === 'TRANSLATE_Q_RES') {
+    if (msg.qId && msg.hi) {
+      state.hiFailedIds.delete(msg.qId);
+      state.hiCache[msg.qId] = msg.hi;
+      saveHiCache();
+      if (state.ui.lang === 'hi' && state.arena.status === 'live') {
+        renderArenaQuestionUI();
+        if (state.arena.frozen) freezeAndRevealArena(true);
+      }
+    }
+  }
   else if (msg.type === 'SQUAD_CHAT_EVENT') handleSquadChatEvent(msg.item);
   else if (msg.type === 'DOUBTS_SYNC') handleDoubtsSync(msg.doubts, msg.announce);
   else if (msg.type === 'HOST_ENDED') {
@@ -5242,7 +5696,7 @@ function updateSquadBadges() {
 }
 
 /* ==================== ARENA SHARED ROOM AI MENTOR ==================== */
-async function processHostArenaMentor(askerName, query, qId) {
+async function processHostArenaMentor(askerName, query, qId, reqLang = 'en') {
   const q = state.arena.queue[state.arena.idx];
   if (!q || (qId && qId !== q.id)) return;
   const reqId = 'M_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
@@ -5250,7 +5704,11 @@ async function processHostArenaMentor(askerName, query, qId) {
   broadcastArena(loadEv); handleArenaMentorEvent(loadEv);
 
   const chatKey = 'arena_' + state.arena.roomCode + '_' + q.id;
-  const sysPrompt = `You are a sharp UPSC EPFO APFC 2026 mentor in a live multiplayer study room. Keep answers concise, clear, and easy to read on mobile (no raw LaTeX dollar signs). Address ${askerName}'s doubt clearly.\n\nQuestion:\n${q.question}\nOptions: ${q.options.join(' | ')}\nCorrect Answer: ${q.options[q.answer]}`;
+  const isHiReq = reqLang === 'hi' || /[ऀ-ॿ]/.test(query);
+  const langRule = isHiReq
+    ? 'LANGUAGE RULE: Respond STRICTLY in crisp, clear Hindi written in Devanagari script (हिंदी फ़ॉन्ट में लिखें). Never write Romanized Hinglish.'
+    : 'LANGUAGE RULE: Respond in crisp, clear English.';
+  const sysPrompt = `You are a sharp UPSC EPFO APFC 2026 mentor in a live multiplayer study room. ${langRule} Keep answers concise, clear, and easy to read on mobile (no raw LaTeX dollar signs). Address ${askerName}'s doubt clearly.\n\nQuestion:\n${q.question}\nOptions: ${q.options.join(' | ')}\nCorrect Answer: ${q.options[q.answer]}`;
   const history = (state.chat.threads[chatKey] || []).filter(m => m.status === 'done').slice(-10)
     .map(m => ({ role:m.role==='ai'?'model':'user', parts:[{ text:(m.role==='user'?`[${m.sender}]: `:'') + m.text }] }));
 
@@ -5326,17 +5784,38 @@ function renderArenaQuestionUI() {
   setText('arenaQSubj', q.shortSubject || q.subject);
   setText('btnArenaBookmark', state.bookmarks.has(q.id) ? '🔖 Saved' : '🔖');
   setText('btnArenaReview', state.reviewIds.has(q.id) ? '🚩 Marked' : '🚩');
-  document.getElementById('arenaQBody').innerHTML = renderQuestionHTML(q.question);
   document.getElementById('arenaAnalysisCard').style.display = 'none';
   document.getElementById('arenaWaitNotice').style.display = state.arena.myAnswer !== null && !state.arena.frozen ? 'block' : 'none';
+
+  const bodyEl = document.getElementById('arenaQBody');
+  const optsEl = document.getElementById('arenaOpts');
   const letters = ['A', 'B', 'C', 'D'];
-  document.getElementById('arenaOpts').innerHTML = q.options.map((op, i) => {
-    const dis = state.arena.myAnswer !== null || state.arena.frozen;
-    const sel = state.arena.myAnswer === i ? ' selected' : '';
-    return `<button class="opt-btn${sel}" ${dis?'disabled':''} onclick="pickArenaOption(${i})">
-      <span class="opt-left"><span class="opt-letter">${letters[i]}</span><span>${esc(formatMath(op))}</span></span>
-    </button>`;
-  }).join('');
+  const isHi = state.ui.lang === 'hi';
+
+  if (isHi && !hasHindiReady(q) && !state.hiFailedIds.has(q.id)) {
+    const seq = ++state.hiPendingSeq.arena;
+    bodyEl.innerHTML = `<div class="tiny" style="color:var(--accent);font-weight:700;margin-bottom:4px;">🇮🇳 प्रश्न आपकी हिंदी भाषा में लोड हो रहा है...</div>` + getQuestionShimmerHTML(false);
+    optsEl.innerHTML = `<div class="shimmer-wrap"><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div><div class="shimmer-bar shimmer-card"></div></div>`;
+    ensureHindiForQuestion(q).then(() => {
+      if (state.hiPendingSeq.arena === seq && state.ui.lang === 'hi' && state.arena.queue[state.arena.idx]?.id === q.id) {
+        renderArenaQuestionUI();
+        if (state.arena.frozen) freezeAndRevealArena(true);
+      }
+    });
+  } else {
+    const dq = getLocalizedQ(q);
+    bodyEl.classList.remove('q-anim-enter'); void bodyEl.offsetWidth; bodyEl.classList.add('q-anim-enter');
+    bodyEl.innerHTML = renderQuestionHTML(dq.question);
+    optsEl.innerHTML = (dq.options || q.options).map((op, i) => {
+      const dis = state.arena.myAnswer !== null || state.arena.frozen;
+      const sel = state.arena.myAnswer === i ? ' selected' : '';
+      const enterCls = dis ? '' : ' opt-enter';
+      return `<button class="opt-btn${enterCls}${sel}" ${dis?'disabled':''} onclick="pickArenaOption(${i})">
+        <span class="opt-left"><span class="opt-letter">${letters[i]}</span><span>${esc(formatMath(op))}</span></span>
+      </button>`;
+    }).join('');
+    prefetchNextHindiQuestion('arena');
+  }
   updateArenaTimerDisplay(); renderArenaScoreboard(); updateArenaChatBadge(); updateSquadBadges(); syncAutoFocus(); updateFabNext();
 }
 function startArenaCountdown() {
@@ -5488,9 +5967,9 @@ function renderFullReviewList() {
   }
   el.innerHTML = `<div class="h3" style="margin:12px 0 10px;">📖 Detailed Question-by-Question Answers & Explanations (${state.arena.history.length})</div>` +
     state.arena.history.map((h, i) => {
-      const q = h.q;
+      const q = getLocalizedQ(h.q);
       const rLet = letters[q.answer];
-      const rightWhy = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
+      const rightWhy = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^(?:Correct|सही):\s*/i, '');
       const statusCls = h.chosen === q.answer ? 'green' : (h.chosen >= 0 ? 'red' : 'amber');
       const statusLbl = h.chosen === q.answer ? '✅ Correct (+2.50)' : (h.chosen >= 0 ? `❌ Picked ${letters[h.chosen]} (−0.833)` : '⏱️ Unattempted (0)');
       const wrongList = (q.options || []).map((op, oi) => {
@@ -6090,6 +6569,8 @@ document.addEventListener('keydown', e => {
   if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
 
   loadUserProgress();
+  syncLangToggleButtons();
+  setChatLanguage(state.ui.lang, true);
   loadProfileUI();
   loadGhConfigUI();
   loadGemConfigUI();
