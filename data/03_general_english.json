@@ -508,6 +508,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_EN007",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "Confusing Prepositions & Fixed Usage: Consider the following sentences:",
+      "back": "2 and 3 only — Prefer / Senior / Junior / Superior / Inferior / Prior -> always take 'TO' (never 'than'). Acquit -> 'OF'; Cope -> 'WITH' (never 'cope up with').",
+      "hint": "Prefer/Senior -> TO | Cope WITH (no 'up') | Acquit OF.",
+      "tag": "From Mistake",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Prefer / Senior / Junior / Superior / Inferior / Prior -> always take 'TO' (never 'than'). Acquit -> 'OF'; Cope -> 'WITH' (never 'cope up with').",
+        "keyProvisions": [
+          "Incorrect: Sentence 1 is wrong—'Prefer' always takes 'TO', never 'than' ('prefers fixed deposits TO equity funds').",
+          "Correct: Latin comparatives ('senior/junior/superior/inferior/prior') take 'TO', and 'acquitted' takes 'OF'.",
+          "Incorrect: Sentence 1 uses 'prefer... than' instead of 'prefer... to'.",
+          "Incorrect: Sentence 1 is incorrect."
+        ],
+        "apfcRelevance": "Direct practice concept from General English & Comprehension.",
+        "examTrap": "Writing 'cope up with' or 'prefer X than Y'—both are favourite UPSC error-spotting traps."
+      }
+    },
+    {
       "id": "FC_EN01",
       "subjectId": "english",
       "subject": "English",
