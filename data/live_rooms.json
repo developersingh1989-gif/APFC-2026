@@ -1,4 +1,16 @@
 {
-  "updatedAt": "2026-12-03T08:46:26.550Z",
-  "rooms": {}
+  "updatedAt": "2026-12-03T09:04:34.874Z",
+  "rooms": {
+    "APFC-8825": {
+      "roomCode": "APFC-8825",
+      "hostName": "Admin",
+      "status": "lobby",
+      "playerCount": 1,
+      "qIndex": 1,
+      "qTotal": 10,
+      "timeFactor": 120,
+      "requireApproval": false,
+      "updatedAt": 1796288674874
+    }
+  }
 }
