@@ -13,16 +13,17 @@
 <link rel="apple-touch-icon" href="./icon-192.png">
 <style>
 :root {
-  --bg: #f4f7f8;
-  --bg-2: #eaf0f2;
+  --bg: #f3f7f7;
+  --bg-2: #e9f1f1;
   --surface: #ffffff;
-  --surface-2: #f8fbfb;
-  --border: #d9e4e6;
+  --surface-2: #f7fafa;
+  --border: #d8e5e5;
   --border-hi: #0f766e;
-  --text: #0f1f26;
-  --muted: #516670;
+  --text: #0f1f24;
+  --muted: #526870;
   --accent: #0f766e;
   --accent-2: #0d9488;
+  --accent-deep: #115e59;
   --accent-soft: #e6f5f3;
   --indigo: #4f46e5;
   --indigo-soft: #eef2ff;
@@ -38,9 +39,9 @@
   --red: #b91c1c;
   --red-bg: #fef2f2;
   --red-border: #fca5a5;
-  --shadow-sm: 0 1px 4px rgba(15, 31, 38, 0.05);
-  --shadow: 0 6px 20px rgba(15, 31, 38, 0.08);
-  --shadow-lg: 0 18px 44px rgba(15, 31, 38, 0.16);
+  --shadow-sm: 0 2px 8px rgba(15, 31, 36, 0.05);
+  --shadow: 0 8px 24px rgba(15, 31, 36, 0.08);
+  --shadow-lg: 0 18px 44px rgba(15, 31, 36, 0.16);
   --radius: 16px;
   --app-vh: 100dvh;
   --safe-top: env(safe-area-inset-top, 0px);
@@ -60,6 +61,7 @@ html[data-theme="dark"] {
   --muted: #93aab5;
   --accent: #14b8a6;
   --accent-2: #2dd4bf;
+  --accent-deep: #0f766e;
   --accent-soft: rgba(20, 184, 166, 0.14);
   --indigo: #818cf8;
   --indigo-soft: rgba(99, 102, 241, 0.16);
@@ -127,6 +129,11 @@ a { color: var(--accent); text-decoration: none; }
 }
 .sidebar-footer {
   margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 8px;
+}
+.sidebar-quote {
+  padding: 12px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.76rem; color: var(--muted); line-height: 1.5;
 }
 .sidebar-exam-box {
   padding: 11px 12px; border-radius: 12px;
@@ -260,7 +267,7 @@ body.focus-active .focus-exit-pill { display: inline-flex; }
   border-radius: 18px; padding: 20px; margin-bottom: 15px; color: #f0fdfa;
   background: linear-gradient(125deg, #0b4f52 0%, #0f766e 52%, #1d5b79 100%);
   border: 1px solid rgba(255,255,255,0.14);
-  box-shadow: 0 12px 30px rgba(15, 118, 110, 0.22);
+  box-shadow: 0 14px 34px rgba(15, 118, 110, 0.24);
   display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center;
   position: relative; overflow: hidden;
 }
@@ -296,14 +303,19 @@ body.focus-active .focus-exit-pill { display: inline-flex; }
 .mock-cards-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .subj-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
 .subj-tile {
-  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-  padding: 13px; display: flex; align-items: center; gap: 12px;
-  transition: 0.16s; cursor: pointer; box-shadow: var(--shadow-sm);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
+  padding: 14px; display: flex; align-items: center; gap: 13px;
+  transition: 0.18s; cursor: pointer; box-shadow: var(--shadow-sm);
 }
-.subj-tile:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+.subj-tile:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
 .subj-ic {
-  width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
-  display: grid; place-items: center; font-size: 18px;
+  width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+  display: grid; place-items: center; font-size: 19px; font-weight: 800;
+}
+.live-pulse-banner {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  background: linear-gradient(120deg, var(--accent-soft), var(--surface));
 }
 .prog-bar { height: 6px; border-radius: 999px; background: var(--bg-2); overflow: hidden; }
 .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #2dd4bf); transition: width 0.35s ease; }
@@ -431,10 +443,15 @@ body.focus-active .focus-exit-pill { display: inline-flex; }
 .asum-box.no { background: var(--red-bg); border-color: var(--red-border); color: var(--red); }
 .asum-box.skip { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
 
-.why-correct-box {
-  background: var(--green-bg); border: 1.5px solid var(--green-border);
-  border-radius: 13px; padding: 13px 15px; margin-bottom: 13px; font-size: 0.88rem; line-height: 1.6;
+.verdict-card {
+  border-radius: 14px; padding: 14px 16px; margin-bottom: 13px;
+  display: flex; flex-direction: column; gap: 6px; transition: background 0.2s, border-color 0.2s;
 }
+.verdict-card.ok { background: var(--green-bg); border: 1.5px solid var(--green-border); }
+.verdict-card.no { background: var(--red-bg); border: 1.5px solid var(--red-border); }
+.verdict-card.skip { background: var(--amber-bg); border: 1.5px solid var(--amber-border); }
+.verdict-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 800; font-size: 0.95rem; }
+.verdict-why { font-size: 0.88rem; line-height: 1.6; color: var(--text); }
 .analysis-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 details.acc-panel {
   background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px;
@@ -819,10 +836,14 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
     <button class="sidebar-btn admin-only" data-tab="bank" onclick="switchTab('bank')">⚙️ Profile, Settings & DB Sync</button>
 
     <div class="sidebar-footer">
+      <div class="sidebar-quote">
+        "Small steps every day lead to big results."<br><b>— APFC 2026 Mission</b>
+      </div>
       <div class="sidebar-exam-box">
-        <div class="tiny" style="font-weight:700;color:var(--accent);">Target Exam • 20 Dec 2026</div>
-        <div style="font-weight:800;font-size:0.9rem;" id="sidebarCountdown">-- Days Left</div>
-        <div class="tiny" id="sidebarDbStatus" style="margin-top:5px;padding-top:5px;border-top:1px solid var(--border);">Loading modular DB...</div>
+        <div class="tiny" style="font-weight:700;color:var(--accent);">Target Exam Date</div>
+        <div style="font-weight:800;font-size:0.92rem;">20 Dec 2026</div>
+        <div class="tiny" id="sidebarCountdown" style="margin-top:2px;">-- Days Left</div>
+        <div class="tiny" id="sidebarDbStatus" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);">Loading modular DB...</div>
       </div>
     </div>
   </aside>
@@ -964,6 +985,18 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           </div>
         </div>
 
+        <!-- Live Current Affairs & Govt Policies Banner -->
+        <div class="card live-pulse-banner">
+          <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
+            <div class="subj-ic" style="background:var(--accent);color:#fff;">📰</div>
+            <div>
+              <div class="h3">Live APFC Current Affairs & Govt Policies</div>
+              <div class="muted">PM-VBRY/ELI, EPFO 3.0, Labour Codes, PM-SYM, UPS & Live News Flashcards with Deep Analysis.</div>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="openLivePulse()">Open Live Pulse →</button>
+        </div>
+
         <!-- Upcoming / Quick Mock Tests -->
         <div class="card">
           <div class="section-head">
@@ -1026,7 +1059,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <h2 class="h2">Subject-Wise Syllabus Mastery (10 Modules)</h2>
               <div class="tiny">Tap any module to start focused practice immediately</div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="startFullMockSolo()">⚡ Full 10-Module Mock</button>
+            <div class="btn-row">
+              <button class="btn btn-sm" onclick="practiceBookmarkedSolo()">🔖 Revision Queue</button>
+              <button class="btn btn-primary btn-sm" onclick="startFullMockSolo()">⚡ Full 10-Module Mock</button>
+            </div>
           </div>
           <div class="subj-grid" id="homeSubjGrid"></div>
         </div>
@@ -1125,8 +1161,8 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                 <button class="btn btn-sm" onclick="turnCurrentQToCard()">🃏 Save Card</button>
               </div>
             </div>
+            <div id="soloVerdict"></div>
             <div class="analysis-summary-grid" id="soloSummaryGrid"></div>
-            <div class="why-correct-box" id="soloWhyCorrect"></div>
             <div class="analysis-grid">
               <details class="acc-panel" open>
                 <summary><span>❌ Why Other Options Are Incorrect</span><span class="tiny">Tap to collapse</span></summary>
@@ -1139,9 +1175,13 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               </div>
             </div>
             <div class="btn-row" style="justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
-              <button class="btn btn-sm" onclick="soloStep(-1)">← Previous</button>
               <div class="btn-row">
-                <button class="btn btn-sm" onclick="dismissAnalysisFocus('solo')">🎯 Dismiss & Refocus</button>
+                <button class="btn btn-indigo btn-sm" onclick="openAiChat('solo')">💬 Ask AI Mentor</button>
+                <button class="btn btn-sm" onclick="speakCurrentAnalysis('solo', 'all')">🔊 Listen</button>
+                <button class="btn btn-sm" onclick="dismissAnalysisFocus('solo')">🎯 Refocus</button>
+              </div>
+              <div class="btn-row">
+                <button class="btn btn-sm" onclick="soloStep(-1)">← Previous</button>
                 <button class="btn btn-primary btn-sm" onclick="soloStep(1)">Next Question (Focus ON) →</button>
               </div>
             </div>
@@ -1406,8 +1446,8 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                     <button class="btn btn-indigo btn-sm" id="btnArenaOpenChat" onclick="openAiChat('arena')">🤖 Shared Room AI Chat <span id="arenaChatBadge"></span></button>
                   </div>
                 </div>
+                <div id="arenaVerdict"></div>
                 <div class="analysis-summary-grid" id="arenaSummaryGrid"></div>
-                <div class="why-correct-box" id="arenaWhyCorrect"></div>
                 <div class="analysis-grid">
                   <details class="acc-panel" open>
                     <summary><span>❌ Why Other Options Are Incorrect</span><span class="tiny">Tap to toggle</span></summary>
@@ -1419,7 +1459,11 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                     <div class="insight-box hook" id="arenaTrick"></div>
                   </div>
                 </div>
-                <div class="btn-row" style="justify-content:flex-end;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                <div class="btn-row" style="justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+                  <div class="btn-row">
+                    <button class="btn btn-indigo btn-sm" onclick="openAiChat('arena')">🤖 Shared Room AI Chat</button>
+                    <button class="btn btn-sm" onclick="speakCurrentAnalysis('arena', 'all')">🔊 Listen Explanation</button>
+                  </div>
                   <button class="btn btn-primary btn-sm" onclick="markArenaReady()">✋ Ready for Next →</button>
                 </div>
               </div>
@@ -1614,7 +1658,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
 
 <script>
 /* ============================================================================
-   APFC 2026 PRO — COMPLETE PRODUCTION ENGINE (v11)
+   APFC 2026 PRO — COMPLETE PRODUCTION ENGINE (v12 — Merged v11 + v10 Design Polish)
    10 Modular DBs • Auto Focus Mode • 9-Point Analysis • Streaming AI Chat
    Non-Overlapping PiP (5 Modes incl. 3/4 PiP) • Exponential Backoff Room Sync
    TTS Reader w/ Live Highlighting • Desktop Zoom Reflow • Auto-Save & Resume
@@ -1964,7 +2008,7 @@ function speakCurrentAnalysis(mode, part = 'all') {
   const rightWhy = (q.rationale?.[q.answer] || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
   const segs = [];
   if (part === 'all' || part === 'correct') {
-    segs.push({ text: `Correct answer is Option ${letters[q.answer]}, ${q.options[q.answer]}. ${rightWhy}`, el: document.getElementById(mode + 'WhyCorrect') });
+    segs.push({ text: `Correct answer is Option ${letters[q.answer]}, ${q.options[q.answer]}. ${rightWhy}`, el: document.getElementById(mode + 'VerdictCard') });
   }
   if (part === 'all' || part === 'concept') {
     segs.push({ text: `Concept behind the question: ${q.keyTakeaway || rightWhy}`, el: document.getElementById(mode + 'Concept') });
@@ -2847,20 +2891,31 @@ function renderAnalysisBlock(prefix, q, chosen) {
   const yourOpt = chosen >= 0 ? `${letters[chosen]} — ${formatMath(q.options[chosen] || '')}` : 'Unattempted';
   const resText = chosen === q.answer ? '✅ Correct (+2.50)' : (chosen >= 0 ? '❌ Incorrect (−0.833)' : '⏱️ Unattempted (0)');
   const resCls = chosen === q.answer ? 'ok' : (chosen >= 0 ? 'no' : 'skip');
+  const marksBadge = chosen === q.answer
+    ? '<span class="pill green">+2.50 Marks</span>'
+    : (chosen >= 0 ? '<span class="pill red">−0.833 Marks</span>' : '<span class="pill amber">0 Marks (Unattempted)</span>');
+  const verdictHead = chosen === q.answer
+    ? `✅ Correct Answer: ${rLet}, ${rOpt}`
+    : (chosen >= 0 ? `❌ You picked ${letters[chosen]} • Correct Answer: ${rLet}, ${rOpt}` : `⏱️ Unattempted • Correct Answer: ${rLet}, ${rOpt}`);
+  const rightReason = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
+
+  document.getElementById(prefix + 'Verdict').innerHTML = `
+    <div class="verdict-card ${resCls}" id="${prefix}VerdictCard">
+      <div class="verdict-top">
+        <span>${esc(verdictHead)}</span>
+        <div class="btn-row" style="gap:6px;">
+          ${marksBadge}
+          <button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:0.72rem;" onclick="speakCurrentAnalysis('${prefix}','correct')">🔊 Listen</button>
+        </div>
+      </div>
+      <div class="verdict-why"><b>Why Option ${rLet} is correct:</b> ${esc(rightReason)}</div>
+    </div>`;
 
   document.getElementById(prefix + 'SummaryGrid').innerHTML = `
     <div class="asum-box"><div class="asum-lbl">Your Answer</div><div class="asum-val">${esc(yourOpt)}</div></div>
     <div class="asum-box ok"><div class="asum-lbl">Correct Answer</div><div class="asum-val">${esc(rLet + ' — ' + rOpt)}</div></div>
     <div class="asum-box ${resCls}"><div class="asum-lbl">Result</div><div class="asum-val">${resText}</div></div>
-    <div class="asum-box"><div class="asum-lbl">Meta • Difficulty</div><div class="asum-val">${esc(q.difficulty || 'UPSC')} • ${esc(q.shortSubject)} (${esc(q.topic || 'Core')})</div></div>`;
-
-  const rightReason = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
-  document.getElementById(prefix + 'WhyCorrect').innerHTML = `
-    <div class="insight-head" style="color:var(--green);">
-      <span>✅ Why Option ${rLet} Is Correct</span>
-      <button class="btn btn-sm" style="min-height:26px;padding:2px 8px;font-size:0.72rem;" onclick="speakCurrentAnalysis('${prefix}','correct')">🔊 Listen</button>
-    </div>
-    <div>${esc(rightReason)}</div>`;
+    <div class="asum-box"><div class="asum-lbl">Difficulty • Topic</div><div class="asum-val">${esc(q.difficulty || 'UPSC')} • ${esc(q.shortSubject)} (${esc(q.topic || 'Core')})</div></div>`;
 
   document.getElementById(prefix + 'WrongList').innerHTML = q.options.map((op, i) => {
     if (i === q.answer) return '';
@@ -3482,7 +3537,12 @@ function initHostPeer(code, name, pKey, isRestore) {
   });
 
   peer.on('call', handleIncomingCall);
-  peer.on('error', () => scheduleHostBackoff(code, name, pKey));
+  peer.on('error', e => {
+    if (e && e.type === 'unavailable-id') {
+      setArenaConnStatus('🟡 Reclaiming room...', 'amber');
+    }
+    scheduleHostBackoff(code, name, pKey);
+  });
 
   clearInterval(state.arena.heartbeatInt);
   state.arena.heartbeatInt = setInterval(() => {
