@@ -408,6 +408,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_SC012",
+      "subjectId": "science_comp",
+      "subject": "Sci & Comp",
+      "front": "Computer Applications: Operating Systems & Scheduling: With reference to Operating Systems (OS), consider the following statements:",
+      "back": "1 and 2 only — Compiler = translates whole program at once (faster execution, e.g., C); Interpreter = line-by-line (e.g., Python). Deadlock = 4 Coffman conditions. Virtual Memory = RAM + Disk paging.",
+      "hint": "Compiler = Complete Code | Interpreter = Line-by-Line | Thrashing = Excessive Paging.",
+      "tag": "From Mistake",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Compiler = translates whole program at once (faster execution, e.g., C); Interpreter = line-by-line (e.g., Python). Deadlock = 4 Coffman conditions. Virtual Memory = RAM + Disk paging.",
+        "keyProvisions": [
+          "Correct: Virtual Memory uses disk paging to extend RAM; Coffman's 4 necessary conditions define Deadlock.",
+          "Incorrect: Statement 3 is FALSE—line-by-line execution is done by an INTERPRETER (e.g., Python); a COMPILER (e.g., C/C++) translates the ENTIRE program at once into machine/object code!",
+          "Incorrect: Statement 3 swaps Compiler and Interpreter.",
+          "Incorrect: Statement 3 is false."
+        ],
+        "apfcRelevance": "Direct practice concept from General Science & Computer Applications.",
+        "examTrap": "Swapping Compiler (whole code) with Interpreter (line-by-line)."
+      }
+    },
+    {
       "id": "FC_SC01",
       "subjectId": "science_comp",
       "subject": "Sci & Comp",
