@@ -3,7 +3,7 @@
   "subjectName": "General English & Comprehension",
   "shortName": "English",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "EN001",
@@ -104,6 +104,406 @@
       "keyTakeaway": "Enervate = weaken/drain energy (NOT energise). Equivocal = ambiguous. Laconic = brief.",
       "trapAlert": "False friends like Enervate (weaken), Restive (restless/impatient, NOT restful), and Peruse (read carefully, NOT skim).",
       "memoryTrick": "E-nervate = Exit of nerves/energy (weaken)."
+    },
+    {
+      "id": "EN005",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Subject-Verb Agreement: Collective & Compound Subjects",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. The regional commissioner, along with three enforcement officers, is inspecting the factory today.\n2. Each of the twenty-nine repealed statutes have been consolidated into four labour codes.\n3. Bread and butter is his only source of livelihood.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Sentence 2 is wrong—'Each of the [plural noun]' ALWAYS takes a SINGULAR verb ('has been consolidated', not 'have been').",
+        "Incorrect: Sentence 2 has a classic 'Each of + plural' verb error.",
+        "Correct: With 'along with', verb agrees with the first subject ('commissioner is'); 'Bread and butter' as one single idea ('livelihood') takes singular 'is'.",
+        "Incorrect: Sentence 2 is incorrect."
+      ],
+      "keyTakeaway": "'Each/Every/Either/Neither of + Plural Noun' takes a SINGULAR verb. With 'as well as / along with / together with', verb follows the FIRST subject.",
+      "trapAlert": "Getting distracted by the plural noun right before the verb ('Each of the statutes HAVE' -> WRONG, use HAS).",
+      "memoryTrick": "Each/Either/Neither of + Plural -> SINGULAR Verb."
+    },
+    {
+      "id": "EN006",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Conditionals & Subjunctive Mood",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences:\n1. If I were the presiding officer, I would immediately order an independent payroll audit.\n2. It is high time the establishment submits its overdue provident fund returns.\n3. Work diligently lest you should miss the December deadline.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Sentence 2 is wrong—'It is time / It is high time + Subject' MUST be followed by Simple Past tense ('submitted', not 'submits').",
+        "Incorrect: Sentence 2 misses the subjunctive past tense after 'It is high time'.",
+        "Correct: Sentence 1 correctly uses subjunctive 'were... would'; Sentence 3 correctly pairs 'lest... should' (without 'not').",
+        "Incorrect: Sentence 2 is incorrect."
+      ],
+      "keyTakeaway": "'It is high time + Subject + V2 (Simple Past)'; Unreal present takes 'If I were... would'; 'Lest' takes 'should' (never 'not').",
+      "trapAlert": "Using present tense after 'It is high time we start' -> WRONG; always say 'It is high time we STARTED'.",
+      "memoryTrick": "High Time + Subject + V2 | Lest -> Should (No Not)."
+    },
+    {
+      "id": "EN007",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Confusing Prepositions & Fixed Usage",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. The retired accountant prefers fixed deposits than volatile equity mutual funds.\n2. He is senior to me by four years in the provident fund cadre.\n3. The contractor was acquitted of all charges of wage default due to lack of evidence.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Sentence 1 is wrong—'Prefer' always takes 'TO', never 'than' ('prefers fixed deposits TO equity funds').",
+        "Correct: Latin comparatives ('senior/junior/superior/inferior/prior') take 'TO', and 'acquitted' takes 'OF'.",
+        "Incorrect: Sentence 1 uses 'prefer... than' instead of 'prefer... to'.",
+        "Incorrect: Sentence 1 is incorrect."
+      ],
+      "keyTakeaway": "Prefer / Senior / Junior / Superior / Inferior / Prior -> always take 'TO' (never 'than'). Acquit -> 'OF'; Cope -> 'WITH' (never 'cope up with').",
+      "trapAlert": "Writing 'cope up with' or 'prefer X than Y'—both are favourite UPSC error-spotting traps.",
+      "memoryTrick": "Prefer/Senior -> TO | Cope WITH (no 'up') | Acquit OF."
+    },
+    {
+      "id": "EN008",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Redundancy & Superfluous Expressions",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. Kindly return back the signed verification form before 5 PM.\n2. Unless you do not submit your KYC details, the claim cannot be processed.\n3. The tribunal reached a consensus on the revised bonus formula.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "3 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Sentence 3 is clean and accurate ('consensus' without redundant 'general/opinion').",
+        "Incorrect: Sentence 1 has redundancy ('return back' -> just 'return').",
+        "Incorrect: Sentence 2 has a double negative ('Unless' already means 'if not', so never add 'do not' in the unless-clause).",
+        "Incorrect: Both Sentences 1 and 2 contain classic UPSC errors."
+      ],
+      "keyTakeaway": "Avoid redundancies: return (no 'back'), repeat (no 'again'), discuss (no 'about'), enter (no 'into' a room), consensus (no 'opinion'). Never put 'not' inside an 'Unless/Until' clause.",
+      "trapAlert": "Putting 'do not' right after 'Unless' or 'Until'.",
+      "memoryTrick": "Unless/Until = Already Negative | Return/Repeat/Discuss = No Extra Preposition."
+    },
+    {
+      "id": "EN009",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Modifiers, Few vs A Few & Little vs A Little",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences:\n1. Walking through the deserted factory yard, the rusted machinery caught the inspector's eye.\n2. Although the scheme is new, a few establishments have already registered voluntarily.\n3. Little knowledge of labour statutes is a dangerous thing for an enforcement officer.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Sentence 1 has a Dangling Modifier—it implies 'the rusted machinery' was walking through the yard!",
+        "Correct: Sentence 2 correctly uses 'a few' (some/positive) with countable 'establishments'. Sentence 3 should be 'A little knowledge' (some small amount), whereas 'Little knowledge' means almost none.",
+        "Incorrect: Sentence 3 misuses 'Little' (hardly any) instead of the idiom 'A little knowledge'.",
+        "Incorrect: Sentences 1 and 3 are flawed."
+      ],
+      "keyTakeaway": "Few/Little = hardly any (negative); A few/A little = some (positive); The few/The little = all that exists. Opening participle must match the main clause subject.",
+      "trapAlert": "Missing Dangling Modifiers ('Walking into the office, the phone rang' -> phones don't walk!).",
+      "memoryTrick": "Few/Little = ~Zero | A Few/A Little = Some | Participle must match Subject."
+    },
+    {
+      "id": "EN010",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Vocabulary: Precision & False Friends",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of English words and their exact meanings:\n1. Disinterested — Impartial; free from personal bias or self-interest\n2. Peruse — To read or examine thoroughly and carefully\n3. Restive — Calm, peaceful, and completely relaxed\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Disinterested = unbiased (unlike 'uninterested' = bored); Peruse = read carefully (not skim).",
+        "Incorrect: Pair 3 is WRONG—'Restive' means restless, impatient, or uneasy under control (the opposite of restful!).",
+        "Incorrect: Pair 3 is a famous UPSC vocabulary trap.",
+        "Incorrect: Pair 3 gives the antonym."
+      ],
+      "keyTakeaway": "Disinterested = impartial; Peruse = read carefully; Restive = restless/impatient; Bemused = bewildered/confused.",
+      "trapAlert": "Assuming 'Restive' means 'restful' or 'Peruse' means 'casually glance through'.",
+      "memoryTrick": "Restive = Restless | Peruse = Deep Read | Disinterested = Fair Judge."
+    },
+    {
+      "id": "EN011",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Vocabulary: Synonyms & Antonyms",
+      "difficulty": "Medium",
+      "question": "Which of the following words is the closest ANTONYM of 'EPHEMERAL'?",
+      "options": [
+        "Transient",
+        "Evanescent",
+        "Perennial",
+        "Fleeting"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: Transient is a synonym (short-lived).",
+        "Incorrect: Evanescent is a synonym (quickly fading).",
+        "Correct: Ephemeral means lasting for a very short time; Perennial means enduring, lasting for a long or infinite time.",
+        "Incorrect: Fleeting is a synonym."
+      ],
+      "keyTakeaway": "Ephemeral = Transient = Fleeting = Evanescent (short-lived). Antonyms: Perennial, Enduring, Perpetual.",
+      "trapAlert": "Accidentally picking a synonym instead of reading the word 'ANTONYM' carefully.",
+      "memoryTrick": "Ephemeral = 1-day Mayfly | Perennial = Forever."
+    },
+    {
+      "id": "EN012",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Vocabulary: High-Yield UPSC Words",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of words and their meanings:\n1. Mitigate — To make something less severe, painful, or harmful\n2. Militate (against) — To act as a powerful factor working against or preventing something\n3. Venal — Open to bribery; corrupt\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three frequently confused UPSC words are accurately defined!",
+        "Correct: Mitigate (alleviate), Militate against (work against), Venal (corrupt/bribable — distinct from 'Venial' = minor/forgivable).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Mitigate (lessen harm) vs Militate against (hinder); Venal (corrupt) vs Venial (forgivable); Ingenious (clever) vs Ingenuous (innocent).",
+      "trapAlert": "Confusing Venal (corrupt) with Venial (pardonable minor fault).",
+      "memoryTrick": "VenAL = All about Money (Corrupt) | VenIal = ForgIvable."
+    },
+    {
+      "id": "EN013",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Idioms & Phrases in Context",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of English idioms and their accurate meanings:\n1. To burn the midnight oil — To work or study late into the night\n2. A Pyrrhic victory — A victory won at such a devastating cost that it amounts to defeat\n3. To throw down the gauntlet — To admit defeat and surrender unconditionally\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Burning the midnight oil = studying/working late; Pyrrhic victory = hollow/too-costly win.",
+        "Incorrect: Pair 3 is WRONG—'To throw down the gauntlet' means to ISSUE A CHALLENGE; admitting defeat is 'to throw in the towel'.",
+        "Incorrect: Pair 3 swaps 'gauntlet' (challenge) with 'towel' (surrender).",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Throw down the gauntlet = issue a challenge; Throw in the towel = surrender; Pyrrhic victory = ruinously costly win.",
+      "trapAlert": "Confusing 'throw down the gauntlet' (challenge) with 'throw in the towel' (give up).",
+      "memoryTrick": "Gauntlet (Iron Glove) = Fight Challenge | Towel = Give Up."
+    },
+    {
+      "id": "EN014",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Phrasal Verbs with 'Put', 'Call' & 'Bear'",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of phrasal verbs and their correct meanings:\n1. Call off — To cancel an event or strike\n2. Put off — To postpone to a later time\n3. Bear out — To support or confirm the truth of a statement\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three phrasal verbs are accurately matched!",
+        "Correct: Call off = cancel; Put off = postpone; Bear out = corroborate/confirm (while 'Bear with' = be patient with; 'Put up with' = tolerate).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Call off (cancel), Call on (visit), Put off (postpone), Put out (extinguish), Put up with (tolerate), Bear out (confirm).",
+      "trapAlert": "Mixing up 'Call off' (cancel permanently) with 'Put off' (postpone).",
+      "memoryTrick": "Call OFF = Cancel | Put OFF = Postpone | Bear OUT = Prove True."
+    },
+    {
+      "id": "EN015",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Active/Passive & Direct/Indirect Speech",
+      "difficulty": "Medium",
+      "question": "Choose the grammatically correct Passive Voice transformation of the sentence:\n'The Central Board of Trustees will review the interest rate next week.'",
+      "options": [
+        "The interest rate would be reviewed by the Central Board of Trustees next week.",
+        "The interest rate will be reviewed by the Central Board of Trustees next week.",
+        "The interest rate is being reviewed by the Central Board of Trustees next week.",
+        "The interest rate will have been reviewed by the Central Board of Trustees next week."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Voice change NEVER shifts tense/modal ('will' stays 'will', not 'would' — 'would' happens in Indirect Speech).",
+        "Correct: Simple Future Active ('will + V1') becomes Simple Future Passive ('will + be + V3').",
+        "Incorrect: 'is being reviewed' is Present Continuous Passive.",
+        "Incorrect: 'will have been reviewed' is Future Perfect Passive."
+      ],
+      "keyTakeaway": "Voice transformation NEVER changes the tense: Simple Future ('will + V1') -> 'will be + V3'. Only Direct-to-Indirect Speech backshifts 'will' to 'would'.",
+      "trapAlert": "Changing 'will' to 'would' during Active-to-Passive conversion (a rule meant only for Narration!).",
+      "memoryTrick": "Voice = Keep Tense (will -> will be V3) | Speech = Backshift (will -> would)."
+    },
+    {
+      "id": "EN016",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Pronouns & Case Rules",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences:\n1. Between you and I, the audit discrepancy appears deliberate.\n2. Let him and me prepare the compliance summary.\n3. One must always honour one's statutory obligations.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Sentence 1 is wrong—prepositions ('between') MUST take the Objective case ('Between you and ME', never 'I').",
+        "Correct: 'Let' takes Objective case ('him and me'), and indefinite pronoun 'One' must be followed consistently by 'one's' (not 'his/her').",
+        "Incorrect: Sentence 1 uses nominative 'I' after preposition 'between'.",
+        "Incorrect: Sentence 1 is incorrect."
+      ],
+      "keyTakeaway": "Prepositions & 'Let' always take Objective pronouns (me, him, her, us, them). Pronoun 'One' always pairs with 'one's / oneself' (never 'his').",
+      "trapAlert": "Saying 'Between you and I' (sounds formal, but is grammatically WRONG!) or 'One must do his duty'.",
+      "memoryTrick": "Between/Let -> ME/HIM | One -> One's (never His)."
+    },
+    {
+      "id": "EN017",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Tenses: Since/For & Past Perfect Sequence",
+      "difficulty": "Medium",
+      "question": "Consider the following sentences:\n1. She is working in the regional provident fund office since 2019.\n2. By the time the inspector reached the warehouse, the contractor had already fled.\n3. I have visited the Jabalpur regional office last Tuesday.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "2 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Sentence 2 accurately uses Past Perfect ('had fled') for the earlier past action and Simple Past ('reached') for the later action.",
+        "Incorrect: Sentence 1 is wrong—'since 2019' requires Present Perfect Continuous ('has been working', not 'is working').",
+        "Incorrect: Sentence 3 is wrong—finished past time markers ('last Tuesday', 'yesterday', 'in 2020') take Simple Past ('visited'), NEVER Present Perfect ('have visited').",
+        "Incorrect: Sentences 1 and 3 have tense errors."
+      ],
+      "keyTakeaway": "Action continuing from past + 'since/for' -> Present Perfect Continuous ('has been working'). Specific past time ('yesterday/last week') -> Simple Past ONLY.",
+      "trapAlert": "Using Present Perfect with a specific past timestamp ('I have met him yesterday' -> WRONG).",
+      "memoryTrick": "Since/For -> Has been V-ing | Yesterday/Last -> Simple Past (V2) ONLY."
+    },
+    {
+      "id": "EN018",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "One-Word Substitutions",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of descriptions and their accurate one-word substitutions:\n1. A government run by a small group of wealthy individuals — Plutocracy\n2. A person who is indifferent to pleasure or pain — Stoic\n3. An official pardon granted to political offenders — Amnesty\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three one-word substitutions are accurate!",
+        "Correct: Plutocracy (rule by wealthy), Stoic (endures pain/pleasure calmly), Amnesty (general political pardon).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Plutocracy (wealthy), Oligarchy (few), Bureaucracy (officials), Stoic (unmoved by pain/pleasure), Amnesty (official pardon).",
+      "trapAlert": "Confusing Plutocracy (rule by the rich) with Kleptocracy (rule by thieves) or Oligarchy (rule by a few).",
+      "memoryTrick": "Pluto = Wealth | Stoic = Emotionless Endurance | Amnesty = Mass Pardon."
+    },
+    {
+      "id": "EN019",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Parallelism & Comparatives",
+      "difficulty": "Hard",
+      "question": "Consider the following sentences:\n1. The climate of Jabalpur is much warmer than Shimla.\n2. The new software is not only faster to load but also easier to navigate.\n3. Among the two candidates, Priya is the more experienced auditor.\n\nWhich of the sentences given above is/are grammatically correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Sentence 1 has a Faulty Comparison—it compares 'climate' directly to the city 'Shimla'! It must be '...warmer than THAT OF Shimla'.",
+        "Correct: Sentence 2 has clean parallelism ('not only faster... but also easier'); Sentence 3 correctly uses 'the + comparative' ('the more experienced') when choosing between TWO.",
+        "Incorrect: Sentence 1 misses 'that of' in the comparison.",
+        "Incorrect: Sentence 1 is incorrect."
+      ],
+      "keyTakeaway": "Compare like with like ('climate of A ... than THAT OF B'; 'roads of A ... than THOSE OF B'). For TWO items, use comparative ('the better of the two'), never superlative.",
+      "trapAlert": "Forgetting 'that of / those of' in comparisons, or using 'most' for only two candidates.",
+      "memoryTrick": "Like vs Like (that of / those of) | 2 items -> 'the + Comparative'."
+    },
+    {
+      "id": "EN020",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Cloze & Context: Precise Word Choice",
+      "difficulty": "Medium",
+      "question": "Fill in the blanks with the most appropriate pair of words:\n'While the draft regulations aimed to ________ compliance bottlenecks for MSMEs, several unions feared they could inadvertently ________ hard-won worker safeguards.'",
+      "options": [
+        "aggravate ... bolster",
+        "alleviate ... erode",
+        "exacerbate ... fortify",
+        "impede ... augment"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Incorrect: Regulations don't aim to 'aggravate' (worsen) bottlenecks.",
+        "Correct: 'Alleviate' (ease/reduce) bottlenecks fits the policy aim, and 'erode' (gradually weaken) safeguards fits the union's contrasting fear.",
+        "Incorrect: 'Exacerbate' means worsen—wrong for the first blank.",
+        "Incorrect: 'Impede' means obstruct—wrong for the first blank."
+      ],
+      "keyTakeaway": "Contrastive 'While...' signals opposite tones: positive intent ('alleviate bottlenecks') vs negative fear ('erode safeguards').",
+      "trapAlert": "Ignoring structural clue words like 'While', 'Although', and 'Whereas' that lock in tone contrast.",
+      "memoryTrick": "Alleviate = Ease | Exacerbate/Aggravate = Worsen | Erode = Weaken."
     }
   ],
   "flashcards": [
