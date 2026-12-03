@@ -3,7 +3,7 @@
   "subjectName": "Current Events & Govt Policies / Schemes",
   "shortName": "Schemes & CA",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "CS001",
@@ -104,6 +104,256 @@
       "keyTakeaway": "NPS Vatsalya (minors, PFRDA) | UPS (50% of 12-mo avg basic for 25 yrs, ₹10k min for 10 yrs) | Ayushman Vaya Vandana (all 70+ seniors, ₹5L, income-agnostic).",
       "trapAlert": "Thinking Ayushman Vaya Vandana (70+) is restricted to BPL/SECC families—it is UNIVERSAL for all 70+ citizens.",
       "memoryTrick": "Vatsalya=Minors | UPS=50%/25yr/10k min | Vaya Vandana=All 70+ ₹5L."
+    },
+    {
+      "id": "CS005",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "EPFO 3.0 & Centralised Pension Payments System (CPPS)",
+      "difficulty": "Hard",
+      "question": "With reference to EPFO's digital transformation and the Centralised Pension Payments System (CPPS), consider the following statements:\n1. Under CPPS, EPS-95 pensioners can draw their monthly pension from ANY bank and ANY branch across India without requiring transfer of Pension Payment Orders (PPOs) between regional offices.\n2. CPPS integrates Aadhaar-based payment infrastructure and eliminates the need for pensioners to visit a specific linked bank branch for physical verification at commencement.\n3. EPFO's auto-mode claim settlement eliminates manual human approval for eligible advance claims (such as illness, education, marriage, and housing) up to notified limits.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—EPFO expanded auto-claim settlement across illness, education, marriage, and housing advances for 3-day turnaround.",
+        "Incorrect: Statement 1 is exact—CPPS shifts EPS pension from decentralised regional banks to a national centralised NPCI/any-bank system.",
+        "Incorrect: Statement 2 is exact—streamlines onboarding and nationwide pension access.",
+        "Correct: All three EPFO 3.0 & CPPS reforms are directly relevant to APFC 2026."
+      ],
+      "keyTakeaway": "CPPS = Any-bank, any-branch EPS pension across India without PPO transfer; Auto-claim settlement = automated fast payout for illness, education, marriage & housing.",
+      "trapAlert": "Confusing CPPS (pension disbursement anywhere) with UAN (PF account portability across employers).",
+      "memoryTrick": "UAN = Job-to-Job PF Portability | CPPS = Any-Bank EPS Pension."
+    },
+    {
+      "id": "CS006",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Vishwakarma Yojana",
+      "difficulty": "Hard",
+      "question": "With reference to the PM Vishwakarma Yojana (launched September 2023 by the Ministry of MSME), consider the following statements:\n1. It is a Central Sector Scheme supporting traditional artisans and craftspeople across 18 notified trades (such as carpenters, blacksmiths, goldsmiths, potters, barbers, and tailors) working with hands and tools.\n2. Beneficiaries receive a PM Vishwakarma Certificate/ID card, ₹15,000 toolkit incentive, and collateral-free enterprise credit up to ₹3 lakh (₹1 lakh first tranche + ₹2 lakh second tranche) at a concessional 5% interest rate.\n3. Artisans who are already government employees or whose immediate family member is a government employee are also eligible for the scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: 18 traditional trades, ₹15,000 toolkit e-voucher, ₹500/day training stipend, and ₹1L + ₹2L collateral-free loan at 5% interest (8% govt subvention).",
+        "Incorrect: Statement 3 is FALSE—persons in government service and their family members (spouse & unmarried children) are explicitly EXCLUDED (and only 1 member per family can register).",
+        "Incorrect: Statement 3 contradicts the eligibility exclusions.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "PM Vishwakarma: Central Sector Scheme (Min of MSME); 18 trades; ₹15k toolkit + ₹500/day stipend + ₹3L loan (1L+2L) at 5%; Excludes govt employees & family; 1 per family.",
+      "trapAlert": "Thinking loan interest is 0% (it is 5% concessional) or missing the 18-trade / 1-per-family / no-govt-employee criteria.",
+      "memoryTrick": "Vishwakarma = 18 Trades | ₹15k Tools | ₹1L+₹2L @ 5% | 1/Family (No Govt Staff)."
+    },
+    {
+      "id": "CS007",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM SVANidhi (Street Vendors Scheme)",
+      "difficulty": "Medium",
+      "question": "With reference to PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi), consider the following statements:\n1. It is a Central Sector micro-credit scheme implemented by the Ministry of Housing and Urban Affairs (MoHUA) to provide collateral-free working capital loans to urban street vendors.\n2. Vendors can avail progressive collateral-free loan tranches (starting from ₹10,000, scaling up to ₹20,000 and ₹50,000 upon timely repayment) with 7% annual interest subsidy and digital cashback incentives.\n3. The 'SVANidhi se Samriddhi' component links street vendor families to 8 central welfare schemes including PMJJBY, PMSBY, and PM-SYM.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—SVANidhi se Samriddhi converges street vendors with 8 flagship social security schemes (including PM-SYM!).",
+        "Incorrect: Statement 1 is exact—Ministry of Housing and Urban Affairs (MoHUA), with SIDBI as implementation partner.",
+        "Incorrect: Statement 2 is exact—collateral-free progressive working capital tranches + 7% interest subsidy + digital transaction cashback.",
+        "Correct: All three PM SVANidhi provisions are exact."
+      ],
+      "keyTakeaway": "PM SVANidhi: MoHUA (SIDBI partner); collateral-free working capital for urban street vendors (₹10k -> ₹20k -> ₹50k) + 7% interest subsidy + SVANidhi se Samriddhi (8 schemes).",
+      "trapAlert": "Assigning PM SVANidhi to the Ministry of Labour instead of Ministry of Housing and Urban Affairs (MoHUA).",
+      "memoryTrick": "SVANidhi = MoHUA + SIDBI | 10k->20k->50k | 7% Subsidy | 8 Schemes Link."
+    },
+    {
+      "id": "CS008",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Mudra Yojana (PMMY — Enhanced Tarun Plus)",
+      "difficulty": "Hard",
+      "question": "With reference to the Pradhan Mantri Mudra Yojana (PMMY) for non-corporate, non-farm micro/small enterprises, consider the following statements:\n1. Loans under PMMY are collateral-free and historically categorised into Shishu (up to ₹50,000), Kishore (₹50,000 to ₹5 lakh), and Tarun (₹5 lakh to ₹10 lakh).\n2. Following the Union Budget 2024–25 enhancement, the maximum MUDRA loan limit was doubled from ₹10 lakh to ₹20 lakh under the new 'Tarun Plus' category for entrepreneurs who successfully repaid previous Tarun loans.\n3. MUDRA directly lends cash to individual street borrowers across India like a retail commercial bank branch.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Shishu (≤50k), Kishore (50k–5L), Tarun (5L–10L), and new Tarun Plus (10L–20L for prior Tarun repayers) are exact.",
+        "Incorrect: Statement 3 is FALSE—MUDRA is a REFINANCING institution (subsidiary of SIDBI); it does NOT lend directly to individuals—loans are disbursed via Commercial Banks, RRBs, SFBs, MFIs, and NBFCs!",
+        "Incorrect: Statement 3 misstates MUDRA's institutional model.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "PMMY: Collateral-free non-farm micro loans. Shishu (≤50k), Kishore (50k–5L), Tarun (5L–10L), Tarun Plus (10L–20L, Budget 2024-25). MUDRA is a REFINANCER, not a direct retail lender.",
+      "trapAlert": "Thinking MUDRA lends directly to borrowers—it only refinances Banks/NBFCs/MFIs!",
+      "memoryTrick": "Shishu 50k | Kishore 5L | Tarun 10L | Tarun Plus 20L | Refinancer ONLY."
+    },
+    {
+      "id": "CS009",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM-KISAN & PM-KMY (Farmer Social Security)",
+      "difficulty": "Medium",
+      "question": "With reference to farmer income and pension support schemes in India, consider the following statements:\n1. Under Pradhan Mantri Kisan Samman Nidhi (PM-KISAN), eligible landholding farmer families receive ₹6,000 per year in three equal four-monthly instalments of ₹2,000 via DBT.\n2. Under Pradhan Mantri Kisan Maan-Dhan Yojana (PM-KMY), small and marginal farmers (aged 18–40 years with up to 2 hectares of cultivable land) receive an assured pension of ₹3,000/month after age 60.\n3. Both PM-KISAN and PM-KMY are Centrally Sponsored Schemes funded on a 60:40 ratio between Centre and States.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: PM-KISAN (₹6,000/yr = 3 x ₹2,000) and PM-KMY (18–40 yrs, ≤2 ha, ₹3,000/mo at 60, LIC fund manager, 50:50 matching with subscriber) are exact.",
+        "Incorrect: Statement 3 is FALSE—BOTH PM-KISAN and PM-KMY are 100% Central Government funded **Central Sector Schemes** (NOT 60:40 Centrally Sponsored Schemes)!",
+        "Incorrect: Statement 3 confuses Central Sector (100% Centre) with Centrally Sponsored (Centre-State shared).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "PM-KISAN (₹6,000/yr in 3 x ₹2,000) & PM-KMY (18–40 yrs, ≤2 ha, ₹3k/mo @ 60) are 100% Central Sector Schemes (Ministry of Agriculture). PM-KISAN payout can directly fund PM-KMY contribution.",
+      "trapAlert": "Calling PM-KISAN a Centrally Sponsored Scheme—it is 100% Central Sector!",
+      "memoryTrick": "PM-KISAN = ₹2k x 3 (100% Central Sector) | PM-KMY = 18-40, ≤2ha, ₹3k@60."
+    },
+    {
+      "id": "CS010",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "e-Shram Portal & National Career Service (NCS)",
+      "difficulty": "Medium",
+      "question": "With reference to digital labour platforms of the Ministry of Labour and Employment, consider the following statements:\n1. The e-Shram portal (National Database of Unorganised Workers) registers unorganised workers aged 16–59 years (not members of EPFO/ESIC and non-income-tax payers) and issues a 12-digit Universal Account Number (UAN).\n2. The e-Shram 'One-Stop Solution' integrates major central social security schemes (such as PM-SYM, PMJJBY, PMSBY, PM-JAY, PMAY, and MGNREGA) on a single dashboard for unorganised workers.\n3. The National Career Service (NCS) portal provides free job matching, career counselling, and skill-course linkages across India.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—NCS is the Labour Ministry's national employment exchange and career portal.",
+        "Incorrect: Statement 1 is exact—e-Shram age = 16–59 years (note: wider than PM-SYM's 18–40!), 12-digit UAN, excludes EPFO/ESIC/IT payers.",
+        "Incorrect: Statement 2 is exact—e-Shram One-Stop Solution integrates 12+ central welfare schemes.",
+        "Correct: All three Labour Ministry digital initiatives are completely accurate."
+      ],
+      "keyTakeaway": "e-Shram: Age 16–59 yrs, 12-digit UAN, excludes EPFO/ESIC/IT payers, 'One-Stop Solution' integrates 12+ welfare schemes. NCS = free national job & counselling portal.",
+      "trapAlert": "Confusing e-Shram age band (16–59) with PM-SYM age band (18–40)!",
+      "memoryTrick": "e-Shram = 16-59 (12-digit UAN) | PM-SYM = 18-40 | Both = Min of Labour."
+    },
+    {
+      "id": "CS011",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "MGNREGA: Statutory Rural Employment Guarantee",
+      "difficulty": "Hard",
+      "question": "With reference to the Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA), 2005, consider the following statements:\n1. It legally guarantees at least 100 days of unskilled manual wage employment per financial year to every rural household whose adult members volunteer to work.\n2. At least one-third (33%) of the beneficiaries under MGNREGA must be women, and contractors/labour-displacing machinery are prohibited.\n3. If work is not provided within 15 days of application, the applicant is entitled to a daily Unemployment Allowance (borne by the State Government).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—15-day work guarantee failing which State Govt pays Unemployment Allowance (and wages must be paid within 15 days of muster roll closure).",
+        "Incorrect: Statement 1 is exact—100 days per rural HOUSEHOLD (150 days in notified drought/disaster areas & ST forest-rights areas).",
+        "Incorrect: Statement 2 is exact—≥1/3rd women, no contractors, Social Audit by Gram Sabha, work within 5 km (else +10% extra travel wage).",
+        "Correct: All three statutory MGNREGA features are exact."
+      ],
+      "keyTakeaway": "MGNREGA: 100 days/household (Ministry of Rural Development); ≥1/3rd women; work in 15 days (else State pays unemployment allowance); >5 km -> +10% extra wage; Social Audit by Gram Sabha.",
+      "trapAlert": "Thinking MGNREGA guarantees 100 days per INDIVIDUAL—it is 100 days per rural HOUSEHOLD!",
+      "memoryTrick": "MGNREGA = 100d/Household | 15d Work/Pay | >5km +10% | ≥1/3 Women."
+    },
+    {
+      "id": "CS012",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Production Linked Incentive (PLI) & Make in India",
+      "difficulty": "Medium",
+      "question": "With reference to India's Production Linked Incentive (PLI) Scheme, consider the following statements:\n1. PLI provides financial incentives to eligible domestic and global manufacturers based directly on incremental sales of goods manufactured in India over a specified base year.\n2. The scheme covers 14 key strategic sectors including mobile/electronics manufacturing, pharmaceuticals, automobiles & auto components, ACC batteries, solar PV modules, and textiles.\n3. PLI incentives are disbursed upfront before any manufacturing or sales take place.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: PLI rewards incremental domestic production/sales across 14 key sectors (total outlay ~₹1.97 lakh crore) to integrate India into global value chains.",
+        "Incorrect: Statement 3 is FALSE—PLI is strictly OUTCOME-BASED; incentives are disbursed ONLY AFTER verified incremental sales and investment milestones are achieved!",
+        "Incorrect: Statement 3 contradicts the core 'production-linked' design.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "PLI Scheme: 14 strategic sectors (~₹1.97L Cr outlay); strictly output/incremental-sales linked (paid AFTER production & sales, never upfront).",
+      "trapAlert": "Confusing PLI (post-production incremental sales incentive) with upfront capital subsidy.",
+      "memoryTrick": "PLI = 14 Sectors | Incremental Sales Linked | Paid AFTER Output."
+    },
+    {
+      "id": "CS013",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM-ABHIM, Mission Indradhanush & Social Sector Schemes",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Government of India social sector schemes and their primary objectives:\n1. Stand-Up India Scheme — Facilitates bank loans between ₹10 lakh and ₹1 crore to at least one SC/ST borrower and one Woman borrower per bank branch for greenfield enterprises\n2. Sukanya Samriddhi Yojana (Beti Bachao Beti Padhao) — Small savings scheme for girl child (<10 years) offering tax-exempt (EEE) high interest rate with maturity after 21 years\n3. Pradhan Mantri Matru Vandana Yojana (PMMVY) — Direct cash maternity benefit (₹5,000 for first child; ₹6,000 for second child if girl under Mission Shakti) for pregnant and lactating women\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three flagship social inclusion schemes are accurately matched!",
+        "Correct: Stand-Up India (₹10L–₹1Cr, SC/ST & Women, greenfield ONLY); Sukanya Samriddhi (<10 yrs girl, EEE tax-free, 21 yrs maturity); PMMVY 2.0 (Min of WCD: ₹5k 1st child + ₹6k 2nd girl child).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Stand-Up India = ₹10L–₹1Cr SC/ST & Women (Greenfield ONLY); Sukanya Samriddhi = Girl <10 yrs, EEE, 21 yrs; PMMVY 2.0 = ₹5k (1st child) + ₹6k (2nd if girl).",
+      "trapAlert": "Thinking Stand-Up India covers existing/brownfield businesses—it is strictly for GREENFIELD (first-time) ventures!",
+      "memoryTrick": "Stand-Up = ₹10L-1Cr SC/ST/Women Greenfield | SSY = Girl <10, 21y | PMMVY = 5k + 6k(2nd Girl)."
+    },
+    {
+      "id": "CS014",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Digital Public Infrastructure (DPI): UPI, ONDC & Jan Vishwas",
+      "difficulty": "Medium",
+      "question": "With reference to India's Digital Public Infrastructure (DPI) and Ease of Doing Business reforms, consider the following statements:\n1. Unified Payments Interface (UPI) is developed and operated by the National Payments Corporation of India (NPCI), a not-for-profit umbrella organisation set up by RBI and IBA.\n2. Open Network for Digital Commerce (ONDC) is an interoperable open-protocol network promoted by DPIIT to democratise e-commerce for small kiranas and MSMEs rather than acting as a single closed marketplace app.\n3. The Jan Vishwas (Amendment of Provisions) Act decriminalises minor technical and procedural offences across multiple central statutes, replacing imprisonment with monetary penalties.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Jan Vishwas Act (2023; followed by Jan Vishwas 2.0 reform push) decriminalised 183 provisions across 42 central Acts to reduce compliance burden.",
+        "Incorrect: Statement 1 is exact—NPCI (Sec 8 non-profit, RBI + IBA) runs UPI, RuPay, IMPS, FASTag, and AePS.",
+        "Incorrect: Statement 2 is exact—ONDC is an open protocol (like UPI for commerce), NOT a single e-commerce company.",
+        "Correct: All three governance & digital infrastructure statements are exact."
+      ],
+      "keyTakeaway": "NPCI (RBI+IBA non-profit) runs UPI/RuPay/AePS; ONDC (DPIIT) = open e-commerce protocol; Jan Vishwas Act = decriminalises minor compliance offences into civil penalties.",
+      "trapAlert": "Thinking ONDC is a government shopping app competing with Amazon/Flipkart—it is an open interoperable NETWORK connecting buyer apps and seller apps.",
+      "memoryTrick": "NPCI=UPI/RuPay | ONDC=Open Network (Not App) | Jan Vishwas=Decriminalise Minor Offences."
     }
   ],
   "flashcards": [
