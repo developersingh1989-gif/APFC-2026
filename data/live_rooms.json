@@ -1,16 +1,4 @@
 {
-  "updatedAt": "2026-12-03T09:19:42.008Z",
-  "rooms": {
-    "APFC-7394": {
-      "roomCode": "APFC-7394",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 1,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1796289582008
-    }
-  }
+  "updatedAt": "2026-12-03T09:23:29.900Z",
+  "rooms": {}
 }
