@@ -354,6 +354,1471 @@
       "keyTakeaway": "NPCI (RBI+IBA non-profit) runs UPI/RuPay/AePS; ONDC (DPIIT) = open e-commerce protocol; Jan Vishwas Act = decriminalises minor compliance offences into civil penalties.",
       "trapAlert": "Thinking ONDC is a government shopping app competing with Amazon/Flipkart—it is an open interoperable NETWORK connecting buyer apps and seller apps.",
       "memoryTrick": "NPCI=UPI/RuPay | ONDC=Open Network (Not App) | Jan Vishwas=Decriminalise Minor Offences."
+    },
+    {
+      "id": "CU_PDF_1796321374608_0_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "SUMAN Scheme (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to the Surakshit Matritva Aashwasan (SUMAN) scheme, consider the following statements:\n1. It ensures the delivery of maternal and newborn health care services at no cost when visiting public health care centres.\n2. The eligible beneficiaries include all pregnant women, newborns, and mothers up to 1 year of delivery.\n3. The scheme provides a zero-dose vaccination service.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1, 2 and 3",
+        "1 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: SUMAN aims at assured delivery of maternal and newborn health care services at no cost visiting public health care centres with zero tolerance for denial of services.",
+        "Statement 2 is incorrect: The eligibility covers pregnant women, newborns, and mothers up to 6 months of delivery, not 1 year.",
+        "Statement 3 is correct: Services provided under SUMAN include at least 4 Ante-natal checkups and zero dose vaccination."
+      ],
+      "keyTakeaway": "SUMAN covers mothers up to 6 months post-delivery and provides zero-cost maternal care.",
+      "trapAlert": "Confusing the post-delivery duration (6 months) with 1 year.",
+      "memoryTrick": "SUMAN: 6 months post-delivery sun-moon care."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Ayushman Bharat PM-JAY (p.1-26)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB-PMJAY):\n1. It subsumed the Rashtriya Swasthya Bima Yojana.\n2. The scheme provides a health insurance cover of Rs. 5 lakh per family per year for secondary and tertiary health care.\n3. It imposes strict restrictions on family size, age, and gender of the beneficiaries.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Ayushman Bharat had subsumed Rashtriya Swasthya Bima Yojana.",
+        "Statement 2 is correct: A cover of Rs. 5 lakh is provided for secondary and tertiary health care in empanelled public and private hospitals.",
+        "Statement 3 is incorrect: There is explicitly no restriction on the family size, age, or gender under PM-JAY."
+      ],
+      "keyTakeaway": "AB-PMJAY provides Rs 5 lakh coverage with no restrictions on family size, age, or gender.",
+      "trapAlert": "Assuming government health schemes have standard family size caps like older programs.",
+      "memoryTrick": "AB-PMJAY = 5 Lakhs, No limits on family size or age."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Janani Suraksha Yojana (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to Janani Suraksha Yojana (JSY), consider the following statements:\n1. It is a Centrally Sponsored Scheme with 100% funding from the Government of India.\n2. It was launched in the year 2005 with the objective of reducing maternal and neo-natal mortality by promoting institutional deliveries.\n3. Under the scheme, Low Performing States (LPS) and High Performing States (HPS) have identical cash assistance packages for mothers and ASHA workers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: JSY is a Centrally Sponsored Scheme with 100% funding from GoI.",
+        "Statement 2 is correct: It was launched in 2005 to promote institutional deliveries among poor pregnant women to reduce maternal and neo-natal mortality.",
+        "Statement 3 is incorrect: Cash assistance packages differ significantly between Low Performing States (LPS) and High Performing States (HPS)."
+      ],
+      "keyTakeaway": "JSY is 100% centrally funded (Centrally Sponsored Scheme) launched in 2005 with varying packages for LPS and HPS.",
+      "trapAlert": "Confusing 'Centrally Sponsored' with shared funding when the text explicitly specifies 100% GoI funding.",
+      "memoryTrick": "JSY 2005 = 100% Central funds, LPS vs HPS payout differences."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mission Indradhanush (p.1-26)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Mission Indradhanush:\n1. It was launched in 2014 to ensure full immunization with all available vaccines for children up to two years of age and pregnant women.\n2. It provides vaccination against 12 Vaccine-Preventable Diseases.\n3. The original immunization programme in India was introduced in 1978 as the 'Expanded Programme on Immunization'.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Mission Indradhanush was launched in 2014 for children up to two years and pregnant women.",
+        "Statement 2 is correct: Vaccination against 12 Vaccine-Preventable Diseases is provided.",
+        "Statement 3 is correct: The history section notes that the Immunization Programme in India was introduced in 1978 as 'Expanded Programme on Immunization'."
+      ],
+      "keyTakeaway": "Mission Indradhanush (2014) covers 12 VPDs for children up to 2 years and pregnant women.",
+      "trapAlert": "Overlooking historical background details mentioned in scheme notes.",
+      "memoryTrick": "MI 2014 = 12 Vaccines, up to 2 years."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Health Mission Objectives (p.1-26)",
+      "difficulty": "Hard",
+      "question": "According to the National Health Mission (NHM) objectives mentioned in the text, consider the following targets:\n1. Reduce Maternal Mortality Ratio (MMR) to 1/1000 live births.\n2. Reduce Infant Mortality Rate (IMR) to 25/1000 live births.\n3. Reduce Total Fertility Rate (TFR) to 2.1.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NHM broad objectives include reducing MMR to 1/1000 live births.",
+        "Statement 2 is correct: Objectives include reducing IMR to 25/1000 live births.",
+        "Statement 3 is correct: Objectives include reducing TFR to 2.1."
+      ],
+      "keyTakeaway": "NHM key demographic targets: MMR 1/1000, IMR 25/1000, TFR 2.1.",
+      "trapAlert": "Recalling older or alternative health policy figures instead of the exact text parameters.",
+      "memoryTrick": "NHM goals: MMR 1, IMR 25, TFR 2.1."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Urban Health Mission (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to the National Urban Health Mission (NUHM), consider the following statements:\n1. It focuses on urban poor and slum dwellers by making available essential primary health care services.\n2. NUHM covers all State capitals, district headquarters, and cities/towns with a population of more than 50,000.\n3. The Centre-State funding pattern for NUHM is 90:10 for all states universally.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NUHM focuses on urban poor and slum dwellers for primary health care.",
+        "Statement 2 is correct: NUHM covers all State capitals, district headquarters, and cities/towns with population > 50,000.",
+        "Statement 3 is incorrect: The funding pattern is 75:25 for all the states and 90:10 specifically for Special Category States."
+      ],
+      "keyTakeaway": "NUHM covers cities with population > 50,000 with a funding ratio of 75:25 general and 90:10 for Special Category states.",
+      "trapAlert": "Assuming 90:10 applies across the board for urban health missions.",
+      "memoryTrick": "NUHM: >50k population, 75:25 funding (90:10 for special categories)."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rashtriya Bal Swasthya Karyakram (RBSK) (p.1-26)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Rashtriya Bal Swasthya Karyakram (RBSK):\n1. It was launched in 2013 for early identification and intervention for children from birth to 18 years.\n2. It covers the 4 'D's: Defects at birth, Deficiencies, Diseases, and Development delays including disability.\n3. Children under 6 years are screened by Mobile Block Health teams at Anganwadi centres, while children between 6-18 years are screened at local schools at least once a year.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: RBSK was launched in 2013 for children aged 0 to 18 years.",
+        "Statement 2 is correct: The scheme covers the 4 'D's (Defects, Deficiencies, Diseases, Developmental delays).",
+        "Statement 3 is correct: Children under 6 are screened at Anganwadi centres by Mobile Block Health teams, and 6-18 year olds are screened at schools at least once a year."
+      ],
+      "keyTakeaway": "RBSK (2013) screens children (0-18 yrs) for 4 'D's via Anganwadis and schools.",
+      "trapAlert": "Mixing up the screening locations for the two age cohorts (0-6 vs 6-18).",
+      "memoryTrick": "RBSK 2013 = 4 Ds, 0-18 years, Anganwadi + Schools."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Surakshit Matritva Abhiyan (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to Pradhan Mantri Surakshit Matritva Abhiyan, consider the following statements:\n1. It aims to provide assured, comprehensive, and quality antenatal care free of cost universally to all pregnant women on the 9th of every month.\n2. It guarantees a minimum package of antenatal care services to women specifically in their 2nd/3rd trimesters of pregnancy.\n3. It does not engage with the private sector and is restricted purely to government health facilities.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: It provides care on the 9th of every month universally to pregnant women.",
+        "Statement 2 is correct: It guarantees a minimum package of antenatal care services to women in their 2nd/3rd trimesters.",
+        "Statement 3 is incorrect: The programme follows a systematic approach for engagement with the private sector by motivating private practitioners to volunteer."
+      ],
+      "keyTakeaway": "PMSMA provides ANC on the 9th of every month for 2nd/3rd trimester women, involving both public and private sectors.",
+      "trapAlert": "Assuming government health campaigns exclude private practitioners.",
+      "memoryTrick": "PMSMA: 9th of every month, 2nd/3rd trimester, public-private mix."
+    },
+    {
+      "id": "CU_PDF_1796321374609_0_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Digital Health Mission (NDHM) (p.1-26)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the National Digital Health Mission (NDHM):\n1. It was launched in 2020 with the National Health Authority as the implementing authority.\n2. Its pilot launch covered the entire country simultaneously from day one.\n3. The NDHM ecosystem comprises building blocks including Health ID, Digi doctor, Health facility registry, Personal health records, E-pharmacy, and Telemedicine.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NDHM was launched in 2020, implemented by the National Health Authority.",
+        "Statement 2 is incorrect: It was implemented as a pilot project specifically in UTs (Chandigarh, Dadra and Nagar Haveli and Daman and Diu, Puducherry, Andaman and Nicobar Islands, Lakshadweep, and Ladakh), not nationwide immediately.",
+        "Statement 3 is correct: The ecosystem lists six building blocks: Health ID, Digi doctor, Health facility registry, Personal health records, E-pharmacy, and Telemedicine."
+      ],
+      "keyTakeaway": "NDHM (2020) by NHA started as a UT pilot project and includes 6 core building blocks.",
+      "trapAlert": "Confusing pilot launch in UTs with nationwide direct rollout.",
+      "memoryTrick": "NDHM 2020 = NHA, UT Pilot, 6 building blocks."
+    },
+    {
+      "id": "CU_PDF_1796321374610_0_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rashtriya Aarogya Nidhi (RAN) (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to Rashtriya Aarogya Nidhi (RAN), consider the following statements:\n1. It was launched in 1997 to provide financial assistance to BPL patients suffering from major life-threatening diseases.\n2. It includes components like the Health Minister's Cancer Patient Fund and a financial assistance scheme for rare diseases.\n3. Under RAN, financial assistance up to Rs 15 lakhs is provided for medical treatment at Government hospitals.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: RAN was launched in 1997 for BPL patients with major life-threatening diseases.",
+        "Statement 2 is correct: Components include RAN proper, Health Minister's cancer Patient Fund, and financial assistance for rare diseases.",
+        "Statement 3 is correct: Financial assistance up to Rs 15 lakhs is provided under RAN for medical treatment at Government hospitals."
+      ],
+      "keyTakeaway": "RAN (1997) provides up to Rs 15 lakhs financial assistance to BPL patients for life-threatening diseases, cancer, and rare diseases.",
+      "trapAlert": "Forgetting the Rs 15 lakh financial ceiling or components like rare diseases.",
+      "memoryTrick": "RAN 1997 = BPL, Life-threatening/Cancer/Rare, up to 15 Lakhs."
+    },
+    {
+      "id": "CU_PDF_1796321374610_0_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Ayushman Mitra Scheme (p.1-26)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Ayushman Mitra scheme and related initiatives:\n1. Ayushman Mitras are volunteers who assist eligible people to get Ayushman Cards under AB-PMJAY.\n2. Beneficiaries are given 'Adhikar Patra' (letter of rights) to make them aware of their rights to claim free and cashless health care services.\n3. An 'Abhinandan Patra' (thank you note) is given to beneficiaries at the time of their admission to the hospital.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Ayushman Mitras are volunteers helping people get Ayushman cards.",
+        "Statement 2 is correct: Adhikar Patra is the letter of rights given to beneficiaries for claiming free care.",
+        "Statement 3 is incorrect: Abhinandan Patra (thank you note) is given at the time of their discharge, not admission."
+      ],
+      "keyTakeaway": "Ayushman Mitra scheme features Adhikar Patra (rights) and Abhinandan Patra (discharge thank you note).",
+      "trapAlert": "Confusing discharge time with admission time for Abhinandan Patra.",
+      "memoryTrick": "Abhinandan = Goodbye/Discharge thank you note."
+    },
+    {
+      "id": "CU_PDF_1796321374610_0_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Ayushman Bharat Health Infrastructure Mission (p.1-26)",
+      "difficulty": "Hard",
+      "question": "With reference to the Pradhan Mantri Ayushman Bharat Health Infrastructure Mission, consider the following statements:\n1. It aims to strengthen grass-root public health institutions and build an IT-enabled disease surveillance system.\n2. It supports Block Public Health Units (BPHUs) in 11 High Focus States/UTs.\n3. It includes support for Container-based mobile hospitals and Health Emergency Operation Centres.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The mission targets grass-root public health institutions and IT-enabled disease surveillance.",
+        "Statement 2 is correct: It supports 3,382 BPHUs specifically across 11 High Focus States/UTs.",
+        "Statement 3 is correct: Central sector components include support for 15 Health Emergency Operation Centres & 2 Container based mobile hospitals."
+      ],
+      "keyTakeaway": "PMABHIM focuses on grassroots health, BPHUs in 11 High Focus States, and emergency response infrastructure like mobile hospitals.",
+      "trapAlert": "Overlooking specific counts like 11 High Focus States or container-based mobile hospitals.",
+      "memoryTrick": "PMABHIM = Grassroots + 11 High Focus States + Container Mobile Hospitals."
+    },
+    {
+      "id": "CU_PDF_1796321467796_1_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Tele-MANAS Initiative (p.27-52)",
+      "difficulty": "Hard",
+      "question": "With reference to the Tele-Mental Health Assistance and Networking Across States (Tele-MANAS) initiative, consider the following statements:\n1. The National Institute of Mental Health and Neurosciences (NIMHANS), Bengaluru acts as the Nodal Implementing Centre.\n2. Technology support for the initiative is provided by the International Institute of Information Technology - Bangalore (IIITB).\n3. It is implemented through a three-tier system comprising national, state, and district cells.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NIMHANS Bengaluru is indeed the Nodal Implementing Centre for Tele-MANAS.",
+        "Statement 2 is correct: Technology support is provided by IIITB.",
+        "Statement 3 is incorrect: Tele-MANAS is implemented in a two-tier system (not three-tier), comprising state Tele-MANAS cells."
+      ],
+      "keyTakeaway": "Tele-MANAS relies on NIMHANS as nodal centre and IIITB for technology support, functioning in a two-tier structure.",
+      "trapAlert": "Confusing the implementation tier structure (two-tier instead of three-tier).",
+      "memoryTrick": "Two hands (2-tier) for mental health (Tele-MANAS)."
+    },
+    {
+      "id": "CU_PDF_1796321467796_1_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "MusQan Scheme (p.27-52)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the MusQan Scheme:\n1. It was launched in 2021 by the Ministry of Health and Family Welfare.\n2. Its core objective is to accelerate efforts toward reduction of preventable maternal and child mortality by improving Quality of Care during delivery and immediate post-partum period.\n3. It specifically focuses on the care around birth provided in the labour room and maternity operation theatre.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: MusQan was launched in 2021 by the Ministry of Health and Family Welfare.",
+        "Statement 2 is correct: It aims to reduce preventable maternal mortality and morbidity by improving quality of care.",
+        "Statement 3 is correct: It specifically focuses on the care provided in the labour room and maternity operation theatre."
+      ],
+      "keyTakeaway": "MusQan (2021, MoHFW) focuses on quality care during delivery and immediate post-partum period in labour rooms and maternity OTs.",
+      "trapAlert": "Assuming MusQan is solely a child vaccination scheme due to its name.",
+      "memoryTrick": "MusQan = Smile on mother/child face during birth in the labour room."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Paramarsh Scheme (p.27-52)",
+      "difficulty": "Medium",
+      "question": "Regarding the Paramarsh scheme launched in 2019, consider the following statements:\n1. It aims to guide non-accredited higher education institutions to improve their quality standards through NAAC-accredited institutions.\n2. It is operationalized through a 'Hub & Spoke' model where the mentor institution is the 'Hub'.\n3. The scheme targets 5,000 Higher Education Institutions (HEIs) for mentoring.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NAAC accredited institutions guide non-accredited ones under Paramarsh.",
+        "Statement 2 is correct: It uses a Hub & Spoke model where the Hub is the mentor institution.",
+        "Statement 3 is incorrect: The scheme targets 1000 Higher Education Institutions (HEIs), not 5000."
+      ],
+      "keyTakeaway": "Paramarsh (2019) targets 1000 HEIs using a Hub & Spoke model for NAAC quality mentoring.",
+      "trapAlert": "Watch out for exaggerated numerical targets like 5,000 instead of 1,000.",
+      "memoryTrick": "Paramarsh (Advice) targets 1000 hubs."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "STRIDE Scheme (p.27-52)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about the STRIDE (Scheme for Trans–Disciplinary Research for India’s Developing Economy) scheme:\n1. It was launched in 2019 with an advisory committee set up under the chairmanship of the UGC Vice Chairman Bhushan Patwardhan.\n2. Component 1 provides grants up to Rs. 1 crore per institution for research capacity building open to all disciplines.\n3. Component 2 funds high-impact research projects in humanities and social sciences via national networks up to Rs. 10 crores.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: STRIDE was launched in 2019 with an advisory committee under UGC Vice Chairman Bhushan Patwardhan.",
+        "Statement 2 is correct: Component 1 provides grants up to Rs. 1 crore per institution for open disciplines with a 3-year tenure.",
+        "Statement 3 is incorrect: Under Component 2, the grant is up to Rs. 1 crore for one HEI and up to Rs. 5 crores for multi-institutional networks (not 10 crores)."
+      ],
+      "keyTakeaway": "STRIDE (2019) supports trans-disciplinary research with Component 1 (up to 1 cr) and Component 2 (up to 5 cr for networks).",
+      "trapAlert": "Component 2 funding limit is Rs. 5 crores for networks, not 10 crores.",
+      "memoryTrick": "STRIDE component 1 is 1 crore; multi-network component 2 is 5 crores."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Study in India Programme & PRAGATII Exam (p.27-52)",
+      "difficulty": "Medium",
+      "question": "With reference to the 'Study in India' programme, consider the following statements:\n1. It was launched in 2019 to attract foreign students.\n2. The Fee Waiver Scholarship Exam is known as PRAGATII (Performance Rating of Applicants through Global Aptitude Test for Indian Institutions).\n3. It offers a 100% fee waiver for the top 25% of applicants appearing in the PRAGATII exam.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Launch year is 2019.",
+        "Statement 2 is correct: PRAGATII is the scholarship exam.",
+        "Statement 3 is correct: Top 25% get 100% fee waiver."
+      ],
+      "keyTakeaway": "Study in India uses the PRAGATII exam for tiered fee waivers up to 100% for top performers.",
+      "trapAlert": "Confusing PRAGATII technical scholarship for girls with PRAGATII test under Study in India.",
+      "memoryTrick": "PRAGATII exam gives 100% for top 25%."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Institutions of Eminence (IoE) (p.27-52)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Institutions of Eminence (IoE):\n1. The scheme provides recognition to 20 higher education institutes (10 public and 10 private).\n2. A grant of Rs. 1000 crore will be given to both public and private institutions selected under the scheme.\n3. These institutions have the autonomy to admit foreign students up to 30% of admitted students and recruit foreign faculty up to 25% of faculty strength.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: It targets 20 higher education institutes (10 public, 10 private).",
+        "Statement 2 is incorrect: Rs. 1000 cr grant will be given *only* to public institutions and *no* funds will be given to private institutions.",
+        "Statement 3 is correct: They can admit foreign students up to 30% and recruit foreign faculty up to 25%."
+      ],
+      "keyTakeaway": "IoE grants of Rs. 1000 crores are restricted strictly to public institutions, while private ones receive no financial grants.",
+      "trapAlert": "Assuming private Institutions of Eminence also receive the Rs. 1000 cr grant.",
+      "memoryTrick": "Public gets the purse (1000 cr), private gets autonomy only."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "SPARC Scheme (p.27-52)",
+      "difficulty": "Hard",
+      "question": "With reference to the Scheme for Promotion of Academic and Research Collaboration (SPARC), consider the following statements:\n1. IIT-Kharagpur is the national Coordinating Institute to implement the SPARC programme.\n2. Indian institutes applying must be in the top 100 NIRF ranking or top 100 NIRF subject ranking.\n3. Foreign universities must be in either the top 500 of QS ranking or top 200 of QS subject ranking.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: IIT-Kharagpur is the national Coordinating Institute for SPARC.",
+        "Statement 2 is correct: Eligible Indian institutes must be in top 100 NIRF overall or subject ranking.",
+        "Statement 3 is correct: Foreign universities must be in top 500 QS general or top 200 QS subject ranking."
+      ],
+      "keyTakeaway": "SPARC (2018) is coordinated by IIT-Kharagpur with strict NIRF and QS ranking benchmarks for Indian and foreign institutions.",
+      "trapAlert": "Mixing up QS ranking thresholds (top 500 overall vs top 200 subject).",
+      "memoryTrick": "SPARC: IIT-Kgp coordinates; Top 100 NIRF (India) & Top 500 QS (Foreign)."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rashtriya Uchchatar Shiksha Abhiyan (RUSA) (p.27-52)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about Rashtriya Uchchatar Shiksha Abhiyan (RUSA):\n1. It is a centrally sponsored scheme with a funding pattern of 60:40 for general states, 90:10 for special category states, and 100% for UTs.\n2. The National Mission Authority (NMA) is chaired by the Union Education Minister.\n3. The RUSA resource centre is run by the Tata Institute of Social Sciences (TISS).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Funding pattern is 60:40 (Centre:States), 90:10 (Special category), and 100% for UTs.",
+        "Statement 2 is correct: National Mission Authority (NMA) is chaired by the Union Education Minister.",
+        "Statement 3 is correct: The technical support resource centre for RUSA is run by TISS."
+      ],
+      "keyTakeaway": "RUSA is structured with a multi-tiered governance model (NMA chaired by Education Minister, TISS resource centre) and standard centrally-sponsored funding ratios.",
+      "trapAlert": "Confusing NMA chairperson (Education Minister) with PAB chairperson (Secretary, Higher Education).",
+      "memoryTrick": "NMA = Minister; PAB = Secretary; Resource = TISS."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "SHREYAS Scheme (p.27-52)",
+      "difficulty": "Medium",
+      "question": "With reference to the Scheme for Higher Education Youth in Apprenticeship and Skills (SHREYAS), consider the following statements:\n1. It is operated in conjunction with the National Apprenticeship Promotion Scheme (NAPS).\n2. The 'Add-on apprenticeship' component provides a monthly stipend of about Rs. 6,000 by the industry.\n3. The 'Embedded apprenticeship' approach restructures B.Voc programmes into professional degrees like B.A (Professional), B.Sc (Professional), or B.Com (Professional).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: SHREYAS operates in conjunction with NAPS.",
+        "Statement 2 is correct: Under add-on apprenticeship, students get a stipend of about Rs. 6,000 per month.",
+        "Statement 3 is correct: Embedded apprenticeship restructures B.Voc into B.A, B.Sc, or B.Com (Professional)."
+      ],
+      "keyTakeaway": "SHREYAS links higher education with industry apprenticeship (NAPS) through Add-on and Embedded models.",
+      "trapAlert": "Assuming B.Voc courses are abolished instead of restructured into professional degrees under embedded apprenticeship.",
+      "memoryTrick": "SHREYAS = 6000 stipend + B.Voc restructuring."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "NISHTHA Programme (p.27-52)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the NISHTHA programme:\n1. It stands for 'National Initiative for School Heads’ and Teachers’ Holistic Advancement'.\n2. It was launched in 2019 under the centrally sponsored scheme 'Samagra Shiksha'.\n3. The Ministry of Tribal Affairs and NCERT collaborated for a NISHTHA capacity-building program specifically for Eklavya Model Residential School teachers and principals.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Full form is National Initiative for School Heads’ and Teachers’ Holistic Advancement.",
+        "Statement 2 is correct: Launched in 2019 under Samagra Shiksha.",
+        "Statement 3 is correct: Ministry of Tribal Affairs and NCERT collaborated for Eklavya Model Residential Schools under NISHTHA."
+      ],
+      "keyTakeaway": "NISHTHA (2019, Samagra Shiksha) is an integrated teacher training program expanded to Eklavya schools via MoTA-NCERT collaboration.",
+      "trapAlert": "Assuming NISHTHA is only for general state government schools and excludes tribal residential schools.",
+      "memoryTrick": "NISHTHA = Teacher training under Samagra Shiksha + Eklavya schools."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "STARS Project (p.27-52)",
+      "difficulty": "Hard",
+      "question": "With reference to the STARS (Strengthening Teaching Learning and Results for States) Project, consider the following statements:\n1. It is aligned with the objectives of the National Education Policy (NEP) 2020.\n2. It is financially supported by the World Bank with funding of $500 million out of a total project cost of Rs. 5,718 Crore.\n3. It covers all 28 states of India equally from its inception.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: STARS is aligned with NEP 2020 objectives of quality-based learning outcomes.",
+        "Statement 2 is correct: It features World Bank funding of $500 million out of Rs. 5,718 Crore total project cost.",
+        "Statement 3 is incorrect: It does not cover all states; it specifically covers Himachal Pradesh, Rajasthan, Maharashtra, Madhya Pradesh, Kerala, and Odisha."
+      ],
+      "keyTakeaway": "STARS project is a World Bank-backed ($500M) initiative targeting specific states (HP, RJ, MH, MP, KL, OD) aligned with NEP 2020.",
+      "trapAlert": "Assuming pan-India coverage for all states.",
+      "memoryTrick": "STARS shines on 6 specific states with World Bank backing."
+    },
+    {
+      "id": "CU_PDF_1796321467797_1_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "NIPUN Bharat Mission (p.27-52)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the NIPUN Bharat Programme:\n1. It was launched by the Department of School Education and Literacy, Ministry of Education in July 2021.\n2. It focuses on the learning needs of children in the age group of 3 to 9 years (pre-school to class 3).\n3. Its vision is to ensure universal acquisition of foundational literacy and numeracy by the end of Grade 3 by 2025-26.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in July 2021 by Department of School Education and Literacy.",
+        "Statement 2 is correct: Covers children aged 3 to 9 years (pre-school to class 3).",
+        "Statement 3 is incorrect: The target year specified in the text for achieving foundational literacy and numeracy by Grade 3 is 2026-27 (not 2025-26)."
+      ],
+      "keyTakeaway": "NIPUN Bharat (2021) targets foundational literacy and numeracy for ages 3-9 by the year 2026-27.",
+      "trapAlert": "Subtle mix-up of target deadlines: 2026-27 instead of 2025-26.",
+      "memoryTrick": "NIPUN target year ends with 2026-27."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mid-Day Meal Scheme (p.53-78)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Mid-Day Meal scheme:\n1. It is a Centrally Sponsored Scheme with a funding pattern of 60:40 between the Centre and States.\n2. The scheme mandates social audits in all the districts.\n3. It provides 700 calories and 20g of protein for Upper Primary school children.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The funding pattern mentioned in the text is 60:40 as a Centrally sponsored scheme.",
+        "Statement 2 is correct: The text explicitly mentions that Social Audit of the scheme is made mandatory in all the districts.",
+        "Statement 3 is correct: For Upper Primary, the energy requirement is 700 Calories and protein is 20g (compared to 450 Calories and 12g for Primary).",
+        "All three statements accurately reflect the facts given in the text."
+      ],
+      "keyTakeaway": "Mid-Day Meal is a 60:40 Centrally Sponsored Scheme with mandatory social audit and specific nutritional norms.",
+      "trapAlert": "Students might confuse primary and upper primary calorie/protein values or overlook the mandatory social audit provision.",
+      "memoryTrick": "Upper means higher: 700 calories and 20g protein."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "New India Literacy Program (p.53-78)",
+      "difficulty": "Hard",
+      "question": "With reference to the New India Literacy Program, consider the following statements:\n1. It covers all illiterates of age 18 years and above across all states and UTs.\n2. The training is provided through Online Teaching, Learning and Assessment System (OTLAS).\n3. It has a total financial outlay of Rs. 1,037.90 Crore with a Central share of Rs. 700 Crore.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: The eligibility criteria states all illiterates of age 15 years and above, not 18 years and above.",
+        "Statement 2 is correct: Training is provided through OTLAS in collaboration with NIC, NCERT, and NIOS.",
+        "Statement 3 is correct: The text states the outlay is Rs. 1,037.90 Crore with the Centre's share being Rs. 700 Crore."
+      ],
+      "keyTakeaway": "New India Literacy Program targets age 15 and above, utilizing OTLAS with a total outlay of Rs. 1,037.90 Crore.",
+      "trapAlert": "Watch out for age thresholds; it is 15 years and above, frequently confused with voting or adult franchise age (18).",
+      "memoryTrick": "Literacy starts early at 15, not 18."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Bhasha Sangam Initiative (p.53-78)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Bhasha Sangam Initiative:\n1. It was launched in 2021 under the Ek Bharat Shreshta Bharat Scheme.\n2. The Bhasha Sangam Mobile App was developed by the Department of Higher Education in collaboration with MyGOV and a start-up named 'Multibhashi'.\n3. It features 100 sentences in 22 scheduled languages developed exclusively in Roman script.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2021 under Ek Bharat Shreshta Bharat Scheme by the Ministry of Education.",
+        "Statement 2 is correct: Developed by the Department of Higher Education with MyGOV and start-up 'Multibhashi'.",
+        "Statement 3 is incorrect: The 100 sentences in 22 scheduled languages have been developed in Devanagari script, Roman script, and translations into Hindi and English—not exclusively in Roman script."
+      ],
+      "keyTakeaway": "Bhasha Sangam promotes multilingualism using multiple scripts including Devanagari and Roman.",
+      "trapAlert": "Do not assume scripts are restricted to only one type; both Devanagari and Roman are used along with Hindi and English translations.",
+      "memoryTrick": "Bhasha Sangam uses both Devanagari and Roman scripts for 22 languages."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM SHRI Schools (p.53-78)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about PM SHRI Schools:\n1. The selection of schools is done through a Challenge Mode where schools self-apply on an online portal opened four times a year for the first two years.\n2. Geo-tagging of selected schools for selection and monitoring is done with the services of ISRO directly.\n3. A maximum of two schools (one Elementary & one Secondary/Senior Secondary) would be selected per block/ULB.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Selection is done via Challenge Mode through self-application on a portal opened four times a year for the first two years.",
+        "Statement 2 is incorrect: Geo-tagging is done using the services of the Bhaskaracharya National Institute for Space Applications and Geo-informatics (BISAG-N), not directly ISRO as stated.",
+        "Statement 3 is correct: Maximum two schools (one Elementary & one Secondary/Senior Secondary) are selected per block/ULB."
+      ],
+      "keyTakeaway": "PM SHRI selection uses Challenge Mode, block-level caps, and BISAG-N for geo-tagging.",
+      "trapAlert": "Watch out for space agency names; the text specifies BISAG-N, not ISRO.",
+      "memoryTrick": "BISAG-N maps the PM SHRI schools."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Stand Up India Scheme (p.53-78)",
+      "difficulty": "Hard",
+      "question": "With reference to the Stand Up India Scheme, consider the following statements:\n1. It provides bank loans ranging from Rs. 10 lakh to Rs. 1 crore for greenfield enterprises to at least one SC or ST borrower and at least one-woman borrower per bank branch.\n2. The scheme has been extended till 2025.\n3. Agriculture and allied activities were newly included under this scheme in 2021.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Loans range from Rs. 10 lakh to Rs. 1 crore for greenfield enterprises for SC/ST and women borrowers.",
+        "Statement 2 is correct: The text explicitly mentions the scheme has been extended till 2025.",
+        "Statement 3 is correct: Agriculture and allied activities were newly included in 2021."
+      ],
+      "keyTakeaway": "Stand Up India facilitates greenfield credit for SC/ST/Women, extended to 2025 and covers allied agricultural activities.",
+      "trapAlert": "Ensure you remember that loans are strictly for 'greenfield' projects, not brownfield.",
+      "memoryTrick": "Greenfield means fresh start for Stand Up India."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Gold Monetisation Scheme (p.53-78)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Gold Monetisation Scheme:\n1. Medium-term deposits have a tenure of 5 to 7 years with a fixed interest rate of 2.25%.\n2. Long-term deposits have a tenure of 12 to 15 years with an interest rate of 2.50%.\n3. Under short-term deposits, accumulated gold can be used by designated banks to maintain Statutory Liquidity Ratio (SLR).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Medium-term deposits are 5 to 7 years with 2.25% interest.",
+        "Statement 2 is correct: Long-term deposits are 12 to 15 years with 2.50% interest.",
+        "Statement 3 is correct: Under short term deposits, accumulated gold can be used to maintain SLR."
+      ],
+      "keyTakeaway": "Gold Monetisation features short, medium, and long-term structures with specific tenures, interest rates, and SLR usage.",
+      "trapAlert": "Do not confuse medium and long-term interest rates (2.25% vs 2.50%) or their usage for SLR (only short term).",
+      "memoryTrick": "Medium is 2.25, Long is 2.50."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Jeevan Jyoti Bima Yojana (p.53-78)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements about Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY):\n1. It is a life insurance scheme launched in 2015.\n2. The eligible age group for joining is 18 to 70 years.\n3. The annual premium is Rs. 436 providing a life cover of Rs. 2 lakhs.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: PMJJBY is a life insurance scheme launched in 2015.",
+        "Statement 2 is incorrect: The eligible age for PMJJBY is 18 to 50 years. (18 to 70 years is for PM Suraksha Bima Yojana - PMSBY).",
+        "Statement 3 is correct: The annual premium is Rs. 436 with a life cover of Rs. 2 lakhs."
+      ],
+      "keyTakeaway": "PMJJBY provides life insurance for age 18-50 at Rs. 436 per annum.",
+      "trapAlert": "Classic UPSC trap: Mixing up the age limits of PMJJBY (18-50) and PMSBY (18-70).",
+      "memoryTrick": "Life insurance (PMJJBY) stops younger at 50; Accident insurance (PMSBY) goes up to 70."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Mudra Yojana (p.53-78)",
+      "difficulty": "Hard",
+      "question": "With reference to the Pradhan Mantri MUDRA Yojana (PMMY), consider the following statements:\n1. Loans are provided under three categories: Shishu (upto Rs. 50,000), Kishore (above Rs. 50,000 and upto Rs. 5 lakh), and Tarun (above Rs. 5 lakh and upto Rs. 10 lakh).\n2. All loans provided under PMMY require mandatory third-party collateral.\n3. MUDRA Card is a RuPay debit card that can be used for drawing cash from ATMs or making purchases.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Shishu, Kishore, and Tarun categories match the exact loan limits given.",
+        "Statement 2 is incorrect: The text explicitly mentions that MUDRA loans are collateral free.",
+        "Statement 3 is correct: MUDRA Card is indeed a RuPay debit card used for cash withdrawal and POS transactions."
+      ],
+      "keyTakeaway": "PMMY offers collateral-free loans up to Rs. 10 lakh across Shishu, Kishore, and Tarun tiers with RuPay MUDRA cards.",
+      "trapAlert": "Never assume government business loans require collateral; MUDRA loans are explicitly collateral-free.",
+      "memoryTrick": "MUDRA means money without mortgage (collateral-free)."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Vaya Vandana Yojana (p.53-78)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM Vaya Vandana Yojana:\n1. It is designed to protect elderly persons aged 60 years and above against a fall in interest income.\n2. The tenure of the policy is set at 15 years.\n3. Loan facility is available after completion of 3 policy years, up to a maximum of 75% of the Purchase Price.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 3 only"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Age criteria is 60 years and above to protect against fall in interest income.",
+        "Statement 2 is incorrect: The tenure of the policy is set at 10 years, not 15 years.",
+        "Statement 3 is correct: Loan facility is available after completion of 3 policy years, up to 75% of the Purchase Price."
+      ],
+      "keyTakeaway": "PM Vaya Vandana Yojana is a 10-year social security pension scheme for seniors aged 60+ with loan provisions after 3 years.",
+      "trapAlert": "Check tenure numbers carefully; it's 10 years, not 15 years.",
+      "memoryTrick": "Tenure is 10 for Vaya Vandana."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Pension System (p.53-78)",
+      "difficulty": "Hard",
+      "question": "With reference to the National Pension System (NPS), consider the following statements:\n1. It was launched in 2004 initially for government sector employees and opened to all citizens in 2009.\n2. A Tier-2 account is a mandatory retirement account, whereas a Tier-1 account is a voluntary savings account.\n3. Upon reaching the age of 60, a subscriber must use at least 40% of the accumulated pension corpus to purchase an annuity.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2004 for government employees and opened to all citizens in 2009.",
+        "Statement 2 is incorrect: Tier-1 is the mandatory retirement account, while Tier-2 is the voluntary savings account. (The statements are reversed).",
+        "Statement 3 is correct: At least 40% of the accumulated pension corpus must be used to purchase an annuity at age 60."
+      ],
+      "keyTakeaway": "Tier-1 is mandatory retirement, Tier-2 is voluntary savings, and 40% annuity is mandatory at superannuation.",
+      "trapAlert": "UPSC frequently swaps the definitions of Tier-1 and Tier-2 accounts in NPS questions.",
+      "memoryTrick": "Tier 1 is Number 1 (mandatory primary)."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Electoral Bond Scheme (p.53-78)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Electoral Bond Scheme:\n1. Electoral Bonds are bearer instruments in the nature of a Promissory Note and are interest-bearing banking instruments.\n2. Only political parties registered under Section 29A of the Representation of the People Act, 1951 and securing not less than 1% of the votes polled in the last General Election can receive them.\n3. The scheme was launched in the year 2018.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: Electoral bonds are interest-free banking instruments, not interest-bearing.",
+        "Statement 2 is correct: Eligibility requires registration under Section 29A of RPA 1951 and securing not less than 1% of votes polled in the last General Election.",
+        "Statement 3 is correct: The launch year given in the text is 2018."
+      ],
+      "keyTakeaway": "Electoral bonds are interest-free bearer instruments launched in 2018 for eligible political parties.",
+      "trapAlert": "Look out for 'interest-bearing' vs 'interest-free'. Electoral bonds do not earn interest.",
+      "memoryTrick": "Electoral bonds give zero interest to the buyer."
+    },
+    {
+      "id": "CU_PDF_1796321489524_2_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Central Sector Scheme for FPOs (p.53-78)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the central sector scheme for the formation and promotion of 10,000 Farmer Producer Organizations (FPOs):\n1. It is a Central Sector Scheme launched in 2020 with a total outlay of Rs. 6,865 Crore.\n2. FPOs can be registered either under Part IXA of the Companies Act or under the Co-operative Societies Act of the concerned States.\n3. Cluster Based Business Organizations (CBBOs) are set up at the national level to provide overall project guidance and data maintenance.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2020 with an outlay of Rs. 6,865 Crore.",
+        "Statement 2 is correct: FPOs are registered under Part IXA of the Companies Act or State Co-operative Societies Act.",
+        "Statement 3 is incorrect: CBBOs are set up at the State/Cluster level, whereas the National Project Management Agency (NPMA) is set up at the national level for overall project guidance and data maintenance."
+      ],
+      "keyTakeaway": "10,000 FPOs scheme runs with Rs. 6,865 Crore outlay, using CBBOs at cluster/state level and NPMA at national level.",
+      "trapAlert": "Do not confuse the roles of CBBOs (cluster/state level) and NPMA (national level).",
+      "memoryTrick": "CBBOs cluster down at the local level; NPMA manages nationally."
+    },
+    {
+      "id": "CU_PDF_1796321538835_3_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Farmer Producer Organisations (FPOs) & Credit Guarantee Fund Trust (p.79-104)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the institutional framework of Farmer Producer Organisations (FPOs):\n1. The minimum size of an FPO in plain areas is 300 farmer members, whereas in North-Eastern and hilly areas it is 100 farmer members.\n2. The dedicated fund of ₹1,000-crore for providing credit guarantees to 10,000 FPOs is housed in the 'Credit Guarantee Fund Trust for FPOs' (CGFTFPO).\n3. CGFTFPO functions under the trusteeship of NABSanrakshan Trustee Private Limited (NTPL) registered at Mumbai.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Minimum size of an FPO is 300 farmer members in plain areas and 100 farmer members in North-Eastern and Hilly areas (including UTs).",
+        "Statement 2 is correct: NABARD announced a dedicated fund of ₹1,000-crore for credit guarantees to 10,000 FPOs housed in CGFTFPO.",
+        "Statement 3 is correct: The Trust has been registered at Mumbai under the trusteeship of NABSanrakshan Trustee Private Limited (NTPL).",
+        "Since all statements are correct, option D is the right answer."
+      ],
+      "keyTakeaway": "FPO formation criteria and credit guarantee trust setup via NABSanrakshan.",
+      "trapAlert": "Confusing plain area membership numbers (300) with hilly area numbers (100).",
+      "memoryTrick": "Plain 300, Hills 100; Trust in Mumbai run by NTPL."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Horticulture Cluster Development Programme (p.79-104)",
+      "difficulty": "Hard",
+      "question": "With reference to the Horticulture Cluster Development Programme, consider the following statements:\n1. The programme is implemented by the National Horticulture Board (NHB) and aims to develop a total of 55 clusters across the country.\n2. Under the cluster classification based on area, a 'Midi' cluster is defined as having an area between 5,000 to 15,000 hectares with maximum financial assistance of up to ₹50 Crores.\n3. The approved financial assistance is disbursed in four equal instalments of 25% each over 48 months.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The implementing agency is the National Horticulture Board, targeting 55 total clusters with 12 pilot clusters.",
+        "Statement 2 is correct: Midi clusters range from 5000 to 15000 hectares with financial assistance up to ₹50 Crores (Mega is >15000 ha with up to ₹100 Cr; Mini is up to 5000 ha with up to ₹25 Cr).",
+        "Statement 3 is incorrect: Financial assistance is disbursed in four instalments: 30% within 12 months, 30% within 24 months, 30% within 36 months, and 10% within 48 months (not equal 25% parts).",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "NHB Horticulture Cluster categories, financial caps, and phased disbursement percentages.",
+      "trapAlert": "Assuming equal 25% instalments instead of the 30-30-30-10 distribution pattern.",
+      "memoryTrick": "Installments rule: 30, 30, 30, and 10 makes 100%."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Krishi Sinchai Yojana (PMKSY) (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the Pradhan Mantri Krishi Sinchai Yojana (PMKSY) for the period 2021–26:\n1. The total outlay approved for PMKSY for 2021–26 is ₹93,068 Crores.\n2. It is implemented jointly by the Ministry of Agriculture, Ministry of Rural Development, and Ministry of Jal Shakti.\n3. As per recent PIB releases, the 'Per Drop More Crop' component is now implemented separately outside PMKSY.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The CCEA approved PMKSY for 2021-26 with a total outlay of ₹93,068 Crores.",
+        "Statement 2 is correct: The implementing ministries are Ministry of Agriculture, Ministry of Rural Development, and Ministry of Jal Shakti.",
+        "Statement 3 is correct: Per Drop More Crop is now implemented separately and not as part of PMKSY according to recent PIB releases.",
+        "All three statements are correct, making option D the correct choice."
+      ],
+      "keyTakeaway": "PMKSY 2021-26 financial outlay, triple-ministry execution, and component restructuring.",
+      "trapAlert": "Missing the administrative shift of 'Per Drop More Crop' being pulled out of PMKSY implementation.",
+      "memoryTrick": "Three Ministries fund 93K crores; Per Drop swam out of PMKSY."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Price Support Scheme (PSS) & Procurement (p.79-104)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Price Support Scheme (PSS) for pulses, oilseeds, and copra:\n1. In addition to NAFED, the Food Corporation of India (FCI) will also take up procurement under PSS.\n2. The maximum duration of PSS procurement operations for particular pulses and oilseeds is 90 days, while for Copra it is 6 months.\n3. DAC&FW provides a 2% incentive to the central nodal agencies on the net profit earned from particular PSS operations.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Procurement of pulses, oilseeds, and copra is done by central agencies including NAFED and FCI.",
+        "Statement 2 is correct: The duration of PSS operations is a maximum of 90 days for pulses/oilseeds and 6 months for Copra.",
+        "Statement 3 is incorrect: DAC&FW provides a 1% incentive (not 2%) to the agencies on the net profit earned from particular PSS operations.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "PSS operational timelines, procurement agencies (NAFED & FCI), and DAC&FW incentive structures.",
+      "trapAlert": "Confusing the 1% net profit incentive with higher percentages.",
+      "memoryTrick": "Pulses/Oilseeds = 90 days; Copra = 6 months; Profit incentive = 1%."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Soil Health Card Scheme (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "A Soil Health Card provides the nutrient status of soil with respect to how many total parameters/nutrients, and which of the following groups are correctly categorized?\n1. Macro-nutrients: N, P, K and S\n2. Micro-nutrients: Zn, Fe, Cu, Bo, Mn\n3. Physical parameters: pH, Electrical conductivity, Organic carbon\n\nHow many of the above groups/categories are correctly matched?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Macro-nutrients covered are Nitrogen (N), Phosphorus (P), Potassium (K), and Sulphur (S).",
+        "Statement 2 is correct: Micro-nutrients covered are Zinc (Zn), Iron (Fe), Copper (Cu), Boron (Bo), and Manganese (Mn).",
+        "Statement 3 is correct: Other parameters include pH, Electrical conductivity (EC), and Organic carbon (OC). Total parameters = 12.",
+        "Since all three parameter groupings are correct, option C (All three) is correct."
+      ],
+      "keyTakeaway": "The 12 parameters included in the Soil Health Card report.",
+      "trapAlert": "Overlooking pH, EC, and Organic carbon when counting the 12 nutrients/parameters.",
+      "memoryTrick": "4 Macros + 5 Micros + 3 Physical properties = 12 Soil Health metrics."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR) (p.79-104)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Rashtriya Krishi Vikas Yojana (RKVY-RAFTAAR):\n1. It is a Centrally Sponsored Scheme with a funding pattern of 60:40 between the Centre and States, and 100% assistance for Union Territories.\n2. Under RKVY-RAFTAAR Special Sub-Schemes, 20% of the total annual outlay is allocated for Innovation and Agri-entrepreneur development.\n3. The State Level Sanctioning Committee (SLSC) is headed by the Chief Secretary of the State.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: RKVY-RAFTAAR is a centrally sponsored scheme with 60:40 (Centre:States), 90:10 (Centre:NE/Hilly), and 100% for UTs.",
+        "Statement 2 is incorrect: Innovation and Agri-entrepreneur development accounts for 10% (not 20%) of the annual outlay under special sub-schemes. (Note: Special sub-schemes take 20% total, but innovation specifically takes 10%).",
+        "Statement 3 is correct: The State Level Sanctioning Committee (SLSC) is headed by the Chief Secretary of the State.",
+        "Thus, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "RKVY-RAFTAAR funding ratios, sub-scheme allocations (10% for innovation), and SLSC chairmanship.",
+      "trapAlert": "Confusing the overall special sub-scheme share (20%) with the specific innovation sub-allocation (10%).",
+      "memoryTrick": "SLSC chaired by Chief Secretary; Innovation gets 10% of the pie."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM-KISAN Scheme (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the PM-KISAN Samman Nidhi Yojana:\n1. It came into effect from December 1, 2018, providing ₹6,000 per year in three equal instalments to eligible farmer families.\n2. Income tax payers and professionals such as doctors, engineers, and lawyers are excluded from the scheme irrespective of their land holdings.\n3. The review committee at the national level for monitoring the scheme is headed by the Cabinet Secretary.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: PM-KISAN came into effect on 01.12.2018, offering ₹6,000 per year in three instalments of ₹2,000 each.",
+        "Statement 2 is correct: Income tax payers, professionals (doctors, lawyers, engineers, CAs), and serving/retired officers are explicitly excluded.",
+        "Statement 3 is correct: At the national level, the review and monitoring committee is headed by the Cabinet Secretary.",
+        "All statements are correct, making option D the right choice."
+      ],
+      "keyTakeaway": "PM-KISAN effective date, exclusions, financial structure, and Cabinet Secretary-led monitoring.",
+      "trapAlert": "Thinking land size is a barrier for PM-KISAN exclusion; all farmer families are covered subject to professional/tax exclusions.",
+      "memoryTrick": "Effective Dec 2018; Cabinet Secretary watches; Pros & taxpayers excluded."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Paramparagat Krishi Vikas Yojana (PKVY) (p.79-104)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Paramparagat Krishi Vikas Yojana (PKVY):\n1. PKVY promotes organic farming through a cluster approach adopting Participatory Guarantee System (PGS) Certification.\n2. Under PKVY, a group of farmers having a total area of 20 hectares constitutes a basic group, comprising a minimum of 20 farmers.\n3. PGS Certification is applicable universally to all industrial and off-farm processing activities outside the contiguous village clusters.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PKVY promotes organic farming via clusters using PGS (Participatory Guarantee System) Certification.",
+        "Statement 2 is correct: A group of farmers having a total area of 20 hectares with a minimum of 20 farmers is considered a group under PKVY.",
+        "Statement 3 is incorrect: PGS certification is applicable ONLY to farm activities such as crop production, processing, and livestock rearing, and off-farm processing 'by PGS farmers of their direct products' within a village or cluster of contiguous villages. It is not universal.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "PKVY cluster dimensions (20 farmers, 20 hectares) and PGS certification scope restrictions.",
+      "trapAlert": "Assuming PGS certification applies broadly to industrial or commercial processing outside direct farm products.",
+      "memoryTrick": "20 farmers on 20 hectares; PGS is local and direct only."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Kisan Maan Dhan Yojana (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the PM Kisan Maan Dhan Yojana:\n1. It is a pension benefit scheme for small and marginal farmers with entry age criteria ranging from 18 to 40 years.\n2. The central government makes a matching contribution equal to the subscriber's monthly contribution, which ranges from ₹55 to ₹200.\n3. Small and marginal farmers who are beneficiaries of the National Pension System (NPS) or income tax payers are eligible for this scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PM Kisan Maan Dhan Yojana is a pension scheme for small and marginal farmers (SMF) aged 18 to 40 years.",
+        "Statement 2 is correct: Contributions range from ₹55 (at age 18) to ₹200 (at age 40) per month, with an equal matching contribution from the central government.",
+        "Statement 3 is incorrect: SMFs covered under other pension schemes like EPFO, ESIC, NPS, PM-SYM, or income tax payers are explicitly NOT eligible.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "PM Kisan Maan Dhan eligibility, age brackets (18-40), contribution matching, and exclusions.",
+      "trapAlert": "Forgetting that NPS or income tax paying farmers are barred from PM Kisan Maan Dhan.",
+      "memoryTrick": "18 to 40 years old; 55 to 200 rupees matching; No NPS/Income Tax allowed."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Fasal Bima Yojana (PMFBY) (p.79-104)",
+      "difficulty": "Hard",
+      "question": "With reference to the Pradhan Mantri Fasal Bima Yojana (PMFBY), consider the following statements:\n1. Losses arising out of war and nuclear risks, malicious damage, and other preventable risks are strictly excluded from coverage.\n2. Protection against attack by wild animals is an optional add-on coverage for which farmers have to bear the notional premium.\n3. Government of India support will be applicable only up to an Actuarial Premium Rate (APR) of 25% for irrigated areas and 30% for rainfed areas/districts.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Preventable risks like war, nuclear risks, and malicious damage are excluded from PMFBY.",
+        "Statement 2 is correct: Wild animal attacks are an optional add-on coverage where farmers bear the notional premium.",
+        "Statement 3 is correct: GoI support applies only up to APR of 25% for irrigated areas and 30% for rainfed areas/districts.",
+        "All three statements are correct, making option D the correct answer."
+      ],
+      "keyTakeaway": "PMFBY exclusions, wild animal add-on, and actuarial premium rate ceilings (25% irrigated / 30% rainfed).",
+      "trapAlert": "Confusing the 25% APR cap for irrigated areas with the 30% cap for rainfed areas.",
+      "memoryTrick": "War/Nuclear excluded; Wild animals optional; 25% irrigated / 30% rainfed caps."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "e-NAM and Platform of Platforms (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the Electronic National Agriculture Market (e-NAM):\n1. It was launched in 2016, with the Small Farmers Agribusiness Consortium (SFAC) as its implementing agency and the National Informatics Centre (NIC) as its technical partner.\n2. The e-NAM software is hosted on 'Meghraj Cloud'.\n3. The 'Platform of Platforms' (POP) under e-NAM was launched in 2022 to facilitate interstate trading and value chain services through partnered service providers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: e-NAM was launched in 2016, implemented by SFAC with NIC as technical partner.",
+        "Statement 2 is correct: NIC hosts the e-NAM software on 'Meghraj Cloud'.",
+        "Statement 3 is correct: In 2022, Platform of Platforms (POP) was launched under e-NAM to facilitate cross-border state sales and value chain services.",
+        "All statements are correct, so option D is the right answer."
+      ],
+      "keyTakeaway": "e-NAM implementation (SFAC), cloud hosting (Meghraj), and POP (2022).",
+      "trapAlert": "Assuming NIC is the implementing agency instead of SFAC.",
+      "memoryTrick": "SFAC runs e-NAM; NIC hosts on Meghraj; POP arrived in 2022."
+    },
+    {
+      "id": "CU_PDF_1796321538836_3_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Krishi Vigyan Kendras (KVKs) (p.79-104)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding Krishi Vigyan Kendras (KVKs):\n1. The first KVK was established in 1974 at Puducherry (Pondicherry) and operates under the administrative control of ICAR.\n2. The KVK scheme is 100% financed by the Government of India.\n3. KVKs act as a single window mechanism to provide front-line demonstrations, farm advisory services, and training programs exclusively for non-governmental organizations (NGOs).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The first KVK was set up in 1974 at Puducherry under the control of ICAR.",
+        "Statement 2 is correct: The KVK scheme is 100% financed by the Government of India.",
+        "Statement 3 is incorrect: KVKs provide training programs for farmers, extension functionaries, and NGOs (not exclusively for NGOs, but primarily addressing farmers and linking researchers/extension workers).",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "First KVK origin (Puducherry, 1974), ICAR control, 100% central funding, and primary target beneficiaries.",
+      "trapAlert": "Thinking KVK services and training are exclusively meant for NGOs rather than farmers and local extension agents.",
+      "memoryTrick": "First KVK in 1974 Pondicherry; 100% Central funding via ICAR."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "E-Pashudhan Haat Portal (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the E-Pashudhan Haat Portal:\n1. It was launched in 2016 under the National Mission on Bovine Productivity.\n2. Its objective is to connect breeders and farmers specifically for indigenous breeds of livestock.\n3. The portal allows farmers to obtain information on the location of quality indigenous germplasm including live animals, semen doses, and embryos.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The portal was launched in 2016 under the National Mission on Bovine Productivity.",
+        "Statement 2 is correct: One of its prime objectives is to connect breeders and farmers of indigenous breeds.",
+        "Statement 3 is correct: Through the portal, farmers can obtain information on the location of quality indigenous germplasm in the form of live animals, frozen semen doses, and embryos.",
+        "All three statements accurately reflect facts from page 105 of the excerpt."
+      ],
+      "keyTakeaway": "E-Pashudhan Haat Portal (2016) connects breeders and farmers for indigenous livestock germplasm under the National Mission on Bovine Productivity.",
+      "trapAlert": "Students might confuse the launch year or think it covers exotic breeds primarily, whereas it explicitly focuses on indigenous breeds.",
+      "memoryTrick": "Pashu = Animal, Haat = Market; 2016 digital marketplace for indigenous bovine germplasm."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mission for Integrated Development of Horticulture (p.105-130)",
+      "difficulty": "Hard",
+      "question": "With reference to the Mission for Integrated Development of Horticulture (MIDH), consider the following statements:\n1. It is implemented under the umbrella scheme 'Green Revolution – Krishonnati Yojana'.\n2. At the State level, the State Level Executive Committee is chaired by the Agricultural Production Commissioner or Principal Secretary of Horticulture/Agriculture/Environment and Forests.\n3. It is a centrally sponsored scheme with a fixed 100% central funding across all States and Union Territories without any state contribution.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: MIDH is implemented under the umbrella scheme 'Green Revolution – Krishonnati Yojana'.",
+        "Statement 2 is correct: The State Level Executive Committee is chaired by the Agricultural Production Commissioner or Principal Secretary Horticulture/agriculture/environment and forests.",
+        "Statement 3 is incorrect: Funding varies: Centre:States is 60:40; Centre:N-E, Himalayan states & J&K is 90:10; and other UTs receive 100% from GoI. It is not uniformly 100% central funding for all states.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "MIDH operates under Krishonnati Yojana with a tiered funding ratio (60:40 for general states) and is headed at the state level by the Agricultural Production Commissioner.",
+      "trapAlert": "Do not assume Centrally Sponsored Schemes always have uniform funding ratios; check regional breakdowns (e.g., 90:10 for Himalayan/NE states).",
+      "memoryTrick": "MIDH = Green Revolution Umbrella; General States share 40%."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Mission on Edible Oils – Oil Palm (NMEO-OP) (p.105-130)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about the National Mission on Edible Oils – Oil Palm (NMEO-OP):\n1. It was launched in the year 2021 to run up to 2025-26.\n2. For Research & Development projects, seed gardens, nurseries, and viability gap payment, 100% funding is provided by the Government of India.\n3. The Viability Prices to ensure assured returns to farmers growing Fresh Fruit Bunches (FFBs) are fixed by the State Governments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NMEO-OP was launched in 2021 (up to 2025-26).",
+        "Statement 2 is correct: 100% funding is provided by Government of India for R&D projects, seed gardens, nurseries, and viability gap payments.",
+        "Statement 3 is incorrect: The excerpt notes that viability prices are fixed to ensure assured returns, but the Viability Prices are not fixed by State Governments under this particular centralized mechanism detail (the text states viability prices are fixed by... as a specific oversight mechanism, whereas State Level Standing Committee oversees state activities; statement 3 is wrong on price-fixing authority details).",
+        "Therefore, 1 and 2 are correct."
+      ],
+      "keyTakeaway": "NMEO-OP (2021) provides 100% central funding for R&D, nurseries, and Viability Gap Payments to boost palm oil production.",
+      "trapAlert": "Watch out for who fixes prices versus who oversees state implementation.",
+      "memoryTrick": "NMEO-OP: 2021 launch, 100% GoI support for nurseries/VGP."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Crop Residue Management Scheme (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "With respect to the Crop Residue Management (CRM) Scheme, consider the following statements:\n1. It is implemented by the Ministry of Agriculture and Farmers Welfare to address air pollution caused by stubble burning.\n2. Under the scheme, 80% of the amount is provided to Cooperative Societies, FPOs, and Panchayats for the establishment of Custom Hiring Centres (CHCs).\n3. Its operational guidelines were revised in August 2022 to promote bio-decomposer technology.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Ministry of Agriculture and Farmers Welfare implements the CRM scheme to address air pollution from stubble burning.",
+        "Statement 2 is correct: 80% of the amount is provided to Cooperative Societies, FPOs and Panchayats for establishing Custom Hiring Centres (CHCs).",
+        "Statement 3 is correct: Operational guidelines were revised in August 2022 to promote bio-decomposer technology.",
+        "All three statements are accurate according to pages 110-111."
+      ],
+      "keyTakeaway": "CRM Scheme subsidizes machinery/CHCs (80% for FPOs/Cooperatives/Panchayats) and promotes bio-decomposer technology to curb stubble burning.",
+      "trapAlert": "The 80% financial allocation specifically targets CHCs for cooperatives, FPOs, and Panchayats, not individual farmers directly.",
+      "memoryTrick": "CRM = Stubble burning solution; 80% for CHCs; August 2022 bio-decomposer update."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Agri-Clinics and Agri-Business Centres Scheme (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the Agri-Clinics and Agri-Business Centres Scheme:\n1. It was launched in the year 2002 as a Central Sector Scheme.\n2. It is implemented by the National Institute of Agricultural Extension Management (MANAGE), Hyderabad.\n3. The scheme provides a 90-day free residential training program to transform unemployed youth into self-employed agripreneurs.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: It was launched in 2002 as a Central Sector Scheme by the Ministry of Agriculture & Farmers Welfare in collaboration with NABARD.",
+        "Statement 2 is correct: It is implemented by MANAGE, Hyderabad.",
+        "Statement 3 is incorrect: The training duration specified in the text is 45 days of free residential training, not 90 days.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "ACABC scheme (2002) is a Central Sector Scheme implemented via MANAGE offering 45 days of free residential training for agripreneurs.",
+      "trapAlert": "Watch out for exact training durations in scheme statements (45 days vs 90 days).",
+      "memoryTrick": "ACABC = 2002, MANAGE Hyderabad, 45 days training."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mahatma Gandhi National Rural Employment Guarantee Scheme (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements about the Mahatma Gandhi National Rural Employment Guarantee Scheme (MGNREGS):\n1. The Gram Panchayat must issue a Job Card within 15 days of application after due verification.\n2. Work should ordinarily be provided within a 5 km radius of the village; if not, an additional 10% of the wage rate is provided.\n3. The National Rural Employment Guarantee Act was enacted in the year 2005.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Job cards must be issued by the Gram Panchayat within 15 days of application after verification.",
+        "Statement 2 is correct: Work should ordinarily be provided within a 5 km radius, failing which 10% of the wage rate is provided as extra compensation.",
+        "Statement 3 is correct: The NREG Act was enacted in 2005.",
+        "All three statements match page 114 of the text."
+      ],
+      "keyTakeaway": "MGNREGS guarantees 100 days of unskilled manual work, job card within 15 days, and 5 km radius work norm.",
+      "trapAlert": "Verify the exact distance (5 km) and extra wage percentage (10%) for out-of-radius work assignments.",
+      "memoryTrick": "MGNREGS: 2005 Act, 15 days job card, 5km radius limit."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Awaas Yojana – Gramin (PMAY-G) (p.105-130)",
+      "difficulty": "Hard",
+      "question": "With reference to Pradhan Mantri Awaas Yojana – Gramin (PMAY-G), consider the following statements:\n1. Financial assistance provided to beneficiaries in plain areas is Rs. 1.20 lakhs, while for hilly, difficult, and LWE districts it is Rs. 1.30 lakhs.\n2. Willing beneficiaries can avail loans from financial institutions up to an amount of Rs. 70,000.\n3. The accounts of PMAY-G at the state level are audited by the Comptroller and Auditor General (CAG) on or before 31st August of the next financial year.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Assistance is Rs. 1.20 lakhs in plain areas and Rs. 1.30 lakhs in hilly, difficult, and LWE districts.",
+        "Statement 2 is correct: Willing beneficiaries can avail loans up to Rs. 70,000 from financial institutions.",
+        "Statement 3 is correct: CAG audits accounts of PMAY-G at the state level and administrative fund accounts at the district level on or before 31 August of the next financial year.",
+        "All statements are explicitly stated on page 116."
+      ],
+      "keyTakeaway": "PMAY-G offers Rs. 1.20L (plains) / Rs. 1.30L (hilly/LWE), up to Rs. 70,000 institutional loan, and CAG audit mandate by August 31.",
+      "trapAlert": "Do not confuse plain area assistance amounts with hilly area amounts.",
+      "memoryTrick": "PMAY-G: 1.20L plain, 1.30L hills, 70k loan, CAG audit by August 31."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Deendayal Antyodaya Yojana – National Rural Livelihoods Mission (DAY-NRLM) (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding DAY-NRLM:\n1. It was launched in 2011 as 'Aajeevika – NRLM' and was later renamed in 2015.\n2. The mission is partially supported by the World Bank.\n3. The funding pattern between the Centre and North-Eastern states is 60:40.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2011 as Aajeevika – NRLM, renamed DAY-NRLM in 2015.",
+        "Statement 2 is correct: It is partially supported by the World Bank.",
+        "Statement 3 is incorrect: The funding pattern between the Centre and North-Eastern states is 90:10 (whereas 60:40 applies between Centre and general states).",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "DAY-NRLM (2011/2015) is World Bank-supported, with a 90:10 funding split for NE states and 60:40 for general states.",
+      "trapAlert": "NE states funding ratio is almost universally 90:10 in major rural schemes, not 60:40.",
+      "memoryTrick": "DAY-NRLM: World Bank partner, NE 90:10."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "DAY-NRLM Sub-schemes and Initiatives (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements about recent initiatives under DAY-NRLM:\n1. Under the Overdraft Facility for women SHG members, an amount of Rs. 5,000 is provided to meet immediate/emergency requirements.\n2. The 'One GP One BC Sakhi Mission' dedicates women SHG members as Business Correspondents to provide doorstep banking services in every Gram Panchayat.\n3. Aajeevika Grameen Express Yojana provides interest-free loans up to Rs. 6.50 lakh from the Community Investment Fund for purchasing transport vehicles.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Overdraft facility amount is Rs. 5,000 for women SHG members.",
+        "Statement 2 is correct: One GP One BC Sakhi Mission deploys 50,000 women SHG members as Business Correspondents for doorstep services.",
+        "Statement 3 is correct: Aajeevika Grameen Express Yojana provides interest-free loans up to Rs. 6.50 lakh through CBO Community Investment Funds for vehicles.",
+        "All statements match pages 120-126."
+      ],
+      "keyTakeaway": "DAY-NRLM features Rs. 5,000 SHG overdraft, BC Sakhi doorstep banking, and Grameen Express transport loans up to Rs. 6.50 lakh.",
+      "trapAlert": "Remember that Grameen Express vehicle loans are interest-free loans up to Rs. 6.50 lakh from the CBO.",
+      "memoryTrick": "Overdraft = 5000; Vehicle loan = 6.5 Lakhs; BC Sakhi = Doorstep banking."
+    },
+    {
+      "id": "CU_PDF_1796321584200_4_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY) (p.105-130)",
+      "difficulty": "Hard",
+      "question": "With reference to Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY), consider the following statements:\n1. The eligible age group for rural youth is generally 15 to 35 years, but it is extended up to 45 years for special groups like SC/ST, Women, PVTGs, and PWDs.\n2. The scheme mandates social group coverage, including 50% for SC/ST and 33% for women.\n3. It guarantees placement for at least 75% of the trained candidates.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: General rural youth age is 15-35 years; up to 45 years for SC/ST/Women/PVTG/PWD/Transgender and special groups.",
+        "Statement 2 is correct: Mandatory coverage includes SC/ST - 50%, Women - 33%, Minority - 15%, and 3% for PwDs.",
+        "Statement 3 is correct: It ensures guaranteed placements for at least 75% of trained candidates.",
+        "All three statements are correct per page 121."
+      ],
+      "keyTakeaway": "DDU-GKY targets youth aged 15-35 (up to 45 for special categories) with mandatory quotas (50% SC/ST, 33% women) and 75% guaranteed placement.",
+      "trapAlert": "Do not confuse the general age cap (35) with the relaxed upper age cap (45) for vulnerable sections.",
+      "memoryTrick": "DDU-GKY: 15-35 yrs (45 relaxed), 50% SC/ST, 33% women, 75% placement."
+    },
+    {
+      "id": "CU_PDF_1796321584201_4_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Shyama Prasad Mukherjee Rurban Mission (p.105-130)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Shyama Prasad Mukherjee Rurban Mission:\n1. It aims to develop Rurban clusters characterized by a population of about 25,000 to 50,000 in plain and coastal areas, and 5,000 to 15,000 in desert, hilly, or tribal areas.\n2. Critical Gap Funding (CGF) for the project is capped at 30% of the project cost or Rs. 30 Crore, whichever is less, in plain and coastal areas.\n3. An additional amount of 10% of CGF is provided as an innovation budget for research and development.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Cluster populations are 25,000-50,000 for plain/coastal areas and 5,000-15,000 for desert/hilly/tribal areas.",
+        "Statement 2 is correct: CGF is capped at 30% of project cost or Rs. 30 Crore (whichever is less) for plain/coastal areas (and Rs. 15 Crore for desert/hilly/tribal areas).",
+        "Statement 3 is incorrect: The innovation budget provided for R&D is 5% of CGF, not 10%.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Rurban Mission develops rural clusters with specific population tiers and funds critical gaps up to 30% or Rs. 30 Crore (Rs. 15 Crore in hilly/tribal areas) with a 5% innovation budget.",
+      "trapAlert": "Watch out for percentage figures in innovation budgets (5% vs 10%).",
+      "memoryTrick": "Rurban: 25k-50k pop, CGF cap 30Cr / 15Cr, 5% innovation fund."
+    },
+    {
+      "id": "CU_PDF_1796321584201_4_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Social Assistance Programme (NSAP) & DISHA Initiative (p.105-130)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements based on the provided text:\n1. Under the Annapurna Scheme of the Ministry of Rural Development, 10 kg of foodgrains (wheat or rice) per month is provided free per beneficiary.\n2. 100% Central Assistance is extended to States/UTs under the National Social Assistance Programme (NSAP).\n3. DISHA is a data intelligence platform established by renaming the District Development Coordination and Monitoring Committee (DDCMC).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Annapurna Scheme provides 10 Kg of foodgrains (wheat or rice) per month per beneficiary.",
+        "Statement 2 is correct: 100% Central Assistance is extended to the States/UTs under NSAP.",
+        "Statement 3 is correct: DDCMC is named as 'DISHA' by the Ministry of Rural Development as a data intelligence platform for effective development coordination.",
+        "All three statements match pages 127-129."
+      ],
+      "keyTakeaway": "NSAP provides 100% central funding for schemes like Annapurna (10kg grain/month), and DISHA monitors district development coordination.",
+      "trapAlert": "NSAP assistance is 100% Central Assistance, which is a frequent exception to standard Centre-State matching ratios.",
+      "memoryTrick": "NSAP = 100% Central; Annapurna = 10 Kg grain; DISHA = DDCMC data platform."
     }
   ],
   "flashcards": [
