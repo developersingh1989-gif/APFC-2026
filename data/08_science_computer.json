@@ -3,7 +3,7 @@
   "subjectName": "General Science & Computer Applications",
   "shortName": "Sci & Comp",
   "version": "2026.1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "questions": [
     {
       "id": "SC001",
@@ -79,6 +79,331 @@
       "keyTakeaway": "Optical fibre = TIR; Vitamin K = Clotting; Rear-view = Convex Mirror; Headlights/Shaving/Dentist = Concave Mirror.",
       "trapAlert": "Confusing Convex (diverging, rear-view) with Concave (converging, headlights/dentist).",
       "memoryTrick": "ConVex = View (Rear-View); ConCave = Cave/Headlight focus."
+    },
+    {
+      "id": "SC004",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Physics: Electricity, Fuse & Domestic Circuits",
+      "difficulty": "Medium",
+      "question": "With reference to domestic electrical circuits and physics principles, consider the following statements:\n1. Household electrical appliances are connected in PARALLEL so that each receives full voltage (220V in India, 50 Hz AC) and operates independently.\n2. An electric fuse wire is connected in SERIES with the live wire and is made of an alloy (such as tin-lead) having HIGH resistance and LOW melting point.\n3. A step-up transformer works equally well on Direct Current (DC) and Alternating Current (AC).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Home appliances = Parallel (220V, 50Hz); Fuse = Series on Live wire with High Resistance & Low Melting Point.",
+        "Incorrect: Statement 3 is FALSE—Transformers work ONLY on Alternating Current (AC) via electromagnetic induction (changing magnetic flux); DC produces constant flux and can burn out the primary coil!",
+        "Incorrect: Statement 3 violates Faraday's law of electromagnetic induction.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Home appliances = Parallel; Fuse = Series (High Resistance, Low Melting Point); Heating element (Nichrome) = High Resistance, High Melting Point; Transformer = AC ONLY.",
+      "trapAlert": "Confusing Fuse wire (LOW melting point) with Heater/Bulb filament (HIGH melting point — Tungsten/Nichrome), or thinking transformers work on DC.",
+      "memoryTrick": "Fuse = Low MP (Melts Fast) | Heater/Tungsten = High MP | Transformer = AC ONLY."
+    },
+    {
+      "id": "SC005",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Physics: Eye Defects, Lenses & Sound Waves",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs from NCERT Physics:\n1. Myopia (Near-sightedness) — Corrected using a Concave (diverging) lens\n2. Hypermetropia (Far-sightedness) — Corrected using a Convex (converging) lens\n3. Sound Waves in Air — Transverse electromagnetic waves that travel fastest in vacuum\n\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Myopia (image forms BEFORE retina) -> Concave lens; Hypermetropia (image forms BEHIND retina) -> Convex lens; Presbyopia -> Bifocal lens.",
+        "Incorrect: Pair 3 is FALSE—Sound waves are LONGITUDINAL mechanical waves that CANNOT travel in vacuum and travel fastest in SOLIDS (Solids > Liquids > Gases).",
+        "Incorrect: Pair 3 describes light waves, not sound waves.",
+        "Incorrect: Pair 3 is false."
+      ],
+      "keyTakeaway": "Myopia = Concave; Hypermetropia = Convex; Astigmatism = Cylindrical lens. Sound = Longitudinal mechanical (fastest in Solids, zero in Vacuum). Light = Transverse EM (fastest in Vacuum).",
+      "trapAlert": "Swapping Concave (Myopia) and Convex (Hypermetropia), or saying sound travels fastest in gases/vacuum.",
+      "memoryTrick": "Myo-Cave (Myopia=Concave) | Hyper-Vex (Hypermetropia=Convex) | Sound Fastest in Solids."
+    },
+    {
+      "id": "SC006",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Chemistry: Acids, Bases, pH & Everyday Compounds",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of everyday chemical compounds and their accurate chemical names/uses:\n1. Baking Soda (Sodium Hydrogen Carbonate, NaHCO3) — Used in antacids, baking powder, and soda-acid fire extinguishers\n2. Bleaching Powder (Calcium Oxychloride, CaOCl2) — Used for disinfecting drinking water and bleaching cotton/linen\n3. Plaster of Paris (Calcium Sulphate Hemihydrate, CaSO4 · 1/2 H2O) — Obtained by heating Gypsum at 373 K; used in medical casts\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three NCERT Class 10 Chemistry compounds are accurately matched!",
+        "Correct: Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Bleaching Powder = CaOCl2; Gypsum = CaSO4·2H2O -> POP = CaSO4·1/2 H2O.",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Baking Soda = NaHCO3; Washing Soda = Na2CO3·10H2O; Bleaching Powder = CaOCl2; POP = CaSO4·½H2O (Gypsum = 2H2O); Vinegar = Acetic Acid; Ant sting = Formic/Methanoic Acid.",
+      "trapAlert": "Confusing Baking Soda (Sodium Bicarbonate, NaHCO3) with Washing Soda (Sodium Carbonate, Na2CO3).",
+      "memoryTrick": "BaKing = BiCarb (NaHCO3) | Washing = Carb (Na2CO3) | POP = Half Water."
+    },
+    {
+      "id": "SC007",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Chemistry: Alloys, Metals & Polymers",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Alloys and their primary constituent metals:\n1. Brass — Copper (Cu) + Zinc (Zn)\n2. Bronze — Copper (Cu) + Tin (Sn)\n3. Solder — Lead (Pb) + Tin (Sn)\n4. Stainless Steel — Iron (Fe) + Chromium (Cr) + Nickel (Ni) + Carbon\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only two pairs",
+        "Only three pairs",
+        "All four pairs",
+        "Only one pair"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than two pairs are exact.",
+        "Incorrect: All four classic UPSC alloy pairs are exact!",
+        "Correct: Brass (Cu+Zn), Bronze (Cu+Sn), Solder (Pb+Sn — low melting point), Stainless Steel (Fe+Cr+Ni; Chromium prevents rusting).",
+        "Incorrect: All four are exact."
+      ],
+      "keyTakeaway": "Brass = Cu+Zn; Bronze = Cu+Sn; Solder = Pb+Sn; German Silver = Cu+Zn+Ni (contains ZERO silver!); Galvanisation = Zinc coating on Iron.",
+      "trapAlert": "Thinking 'German Silver' contains Silver—it contains 0% Silver (Cu + Zn + Ni)!",
+      "memoryTrick": "BraZ=Cu+Zn | BronZe=Cu+Tin (Swap the Z!) | German Silver = 0% Silver."
+    },
+    {
+      "id": "SC008",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Biology: Human Blood, Heart & Hormones",
+      "difficulty": "Medium",
+      "question": "With reference to Human Physiology (NCERT Biology), consider the following statements:\n1. Blood group 'O negative' is the Universal Red Cell Donor (lacks A, B, and Rh antigens), while 'AB positive' is the Universal Recipient.\n2. Insulin is secreted by beta cells of the Islets of Langerhans in the Pancreas and lowers blood glucose levels.\n3. Arteries always carry oxygenated blood, including the Pulmonary Artery.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: O- = Universal Donor, AB+ = Universal Recipient; Pancreatic beta cells secrete Insulin (alpha cells secrete Glucagon).",
+        "Incorrect: Statement 3 is FALSE—the PULMONARY ARTERY is the famous exception that carries DEOXYGENATED blood from the right ventricle to the lungs (and Pulmonary Vein carries oxygenated blood)!",
+        "Incorrect: Statement 3 misses the Pulmonary Artery exception.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Pulmonary Artery = carries DEOXYGENATED blood; Pulmonary Vein = carries OXYGENATED blood. Pancreas = both exocrine & endocrine (Beta -> Insulin, Alpha -> Glucagon).",
+      "trapAlert": "Accepting absolute statements like 'Arteries ALWAYS carry oxygenated blood'—Pulmonary Artery is the classic NCERT exception!",
+      "memoryTrick": "Pulmonary = Reversed! (Pulm Artery = Deoxygenated, Pulm Vein = Oxygenated)."
+    },
+    {
+      "id": "SC009",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Biology: Diseases (Viral, Bacterial, Protozoan) & Vitamins",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of human diseases and their causative pathogens:\n1. Tuberculosis (TB) and Typhoid — Bacteria\n2. Dengue, Polio, and Hepatitis B — Viruses\n3. Malaria and Kala-azar (Visceral Leishmaniasis) — Protozoa\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three pathogen classifications are exact!",
+        "Correct: Bacteria = TB (Mycobacterium), Typhoid (Salmonella), Cholera, Leprosy; Viruses = Dengue (Aedes), Polio, AIDS, Hepatitis; Protozoa = Malaria (Plasmodium via female Anopheles), Kala-azar (Leishmania via sandfly).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Water-soluble Vitamins = B-Complex & C (not stored, need daily intake); Fat-soluble = A, D, E, K (stored in liver). Malaria = Protozoa (NOT virus/bacteria!).",
+      "trapAlert": "Classifying Malaria or Kala-azar as bacterial/viral—both are PROTOZOAN diseases!",
+      "memoryTrick": "Fat-Soluble = ADEK | Water-Soluble = B & C | Malaria/Kala-azar = Protozoa."
+    },
+    {
+      "id": "SC010",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Biology: Cell Organelles & Genetics",
+      "difficulty": "Medium",
+      "question": "With reference to Cell Biology, consider the following statements:\n1. Mitochondria and Chloroplasts (plastids) both possess their own circular DNA and ribosomes, enabling them to synthesise some of their own proteins.\n2. Lysosomes are called 'suicidal bags' of the cell because they contain powerful hydrolytic digestive enzymes.\n3. Prokaryotic cells (like bacteria) have a well-defined membrane-bound nucleus and mitochondria.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Mitochondria (ATP powerhouse) and Chloroplasts are semi-autonomous with own DNA; Lysosomes contain digestive enzymes.",
+        "Incorrect: Statement 3 is FALSE—Prokaryotes (bacteria) LACK a membrane-bound nucleus (have nucleoid) and LACK membrane-bound organelles like mitochondria!",
+        "Incorrect: Statement 3 confuses Prokaryotes with Eukaryotes.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Semi-autonomous organelles (own DNA): Mitochondria & Plastids. Prokaryotes (bacteria) = NO nuclear membrane, NO mitochondria/ER (only 70S ribosomes).",
+      "trapAlert": "Thinking only the nucleus has DNA—Mitochondria and Chloroplasts also have DNA!",
+      "memoryTrick": "Own DNA = Nucleus + Mitochondria + Chloroplast | Prokaryote = No True Nucleus."
+    },
+    {
+      "id": "SC011",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: Number Systems & Binary",
+      "difficulty": "Medium",
+      "question": "Consider the following computer number-system conversions:\n1. The decimal number 45 is represented in binary as (101101)₂.\n2. The binary number (11010110)₂ is represented in hexadecimal as (D6)₁₆.\n3. One Kibibyte / Kilobyte in binary memory addressing equals 1,024 bytes (2^10 bytes).\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact (2^10 = 1,024 bytes; 1 nibble = 4 bits; 1 byte = 8 bits).",
+        "Incorrect: Statement 1 is exact—32 + 8 + 4 + 1 = 45 -> 101101₂.",
+        "Incorrect: Statement 2 is exact—split 4 bits: 1101 = 13 (D), 0110 = 6 -> D6₁₆.",
+        "Correct: All three binary and hexadecimal conversions are mathematically exact."
+      ],
+      "keyTakeaway": "1 Nibble = 4 bits; 1 Byte = 8 bits; 1 KB = 2^10 = 1024 B. Binary -> Hex: group 4 bits from right (10=A, 11=B, 12=C, 13=D, 14=E, 15=F).",
+      "trapAlert": "Confusing D (13) with C (12) or forgetting bit weights (8-4-2-1) in 4-bit hex groups.",
+      "memoryTrick": "Hex 4-bit = 8-4-2-1 | A=10, B=11, C=12, D=13, E=14, F=15."
+    },
+    {
+      "id": "SC012",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: Operating Systems & Scheduling",
+      "difficulty": "Hard",
+      "question": "With reference to Operating Systems (OS), consider the following statements:\n1. 'Virtual Memory' allows execution of programs larger than physical RAM by swapping pages between RAM and secondary storage (paging/swapping).\n2. 'Deadlock' occurs when two or more processes wait indefinitely for resources held by each other (Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait).\n3. A 'Compiler' translates and executes high-level source code strictly one line at a time without generating an object file.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: Virtual Memory uses disk paging to extend RAM; Coffman's 4 necessary conditions define Deadlock.",
+        "Incorrect: Statement 3 is FALSE—line-by-line execution is done by an INTERPRETER (e.g., Python); a COMPILER (e.g., C/C++) translates the ENTIRE program at once into machine/object code!",
+        "Incorrect: Statement 3 swaps Compiler and Interpreter.",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "Compiler = translates whole program at once (faster execution, e.g., C); Interpreter = line-by-line (e.g., Python). Deadlock = 4 Coffman conditions. Virtual Memory = RAM + Disk paging.",
+      "trapAlert": "Swapping Compiler (whole code) with Interpreter (line-by-line).",
+      "memoryTrick": "Compiler = Complete Code | Interpreter = Line-by-Line | Thrashing = Excessive Paging."
+    },
+    {
+      "id": "SC013",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: OSI Model & Networking",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of OSI Model layers and their corresponding devices/protocols:\n1. Layer 2 (Data Link Layer) — Ethernet Switch, MAC Address, Frames\n2. Layer 3 (Network Layer) — Router, IP Address (IPv4/IPv6), Packets\n3. Layer 4 (Transport Layer) — TCP (reliable, connection-oriented) and UDP (fast, connectionless)\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three OSI layers, devices, and protocols are accurately matched!",
+        "Correct: L1 Physical (Hub/Repeater, Bits) -> L2 Data Link (Switch, MAC, Frames) -> L3 Network (Router, IP, Packets) -> L4 Transport (TCP/UDP, Segments) -> L7 Application (HTTP/SMTP/DNS).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "OSI 7 Layers (Bottom-Up): Physical(Hub/Bits) -> Data Link(Switch/MAC) -> Network(Router/IP) -> Transport(TCP/UDP) -> Session -> Presentation -> Application(HTTP/DNS/SMTP).",
+      "trapAlert": "Putting Router at Layer 2 or Switch/MAC at Layer 3.",
+      "memoryTrick": "Please Do Not Throw Sausage Pizza Away (L1-L7) | Hub=L1, Switch=L2, Router=L3."
+    },
+    {
+      "id": "SC014",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: DBMS, SQL & ACID",
+      "difficulty": "Hard",
+      "question": "With reference to Relational Database Management Systems (RDBMS), consider the following statements:\n1. In SQL, 'DDL' (Data Definition Language) includes CREATE, ALTER, and DROP, whereas 'DML' (Data Manipulation Language) includes INSERT, UPDATE, and DELETE.\n2. The 'ACID' properties ensuring reliable database transactions stand for Atomicity, Consistency, Isolation, and Durability.\n3. A Foreign Key in a child table links to the Primary Key of a parent table to enforce Referential Integrity.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Incorrect: Statement 3 is exact—Foreign Key enforces Referential Integrity across tables.",
+        "Incorrect: Statement 1 is exact (DDL = schema structure; DML = row data; DCL = GRANT/REVOKE; TCL = COMMIT/ROLLBACK).",
+        "Incorrect: Statement 2 is the exact full form of ACID in DBMS.",
+        "Correct: All three DBMS/SQL fundamentals are exact."
+      ],
+      "keyTakeaway": "DDL = CREATE/ALTER/DROP/TRUNCATE; DML = INSERT/UPDATE/DELETE; DQL = SELECT; ACID = Atomicity, Consistency, Isolation, Durability; Foreign Key = Referential Integrity.",
+      "trapAlert": "Confusing DROP (DDL — deletes whole table) with DELETE (DML — deletes rows, can be rolled back).",
+      "memoryTrick": "DDL=Structure(CADT) | DML=Data(IUD) | ACID=Atom-Consist-Isol-Durab."
+    },
+    {
+      "id": "SC015",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: Cybersecurity & Cryptography",
+      "difficulty": "Medium",
+      "question": "Consider the following pairs of Cybersecurity concepts and their accurate descriptions:\n1. Phishing — Fraudulent attempt (via deceptive emails/SMS/fake sites) to steal passwords, OTPs, or banking details\n2. Ransomware — Malicious software that encrypts a victim's files and demands payment for the decryption key\n3. Asymmetric (Public-Key) Encryption (e.g., RSA) — Uses a mathematically linked Public Key and Private Key pair (rather than a single shared secret key)\n\nHow many of the pairs given above are correctly matched?",
+      "options": [
+        "Only one pair",
+        "Only two pairs",
+        "All three pairs",
+        "None of the pairs"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Incorrect: More than one pair is exact.",
+        "Incorrect: All three cybersecurity definitions are exact!",
+        "Correct: Phishing (social engineering credential theft), Ransomware (file encryption extortion), Asymmetric/RSA (2 keys: Public + Private; Symmetric/AES = 1 shared key).",
+        "Incorrect: All three are exact."
+      ],
+      "keyTakeaway": "Symmetric (AES/DES) = 1 shared key (fast); Asymmetric (RSA/ECC) = Public + Private key pair (used in HTTPS/Digital Signatures); CERT-In = India's nodal cyber emergency agency.",
+      "trapAlert": "Confusing Worm (self-replicates across networks without a host file) with Trojan Horse (disguised as legitimate software, does NOT self-replicate).",
+      "memoryTrick": "Virus=Needs Host | Worm=Self-Spreads | Trojan=Fake Disguise | RSA=2 Keys."
+    },
+    {
+      "id": "SC016",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Computer Applications: CPU Architecture & Logic Gates",
+      "difficulty": "Medium",
+      "question": "With reference to Computer Architecture and Digital Logic, consider the following statements:\n1. The Central Processing Unit (CPU) consists of the Arithmetic Logic Unit (ALU), Control Unit (CU), and high-speed Registers.\n2. NAND and NOR gates are called 'Universal Gates' because any Boolean logic function (AND, OR, NOT) can be constructed using only NAND gates or only NOR gates.\n3. ROM (Read-Only Memory) is volatile memory whose stored BIOS/firmware disappears immediately when power is switched off.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2, and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Correct: CPU = ALU + CU + Registers; NAND & NOR are the two Universal Logic Gates.",
+        "Incorrect: Statement 3 is FALSE—ROM (including PROM, EPROM, EEPROM/Flash) is NON-VOLATILE memory; its firmware persists even without power (RAM is volatile)!",
+        "Incorrect: Statement 3 swaps Volatile (RAM) and Non-Volatile (ROM).",
+        "Incorrect: Statement 3 is false."
+      ],
+      "keyTakeaway": "CPU = ALU + CU + Registers; Universal Gates = NAND & NOR; RAM (SRAM/DRAM) = Volatile; ROM/EEPROM/SSD = Non-Volatile.",
+      "trapAlert": "Calling ROM volatile or naming XOR as a universal gate (only NAND and NOR are Universal Gates!).",
+      "memoryTrick": "Universal Gates = NAND & NOR | RAM = Volatile | ROM = Non-Volatile."
     }
   ],
   "flashcards": [
