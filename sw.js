@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apfc-2026-pro-v9';
+const CACHE_NAME = 'apfc-2026-pro-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
