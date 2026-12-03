@@ -1008,6 +1008,86 @@
   ],
   "flashcards": [
     {
+      "id": "FC_AI_ir_labour_1796270729760_3",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "What is the primary objective of establishing a 'Re-skilling Fund' under the Industrial Relations Code, 2020?",
+      "back": "To retrench workers for their re-employment by crediting 15 days of wages from the employer.",
+      "hint": "Fund utilized specifically for workers who have been retrenched.",
+      "tag": "AI Core",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "The Industrial Relations Code introduced a novel concept of a Re-skilling Fund to act as a social safety net for workers affected by technological changes, plant closures, or retrenchment.",
+        "keyProvisions": [
+          "Fund is credited with an amount equivalent to 15 days of last drawn wages of the retrenched worker.",
+          "Contribution is made directly by the employer of the establishment.",
+          "Funds are utilized exclusively for the re-skilling of retrenched workers to facilitate their reintegration into the labor market."
+        ],
+        "apfcRelevance": "New institutional mechanisms like the Re-skilling Fund represent major policy shifts tested under labor administration topics in APFC.",
+        "examTrap": "Believing that the government bears the cost of the Re-skilling Fund entirely, whereas the statutory burden lies on the employer."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796270729760_2",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "What is the maximum time limit prescribed for filing a claim regarding non-payment or under-payment of wages under the Wages Code, 2019?",
+      "back": "3 years",
+      "hint": "Standardized limitation period across the consolidated wage legislation.",
+      "tag": "AI Core",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "The Code on Wages, 2019, subsumed the Payment of Wages Act, Minimum Wages Act, Payment of Bonus Act, and Equal Remuneration Act, streamlining legal recourse for wage disputes.",
+        "keyProvisions": [
+          "Unified limitation period of 3 years for filing claims arising from non-payment or delayed payment of wages.",
+          "Applies to all employees regardless of wage ceiling for claim applications.",
+          "Empowers labor officers and authorities to penalize employers effectively."
+        ],
+        "apfcRelevance": "Direct factual questions on limitation periods and statutory timelines are favored by UPSC in APFC and EPFO EO/AO examinations.",
+        "examTrap": "Mixing up the 3-year limitation period with older, shorter limitation periods specified under the erstwhile Payment of Wages Act."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796270729760_1",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Which category of workers has been legally recognized for the first time under the Code on Social Security, 2020?",
+      "back": "Gig workers and Platform workers",
+      "hint": "Associated with the modern app-based economy and independent contracting.",
+      "tag": "AI Core",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "The Code on Social Security, 2020, modernized social security laws by extending welfare benefits beyond traditional organized and unorganized sectors to include the rapidly growing gig and platform economy.",
+        "keyProvisions": [
+          "Statutory recognition of gig workers and platform workers.",
+          "Empowers the Central and State Governments to frame schemes for life, disability, health, and maternity benefits.",
+          "Creation of a National Social Security Board to recommend welfare schemes."
+        ],
+        "apfcRelevance": "Crucial for current affairs-linked labor economics and modern welfare administration questions in the APFC exam.",
+        "examTrap": "Assuming gig workers are covered under standard 'unorganized workers' without specific statutory distinction for platform aggregators."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796270729760_0",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "What is the threshold for prior government approval for retrenchment, lay-off, and closure under the Industrial Relations Code, 2020?",
+      "back": "300 or more workers",
+      "hint": "Increased from the previous limit under the Industrial Disputes Act, 1947.",
+      "tag": "AI Core",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "The Industrial Relations Code, 2020, consolidated three major labor laws. To promote the 'Ease of Doing Business', it modified the employee threshold required for manufacturing units, mines, and plantations to seek prior government permission for retrenchment, lay-offs, and closure.",
+        "keyProvisions": [
+          "Threshold raised from 100 workers to 300 workers.",
+          "Applicable to establishments classified as factories, mines, and plantations.",
+          "Aims to prevent sudden job losses while providing operational flexibility to employers."
+        ],
+        "apfcRelevance": "APFC exam frequently tests numerical changes and thresholds introduced by the new Labour Codes compared to legacy acts.",
+        "examTrap": "Confusing the old threshold of 100 workers under the Industrial Disputes Act, 1947, with the new threshold of 300 workers under the IR Code, 2020."
+      }
+    },
+    {
       "id": "FC_W_IR006",
       "subjectId": "ir_labour",
       "subject": "IR & Labour",
