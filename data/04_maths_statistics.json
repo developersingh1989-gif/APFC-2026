@@ -508,6 +508,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_MS013",
+      "subjectId": "maths_stats",
+      "subject": "Maths & Stats",
+      "front": "Statistics: Correlation & Regression: With reference to Correlation and Regression analysis in Statistics, consider the following statements:",
+      "back": "1, 2, and 3 — Correlation r ∈ [-1, +1]: independent of Origin & Scale. Regression b_yx: independent of Origin ONLY. r = ±√(b_yx * b_xy), same sign as b.",
+      "hint": "r = Free of Origin & Scale | b = Free of Origin ONLY | r = ±√(b1*b2).",
+      "tag": "From Mistake",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Correlation r ∈ [-1, +1]: independent of Origin & Scale. Regression b_yx: independent of Origin ONLY. r = ±√(b_yx * b_xy), same sign as b.",
+        "keyProvisions": [
+          "Incorrect: Statement 3 is exact—if b_yx and b_xy are both negative, r is also negative!",
+          "Incorrect: Statement 1 is exact—r is pure dimensionless (-1 ≤ r ≤ +1), unaffected by shifting or scaling.",
+          "Incorrect: Statement 2 is exact—regression slope changes when X or Y is multiplied by a constant.",
+          "Correct: All three statistical theorems are APFC favourites."
+        ],
+        "apfcRelevance": "Direct practice concept from Quant, Statistics & Mental Ability.",
+        "examTrap": "Claiming regression coefficients are independent of scale, or giving opposite signs to b_yx and b_xy."
+      }
+    },
+    {
       "id": "FC_MS01",
       "subjectId": "maths_stats",
       "subject": "Maths & Stats",
