@@ -605,55 +605,125 @@ details.acc-panel summary::-webkit-details-marker { display: none; }
   background: var(--surface); display: flex; gap: 8px; align-items: center;
 }
 
-/* ==================== NON-INTRUSIVE PiP & ARENA COMMS (TOP-DOCKED, QUESTION SCROLLS BEHIND) ==================== */
+/* ==================== TOP-HEADER DOCKED MULTI-PARTY PiP & EXPANDABLE CONTROLS ==================== */
 .arena-workspace { display: flex; flex-direction: column; gap: 14px; position: relative; }
 .arena-workspace.layout-stacked { display: grid; grid-template-columns: 1fr; gap: 14px; }
 .arena-workspace.layout-pip75 { display: grid; grid-template-columns: 1fr; gap: 14px; }
 
+/* When Top-Header PiP is docked, let normal topbar scroll away so ONLY PiP stays pinned at top=0 & question scrolls cleanly behind it */
+body.comms-top-docked .topbar { position: relative; }
+body.comms-top-docked .focus-exit-pill { top: auto; bottom: calc(var(--nav-h) + 18px + var(--safe-bottom)); left: 14px; right: auto; }
+
 .arena-comms-panel {
-  background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 15px; padding: 9px 12px; box-shadow: var(--shadow-sm);
-  display: none; flex-direction: column; gap: 8px; position: relative;
+  background: color-mix(in srgb, var(--surface) 95%, transparent);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  padding: calc(6px + var(--safe-top)) 12px 6px;
+  box-shadow: 0 8px 26px rgba(15, 31, 36, 0.14);
+  display: none; flex-direction: column; gap: 6px;
+  position: sticky; top: 0; z-index: 62; width: 100%;
 }
 .arena-comms-panel.show { display: flex; }
 
-/* Mode 1: Docked at TOP — stays pinned at top while Question card scrolls smoothly behind it! */
-.arena-comms-panel.mode-docked,
-.arena-comms-panel.mode-minimized {
-  order: -1;
-  position: sticky;
-  top: calc(56px + var(--safe-top));
-  z-index: 44;
-  background: color-mix(in srgb, var(--surface) 93%, transparent);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 10px 28px rgba(15, 31, 36, 0.14);
+/* Mode 1: Docked at VERY TOP HEADER (Default) */
+.arena-comms-panel.mode-docked {
+  border-radius: 0 0 16px 16px;
 }
-body.focus-active .arena-comms-panel.mode-docked,
-body.focus-active .arena-comms-panel.mode-minimized {
-  top: calc(8px + var(--safe-top));
+.arena-comms-panel.mode-docked .comms-videos {
+  display: flex; gap: 8px; align-items: center; overflow-x: auto; padding: 2px 0;
+  scrollbar-width: thin;
 }
-.arena-comms-panel.mode-docked .comms-videos { display: flex; gap: 8px; align-items: center; overflow-x: auto; }
-.arena-comms-panel.mode-docked .comms-vid { width: 88px; height: 64px; border-radius: 9px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); flex-shrink: 0; }
 
-/* Mode 2: Stacked Side Panel (75% Question / 25% Comms on desktop) */
-.arena-comms-panel.mode-stacked .comms-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
-.arena-comms-panel.mode-stacked .comms-vid { width: 100%; aspect-ratio: 4/3; border-radius: 11px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); }
+/* Multi-Party Participant Tile (Video OR Avatar + Name + Mic badge) */
+.pip-tile {
+  position: relative; width: 92px; height: 66px; border-radius: 11px;
+  overflow: hidden; flex-shrink: 0; background: #0c1926;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 48%, transparent);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+.pip-tile.is-me { border-color: #2dd4bf; }
+.pip-tile.is-muted { border-color: var(--red-border); }
+.pip-tile video {
+  width: 100%; height: 100%; object-fit: cover; display: none;
+}
+.pip-tile.has-video video { display: block; }
+.pip-tile.has-video .pip-avatar { display: none; }
+.pip-tile.is-me video { transform: scaleX(-1); }
+.pip-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: 0.82rem;
+  color: #fff; text-transform: uppercase; letter-spacing: 0.4px;
+  box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.25);
+}
+.pip-label {
+  position: absolute; left: 3px; right: 3px; bottom: 3px;
+  background: rgba(7, 16, 24, 0.76); color: #f8fafc;
+  font-size: 0.64rem; font-weight: 700; padding: 1px 5px; border-radius: 6px;
+  display: flex; align-items: center; justify-content: space-between; gap: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pip-label-name { overflow: hidden; text-overflow: ellipsis; }
 
-/* Mode 3: 3/4th PiP Expanded View (75% PiP / 25% Question side-by-side on desktop; tall clean stack on mobile) */
-.arena-comms-panel.mode-pip75 .comms-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-.arena-comms-panel.mode-pip75 .comms-vid { width: 100%; min-height: 220px; max-height: 54dvh; border-radius: 13px; object-fit: cover; background: #071018; border: 2px solid var(--accent); }
+/* Tap-to-Expand Controls Handle right underneath PiP */
+.comms-expand-handle {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 5px 11px; border-radius: 10px; cursor: pointer; user-select: none;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-size: 0.74rem; font-weight: 800; color: var(--accent);
+  transition: background 0.15s, border-color 0.15s;
+}
+.comms-expand-handle:hover { border-color: var(--accent); background: var(--accent-soft); }
+.comms-controls-drawer {
+  display: none; flex-direction: column; gap: 8px;
+  padding: 8px 4px 4px; border-top: 1px dashed var(--border);
+  animation: fadeIn 0.18s ease;
+}
+.comms-controls-drawer.expanded { display: flex; }
+
+/* Mode 2: Side Stack (Desktop Right Panel / Mobile Top Grid) */
+.arena-comms-panel.mode-stacked {
+  border-radius: 0 0 16px 16px;
+}
+.arena-comms-panel.mode-stacked .comms-videos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(112px, 1fr)); gap: 8px;
+}
+.arena-comms-panel.mode-stacked .pip-tile { width: 100%; height: 92px; }
+@media (min-width: 1024px) {
+  .arena-comms-panel.mode-stacked {
+    position: fixed; right: 14px; top: calc(64px + var(--safe-top)); width: 288px;
+    border: 1.5px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    border-radius: 15px; padding: 10px 12px; max-height: 82dvh; overflow-y: auto;
+  }
+  .arena-comms-panel.mode-stacked .pip-tile { height: 118px; }
+}
+
+/* Mode 3: 3/4th PiP Expanded View */
+.arena-comms-panel.mode-pip75 {
+  border-radius: 0 0 18px 18px;
+}
+.arena-comms-panel.mode-pip75 .comms-videos {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 9px;
+  max-height: 52dvh; overflow-y: auto;
+}
+.arena-comms-panel.mode-pip75 .pip-tile { width: 100%; height: 170px; border-width: 2px; }
+.arena-comms-panel.mode-pip75 .pip-avatar { width: 52px; height: 52px; font-size: 1.15rem; }
 
 /* Mode 4: Compact Floating PiP (Anchored Top-Right, Draggable + Resizable) */
 .arena-comms-panel.mode-compact {
-  position: fixed; right: 14px; top: calc(64px + var(--safe-top)); bottom: auto;
-  width: 232px; min-width: 190px; max-width: 420px; z-index: 56;
+  position: fixed; right: 14px; top: calc(10px + var(--safe-top)); bottom: auto;
+  width: 244px; min-width: 196px; max-width: 440px; z-index: 68;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: 15px; padding: 8px 10px;
   box-shadow: var(--shadow-lg); touch-action: none; resize: both; overflow: auto;
 }
-.arena-comms-panel.mode-compact .comms-videos { display: flex; gap: 6px; justify-content: center; }
-.arena-comms-panel.mode-compact .comms-vid { width: 96px; height: 74px; border-radius: 9px; object-fit: cover; background: #071018; border: 1.5px solid var(--border); }
+.arena-comms-panel.mode-compact .comms-videos { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.arena-comms-panel.mode-compact .pip-tile { width: 102px; height: 74px; }
 
-/* Mode 5: Minimized PiP Top Pill */
-.arena-comms-panel.mode-minimized { padding: 7px 12px; gap: 6px; }
+/* Mode 5: Minimized Top Header Pill */
+.arena-comms-panel.mode-minimized {
+  border-radius: 0 0 14px 14px; padding: calc(5px + var(--safe-top)) 12px 6px; gap: 4px;
+}
 .arena-comms-panel.mode-minimized .comms-videos { display: none; }
 
 /* Live Raised-Hand Alert Strip & Enhanced Chat Reply Styling */
@@ -1013,6 +1083,42 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   </aside>
 
   <div class="main-col">
+    <!-- Top-Header Docked Multi-Party PiP Bar (Stays pinned at top header; Question scrolls smoothly behind it; Controls expand below on tap!) -->
+    <div class="arena-comms-panel mode-docked" id="arenaCommsPanel" aria-label="Study Room Multi-Party Audio and Video">
+      <!-- Dynamic Multi-Party Video & Avatar Strip (Supports 2, 3, 4, 5+ participants) -->
+      <div class="comms-videos" id="commsVideos">
+        <div class="pip-tile is-me" id="localVideoTile" style="display:none;">
+          <video id="localVideo" autoplay muted playsinline webkit-playsinline></video>
+          <div class="pip-avatar" id="localAvatar" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">ME</div>
+          <div class="pip-label"><span class="pip-label-name" id="localTileName">You</span><span id="localTileMic">🎙️</span></div>
+        </div>
+      </div>
+
+      <!-- Tap-to-Expand Handle right underneath the PiP strip -->
+      <div class="comms-expand-handle" id="commsDragHandle" role="button" tabindex="0" aria-expanded="false" onclick="toggleCommsControls()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleCommsControls();}">
+        <span id="commsSummaryText">🎙️ Room Call Live</span>
+        <span id="commsExpandArrow">⚙️ Controls ▾</span>
+      </div>
+
+      <!-- Expandable Control Panel (Reveals directly below PiP on tap) -->
+      <div class="comms-controls-drawer" id="commsControlsDrawer">
+        <div class="btn-row" style="justify-content:center;gap:6px;">
+          <button class="btn btn-sm" id="btnMicToggle" onclick="toggleMic()">🎙️ On</button>
+          <button class="btn btn-sm" id="btnCamToggle" onclick="toggleCam()">📹 Off</button>
+          <button class="btn btn-sm" onclick="unlockRemoteAudio()" title="Unlock Speaker Audio for All Participants">🔊 Speaker</button>
+          <button class="btn btn-sm" onclick="syncMediaMesh(true)" title="Reconnect Multi-Party Video/Audio">🔄 Sync</button>
+          <button class="btn btn-danger btn-sm" onclick="stopMedia()" title="Leave Voice/Video Call">📵 Leave</button>
+        </div>
+        <div class="btn-row" style="justify-content:center;gap:4px;">
+          <button class="chip active" id="cmDockedBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('docked')">Dock Top</button>
+          <button class="chip" id="cmStackBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('stacked')">Side Stack</button>
+          <button class="chip" id="cmPip75Btn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('pip75')">3/4 PiP</button>
+          <button class="chip" id="cmCompactBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('compact')">Compact</button>
+          <button class="chip" id="cmMiniBtn" style="padding:3px 8px;font-size:0.7rem;" onclick="setCommsLayout('minimized')">Min</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Topbar -->
     <header class="topbar">
       <div class="brand-row">
@@ -1520,6 +1626,10 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             <input class="field" id="dirJoinCodeInput" placeholder="4-Digit Code (e.g. 4821)" style="text-transform:uppercase;" onkeydown="if(event.key==='Enter')requestJoinFromDirectoryInput()">
             <button class="btn btn-primary" onclick="requestJoinFromDirectoryInput()">🚀 Join</button>
           </div>
+          <div id="quickRejoinLastRoomBar" style="display:none;margin-bottom:10px;padding:10px 12px;border-radius:12px;background:var(--indigo-soft);border:1.5px solid color-mix(in srgb,var(--indigo) 40%,transparent);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:0.83rem;font-weight:700;" id="quickRejoinLastRoomText">🔄 Accidentally exited? Rejoin your previous room immediately.</div>
+            <button class="btn btn-indigo btn-sm" onclick="quickRejoinLastRoom()">🔄 Rejoin Now</button>
+          </div>
           <div class="live-rooms-grid" id="liveRoomsGrid"></div>
           <div class="tiny" id="liveRoomsHint" style="margin-top:8px;">Checking verified live rooms...</div>
         </div>
@@ -1694,30 +1804,6 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               </div>
             </div>
 
-            <!-- Advanced Non-Intrusive PiP Comms Panel (Remembers Preferred Layout!) -->
-            <div class="arena-comms-panel mode-docked" id="arenaCommsPanel" aria-label="Study Room Audio and Video Controls">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;cursor:grab;" id="commsDragHandle">
-                <span style="font-size:0.78rem;font-weight:800;color:var(--accent);">🎙️ Room Comms</span>
-                <div class="btn-row" style="gap:4px;">
-                  <button class="chip active" id="cmDockedBtn" style="padding:3px 7px;font-size:0.68rem;" title="Dock at Top (Question scrolls behind)" onclick="setCommsLayout('docked')">Dock Top</button>
-                  <button class="chip" id="cmStackBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('stacked')">Side Stack</button>
-                  <button class="chip" id="cmPip75Btn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('pip75')">3/4 PiP</button>
-                  <button class="chip" id="cmCompactBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('compact')">Compact</button>
-                  <button class="chip" id="cmMiniBtn" style="padding:3px 7px;font-size:0.68rem;" onclick="setCommsLayout('minimized')">Min</button>
-                </div>
-              </div>
-              <div class="comms-videos" id="commsVideos">
-                <video id="localVideo" class="comms-vid" autoplay muted playsinline webkit-playsinline style="display:none;"></video>
-                <video id="remoteVideo" class="comms-vid" autoplay playsinline webkit-playsinline style="display:none;"></video>
-                <audio id="remoteAudio" autoplay playsinline></audio>
-              </div>
-              <div class="btn-row" style="justify-content:center;gap:6px;">
-                <button class="btn btn-sm" id="btnMicToggle" onclick="toggleMic()">🎙️ On</button>
-                <button class="btn btn-sm" id="btnCamToggle" onclick="toggleCam()">📹 Off</button>
-                <button class="btn btn-sm" onclick="unlockRemoteAudio()" title="Unlock Speaker Audio">🔊</button>
-                <button class="btn btn-danger btn-sm" onclick="stopMedia()" title="Disconnect Media">📵</button>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -1945,7 +2031,7 @@ const state = {
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, timer: 120, timerInt: null, frozen: false, myAnswer: null, myReady: false,
     history: [], heartbeatInt: null, reconnectTimer: null, backoffStep: 0,
-    commsLayout: 'docked', localStream: null, micOn: true, camOn: false, mentorBusy: false,
+    commsLayout: 'docked', commsExpanded: false, localStream: null, micOn: true, camOn: false, mediaCalls: {}, remoteStreams: {}, mediaMeta: {}, connectTimeout: null, mentorBusy: false,
     tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null,
     squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadChat: 0, unreadDoubts: 0, replyTo: null,
     liveDirectory: {}
@@ -3737,6 +3823,9 @@ function purgeEndedRoomLocally(roomCode, broadcast = true) {
   if (saved && saved.roomCode === roomCode) clearSavedArenaSession();
   delete state.arena.liveDirectory[roomCode];
   if (state.arena.lastRoomCode === roomCode) state.arena.lastRoomCode = '';
+  const lj = lsGet('last_joined_room', null);
+  if (lj && lj.roomCode === roomCode) lsDel('last_joined_room');
+  renderQuickRejoinBar();
   if (broadcast) {
     state.arena.bc?.postMessage({ type:'LIVE_ROOM_UPDATE', tabId:state.arena.tabId, room:{ roomCode, ended:true } });
   }
@@ -3979,10 +4068,9 @@ async function checkGuestInviteRoomLive(code) {
     if (txt) txt.textContent = `Host: ${info.hostName || 'Admin'} • 👥 ${info.playerCount || 1} in room • ${needsAsk ? 'Admin will approve entry' : 'Instant 1-tap entry!'}`;
     if (btn) { btn.disabled = false; btn.textContent = needsAsk ? '✋ Request to Join Room' : '🚀 Join Room Now'; }
   } else {
-    pill.textContent = '🔴 Room Ended'; pill.className = 'pill red';
-    if (txt) txt.textContent = `Room ${code} is no longer active (Host ended it or is offline).`;
-    if (btn) btn.textContent = '🔄 Retry Connection';
-    purgeEndedRoomLocally(code, false);
+    pill.textContent = '🟡 Host Busy / Offline'; pill.className = 'pill amber';
+    if (txt) txt.textContent = `Host did not reply to quick check yet — tap Join below to connect directly to Room ${shortCodeDisplay(code)}.`;
+    if (btn) { btn.disabled = false; btn.textContent = '🚀 Join / Rejoin Room'; }
   }
 }
 
@@ -4041,7 +4129,7 @@ function knockRoomByCode(code, isRejoin = false) {
   state.arena.voluntaryLeft = false;
   setVal('guestNameInput', name);
   setVal('dirJoinNameInput', name);
-  joinRoomAsGuest(isRejoin, true);
+  joinRoomAsGuest(isRejoin, !isRejoin);
 }
 
 function saveArenaSession() {
@@ -4059,8 +4147,40 @@ function clearSavedArenaSession() {
   lsDel('active_arena_session');
   document.getElementById('globalResumeBanner')?.classList.remove('show');
 }
+function saveLastJoinedRoom(roomCode, name) {
+  if (!roomCode) return;
+  unmarkRoomClosedTombstone(roomCode);
+  lsSet('last_joined_room', { roomCode, myName: name || state.arena.myName || getSavedGuestName() || 'Candidate', playerKey: state.arena.playerKey || getOrCreatePlayerKey(), savedAt: Date.now() });
+  renderQuickRejoinBar();
+}
+function renderQuickRejoinBar() {
+  const bar = document.getElementById('quickRejoinLastRoomBar');
+  if (!bar) return;
+  const lj = lsGet('last_joined_room', null);
+  const closedMap = getClosedRoomsMap();
+  if (lj && lj.roomCode && (Date.now() - (lj.savedAt || 0) < 3 * 3600 * 1000) && !(closedMap[lj.roomCode] && closedMap[lj.roomCode] >= (lj.savedAt || 0)) && state.arena.status === 'idle') {
+    setText('quickRejoinLastRoomText', `🔄 Exited Room ${shortCodeDisplay(lj.roomCode)} (${lj.roomCode})? Rejoin instantly with your saved score!`);
+    bar.style.display = 'flex';
+  } else {
+    bar.style.display = 'none';
+  }
+}
+function quickRejoinLastRoom() {
+  const lj = lsGet('last_joined_room', null);
+  if (!lj || !lj.roomCode) return;
+  state.arena.isGuest = true;
+  state.arena.roomCode = lj.roomCode;
+  state.arena.lastRoomCode = lj.roomCode;
+  state.arena.myName = lj.myName || getSavedGuestName() || 'Candidate';
+  state.arena.playerKey = lj.playerKey || getOrCreatePlayerKey();
+  setVal('guestNameInput', state.arena.myName);
+  setVal('dirJoinNameInput', state.arena.myName);
+  joinRoomAsGuest(true, false);
+}
 function checkSavedArenaBanner() {
-  const s = lsGet('active_arena_session', null), banner = document.getElementById('globalResumeBanner');
+  renderQuickRejoinBar();
+  const s = lsGet('active_arena_session', null), lj = lsGet('last_joined_room', null);
+  const banner = document.getElementById('globalResumeBanner');
   if (!banner) return;
   const closedMap = getClosedRoomsMap();
   if (s && closedMap[s.roomCode] && closedMap[s.roomCode] >= (s.savedAt || 0)) {
@@ -4068,13 +4188,22 @@ function checkSavedArenaBanner() {
     return;
   }
   if (s && (Date.now() - (s.savedAt || 0) < 3 * 3600 * 1000) && state.arena.status === 'idle') {
-    setText('resumeBannerTitle', `⚔️ Resume Study Room ${s.roomCode} (${s.isGuest ? 'Participant' : 'Admin Host'})`);
+    setText('resumeBannerTitle', `⚔️ Resume Study Room ${shortCodeDisplay(s.roomCode)} (${s.isGuest ? 'Participant' : 'Admin Host'})`);
     setText('resumeBannerDesc', `Status: ${s.status.toUpperCase()} • Tap Rejoin Room to restore your session.`);
+    banner.classList.add('show');
+  } else if (lj && lj.roomCode && (Date.now() - (lj.savedAt || 0) < 3 * 3600 * 1000) && !(closedMap[lj.roomCode] && closedMap[lj.roomCode] >= (lj.savedAt || 0)) && state.arena.status === 'idle') {
+    setText('resumeBannerTitle', `🔄 Rejoin Study Room ${shortCodeDisplay(lj.roomCode)}`);
+    setText('resumeBannerDesc', `Exited accidentally? Tap Rejoin Room to jump straight back in.`);
     banner.classList.add('show');
   } else banner.classList.remove('show');
 }
 async function reenterSavedArenaRoom() {
-  const s = lsGet('active_arena_session', null); if (!s) return;
+  const s = lsGet('active_arena_session', null);
+  if (!s) {
+    const lj = lsGet('last_joined_room', null);
+    if (lj && lj.roomCode) { document.getElementById('globalResumeBanner')?.classList.remove('show'); switchTab('arena'); quickRejoinLastRoom(); }
+    return;
+  }
   document.getElementById('globalResumeBanner')?.classList.remove('show');
   switchTab('arena');
   if (s.isGuest) {
@@ -4278,13 +4407,17 @@ function admitParticipantHost(conn, name, pKey) {
   const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (name || '').toLowerCase() && !p.isHost);
   const assignedKey = existing ? Object.keys(state.arena.players).find(k => state.arena.players[k] === existing) : pKey;
   if (existing) {
-    if (existing.peerId && existing.peerId !== conn.peer && state.arena.conns[existing.peerId]) {
-      try { state.arena.conns[existing.peerId].close(); } catch {}
-      delete state.arena.conns[existing.peerId];
-    }
+    const oldPeerId = existing.peerId;
     existing.peerId = conn.peer;
     existing.online = true;
     existing.status = state.arena.status === 'live' ? (existing.answer !== null ? 'answered' : 'thinking') : 'lobby';
+    if (oldPeerId && oldPeerId !== conn.peer) {
+      cleanupRemotePeerMedia(oldPeerId);
+      if (state.arena.conns[oldPeerId]) {
+        try { state.arena.conns[oldPeerId].close(); } catch {}
+        delete state.arena.conns[oldPeerId];
+      }
+    }
   } else {
     state.arena.players[assignedKey] = {
       peerId:conn.peer, name:name||'Candidate', score:0,
@@ -4313,9 +4446,10 @@ function admitParticipantHost(conn, name, pKey) {
     });
     toast(`🎉 ${state.arena.players[assignedKey].name} joined the lobby!`, 'green');
   }
-  broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
-  broadcastArena({ type:'ACTIVITY', text:`🎉 ${state.arena.players[assignedKey].name} joined the room!`, tone:'green' });
+  broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players, mediaMeta:state.arena.mediaMeta });
+  broadcastArena({ type:'ACTIVITY', text:`🎉 ${state.arena.players[assignedKey].name} ${existing ? 'rejoined' : 'joined'} the room!`, tone:'green' });
   renderLobbyPlayers(); renderArenaScoreboard();
+  if (state.arena.localStream) setTimeout(() => syncMediaMesh(false), 350);
 }
 
 function handleHostData(conn, msg) {
@@ -4336,14 +4470,27 @@ function handleHostData(conn, msg) {
     return;
   }
 
+  if (msg.type === 'MEDIA_STATE') {
+    const pid = msg.peerId || conn.peer;
+    if (msg.active === false) {
+      delete state.arena.mediaMeta[pid];
+      cleanupRemotePeerMedia(pid);
+    } else {
+      state.arena.mediaMeta[pid] = { hasVideo: !!msg.hasVideo, micOn: msg.micOn !== false };
+      updateRemoteTileAppearance(pid);
+    }
+    broadcastArena({ type:'MEDIA_STATE', peerId:pid, hasVideo:!!msg.hasVideo, micOn:msg.micOn !== false, active:msg.active !== false });
+    return;
+  }
+
   if (msg.type === 'JOIN_REQ' || msg.type === 'REJOIN_REQ' || msg.type === 'JOIN_KNOCK') {
     const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (msg.name || '').toLowerCase() && !p.isHost);
-    const isSilentReconnect = (msg.type === 'REJOIN_REQ' && !msg.explicitKnock && existing && existing.status !== 'left');
-    // Smart Effortless Entry:
-    // - Lobby + Easy Join (requireApproval=false) => INSTANT 1-tap admission!
-    // - Silent reconnect after phone call/app switch => INSTANT admission!
-    // - Live Match already running OR Lobby Lock ON => Ask Admin permission!
-    const needsAdminApproval = !isSilentReconnect && (state.arena.requireApproval || state.arena.status === 'live');
+    // Smart Effortless Entry & Guaranteed Accidental-Exit Rejoin:
+    // - ANY returning participant who was already in this room (even after accidental exit / refresh / leave) re-enters INSTANTLY with preserved score!
+    // - New participant in unlocked Lobby enters INSTANTLY!
+    // - Brand-new participant joining mid-match or locked Lobby asks Admin permission!
+    const isReturningMember = !!existing;
+    const needsAdminApproval = !isReturningMember && (state.arena.requireApproval || state.arena.status === 'live');
     if (!needsAdminApproval) {
       admitParticipantHost(conn, msg.name || 'Candidate', pKey);
     } else {
@@ -4364,7 +4511,10 @@ function handleHostData(conn, msg) {
     if (p) {
       p.online = false; p.status = 'left';
       delete state.arena.conns[conn.peer];
-      broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
+      delete state.arena.mediaMeta[conn.peer];
+      cleanupRemotePeerMedia(conn.peer);
+      broadcastArena({ type:'MEDIA_STATE', peerId:conn.peer, active:false });
+      broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players, mediaMeta:state.arena.mediaMeta });
       broadcastArena({ type:'ACTIVITY', text:`🚪 ${p.name} left the room.`, tone:'amber' });
       toast(`🚪 ${p.name} left the room.`, 'amber');
       renderLobbyPlayers(); renderArenaScoreboard();
@@ -4419,52 +4569,70 @@ function handleHostData(conn, msg) {
   }
 }
 
-/* ==================== GUEST JOIN, KNOCK APPROVAL & BACKOFF RECONNECT ==================== */
+/* ==================== GUEST JOIN, ACCIDENTAL-EXIT REJOIN & HANDSHAKE WATCHDOG ==================== */
 function scheduleGuestBackoff(code, name, pKey) {
   clearTimeout(state.arena.reconnectTimer);
+  clearTimeout(state.arena.connectTimeout);
   if (!state.arena.isGuest || state.arena.voluntaryLeft || state.arena.status === 'ended' || state.arena.status === 'finished') return;
-  // Stop noisy infinite retries if joining a room that doesn't exist / already ended
-  if (state.arena.status === 'idle' && state.arena.backoffStep >= 2) {
-    setText('guestStatusMsg', `🔴 Room ${shortCodeDisplay(code)} was not found or has ended. Ask Admin for the active 4-digit code.`);
-    toast(`Room ${shortCodeDisplay(code)} is not active.`, 'amber');
+  if (state.arena.status === 'idle' && state.arena.backoffStep >= 3) {
+    setText('guestStatusMsg', `🔴 Could not reach Host for Room ${shortCodeDisplay(code)}. Make sure Admin is online and tap Join again.`);
+    const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
+    toast(`Host for Room ${shortCodeDisplay(code)} did not respond. Tap Join/Rejoin to retry.`, 'amber');
     return;
   }
   const delay = BACKOFF_MS[Math.min(state.arena.backoffStep, BACKOFF_MS.length - 1)];
   state.arena.backoffStep++;
-  setArenaConnStatus(`🟡 Connecting (${state.arena.backoffStep})...`, 'amber');
-  setText('guestStatusMsg', `⏳ Reaching Host (retry #${state.arena.backoffStep} in ${Math.round(delay/1000)}s)...`);
+  setArenaConnStatus(`🟡 Reconnecting (${state.arena.backoffStep})...`, 'amber');
+  setText('guestStatusMsg', `⏳ Connecting to Host (attempt #${state.arena.backoffStep} in ${Math.round(delay/1000)}s)...`);
   const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
-  state.arena.reconnectTimer = setTimeout(() => connectGuestToHost(code, name, pKey, true, state.arena.waitingApproval), delay);
+  state.arena.reconnectTimer = setTimeout(() => {
+    if (state.arena.voluntaryLeft) return;
+    // Rebuild fresh Peer if current one is disconnected/destroyed or stalled
+    if (!state.arena.peer || state.arena.peer.destroyed || state.arena.peer.disconnected) {
+      joinRoomAsGuest(true, false, true);
+    } else {
+      connectGuestToHost(code, name, pKey, true, false);
+    }
+  }, delay);
 }
 
-async function joinRoomAsGuest(isRejoin = false, explicitKnock = true) {
+async function joinRoomAsGuest(isRejoin = false, explicitKnock = false, keepBackoff = false) {
   const name = getVal('guestNameInput').trim() || state.arena.myName || getSavedGuestName() || 'Candidate';
   saveGuestName(name);
-  const code = normalizeRoomCode(state.arena.roomCode);
+  const code = normalizeRoomCode(state.arena.roomCode || state.arena.lastRoomCode);
+  if (!code) { toast('Enter a 4-digit Room Code first!', 'amber'); return; }
   const pKey = state.arena.playerKey || getOrCreatePlayerKey();
+  clearTimeout(state.arena.reconnectTimer);
+  clearTimeout(state.arena.connectTimeout);
+  unmarkRoomClosedTombstone(code);
   state.arena.roomCode = code;
-  state.arena.myName = name; state.arena.playerKey = pKey; state.arena.backoffStep = 0;
-  state.arena.voluntaryLeft = false; state.arena.lastRoomCode = code;
+  state.arena.lastRoomCode = code;
+  state.arena.myName = name; state.arena.playerKey = pKey;
+  if (!keepBackoff) state.arena.backoffStep = 0;
+  state.arena.voluntaryLeft = false;
+  if (state.arena.status === 'ended' || state.arena.status === 'finished') state.arena.status = 'idle';
   setText('guestStatusMsg', `Connecting to Room ${shortCodeDisplay(code)}...`);
   try {
     await loadPeerJs();
+    try { state.arena.hostConn?.close(); } catch {}
+    state.arena.hostConn = null;
     try { state.arena.peer?.destroy(); } catch {}
     const peer = new Peer({ config: RTC_CFG });
     state.arena.peer = peer;
-    peer.on('open', id => { state.arena.myId = id; connectGuestToHost(code, name, pKey, isRejoin, explicitKnock); });
+    peer.on('open', id => {
+      if (state.arena.peer !== peer) return;
+      state.arena.myId = id;
+      connectGuestToHost(code, name, pKey, isRejoin, explicitKnock);
+    });
     peer.on('disconnected', () => {
-      if (state.arena.voluntaryLeft) return;
+      if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
       setArenaConnStatus('🟡 Reconnecting...', 'amber');
       try { peer.reconnect(); } catch {}
     });
     peer.on('call', handleIncomingCall);
     peer.on('error', err => {
-      if (err?.type === 'peer-unavailable' && state.arena.status === 'idle') {
-        setText('guestStatusMsg', `🔴 Room ${shortCodeDisplay(code)} is not active or has already ended.`);
-        toast(`Room ${shortCodeDisplay(code)} is not live right now.`, 'amber');
-        purgeEndedRoomLocally(code, false);
-        return;
-      }
+      if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
+      // Never poison closed_live_rooms tombstone on transient peer-unavailable — retry gracefully!
       scheduleGuestBackoff(code, name, pKey);
     });
     requestWakeLock();
@@ -4473,19 +4641,37 @@ async function joinRoomAsGuest(isRejoin = false, explicitKnock = true) {
 
 function connectGuestToHost(code, name, pKey, isRejoin, explicitKnock = false) {
   if (state.arena.voluntaryLeft) return;
-  if (!state.arena.peer || state.arena.peer.destroyed) { joinRoomAsGuest(isRejoin, explicitKnock); return; }
+  if (!state.arena.peer || state.arena.peer.destroyed) { joinRoomAsGuest(isRejoin, explicitKnock, true); return; }
+  clearTimeout(state.arena.connectTimeout);
+  try { state.arena.hostConn?.close(); } catch {}
   const conn = state.arena.peer.connect(code, { reliable: true });
   state.arena.hostConn = conn;
+
+  // Watchdog: if PeerJS WebRTC data channel hangs during open/handshake, auto-retry cleanly!
+  state.arena.connectTimeout = setTimeout(() => {
+    if (state.arena.hostConn !== conn || state.arena.voluntaryLeft) return;
+    if (state.arena.status === 'idle' && !state.arena.waitingApproval) {
+      try { conn.close(); } catch {}
+      scheduleGuestBackoff(code, name, pKey);
+    }
+  }, 4500);
+
   conn.on('open', () => {
+    if (state.arena.hostConn !== conn) return;
     state.arena.backoffStep = 0;
     setArenaConnStatus('🟢 Connected', 'green');
     conn.send({
-      type: explicitKnock ? 'JOIN_KNOCK' : (isRejoin ? 'REJOIN_REQ' : 'JOIN_REQ'),
+      type: isRejoin ? 'REJOIN_REQ' : (explicitKnock ? 'JOIN_KNOCK' : 'JOIN_REQ'),
       name, playerKey: pKey, isRejoin: !!isRejoin, explicitKnock: !!explicitKnock
     });
   });
-  conn.on('data', handleGuestData);
+  conn.on('data', msg => {
+    if (state.arena.hostConn !== conn) return;
+    handleGuestData(msg);
+  });
   conn.on('close', () => {
+    if (state.arena.hostConn !== conn) return;
+    clearTimeout(state.arena.connectTimeout);
     if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
       toast('📶 Connection paused — auto-reconnecting to Host...', 'amber');
       scheduleGuestBackoff(code, name, pKey);
@@ -4509,7 +4695,20 @@ function cancelPendingKnock() {
 
 function handleGuestData(msg) {
   if (msg.type === 'HEARTBEAT') { setArenaConnStatus('🟢 Live', 'green'); return; }
+  if (msg.type === 'MEDIA_STATE') {
+    if (msg.peerId && msg.peerId !== state.arena.myId) {
+      if (msg.active === false) {
+        delete state.arena.mediaMeta[msg.peerId];
+        cleanupRemotePeerMedia(msg.peerId);
+      } else {
+        state.arena.mediaMeta[msg.peerId] = { hasVideo: !!msg.hasVideo, micOn: msg.micOn !== false };
+        updateRemoteTileAppearance(msg.peerId);
+      }
+    }
+    return;
+  }
   if (msg.type === 'WAITING_APPROVAL') {
+    clearTimeout(state.arena.connectTimeout);
     state.arena.waitingApproval = true;
     showArenaPanel('waiting');
     setText('waitApprovalTitle', `Waiting for ${msg.hostName || 'Admin'} to Allow...`);
@@ -4524,18 +4723,22 @@ function handleGuestData(msg) {
     resetArenaUI();
     setText('guestStatusMsg', '🔒 ' + (msg.reason || 'Declined by Admin'));
   } else if (msg.type === 'JOIN_OK') {
+    clearTimeout(state.arena.connectTimeout);
     state.arena.waitingApproval = false; state.arena.voluntaryLeft = false;
     state.arena.status = 'lobby'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.timeFactor = msg.timeFactor; state.arena.players = msg.players;
     state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
     state.arena.lastRoomCode = msg.roomCode;
     rememberKnownRoom({ roomCode:msg.roomCode, status:'lobby', timeFactor:msg.timeFactor });
+    saveLastJoinedRoom(msg.roomCode, state.arena.myName);
     showArenaPanel('lobby'); setText('lobbyRoomBadge', 'ROOM: ' + msg.roomCode);
     setText('lobbyTimeBadge', `⏱️ ${msg.timeFactor}s / Q`);
     setText('btnEndLobby', '🚪 Leave Room'); setText('btnEndMatch', '🚪 Leave');
     setArenaConnStatus('🟢 Online', 'green'); renderLobbyPlayers(); updateSquadBadges(); saveArenaSession();
+    if (state.arena.localStream) setTimeout(() => syncMediaMesh(false), 350);
     toast(`✅ Joined Room ${shortCodeDisplay(msg.roomCode)}!`, 'green');
   } else if (msg.type === 'REJOIN_LIVE_SYNC') {
+    clearTimeout(state.arena.connectTimeout);
     state.arena.waitingApproval = false; state.arena.voluntaryLeft = false;
     state.arena.status = 'live'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.queue = msg.queue; state.arena.idx = msg.idx; state.arena.timeFactor = msg.timeFactor;
@@ -4543,13 +4746,22 @@ function handleGuestData(msg) {
     state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
     state.arena.lastRoomCode = msg.roomCode;
     rememberKnownRoom({ roomCode:msg.roomCode, status:'live', timeFactor:msg.timeFactor });
+    saveLastJoinedRoom(msg.roomCode, state.arena.myName);
     const me = msg.players[state.arena.playerKey];
     state.arena.myAnswer = me ? me.answer : null; state.arena.myReady = me ? !!me.ready : false;
     const curQ = msg.queue[msg.idx];
     if (curQ && Array.isArray(msg.chatThread)) state.chat.threads['arena_' + state.arena.roomCode + '_' + curQ.id] = msg.chatThread;
     setText('btnEndMatch', '🚪 Leave'); showArenaPanel('live'); renderRestoredArenaQuestion(); updateSquadBadges(); saveArenaSession();
-    toast('🔄 Entered live study room!', 'green');
-  } else if (msg.type === 'PLAYERS_SYNC') { state.arena.players = msg.players; renderLobbyPlayers(); renderArenaScoreboard(); updateFabNext(); }
+    if (state.arena.localStream) setTimeout(() => syncMediaMesh(false), 350);
+    toast('🔄 Rejoined live study room!', 'green');
+  } else if (msg.type === 'PLAYERS_SYNC') {
+    state.arena.players = msg.players;
+    if (msg.mediaMeta) Object.assign(state.arena.mediaMeta, msg.mediaMeta);
+    renderLobbyPlayers(); renderArenaScoreboard(); updateFabNext();
+    pruneDisconnectedMediaTiles();
+    refreshAllRemoteTileNames();
+    if (state.arena.localStream) syncMediaMesh(false);
+  }
   else if (msg.type === 'ACTIVITY') toast(msg.text, msg.tone || 'amber');
   else if (msg.type === 'MATCH_START') {
     state.arena.status = 'live'; state.arena.queue = msg.queue; state.arena.timeFactor = msg.timeFactor;
@@ -5356,6 +5568,7 @@ function endOrLeaveArena() {
     snapshotSeenArenaQuestions();
     state.arena.lastRoomCode = state.arena.roomCode || state.arena.lastRoomCode;
     rememberKnownRoom({ roomCode:state.arena.lastRoomCode, status:state.arena.status, timeFactor:state.arena.timeFactor });
+    saveLastJoinedRoom(state.arena.lastRoomCode, state.arena.myName);
     try { state.arena.hostConn?.send({ type:'PLAYER_LEFT', playerKey:state.arena.playerKey, name:state.arena.myName }); } catch {}
     setTimeout(() => { try { state.arena.hostConn?.close(); state.arena.peer?.destroy(); } catch {} }, 150);
     clearSavedArenaSession();
@@ -5458,92 +5671,363 @@ function shareWhatsApp() {
   window.open(`https://wa.me/?text=${encodeURIComponent(`Join my live UPSC APFC 2026 Study Room!\n4-Digit Code: ${short}\n1-Tap Link: ` + getVal('inviteLinkField'))}`, '_blank');
 }
 
-/* ==================== NON-INTRUSIVE PiP MANAGER (5 MODES + SESSION PERSISTENCE) ==================== */
+/* ==================== TOP-HEADER MULTI-PARTY PiP MESH & EXPANDABLE CONTROLS ==================== */
+const AVATAR_GRADIENTS = [
+  'linear-gradient(135deg,#0f766e,#14b8a6)',
+  'linear-gradient(135deg,#4f46e5,#6366f1)',
+  'linear-gradient(135deg,#0284c7,#38bdf8)',
+  'linear-gradient(135deg,#d97706,#f59e0b)',
+  'linear-gradient(135deg,#9333ea,#c084fc)',
+  'linear-gradient(135deg,#db2777,#f472b6)'
+];
+function getInitials(name) {
+  const parts = String(name || 'P').trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]?.[0] || 'P') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase();
+}
+function getAvatarGradient(seed) {
+  let h = 0; const s = String(seed || 'x');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return AVATAR_GRADIENTS[h % AVATAR_GRADIENTS.length];
+}
+function safeTileDomId(peerId) {
+  return 'remoteTile_' + String(peerId || '').replace(/[^a-zA-Z0-9_-]/g, '_');
+}
+function getParticipantNameByPeerId(peerId) {
+  const list = Object.values(state.arena.players || {});
+  const hit = list.find(p => p.peerId === peerId) || (peerId === state.arena.roomCode ? list.find(p => p.isHost) : null);
+  return hit ? hit.name : 'Opponent';
+}
+
+function toggleCommsControls(forceVal) {
+  if (typeof forceVal !== 'boolean' && typeof suppressCommsClick !== 'undefined' && suppressCommsClick) return;
+  const drawer = document.getElementById('commsControlsDrawer');
+  const handle = document.getElementById('commsDragHandle');
+  if (!drawer) return;
+  const open = (typeof forceVal === 'boolean') ? forceVal : !drawer.classList.contains('expanded');
+  state.arena.commsExpanded = open;
+  drawer.classList.toggle('expanded', open);
+  if (handle) handle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  setText('commsExpandArrow', open ? '▲ Hide Controls' : '⚙️ Controls ▾');
+}
+
+function updateCommsSummaryBar() {
+  const remoteCount = Object.keys(state.arena.remoteStreams || {}).length;
+  const totalInCall = (state.arena.localStream ? 1 : 0) + remoteCount;
+  const micBadge = state.arena.localStream ? (state.arena.micOn ? '🎙️' : '🔇') : '👂';
+  const camBadge = state.arena.localStream && state.arena.camOn ? ' • 📹 On' : '';
+  setText('commsSummaryText', `${micBadge} ${totalInCall || 1} in Call${camBadge}`);
+}
+
+function syncBodyTopDockedClass() {
+  const panel = document.getElementById('arenaCommsPanel');
+  const isShowing = !!(panel && panel.classList.contains('show'));
+  const isTopDocked = isShowing && (state.arena.commsLayout === 'docked' || state.arena.commsLayout === 'minimized' || state.arena.commsLayout === 'pip75');
+  document.body.classList.toggle('comms-top-docked', isTopDocked);
+}
+
 function setCommsLayout(mode) {
   state.arena.commsLayout = mode;
   try { sessionStorage.setItem('apfc_pip_layout', mode); } catch {}
-  const panel = document.getElementById('arenaCommsPanel'), ws = document.getElementById('arenaWorkspace');
-  if (!panel || !ws) return;
+  const panel = document.getElementById('arenaCommsPanel');
+  if (!panel) return;
   panel.classList.remove('mode-docked', 'mode-stacked', 'mode-pip75', 'mode-compact', 'mode-minimized');
   panel.classList.add('mode-' + mode);
   if (mode !== 'compact') { panel.style.left = ''; panel.style.top = ''; panel.style.right = ''; panel.style.bottom = ''; panel.style.width = ''; panel.style.height = ''; }
-  ws.classList.toggle('layout-stacked', mode === 'stacked');
-  ws.classList.toggle('layout-pip75', mode === 'pip75');
   const btns = { docked:'cmDockedBtn', stacked:'cmStackBtn', pip75:'cmPip75Btn', compact:'cmCompactBtn', minimized:'cmMiniBtn' };
   Object.entries(btns).forEach(([k, id]) => document.getElementById(id)?.classList.toggle('active', k === mode));
+  syncBodyTopDockedClass();
+}
+
+function broadcastMyMediaState(active = true) {
+  const payload = {
+    type:'MEDIA_STATE', peerId:state.arena.myId,
+    hasVideo: !!(active && state.arena.camOn), micOn: !!(active && state.arena.micOn), active: !!active
+  };
+  if (state.arena.isGuest) {
+    try { if (state.arena.hostConn?.open) state.arena.hostConn.send(payload); } catch {}
+  } else {
+    if (active) state.arena.mediaMeta[state.arena.myId] = { hasVideo: payload.hasVideo, micOn: payload.micOn };
+    else delete state.arena.mediaMeta[state.arena.myId];
+    broadcastArena(payload);
+  }
+}
+
+function updateLocalTileUI() {
+  const tile = document.getElementById('localVideoTile');
+  const lv = document.getElementById('localVideo');
+  const av = document.getElementById('localAvatar');
+  if (!tile || !lv) return;
+  if (!state.arena.localStream) {
+    tile.style.display = 'none';
+    lv.srcObject = null;
+    updateCommsSummaryBar();
+    return;
+  }
+  tile.style.display = 'flex';
+  const myName = state.arena.myName || 'You';
+  setText('localTileName', myName + ' (You)');
+  setText('localTileMic', state.arena.micOn ? '🎙️' : '🔇');
+  if (av) { av.textContent = getInitials(myName); av.style.background = getAvatarGradient(myName); }
+  const hasLiveVid = state.arena.camOn && state.arena.localStream.getVideoTracks().some(t => t.readyState === 'live' && t.enabled);
+  tile.classList.toggle('has-video', hasLiveVid);
+  tile.classList.toggle('is-muted', !state.arena.micOn);
+  if (lv.srcObject !== state.arena.localStream) lv.srcObject = state.arena.localStream;
+  if (hasLiveVid) lv.play().catch(() => {});
+  updateCommsSummaryBar();
+}
+
+function renderOrUpdateRemoteTile(peerId, stream) {
+  const wrap = document.getElementById('commsVideos');
+  if (!wrap || !peerId) return;
+  const domId = safeTileDomId(peerId);
+  let tile = document.getElementById(domId);
+  const name = getParticipantNameByPeerId(peerId);
+
+  if (!tile) {
+    tile = document.createElement('div');
+    tile.className = 'pip-tile';
+    tile.id = domId;
+    tile.dataset.peerId = peerId;
+    tile.innerHTML = `
+      <video autoplay muted playsinline webkit-playsinline></video>
+      <audio autoplay playsinline></audio>
+      <div class="pip-avatar" style="background:${getAvatarGradient(name)};">${esc(getInitials(name))}</div>
+      <div class="pip-label"><span class="pip-label-name">${esc(name)}</span><span class="pip-mic-ic">🎙️</span></div>`;
+    wrap.appendChild(tile);
+  } else {
+    const nm = tile.querySelector('.pip-label-name');
+    const av = tile.querySelector('.pip-avatar');
+    if (nm) nm.textContent = name;
+    if (av) { av.textContent = getInitials(name); av.style.background = getAvatarGradient(name); }
+  }
+
+  const vid = tile.querySelector('video');
+  const aud = tile.querySelector('audio');
+  if (stream) {
+    state.arena.remoteStreams[peerId] = stream;
+    // Keep <video> muted so mobile & desktop browsers ALWAYS autoplay video immediately; play audio via <audio>!
+    if (vid && vid.srcObject !== stream) {
+      vid.muted = true;
+      vid.srcObject = stream;
+    }
+    if (aud && aud.srcObject !== stream) {
+      aud.srcObject = stream;
+    }
+    vid?.play().catch(() => {});
+    aud?.play().catch(() => toast('Tap ⚙️ Controls → 🔊 Speaker to unlock opponent audio!', 'amber'));
+
+    stream.getVideoTracks().forEach(t => {
+      t.onmute = () => updateRemoteTileAppearance(peerId);
+      t.onunmute = () => updateRemoteTileAppearance(peerId);
+      t.onended = () => updateRemoteTileAppearance(peerId);
+    });
+  }
+  updateRemoteTileAppearance(peerId);
+  updateCommsSummaryBar();
+}
+
+function updateRemoteTileAppearance(peerId) {
+  const tile = document.getElementById(safeTileDomId(peerId));
+  if (!tile) return;
+  const stream = state.arena.remoteStreams[peerId];
+  const meta = state.arena.mediaMeta[peerId];
+  const trackLive = !!(stream && stream.getVideoTracks().some(t => t.readyState === 'live' && t.enabled && !t.muted));
+  const showVid = meta ? (meta.hasVideo && !!(stream && stream.getVideoTracks().length)) : trackLive;
+  const micOn = meta ? (meta.micOn !== false) : true;
+  tile.classList.toggle('has-video', showVid);
+  tile.classList.toggle('is-muted', !micOn);
+  const micEl = tile.querySelector('.pip-mic-ic');
+  if (micEl) micEl.textContent = micOn ? '🎙️' : '🔇';
+  const nm = tile.querySelector('.pip-label-name');
+  if (nm) nm.textContent = getParticipantNameByPeerId(peerId);
+  if (showVid) tile.querySelector('video')?.play().catch(() => {});
+}
+
+function refreshAllRemoteTileNames() {
+  Object.keys(state.arena.remoteStreams || {}).forEach(pid => updateRemoteTileAppearance(pid));
+}
+
+function cleanupRemotePeerMedia(peerId) {
+  if (!peerId) return;
+  try { state.arena.mediaCalls[peerId]?.close(); } catch {}
+  delete state.arena.mediaCalls[peerId];
+  delete state.arena.remoteStreams[peerId];
+  document.getElementById(safeTileDomId(peerId))?.remove();
+  updateCommsSummaryBar();
+  if (!state.arena.localStream && Object.keys(state.arena.remoteStreams).length === 0) {
+    document.getElementById('arenaCommsPanel')?.classList.remove('show');
+    syncBodyTopDockedClass();
+  }
+}
+
+function pruneDisconnectedMediaTiles() {
+  const onlinePeerIds = new Set(
+    Object.values(state.arena.players || {})
+      .filter(p => p.status !== 'left' && (p.online !== false || p.isHost) && p.peerId)
+      .map(p => p.peerId)
+  );
+  Object.keys(state.arena.remoteStreams || {}).forEach(pid => {
+    if (!onlinePeerIds.has(pid)) cleanupRemotePeerMedia(pid);
+  });
+}
+
+/* Full-Mesh Multi-Party Calling: Calls ALL online peers (Host + every other Opponent!) */
+function syncMediaMesh(forceRenegotiate = false) {
+  if (!state.arena.localStream || !state.arena.peer || state.arena.peer.destroyed) return;
+  const targets = new Set();
+  Object.values(state.arena.players || {}).forEach(p => {
+    if (p.peerId && p.peerId !== state.arena.myId && p.status !== 'left' && (p.online !== false || p.isHost)) {
+      targets.add(p.peerId);
+    }
+  });
+  if (state.arena.isGuest && state.arena.roomCode && state.arena.roomCode !== state.arena.myId) {
+    targets.add(state.arena.roomCode);
+  }
+  targets.forEach(pid => {
+    const existingCall = state.arena.mediaCalls[pid];
+    if (!forceRenegotiate && existingCall && existingCall.open) return;
+    if (forceRenegotiate && existingCall) {
+      try { existingCall.close(); } catch {}
+      delete state.arena.mediaCalls[pid];
+    }
+    try {
+      const call = state.arena.peer.call(pid, state.arena.localStream);
+      if (call) wireMediaCall(call);
+    } catch {}
+  });
+  broadcastMyMediaState(true);
 }
 
 async function joinVoiceVideo(withVideo) {
   try {
+    if (state.arena.localStream) {
+      state.arena.localStream.getTracks().forEach(t => t.stop());
+    }
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation:true, noiseSuppression:true },
       video: withVideo ? { width:320, height:240, frameRate:15, facingMode:'user' } : false
     });
     state.arena.localStream = stream; state.arena.micOn = true; state.arena.camOn = !!withVideo;
-    const lv = document.getElementById('localVideo');
-    lv.srcObject = stream; lv.style.display = withVideo ? 'block' : 'none';
-    document.getElementById('arenaCommsPanel').classList.add('show');
-    // Auto-place in unused screen area based on saved preference & device width
+    const panel = document.getElementById('arenaCommsPanel');
+    panel.classList.add('show');
     const pref = sessionStorage.getItem('apfc_pip_layout') || state.profile.defaultPip || 'docked';
     setCommsLayout(pref);
+    toggleCommsControls(false); // Start collapsed so question stays clean; tap handle to expand!
+    updateLocalTileUI();
     updateMediaButtons();
-    const targets = state.arena.isGuest ? [state.arena.roomCode] : Object.keys(state.arena.conns);
-    targets.forEach(pid => { try { wireMediaCall(state.arena.peer.call(pid, stream)); } catch {} });
-    toast(withVideo ? '📹 Video connected in non-blocking layout!' : '🎙️ Squad Voice connected!', 'green');
+    syncMediaMesh(true);
+    toast(withVideo ? '📹 Multi-party Video docked at top header!' : '🎙️ Multi-party Voice docked at top header!', 'green');
   } catch (e) { toast('Mic/Camera permission needed: ' + e.message, 'amber'); }
 }
+
 function handleIncomingCall(call) {
-  call.answer(state.arena.localStream || undefined);
+  if (!call || !call.peer) return;
+  try { call.answer(state.arena.localStream || undefined); } catch {}
   wireMediaCall(call);
-  document.getElementById('arenaCommsPanel').classList.add('show');
-  setCommsLayout(state.arena.commsLayout || 'docked');
+  const panel = document.getElementById('arenaCommsPanel');
+  if (panel && !panel.classList.contains('show')) {
+    panel.classList.add('show');
+    setCommsLayout(state.arena.commsLayout || 'docked');
+    toggleCommsControls(false);
+  }
 }
+
 function wireMediaCall(call) {
+  const pid = call.peer;
+  if (!state.arena.mediaCalls[pid]) state.arena.mediaCalls[pid] = call;
+
   call.on('stream', remoteStream => {
-    const hasVid = remoteStream.getVideoTracks().length > 0;
-    const rv = document.getElementById('remoteVideo'), ra = document.getElementById('remoteAudio');
-    if (hasVid) { rv.srcObject = remoteStream; rv.style.display = 'block'; rv.play().catch(()=>{}); }
-    ra.srcObject = remoteStream;
-    ra.play().catch(() => toast('Tap 🔊 in Room Comms to unlock opponent audio!', 'amber'));
+    const prev = state.arena.mediaCalls[pid];
+    if (prev && prev !== call) {
+      try { prev.close(); } catch {}
+    }
+    state.arena.mediaCalls[pid] = call;
+    const panel = document.getElementById('arenaCommsPanel');
+    if (panel && !panel.classList.contains('show')) {
+      panel.classList.add('show');
+      setCommsLayout(state.arena.commsLayout || 'docked');
+    }
+    renderOrUpdateRemoteTile(pid, remoteStream);
+  });
+  call.on('close', () => {
+    if (state.arena.mediaCalls[pid] === call) {
+      delete state.arena.mediaCalls[pid];
+      delete state.arena.remoteStreams[pid];
+      document.getElementById(safeTileDomId(pid))?.remove();
+      updateCommsSummaryBar();
+    }
+  });
+  call.on('error', () => {
+    if (state.arena.mediaCalls[pid] === call) delete state.arena.mediaCalls[pid];
   });
 }
+
 function toggleMic() {
-  if (!state.arena.localStream) return;
+  if (!state.arena.localStream) { joinVoiceVideo(false); return; }
   state.arena.micOn = !state.arena.micOn;
   state.arena.localStream.getAudioTracks().forEach(t => t.enabled = state.arena.micOn);
+  updateLocalTileUI();
   updateMediaButtons();
+  broadcastMyMediaState(true);
 }
 function toggleCam() {
   if (!state.arena.localStream) { joinVoiceVideo(true); return; }
   const vt = state.arena.localStream.getVideoTracks()[0];
-  if (vt) { state.arena.camOn = !state.arena.camOn; vt.enabled = state.arena.camOn; document.getElementById('localVideo').style.display = state.arena.camOn ? 'block' : 'none'; updateMediaButtons(); }
-  else joinVoiceVideo(true);
+  if (vt && vt.readyState === 'live') {
+    state.arena.camOn = !state.arena.camOn;
+    vt.enabled = state.arena.camOn;
+    updateLocalTileUI();
+    updateMediaButtons();
+    broadcastMyMediaState(true);
+  } else {
+    joinVoiceVideo(true);
+  }
 }
-function unlockRemoteAudio() { document.getElementById('remoteAudio')?.play().catch(()=>{}); document.getElementById('remoteVideo')?.play().catch(()=>{}); toast('🔊 Speaker unlocked!', 'green'); }
-function updateMediaButtons() { setText('btnMicToggle', state.arena.micOn ? '🎙️ On' : '🔇 Muted'); setText('btnCamToggle', state.arena.camOn ? '📹 On' : '📹 Off'); }
+function unlockRemoteAudio() {
+  document.querySelectorAll('#commsVideos audio').forEach(a => a.play().catch(() => {}));
+  document.querySelectorAll('#commsVideos video').forEach(v => v.play().catch(() => {}));
+  toast('🔊 Unlocked speaker audio for all participants!', 'green');
+}
+function updateMediaButtons() {
+  setText('btnMicToggle', state.arena.micOn ? '🎙️ Mic On' : '🔇 Muted');
+  setText('btnCamToggle', state.arena.camOn ? '📹 Cam On' : '📹 Cam Off');
+}
 function stopMedia() {
-  state.arena.localStream?.getTracks().forEach(t => t.stop()); state.arena.localStream = null;
+  if (state.arena.localStream) broadcastMyMediaState(false);
+  state.arena.localStream?.getTracks().forEach(t => t.stop());
+  state.arena.localStream = null;
+  state.arena.camOn = false;
+  Object.values(state.arena.mediaCalls || {}).forEach(c => { try { c.close(); } catch {} });
+  state.arena.mediaCalls = {};
+  state.arena.remoteStreams = {};
+  document.querySelectorAll('#commsVideos .pip-tile:not(#localVideoTile)').forEach(el => el.remove());
+  updateLocalTileUI();
+  toggleCommsControls(false);
   document.getElementById('arenaCommsPanel')?.classList.remove('show');
-  document.getElementById('arenaWorkspace')?.classList.remove('layout-stacked', 'layout-pip75');
+  syncBodyTopDockedClass();
 }
 
+let suppressCommsClick = false;
 (function initCompactPipDrag() {
   const panel = document.getElementById('arenaCommsPanel'), handle = document.getElementById('commsDragHandle');
-  let dx = 0, dy = 0, dragging = false;
+  if (!panel || !handle) return;
+  let dx = 0, dy = 0, startX = 0, startY = 0, dragging = false;
   handle.addEventListener('pointerdown', e => {
     if (state.arena.commsLayout !== 'compact' || e.target.closest('button')) return;
-    dragging = true;
+    dragging = true; suppressCommsClick = false;
+    startX = e.clientX; startY = e.clientY;
     const r = panel.getBoundingClientRect();
     dx = e.clientX - r.left; dy = e.clientY - r.top;
     handle.setPointerCapture(e.pointerId);
   });
   handle.addEventListener('pointermove', e => {
     if (!dragging) return;
+    if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) suppressCommsClick = true;
     panel.style.left = Math.max(8, Math.min(window.innerWidth - panel.offsetWidth - 8, e.clientX - dx)) + 'px';
-    panel.style.top = Math.max(58, Math.min(window.innerHeight - panel.offsetHeight - 8, e.clientY - dy)) + 'px';
+    panel.style.top = Math.max(8, Math.min(window.innerHeight - panel.offsetHeight - 8, e.clientY - dy)) + 'px';
     panel.style.right = 'auto'; panel.style.bottom = 'auto';
   });
-  handle.addEventListener('pointerup', () => dragging = false);
+  handle.addEventListener('pointerup', () => { dragging = false; setTimeout(() => { suppressCommsClick = false; }, 120); });
 })();
 
 /* ==================== UTILITIES, KEYBOARD SHORTCUTS & BOOTSTRAP ==================== */
@@ -5628,11 +6112,23 @@ document.addEventListener('keydown', e => {
     setText('guestRoomPill', '⚔️ ROOM: ' + shortCodeDisplay(state.arena.roomCode));
     setText('guestJoinTitle', savedGuestName ? `Welcome back, ${savedGuestName}!` : 'Join Live Study Room');
     const saved = lsGet('active_arena_session', null);
-    if (saved && saved.roomCode === state.arena.roomCode && saved.myName) {
+    const lj = lsGet('last_joined_room', null);
+    const closedMap = getClosedRoomsMap();
+    const isNotClosed = !(closedMap[state.arena.roomCode] && closedMap[state.arena.roomCode] >= ((saved?.savedAt || lj?.savedAt || 0)));
+    if (saved && saved.roomCode === state.arena.roomCode && saved.myName && isNotClosed && (Date.now() - (saved.savedAt || 0) < 2 * 3600 * 1000)) {
       setVal('guestNameInput', saved.myName);
       const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
+      // Accidental refresh recovery: auto-rejoin immediately!
+      state.arena.myName = saved.myName;
+      state.arena.playerKey = saved.playerKey || getOrCreatePlayerKey();
+      setTimeout(() => joinRoomAsGuest(true, false), 300);
+    } else {
+      if (lj && lj.roomCode === state.arena.roomCode && lj.myName) {
+        setVal('guestNameInput', lj.myName);
+        const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
+      }
+      checkGuestInviteRoomLive(state.arena.roomCode);
     }
-    checkGuestInviteRoomLive(state.arena.roomCode);
   } else {
     checkSavedArenaBanner();
   }
