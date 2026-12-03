@@ -1819,6 +1819,1479 @@
       "keyTakeaway": "NSAP provides 100% central funding for schemes like Annapurna (10kg grain/month), and DISHA monitors district development coordination.",
       "trapAlert": "NSAP assistance is 100% Central Assistance, which is a frequent exception to standard Centre-State matching ratios.",
       "memoryTrick": "NSAP = 100% Central; Annapurna = 10 Kg grain; DISHA = DDCMC data platform."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Digital India Land Records Modernization Programme (p.131-156)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Digital India Land Records Modernization Programme (DILRMP):\n1. It was originally launched in 2008 as the National Land Record Modernization Programme and was revamped as a Central Sector Scheme in 2016.\n2. The scheme is 100% funded by the Central Government and implemented by the Department of Land Resources under the Ministry of Rural Development.\n3. The land records database under the programme complies with the Electronic Commerce Code Management Association (ECCMA) standard and Open Geospatial Consortium (OGC) standard.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2008 as National Land Record Modernization Programme, it was revamped and converted as a Central Sector Scheme in 2016.",
+        "Statement 2 is correct: Funding is 100% from the Centre, and it is implemented by the Department of Land Resources under the Ministry of Rural Development.",
+        "Statement 3 is correct: The programme complies with Electronic Commerce Code Management Association (ECCMA) standard and Open Geospatial Consortium (OGC) standard.",
+        "All three statements accurately reflect the facts provided in the excerpt regarding DILRMP."
+      ],
+      "keyTakeaway": "DILRMP is a 100% centrally funded Central Sector Scheme managed by the Department of Land Resources, complying with ECCMA and OGC standards.",
+      "trapAlert": "Aspirants might confuse the implementation ministry or funding pattern with Centrally Sponsored Schemes.",
+      "memoryTrick": "DILRMP = 2008 start, 100% Central funding, ECCMA & OGC standards."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Deendayal Antyodaya Yojana – National Urban Livelihood Mission (DAY-NULM) (p.131-156)",
+      "difficulty": "Hard",
+      "question": "With reference to Deendayal Antyodaya Yojana – National Urban Livelihood Mission (DAY-NULM), consider the following statements:\n1. The mission was launched in 2013 after being restructured from the Swarn Jayanti Shahri Rozgar Yojana.\n2. Under the Employment through Skill Training and Placement (EST&P) component, at least 40 percent of beneficiaries shall be women.\n3. The PaiSA portal for processing, payment, monitoring, and tracking of interest subvention claims was designed and developed by Allahabad Bank.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: DAY-NULM was launched in 2013, restructured from Swarn Jayanti Shahri Rozgar Yojana.",
+        "Statement 2 is incorrect: The percentage of women beneficiaries under EST&P shall not be less than 30 percent (not 40 percent).",
+        "Statement 3 is correct: The PaiSA portal was designed and developed by Allahabad Bank for processing interest subvention claims.",
+        "Therefore, only statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "DAY-NULM mandates at least 30% women beneficiaries under EST&P, and its PaiSA portal was developed by Allahabad Bank.",
+      "trapAlert": "Watch out for exact percentages like 30% for women, 3% for PwDs, and 15% for minorities under EST&P.",
+      "memoryTrick": "DAY-NULM: 2013 launch, 30% women, Allahabad Bank PaiSA portal."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Awas Yojana – Urban (PMAY-U) (p.131-156)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding Pradhan Mantri Awas Yojana – Urban (PMAY-U):\n1. A beneficiary family comprises husband, wife, unmarried sons and/or unmarried daughters, and an adult earning member can be treated as a separate household.\n2. Under In-Situ Slum Redevelopment, central assistance of Rs. 1.5 lakh per house is admissible for all houses built for eligible slum dwellers.\n3. The Angikaar Campaign was launched under PMAY-U to focus on adopting best practices like water conservation and waste management.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: A beneficiary family includes husband, wife, unmarried children, and an adult earning member can be treated as a separate household.",
+        "Statement 2 is incorrect: Central Assistance for In-Situ Slum Redevelopment is Rs. 1 lakh per house (not Rs. 1.5 lakh, which applies to Affordable Housing in Partnerships and Beneficiary-led construction).",
+        "Statement 3 is correct: The Angikaar Campaign was indeed launched to focus on best practices like water conservation and waste management for beneficiaries.",
+        "Thus, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "PMAY-U provides Rs. 1 lakh assistance for In-Situ Slum Redevelopment and Rs. 1.5 lakh for Affordable Housing in Partnerships/Beneficiary-led construction.",
+      "trapAlert": "Do not confuse the Rs. 1 lakh slum assistance with the Rs. 1.5 lakh assistance for EWS houses.",
+      "memoryTrick": "Slum = 1 Lakh; Partnership/Individual = 1.5 Lakhs."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "AMRUT 2.0 (p.131-156)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding AMRUT 2.0:\n1. The scheme targets to provide reliable water tap connections to all statutory towns and universal household coverage of sewerage/septage services in 500 AMRUT cities.\n2. Central funds are released to the States in three tranches of 20:40:40 based on the allocation as per the State Water Action Plan.\n3. One of the major reform agendas of AMRUT 2.0 is meeting at least 50% of water demand through recycled water.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: AMRUT 2.0 targets new water tap connections in about 4,800 statutory towns and universal sewerage coverage in 500 AMRUT cities.",
+        "Statement 2 is correct: Central funds are released in three tranches of 20:40:40 based on State Water Action Plans.",
+        "Statement 3 is incorrect: The reform agenda requires meeting 20% (not 50%) of water demand through recycled water, and reducing non-revenue water to less than 20%.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "AMRUT 2.0 targets 20% water demand through recycled water and fund releases in 20:40:40 tranches.",
+      "trapAlert": "Check water recycling targets carefully: it is 20%, not 50%.",
+      "memoryTrick": "AMRUT 2.0 tranches = 20:40:40; Recycled water target = 20%."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Street Vendor’s Aatmanirbhar Nidhi (PM SVANidhi) (p.131-156)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the PM Street Vendor’s Aatmanirbhar Nidhi (PM SVANidhi) scheme:\n1. The scheme is available to all street vendors engaged in urban areas as on or before March 24, 2020.\n2. The scheme requires collateral security to avail the working capital loans up to Rs. 10,000.\n3. The recent updates include the introduction of a 3rd loan of up to ₹50,000 in addition to the 1st and 2nd loans of ₹10,000 and ₹20,000 respectively.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Beneficiaries must be street vendors engaged in vending in urban areas on or before March 24, 2020.",
+        "Statement 2 is incorrect: No collateral is required for loans under the PM SVANidhi scheme.",
+        "Statement 3 is correct: Updates include a 3rd loan of up to ₹50,000 following the 1st (₹10,000) and 2nd (₹20,000) loans.",
+        "Therefore, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "PM SVANidhi offers collateral-free working capital loans with progressive loan ceilings up to ₹50,000 for urban street vendors.",
+      "trapAlert": "Loans under government schemes like SVANidhi are collateral-free.",
+      "memoryTrick": "SVANidhi: March 24 2020 cutoff, zero collateral, loans of 10k -> 20k -> 50k."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Swachh Bharat Mission – Urban 2.0 (p.131-156)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Swachh Bharat Mission – Urban 2.0:\n1. The fund-sharing pattern between the Centre and States for cities with a million-plus population is 25:75.\n2. For Union Territories without legislature, the fund sharing pattern is 100:0.\n3. The expected outcomes include all statutory towns becoming at least ODF+ and all cities with less than 1 lakh population achieving ODF++.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: For cities with a million-plus population, the Centre-State fund sharing is 25:75.",
+        "Statement 2 is correct: For Union Territories without legislature, funding is 100:0 (fully central).",
+        "Statement 3 is correct: Expected outcomes state that all statutory towns will become at least ODF+ and cities with less than 1 lakh population ODF++.",
+        "All three statements are accurate."
+      ],
+      "keyTakeaway": "SBM-Urban 2.0 features differential fund-sharing ratios based on city population and UT status, aiming for comprehensive ODF+ and ODF++ ratings.",
+      "trapAlert": "Do not mix up million-plus sharing (25:75) with smaller towns sharing (50:50 for <1 lakh population).",
+      "memoryTrick": "Million+ = 25:75; UT without legislature = 100:0."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Smart Cities Mission (p.131-156)",
+      "difficulty": "Medium",
+      "question": "Consider the following models of development under the Smart Cities Mission:\n1. City Retrofitting – planning in an existing built-up area.\n2. City Redevelopment – replacement of the existing built-up environment to enable co-creation of a new layout with enhanced infrastructure.\n3. City Greenfield Development – introduction of smart solutions in a previously vacant area of more than 250 acres.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: City Retrofitting involves planning in an existing built-up area.",
+        "Statement 2 is correct: City Redevelopment replaces existing built-up environments for a new layout.",
+        "Statement 3 is correct: City Greenfield Development introduces smart solutions in a previously vacant area of more than 250 acres.",
+        "All definitions match the excerpt precisely."
+      ],
+      "keyTakeaway": "The four models of the Smart Cities Mission are Retrofitting, Redevelopment, Greenfield Development (>250 acres), and Pan-city Development.",
+      "trapAlert": "Acreage limits for Greenfield (250 acres) can be tested by altering numbers.",
+      "memoryTrick": "Greenfield needs a wide field (>250 acres)."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Urban Digital Mission (NUDM) (p.131-156)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the National Urban Digital Mission (NUDM):\n1. It is a joint initiative of the Ministry of Housing and Urban Affairs and the Ministry of Electronics and IT.\n2. It was launched in the year 2021 to institutionalize a citizen-centric and ecosystem-driven approach to urban governance.\n3. The eGov Foundation's DIGIT platform provides its support and collaboration to the National Urban Digital Mission.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: NUDM is a joint initiative of MoHUA and Ministry of Electronics and IT (MeitY).",
+        "Statement 2 is correct: It was launched in 2021.",
+        "Statement 3 is correct: eGov Foundation's DIGIT platform provides support to NUDM.",
+        "All three statements are correct."
+      ],
+      "keyTakeaway": "NUDM (2021) is co-driven by MoHUA and MeitY, supported by eGov Foundation's DIGIT platform.",
+      "trapAlert": "Check ministries involved: MoHUA + Ministry of Electronics and IT, not Ministry of Rural Development.",
+      "memoryTrick": "NUDM = 2021, MoHUA + MeitY + DIGIT platform."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "HRIDAY Scheme (p.131-156)",
+      "difficulty": "Easy",
+      "question": "Regarding the Heritage City Development and Augmentation Yojana (HRIDAY), consider the following statements:\n1. The objective of the scheme is holistic development and preservation of the rich heritage of heritage cities in the country.\n2. It was launched in 2015 and successfully concluded on 31st March 2019.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: HRIDAY focuses on holistic development of heritage cities and preserving heritage.",
+        "Statement 2 is correct: Launched in 2015 with a 4-year duration, the mission officially ended on 31st March 2019.",
+        "Both statements are correct."
+      ],
+      "keyTakeaway": "HRIDAY (2015-2019) focused on holistic infrastructure development in heritage cities.",
+      "trapAlert": "Remember that HRIDAY is a completed scheme that ended on March 31, 2019.",
+      "memoryTrick": "HRIDAY = Heritage, 2015-2019 duration."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "AMRUT Scheme (p.131-156)",
+      "difficulty": "Easy",
+      "question": "Consider the following statements regarding the Atal Mission for Rejuvenation and Urban Transformation (AMRUT):\n1. It is a new avatar of the Jawaharlal Nehru National Urban Renewal Mission (JNNURM).\n2. The total outlay for AMRUT for its first five years was Rs. 50,000 Crore.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: AMRUT is the successor/new avatar of JNNURM.",
+        "Statement 2 is correct: The total outlay for AMRUT was Rs. 50,000 Crore for the first five years.",
+        "Both statements are correct."
+      ],
+      "keyTakeaway": "AMRUT replaced JNNURM and had an initial outlay of Rs. 50,000 Crore.",
+      "trapAlert": "Do not confuse AMRUT's initial outlay (Rs. 50,000 Cr) with AMRUT 2.0's massive indicative outlay (Rs. 2,77,000 Cr).",
+      "memoryTrick": "AMRUT = New JNNURM, 50k Crore outlay."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "DAY-NULM Support Structure (p.131-156)",
+      "difficulty": "Hard",
+      "question": "Consider the following financial and structural allocations under DAY-NULM:\n1. Administrative and other expenses are capped at 2 percent of the allocation under DAY-NULM.\n2. Information, Education, and Communication (IEC) activities receive 3 percent of the allocation under DAY-NULM.\n3. The minimum number of members required to form a Self-Help Group (SHG) under the urban poor network is 5.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Administrative and other expenses are limited to 2 percent of DAY-NULM allocation.",
+        "Statement 2 is correct: IEC receives 3 percent of the allocation under DAY-NULM.",
+        "Statement 3 is correct: The minimum number of members in an SHG under DAY-NULM is 5.",
+        "All three statements are correct."
+      ],
+      "keyTakeaway": "DAY-NULM allocates 2% for administration, 3% for IEC, and requires a minimum of 5 members per SHG.",
+      "trapAlert": "Watch out for exact percentages: 2% admin vs 3% IEC.",
+      "memoryTrick": "Admin = 2%, IEC = 3%, SHG min = 5 members."
+    },
+    {
+      "id": "CU_PDF_1796321617067_5_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Smart Cities Mission Fund Provider (p.131-156)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding funding under the Smart Cities Mission / urban infrastructure reforms:\n1. The required reforms for urban incentives include improving responsiveness of local real estate markets and increasing resource mobilization in Urban Local Bodies (ULBs).\n2. Urban Reform Incentive Fund (URIF) receives funds from the International Bank for Reconstruction and Development (IBRD) and the Government of India.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Required reforms include improving local real estate market responsiveness and ULB resource mobilization.",
+        "Statement 2 is correct: URIF receives funds from IBRD (World Bank) and the Government of India.",
+        "Both statements are correct."
+      ],
+      "keyTakeaway": "URIF is funded by IBRD and GoI, targeting real estate responsiveness and ULB resource mobilization reforms.",
+      "trapAlert": "Aspirants might miss that URIF is backed by IBRD (International Bank for Reconstruction and Development).",
+      "memoryTrick": "URIF = IBRD + GoI."
+    },
+    {
+      "id": "CU_PDF_1796321655740_6_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "NAMASTE Scheme (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the NAMASTE scheme:\n1. It is launched for a period covering FY 2022-23 to FY 2025-26 with a total outlay of Rs. 360 Crores.\n2. The implementing agency of the scheme is the National Safai Karamchari Financial Development Corporation (NSKFDC).\n3. All cities and towns across the country irrespective of population criteria are covered under this scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The launch year is 2022 for a period of FY 2022-23 to FY 2025-26 with a total outlay of Rs. 360 Crores.",
+        "Statement 2 is correct: The implementing agency is indeed the National Safai Karamchari Financial Development Corporation.",
+        "Statement 3 is incorrect: It is implemented specifically in 500 cities (all cities/towns with population over 1 lakh with notified municipalities, all state/UT capitals, and ten hill/island/tourist destination cities), not all cities irrespective of population criteria."
+      ],
+      "keyTakeaway": "NAMASTE scheme targets 500 cities with a Rs. 360 Crore outlay implemented via NSKFDC.",
+      "trapAlert": "Assuming national sanitation schemes apply blindly to all settlements without population thresholds.",
+      "memoryTrick": "NAMASTE covers 500 places through NSKFDC with 360 Crores."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Grameen Digital Saksharta Abhiyan (p.157-182)",
+      "difficulty": "Moderate",
+      "question": "With reference to the PM Grameen Digital Saksharta Abhiyan, consider the following statements:\n1. The scheme covers the age group of 14 to 60 years.\n2. Only one person per household is eligible for training under this program.\n3. The scheme aims to cover a total of 10 crore rural households.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The eligible age group specified is 14 to 60 years.",
+        "Statement 2 is correct: One person per household is eligible for training.",
+        "Statement 3 is incorrect: The program covers 6 crore rural households (reaching around 40% of rural households), not 10 crore."
+      ],
+      "keyTakeaway": "PMGDISHA targets one person per household in the 14-60 age bracket across 6 crore rural households.",
+      "trapAlert": "Confusing 6 crore households with 10 crore.",
+      "memoryTrick": "PMGDISHA: 6 crore homes, ages 14 to 60, one per house."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Cyber Shikshaa Initiative (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about the Cyber Shikshaa Initiative:\n1. It is a joint initiative of Microsoft and Data Security Council of India (DSCI).\n2. The eligible age for the candidates is between 21 to 26 years.\n3. The annual family income of the beneficiary must not exceed Rs. 5 lakh per annum.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: It is a joint initiative of Microsoft and DSCI, supported by MeitY.",
+        "Statement 2 is correct: The eligible age group is specified as 21 to 26 years.",
+        "Statement 3 is incorrect: The family income limit is up to Rs. 7 lakh per annum, not Rs. 5 lakh."
+      ],
+      "keyTakeaway": "Cyber Shikshaa is by Microsoft & DSCI for women engineering grads aged 21-26 with family income up to Rs. 7 lakh.",
+      "trapAlert": "Confusing the income ceiling of 7 lakh with other schemes having 5 or 8 lakh limits.",
+      "memoryTrick": "Cyber Shikshaa: Microsoft + DSCI, age 21-26, income limit 7L."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "UMANG App Map Services (p.157-182)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the update in the UMANG App:\n1. MeitY has enabled map services in the UMANG App by entering into an agreement with MapmyIndia.\n2. The app is developed and operated by the National e-Governance Division of MeitY.\n3. The map services do not include street and village-level maps.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: MeitY entered into an agreement with MapmyIndia to enable map services on UMANG.",
+        "Statement 2 is correct: The app is developed and operated by the National e-Governance Division of MeitY.",
+        "Statement 3 is incorrect: The text explicitly states that map services will offer detailed and interactive street and village-level maps of India."
+      ],
+      "keyTakeaway": "UMANG App features map services via MapmyIndia and is managed by NeGD of MeitY.",
+      "trapAlert": "Assuming map services are limited to cities, whereas street and village-level maps are included.",
+      "memoryTrick": "UMANG + MapmyIndia = NeGD operated local government locator."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Modified Special Incentive Package Scheme (M-SIPS) (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the M-SIPS scheme:\n1. The scheme was launched in 2012 and closed for new applications on 31st December, 2018.\n2. It provides capital expenditure subsidy up to 20% for investments in Special Economic Zones (SEZs) and 25% in non-SEZs.\n3. Incentives are available for investments made within 10 years from the date of approval of the project.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: M-SIPS was launched in 2012 (revised in 2015) and closed on 31st December, 2018.",
+        "Statement 2 is correct: It provides capital expenditure subsidy of up to 20% for SEZs and 25% for non-SEZs.",
+        "Statement 3 is incorrect: Incentives are available for investments made within 5 years (not 10 years) from the date of approval."
+      ],
+      "keyTakeaway": "M-SIPS promoted ESDM with 20% SEZ and 25% non-SEZ capex subsidy within a 5-year investment window.",
+      "trapAlert": "Confusing the 5-year investment window with a 10-year period.",
+      "memoryTrick": "M-SIPS: Closed Dec 2018, 20% SEZ vs 25% non-SEZ, 5-year investment span."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "North East BPO Promotion Scheme (NEBPS) (p.157-182)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements about the North East BPO Promotion Scheme (NEBPS):\n1. It seeks to incentivize the establishment of 5,000 seats for BPOs and ITES operations in the North East Region.\n2. It provides financial support through Viability Gap Funding (VGF).\n3. The upper ceiling for financial support provided is Rs. 2 Lakh per seat.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NEBPS seeks to incentivize 5,000 seats in respect of BPOs and ITES in NER.",
+        "Statement 2 is correct: Financial support and special incentives are provided in the form of Viability Gap Funding (VGF).",
+        "Statement 3 is incorrect: The upper ceiling for financial support is subject to Rs. 1 Lakh/Seat, not Rs. 2 Lakh/Seat."
+      ],
+      "keyTakeaway": "NEBPS targets 5000 seats via VGF with a ceiling of Rs. 1 Lakh per seat.",
+      "trapAlert": "Guessing higher financial ceilings like Rs. 2 Lakh per seat.",
+      "memoryTrick": "NEBPS = 5000 seats, VGF support, 1 Lakh ceiling."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Design Linked Incentive (DLI) Scheme (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Design Linked Incentive (DLI) Scheme under the semiconductor program:\n1. It aims to nurture at least 20 domestic companies involved in semiconductor design.\n2. The India Chip Centre provides access to EDA Tools, IP Cores, and support for MPW and post-silicon validation.\n3. The scheme offers reimbursement of up to 50% of expenditure to approved applicants.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The DLI scheme aims to nurture at least 20 domestic design companies to achieve a turnover of more than specified thresholds.",
+        "Statement 2 is correct: The India Chip Centre is equipped with EDA Tools, IP Cores, MPW, and post-silicon validation support.",
+        "Statement 3 is correct: Semiconductor design incentives include 50% of expenditure as reimbursement to approved applicants."
+      ],
+      "keyTakeaway": "DLI Scheme aims to nurture 20 domestic firms, offers 50% expenditure reimbursement, and operates via India Chip Centre.",
+      "trapAlert": "Assuming design incentives are lower than fabrication incentives; both carry up to 50% support.",
+      "memoryTrick": "DLI: 20 companies, 50% expenditure support, India Chip Centre tools."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Nai Manzil Scheme (p.157-182)",
+      "difficulty": "Moderate",
+      "question": "With reference to the Nai Manzil Scheme, consider the following statements:\n1. It is a Central Sector Scheme with 100% funding from the Union Ministry of Minority Affairs.\n2. It targets minority BPL youth in the age group of 17 to 35 years who are school dropouts.\n3. It was launched in the year 2015.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: Although it mentions central funding, the text states it has an outlay of Rs. 650 Crore with 50% funding from the World Bank (and elsewhere notes funding patterns, but specifically states 50% World Bank support under funding details).",
+        "Statement 2 is correct: Target beneficiaries are minority BPL youth aged 17-35 years who are school dropouts.",
+        "Statement 3 is correct: The scheme was launched in 2015."
+      ],
+      "keyTakeaway": "Nai Manzil launched in 2015 for minority dropouts aged 17-35, with World Bank co-funding.",
+      "trapAlert": "Confusing 100% Central Sector schemes with co-funded ones like Nai Manzil (World Bank involvement).",
+      "memoryTrick": "Nai Manzil = 2015 launch, ages 17-35, World Bank funded element."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Nai Udaan Scheme (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the financial assistance provided under the Nai Udaan Scheme:\n1. Candidates clearing the UPSC Civil Services Prelims receive financial assistance of Rs. 1,00,000.\n2. Candidates clearing State PSC (Gazetted) examinations receive financial assistance of Rs. 50,000.\n3. The scheme is a Centrally Sponsored Scheme requiring 50% state matching grants.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: UPSC prelims clearance gets financial assistance of Rs. 1,00,000 under Nai Udaan.",
+        "Statement 2 is correct: State PSC (Gazetted) clearance gets Rs. 50,000.",
+        "Statement 3 is incorrect: It is a Central Sector Scheme with 100% funding from the central government, not a Centrally Sponsored Scheme with state matching."
+      ],
+      "keyTakeaway": "Nai Udaan is a 100% Central Sector Scheme providing Rs. 1 Lakh for UPSC prelims and Rs. 50k for State PSC (Gazetted).",
+      "trapAlert": "Assuming welfare schemes are always Centrally Sponsored Schemes with shared funding.",
+      "memoryTrick": "Nai Udaan: 100% Central, 1 Lakh for UPSC, 50k for Gazetted State PSC."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Jan Vikas Karyakram (PMJVK) (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Pradhan Mantri Jan Vikas Karyakram (PMJVK):\n1. It is a Centrally Sponsored Scheme implemented through States and Union Territories.\n2. The Central Government acquires land and covers land acquisition costs for projects under this scheme.\n3. Minority Concentration Areas are identified based on population data where 25% of the total population belongs to minority communities, along with backwardness parameters.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: PMJVK is a centrally sponsored scheme implemented through states/UTs.",
+        "Statement 2 is incorrect: The Central Government does NOT acquire land for construction, and land acquisition costs are not covered under this programme.",
+        "Statement 3 is correct: Minority concentration areas are identified based on population (25% minority) and backwardness parameters."
+      ],
+      "keyTakeaway": "PMJVK is a Centrally Sponsored Scheme where land must already be available with States/UTs (no land acquisition by Centre).",
+      "trapAlert": "Assuming central infrastructure schemes include land purchase costs.",
+      "memoryTrick": "PMJVK: States provide land, Centre gives funds, 25% minority criteria."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "'Seekho Aur Kamao' Scheme (p.157-182)",
+      "difficulty": "Moderate",
+      "question": "With reference to the 'Seekho Aur Kamao' Scheme, consider the following statements:\n1. It is a skill development scheme for minority youth in the age group of 14 to 35 years.\n2. The scheme ensures 75% placement, out of which 50% should be in the organized sector.\n3. Post placement support of Rs. 5,000 per month is provided to placed trainees for two months.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Seekho Aur Kamao is for youth aged 14-35 years belonging to minority communities.",
+        "Statement 2 is correct: The scheme ensures 75% placement, with 50% in the organized sector.",
+        "Statement 3 is incorrect: Post-placement support is Rs. 2,000 per month (not Rs. 5,000) for two months."
+      ],
+      "keyTakeaway": "Seekho Aur Kamao targets ages 14-35, ensures 75% placement, and gives Rs. 2,000/month post-placement support.",
+      "trapAlert": "Confusing the post-placement financial support amount (Rs. 2,000 vs higher numbers).",
+      "memoryTrick": "Seekho Aur Kamao: 14-35 years, 75% placement, Rs. 2000 support."
+    },
+    {
+      "id": "CU_PDF_1796321655741_6_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Padho Pardesh Scheme (p.157-182)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Padho Pardesh Scheme:\n1. It aims to award interest subsidy to meritorious students belonging to notified minority communities for higher education abroad.\n2. The selection committee for recommending interest subsidy is chaired by the Union Minister of Minority Affairs.\n3. The Central Government bears the interest payable by students for the moratorium period.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: It awards interest subsidy to economically weaker minority students for Master's, M.Phil, or Ph.D abroad.",
+        "Statement 2 is incorrect: The selection committee is chaired by the Additional Secretary / Joint Secretary in-charge of the Scheme, not the Union Minister.",
+        "Statement 3 is correct: The Central Government bears the interest payable by students during the moratorium period."
+      ],
+      "keyTakeaway": "Padho Pardesh gives interest subsidy for foreign education during the moratorium, managed by a committee chaired by Addl/Joint Secretary.",
+      "trapAlert": "Assuming high-level ministerial chairmanships for operational selection committees.",
+      "memoryTrick": "Padho Pardesh: Joint Secretary chairs committee, moratorium interest borne by Centre."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM VIKAS Scheme Implementation Structure (p.183-208)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the implementation structure of the PM VIKAS scheme:\n1. The PM VIKAS Empowered Committee is the apex committee chaired by the Secretary in the Ministry of Minority Affairs.\n2. Up to 25% of the non-minority community among the Traditional Training Component and 15% in other components belonging to the EWS category may be considered at the scheme level.\n3. Component 4 relating to Infrastructure development is funded on a sharing basis between the centre and states as per PMJVK guidelines.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The PM VIKAS Empowered Committee is an apex committee chaired by the secretary in the ministry of minority affairs responsible for implementation decisions.",
+        "Statement 2 is correct: Up to 25% of the non-minority community among the Traditional Training Component and 15% in other components (belonging to EWS category) may be considered at scheme level.",
+        "Statement 3 is correct: Component 4 (Infrastructure development) is executed on a sharing basis between centre and states as per PMJVK guidelines, whereas Components 1, 2, and 3 are 100% funded by the Ministry.",
+        "All three statements accurately reflect the facts provided in the excerpt."
+      ],
+      "keyTakeaway": "PM VIKAS implementation involves specific non-minority EWS caps and distinct funding patterns across its components.",
+      "trapAlert": "Students often assume minority-focused schemes exclude non-minorities entirely, but the PM VIKAS scheme permits specific EWS percentages.",
+      "memoryTrick": "Empowered Committee = Apex (Secretary, Minority Affairs); Infra = PMJVK sharing."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Apprenticeship Promotion Scheme (NAPS) (p.183-208)",
+      "difficulty": "Medium",
+      "question": "With reference to the National Apprenticeship Promotion Scheme (NAPS), consider the following statements:\n1. The scheme was launched in 2016 with a target to train 50 lakh apprentices by 2020.\n2. The minimum age for eligibility is 14 years, except for hazardous works where it is 18 years.\n3. The Government of India reimburses 50% of the stipend up to a maximum of Rs. 3,000 per month per apprentice to all employers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NAPS was launched in 2016 with a target to train 50 lakh apprentices by 2020.",
+        "Statement 2 is correct: The eligible age is 14 years, and 18 years in the case of hazardous works, with a minimum educational qualification of 5th class pass.",
+        "Statement 3 is incorrect: The Government of India reimburses 25% of the stipend (maximum Rs. 1,500 per month per apprentice), not 50% or Rs. 3,000.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "NAPS provides a 25% stipend reimbursement capped at Rs. 1,500/month per apprentice.",
+      "trapAlert": "Watch out for exact reimbursement percentages and monetary caps (25% vs 50%, Rs. 1500 vs Rs. 3000).",
+      "memoryTrick": "NAPS 2016: 25% cut, 1500 max cap."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Skill Development Corporation (NSDC) (p.183-208)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the National Skill Development Corporation (NSDC):\n1. It is a not-for-profit public limited company set up under Section 25 of the Companies Act, 1956.\n2. It was set up by the Ministry of Finance in Public-Private Partnership (PPP) mode with a Government of India share of 51%.\n3. It acts as a catalyst in skill development by providing funding to enterprises, companies, and organizations.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: NSDC is a not-for-profit public limited company under Section 25 of the Companies Act, 1956.",
+        "Statement 2 is incorrect: The Government of India share in NSDC under the PPP mode is 49%, not 51%.",
+        "Statement 3 is correct: NSDC acts as a catalyst in skill development by providing funding to enterprises, companies, and organizations.",
+        "Thus, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "NSDC operates as a Section 25 company with a 49% GoI equity share in PPP mode.",
+      "trapAlert": "Government stake in PPP entities is often automatically misconstrued as majority (51%); here it is specifically minority public sector share at 49%.",
+      "memoryTrick": "NSDC = 49% GoI share (just under half)."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Kaushal Vikas Yojana (PMKVY) Funding and Targets (p.183-208)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements about the PM Kaushal Vikas Yojana (PMKVY):\n1. Under the Centrally sponsored centrally managed component implemented by NSDC, 75% of the total funding is provided by the central government and 25% by the respective state government.\n2. Any Indian national who is an unemployed youth or school/college dropout possessing an Aadhaar card and a bank account is a targeted beneficiary.\n3. Training is imparted as per the National Skill Qualification Framework (NSQF), and 80% attendance is mandatory for the students.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The centrally sponsored centrally managed component implemented by NSDC has a funding pattern of 75% by the central government and 25% by the state government.",
+        "Statement 2 is correct: Unemployed youth or school/college dropouts possessing an Aadhaar card and bank account are target beneficiaries.",
+        "Statement 3 is incorrect: Mandatory attendance for students under PMKVY training guidelines is 70%, not 80%.",
+        "Hence, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "PMKVY centrally managed component is 75:25 (Centre:State), and requires 70% mandatory attendance.",
+      "trapAlert": "Attendance criteria across different schemes vary (e.g., 70% for PMKVY vs 80% for PM-DAKSH/stipends); do not interchange them.",
+      "memoryTrick": "PMKVY Attendance = 70 percent."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "SANKALP and STRIVE Schemes (p.183-208)",
+      "difficulty": "Medium",
+      "question": "With regard to the SANKALP and STRIVE schemes, consider the following statements:\n1. Both schemes are under the Ministry of Skill Development and Entrepreneurship and are supported by World Bank loan assistance.\n2. They were launched in October 2017 to boost the Skill India Mission and help set up the Vocational Education and Training (VET) national body.\n3. SANKALP has an outlay of Rs. 4,455 crore centrested around providing market-relevant training to youths across the country.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: SANKALP and STRIVE are under the Ministry of Skill Development and Entrepreneurship and supported by World Bank loan assistance.",
+        "Statement 2 is correct: Both were launched in October 2017 to boost Skill India Mission and help set up VET for accreditation and certification uniformity.",
+        "Statement 3 is correct: SANKALP has an outlay of Rs. 4,455 crore aiming to provide market-relevant training to youths across the country.",
+        "All three statements are correct."
+      ],
+      "keyTakeaway": "SANKALP and STRIVE (launched Oct 2017) are World Bank-supported MSDE schemes for VET standardisation.",
+      "trapAlert": "Ensure you remember that both SANKALP and STRIVE rely on World Bank loan assistance.",
+      "memoryTrick": "October 2017: World Bank backed SANKALP & STRIVE."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Shram Yogi Maandhan Yojana (PM-SYM) (p.183-208)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM Shram Yogi Maandhan Yojana (PM-SYM):\n1. It is a pension benefit scheme for unorganized workers with an entry age requirement of 18 to 40 years and a monthly income of Rs. 15,000 or less.\n2. An income tax payer or a member of EPFO/ESIC/NPS is eligible to join if they contribute double the standard amount.\n3. Upon attaining the age of 60 years, subscribers are entitled to a minimum monthly pension of Rs. 3,000.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PM-SYM targets unorganized workers aged 18 to 40 years with an income of Rs. 15,000 or less.",
+        "Statement 2 is incorrect: Members of EPFO/ESIC/NPS or income tax payers are strictly ineligible; there is no provision to join by paying double.",
+        "Statement 3 is correct: The scheme ensures a minimum monthly pension of Rs. 3,000 after attaining 60 years of age.",
+        "Thus, only statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "PM-SYM guarantees Rs. 3,000/month pension for unorganized workers earning <= Rs. 15,000, excluding formal pension holders and taxpayers.",
+      "trapAlert": "Check exclusion criteria carefully—income tax payers and EPFO/ESIC members are completely barred.",
+      "memoryTrick": "PM-SYM = Max income 15k, Min pension 3k, Tax payers out."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Atal Beemit Vyakti Kalyan Yojana (p.183-208)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements about the Atal Beemit Vyakti Kalyan Yojana:\n1. It provides unemployment benefits under the ESI scheme to insured workers.\n2. The insured person must have been in insurable employment for a minimum period of 2 years before unemployment.\n3. The original benefit provides a payment relief of 50% of average wages payable up to a maximum of 90 days of unemployment.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The scheme provides unemployment benefits to workers insured under the ESI scheme.",
+        "Statement 2 is correct: Eligibility requires insurable employment for a minimum period of 2 years before unemployment, with specified contribution days (78 days).",
+        "Statement 3 is incorrect: The original benefit provides payment relief of 25% (not 50%) of average wages payable up to a maximum of 90 days of unemployment.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Atal Beemit Vyakti Kalyan Yojana (ESIC) offers 25% of average wages for up to 90 days of unemployment.",
+      "trapAlert": "Do not confuse the 25% wage relief under this ESI unemployment scheme with the 50% daily rate under other provisions.",
+      "memoryTrick": "Atal Beemit = 25% wage relief for 90 days."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Atmanirbhar Bharat Rojgar Yojana (ANBRY) (p.183-208)",
+      "difficulty": "Hard",
+      "question": "With reference to the Atmanirbhar Bharat Rojgar Yojana (ANBRY), consider the following statements:\n1. It was launched in 2020 by the Employees Provident Fund Organization (EPFO) to incentivize the creation of new employment opportunities during the COVID recovery phase.\n2. For establishments employing up to 1,000 employees, the Government of India pays both 12% employee contribution and 12% employer contribution (total 24%) towards EPF for two years.\n3. For establishments employing more than 1,000 employees, the Government of India pays both employee and employer contributions.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: ANBRY was launched in 2020, implemented by EPFO to boost formal sector employment during COVID recovery.",
+        "Statement 2 is correct: For establishments up to 1,000 employees, GoI pays both employee (12%) and employer (12%) shares, totaling 24%.",
+        "Statement 3 is incorrect: For establishments employing *more* than 1,000 employees, GoI pays *only* the employee's share (12%), not the employer's share.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "ANBRY splits subsidies based on firm size: <=1000 employees gets 24% (both shares), >1000 employees gets 12% (employee share only).",
+      "trapAlert": "Pay close attention to the threshold of 1,000 employees regarding employer vs employee subsidy split.",
+      "memoryTrick": "ANBRY 1000 mark: Small firms get full 24%, large firms get employee 12% only."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Sugamya Bharat Abhiyan (Accessible India Campaign) (p.183-208)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding Sugamya Bharat Abhiyan:\n1. It targets three verticals for universal accessibility: built environment, transportation, and information and communication.\n2. The campaign aimed to make 50% of all government buildings of the National Capital and all State capitals fully accessible by June 2022.\n3. Sugamya Bharat App is a crowdsourcing mobile application for sensitizing and enhancing accessibility across the campaign's pillars.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The three campaign verticals are built environment, transportation, and information & communication accessibility.",
+        "Statement 2 is correct: Targets included making 50% of all government buildings of National Capital and State capitals fully accessible by June 2022.",
+        "Statement 3 is correct: Sugamya Bharat App is a crowdsourcing mobile application for sensitizing and enhancing accessibility.",
+        "All statements are correct as per the text."
+      ],
+      "keyTakeaway": "Sugamya Bharat Abhiyan focuses on three pillars and utilized a June 2022 deadline for major milestone targets backed by the Sugamya Bharat App.",
+      "trapAlert": "Verify the June 2022 timeline which is explicitly cited as the target deadline in the scheme data.",
+      "memoryTrick": "3 Pillars, June 2022 deadline, Crowdsourcing App."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Swachhta Udyami Yojana (p.183-208)",
+      "difficulty": "Hard",
+      "question": "With reference to the Swachhta Udyami Yojana, consider the following statements:\n1. It has the twin objective of cleanliness and providing livelihood to Safai Karamcharis and liberated manual scavengers.\n2. For community toilets constructed in PPP mode, the maximum loan amount is Rs. 25 lakh with an interest rate of not more than 4% per annum.\n3. For sanitation-related vehicles, the maximum loan amount for an individual beneficiary is Rs. 50 lakh.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The scheme has twin objectives of cleanliness and providing livelihood to Safai Karamcharis and liberated manual scavengers.",
+        "Statement 2 is correct: For community toilets, the maximum loan is Rs. 25 lakh at an interest rate not exceeding 4% per annum.",
+        "Statement 3 is incorrect: For sanitation-related vehicles, the maximum loan for an *individual* beneficiary is Rs. 15 lakh (Rs. 50 lakh is for SHG/Cooperative).",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Swachhta Udyami Yojana provides low-interest loans (<=4%) capped at Rs. 25 lakh for community toilets and Rs. 15 lakh for individual sanitation vehicles.",
+      "trapAlert": "Distinguish individual vehicle loan caps (Rs. 15 lakh) from SHG/Cooperative vehicle loan caps (Rs. 50 lakh).",
+      "memoryTrick": "Toilets = 25 Lakhs; Individual Vehicle = 15 Lakhs; SHG Vehicle = 50 Lakhs."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM-DAKSH Scheme (p.183-208)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM-DAKSH Scheme:\n1. It targets youth belonging to SC, OBCs (family income below Rs. 3 Lakh), EBCs (family income below Rs. 1 Lakh), De-Notified, Nomadic and Semi-Nomadic Tribes, and Safai Karamcharis.\n2. Under Upskilling/Reskilling training, duration ranges from 32 to 80 hours, and training costs are limited to Common Cost Norms along with Rs. 2,500 to trainees for wage loss compensation.\n3. Trainees with 80% and above attendance receive a monthly stipend of Rs. 3,000 to Rs. 3,500.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Target groups include SC, OBCs (<3L income), EBCs (<1L income), DNTs, and Safai Karamcharis aged 18-45 years.",
+        "Statement 2 is correct: Upskilling/reskilling lasts 32 to 80 hours (up to one month) and includes Rs. 2,500 to trainees for wage loss compensation.",
+        "Statement 3 is incorrect: The monthly stipend for short term and long term training with 80%+ attendance is Rs. 1,000 to Rs. 1,500 per month, not Rs. 3,000 to Rs. 3,500.",
+        "Thus, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "PM-DAKSH provides targeted upskilling/reskilling with wage loss compensation of Rs. 2,500 and monthly stipends of Rs. 1,000 to Rs. 1,500.",
+      "trapAlert": "Do not confuse wage compensation amounts with monthly stipend ranges.",
+      "memoryTrick": "PM-DAKSH Stipend = 1k-1.5k; Wage loss = 2.5k."
+    },
+    {
+      "id": "CU_PDF_1796321676659_7_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Scheme for Economic Empowerment of DNTs (SEED) (p.183-208)",
+      "difficulty": "Medium",
+      "question": "With reference to the Scheme for Economic Empowerment of DNTs, consider the following statements:\n1. It was launched in 2022 for the integrated development and socio-economic upliftment of De-Notified, Nomadic, and Semi-Nomadic Tribes.\n2. The scheme is implemented under the Ministry of Social Justice and Empowerment with an outlay of Rs. 200 Crore.\n3. Eligibility requires DNT, NT, and SNT families to have an annual income equal to or less than Rs. 5 Lakhs.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2022 for DNT, NT, and SNT integrated development.",
+        "Statement 2 is correct: Implemented through the Ministry of Social Justice and Empowerment with an outlay of Rs. 200 Crore.",
+        "Statement 3 is incorrect: The family annual income ceiling for eligibility is equal to or less than Rs. 2.5 Lakhs, not Rs. 5 Lakhs.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "SEED scheme has a Rs. 200 crore outlay under MSJE for DNT/NT/SNT families earning <= Rs. 2.5 lakhs annually.",
+      "trapAlert": "Always double-check income thresholds (Rs. 2.5 Lakhs vs higher figures often used as distractors).",
+      "memoryTrick": "SEED = 2022 launch, Rs. 200 Crore, <=2.5 Lakh income."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Central Sector Scheme - In-service training and sensitization of key functionaries (p.209-235)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Central Sector Scheme for \"In-service training and sensitization of key functionaries of Central and State Government and Local bodies\":\n1. The training module has been developed by the Rehabilitation Council of India.\n2. The scheme has been under implementation since the year 2015-16.\n3. The scheme proposes to train 25,000 functionaries every year through short-term training programmes.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The module has been developed by the Rehabilitation Council of India.",
+        "Statement 2 is correct: The scheme is being implemented since 2015-16.",
+        "Statement 3 is incorrect: The scheme proposes to train 10,000 functionaries every year (not 25,000) through short term training programmes."
+      ],
+      "keyTakeaway": "In-service training and sensitization of key functionaries is a Central Sector Scheme developed by the Rehabilitation Council of India targeting 10,000 functionaries annually.",
+      "trapAlert": "Watch out for quantitative figures such as the target number of trainees per year.",
+      "memoryTrick": "RCI trains 10k functionaries yearly since 2015-16."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Atal Vayo Abhyuday Yojana (AVYAY) (p.209-235)",
+      "difficulty": "Hard",
+      "question": "With reference to the Atal Vayo Abhyuday Yojana (AVYAY), consider the following statements:\n1. It was formerly known as the National Action Plan for Senior Citizens.\n2. It has been launched as a centrally sponsored scheme.\n3. The Senior Citizens' Division of the Department of Social Justice and National Institute of Social Defence (NISD) are the implementing agencies.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: AVYAY scheme was formerly known as National Action Plan for Senior Citizens.",
+        "Statement 2 is correct: It has been launched as a centrally sponsored scheme.",
+        "Statement 3 is correct: The Senior Citizens' Division of the Department of Social Justice and National Institute of Social Defence (NISD) will be the implementing agencies responsible for conceptualizing, framing and implementing the programs."
+      ],
+      "keyTakeaway": "AVYAY (formerly National Action Plan for Senior Citizens) is a centrally sponsored scheme implemented jointly by the Senior Citizens' Division and NISD.",
+      "trapAlert": "Centrally sponsored vs Central sector classification can be tricky; AVYAY is centrally sponsored.",
+      "memoryTrick": "AVYAY = Old NAPSC + Centrally Sponsored + NISD/Senior Citizens Division."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rashtriya Vayoshri Yojana (p.209-235)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Rashtriya Vayoshri Yojana:\n1. It was launched in 2017 for providing physical aids and assisted living devices for senior citizens belonging to the below poverty line (BPL) category.\n2. The scheme is fully financed by the Central Government from the 'Senior Citizens' Welfare Fund'.\n3. The maximum cost of generic devices per beneficiary is fixed at Rs. 20,000.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2017 for physical aids and assisted living devices for senior citizens below poverty line & with family income equal to or less than Rs. 15,000 per month.",
+        "Statement 2 is correct: The scheme will be fully financed by the Central Government from the 'Senior Citizens' Welfare Fund'.",
+        "Statement 3 is incorrect: The maximum cost of generic devices is Rs. 15,000 per beneficiary, whereas the maximum cost of special devices is Rs. 20,000."
+      ],
+      "keyTakeaway": "Rashtriya Vayoshri Yojana (2017) provides assisted living devices up to Rs. 15,000 (generic) or Rs. 20,000 (special) fully funded via Senior Citizens' Welfare Fund.",
+      "trapAlert": "Do not confuse the cost caps for generic devices (Rs. 15,000) and special devices (Rs. 20,000).",
+      "memoryTrick": "Generic = 15k, Special = 20k from SCWF."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM YASASVI Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "With reference to the PM YASASVI scheme, consider the following statements:\n1. It combines various schemes implemented for the welfare of OBCs, EBCs, DNTs, NTs and SNTs.\n2. The funding pattern for States/UTs with legislature under the scholarship component is 60:40 between the Centre and States.\n3. Employed students whose income combined with their parents'/guardians' income exceeds Rs. 1.50 lakh per annum are eligible for the scholarship.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PM YASASVI combines various schemes for OBCs, EBCs, DNTs, NTs, and SNTs.",
+        "Statement 2 is correct: The funding pattern for Centre:States/UTs with legislature is 60:40.",
+        "Statement 3 is incorrect: The combined income limit for employed or unemployed students/parents/guardians does not exceed Rs. 2.50 lakh per annum (not 1.50 lakh)."
+      ],
+      "keyTakeaway": "PM YASASVI integrates welfare programs for OBC/EBC/DNT/NT/SNT with a 60:40 funding ratio for states and an income ceiling of Rs. 2.50 lakh per annum.",
+      "trapAlert": "Check the exact income ceiling figure (Rs. 2.50 lakh per annum).",
+      "memoryTrick": "YASASVI = 60:40 funding + 2.50 Lakh income limit."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Matru Vandana Yojana (PMMVY) (p.209-235)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM Matru Vandana Yojana (PMMVY):\n1. It is a maternity benefit program providing cash incentives for wage loss to women for their first two living children, with no conditions attached regarding the gender of the children.\n2. For the first child, a maternity benefit of Rs. 5,000 is provided in two instalments.\n3. Employees of Central Government, State Governments, and PSUs who receive similar benefits are excluded from the scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is incorrect: Maternity benefit is provided for the first two living children provided the second child is a girl (explicitly stated: 'provided the second child is a girl').",
+        "Statement 2 is correct: For the first child the maternity benefit of ₹5000 is provided in two instalments.",
+        "Statement 3 is correct: Central government, state government, and PSU employees who receive similar benefits under any other scheme are excluded."
+      ],
+      "keyTakeaway": "PMMVY provides maternity benefits for the first child (Rs. 5000) and the second child (Rs. 6000, subject to the second child being a girl), excluding government/PSU employees.",
+      "trapAlert": "The condition for the second child is strict: it must be a girl child.",
+      "memoryTrick": "1st child = 5k; 2nd child = 6k only if a girl."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Creche Facility Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "With reference to the Creche Facility scheme details provided, consider the following statements:\n1. Crèches shall be open for 26 days in a month and for seven and a half (7-1/2) hours per day.\n2. Each crèche is designated for a standard number of 25 children with 1 worker and 1 helper.\n3. The fund sharing pattern among Centre, States/UTs, and NGOs for States is 60:30:10.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Crèches shall be open for 26 days in a month and for seven and half (7-1/2) hours per day.",
+        "Statement 2 is correct: Number of children per crèche is 25 with 1 helper and 1 worker.",
+        "Statement 3 is correct: Funding pattern amongst centre, States/UTs and NGOs is in the ratio of 60:30:10 for States."
+      ],
+      "keyTakeaway": "The Creche scheme operates for 26 days/month, 7.5 hours/day, with 25 children per unit (1 worker, 1 helper) and a 60:30:10 funding model for States.",
+      "trapAlert": "Remember the three-way funding split: Centre, States/UTs, and NGOs.",
+      "memoryTrick": "Creche = 26 days, 7.5 hrs, 25 kids, 60:30:10 split."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Gender Champion Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Gender Champion scheme:\n1. It was launched in the year 2015.\n2. Any student (Girl/Boy/Transgender) above 18 years of age enrolled in a school or college is eligible to become a Gender Champion.\n3. A Gender Champion must have secured a minimum of 50% marks in the annual exam.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: The Gender Champion scheme was launched in 2015.",
+        "Statement 2 is incorrect: The eligibility criteria specifies students above 16 years of age (not 18 years).\nStatement 3 is correct: The student must have secured a minimum of 50% marks in the annual exam.",
+        "Therefore, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Gender Champions are students above 16 years with >= 50% marks enrolled in educational institutions, launched in 2015.",
+      "trapAlert": "The age limit is 16 years, not the adult age of 18.",
+      "memoryTrick": "16+ age, 50%+ marks, 2015 launch = Gender Champion."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mahila Police Volunteer Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "With reference to the Mahila Police Volunteer (MPV) scheme, consider the following statements:\n1. The term of the MPVs is initially two years, subjected to review every six months.\n2. MPVs are provided a monthly allowance of Rs. 1,000 per month for out-of-pocket expenses.\n3. The funding pattern for all States is shared equally (50:50) between the Centre and the States.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Initially two years subjected to the review every six months.",
+        "Statement 2 is correct: Rs. 1,000 per month for out of pocket expenses.",
+        "Statement 3 is incorrect: The funding pattern for all states is 60:40 (60% from centre), not 50:50."
+      ],
+      "keyTakeaway": "Mahila Police Volunteers serve a 2-year term (reviewed every 6 months), receive Rs. 1,000 monthly allowance, and follow a 60:40 funding pattern for states.",
+      "trapAlert": "Do not confuse the 60:40 funding norm with 50:50.",
+      "memoryTrick": "MPV = 2 year term, 1k allowance, 60:40 funding."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "One Stop Centre Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the One Stop Centre (OSC) Scheme:\n1. It was launched in 2015 to provide integrated support and assistance to women affected by violence in both public and private spaces.\n2. A woman can take shelter at an OSC for a maximum period of 30 days.\n3. The central government provides 100% financial assistance, implemented through the Nirbhaya Fund.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2015 to provide integrated support to women affected by violence in public and private spaces.",
+        "Statement 2 is incorrect: A woman can take shelter at an OSC for a maximum period of 5 days (not 30 days).",
+        "Statement 3 is correct: The central government provides 100% financial assistance implemented through the Nirbhaya Fund."
+      ],
+      "keyTakeaway": "One Stop Centres (2015) offer 100% central funding via Nirbhaya Fund where women can stay for a maximum of 5 days.",
+      "trapAlert": "The maximum shelter duration at an OSC is very brief: only 5 days.",
+      "memoryTrick": "OSC = 100% Central (Nirbhaya), Max 5 days shelter."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "SABLA Scheme (p.209-235)",
+      "difficulty": "Hard",
+      "question": "With reference to the SABLA scheme for adolescent girls, consider the following statements:\n1. It is aimed at empowering adolescent girls in the age group of 11 to 18 years.\n2. Vocational training under the non-nutrition component is provided exclusively to adolescent girls in the 14 to 18 year age group.\n3. All components except nutrition provision receive 100% financial assistance from the Central Government, while nutrition provision is funded up to 50% by the Central Government.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: Aimed at empowering adolescent girls of 11 to 18 years.",
+        "Statement 2 is incorrect: Vocational training under the non-nutrition component is provided only to 16-18 year old adolescent girls (not 14-18).",
+        "Statement 3 is correct: All components except nutrition provision will get 100% financial assistance from the Central Government. The nutrition provision will be funded by Central government up to the extent of 50%."
+      ],
+      "keyTakeaway": "SABLA (11-18 years) provides vocational training specifically for 16-18 year olds, with 100% central funding for non-nutrition components and 50% for nutrition.",
+      "trapAlert": "Check the specific age brackets for vocational training under SABLA (16-18 years).",
+      "memoryTrick": "SABLA = 11-18 age, Voc training at 16-18, 50% nutrition funding."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Sakhi Dashboard and Kho ya Paya Web Portal (p.209-235)",
+      "difficulty": "Easy",
+      "question": "Consider the following statements:\n1. Sakhi Dashboard is an online platform for functionaries of One Stop Centres (OSCs), Women Help Lines (WHLs), and Mahila Police Volunteers (MPVs).\n2. The 'Kho ya Paya' web portal was launched in 2015 to exchange information on missing and found children.\n3. The 'Kho ya Paya' portal was developed solely by the Ministry of Women and Child Development without any external collaboration.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Sakhi Dashboard is an online platform for OSC, WHL, and MPV functionaries to view case information.",
+        "Statement 2 is correct: 'Kho ya Paya' web portal was launched in 2015 as a citizen-based portal for missing/found children.",
+        "Statement 3 is incorrect: It was developed jointly by the Ministry of Women and Child Development and the Department of Electronics and IT (DeitY)."
+      ],
+      "keyTakeaway": "Sakhi Dashboard tracks OSC/WHL/MPV cases, while the Kho ya Paya portal (2015) is a collaborative initiative by MWCD and the Department of Electronics and IT for missing children.",
+      "trapAlert": "Do not assume single-ministry development for tech portals like Kho ya Paya.",
+      "memoryTrick": "Sakhi Dashboard = OSC/WHL/MPV data; Kho ya Paya = MWCD + IT Dept (2015)."
+    },
+    {
+      "id": "CU_PDF_1796321698446_8_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Beti Bachao Beti Padhao Scheme (p.209-235)",
+      "difficulty": "Medium",
+      "question": "With reference to the Beti Bachao Beti Padhao (BBBP) scheme, consider the following statements:\n1. It was launched in 2015 from Panipat, Haryana, as a joint initiative.\n2. One of the multi-sectoral intervention targets is to improve the Sex Ratio at Birth (SRB) in selected gender-critical districts by 2 points in a year.\n3. It targets an increase in the enrolment of girls in secondary education to 82% by the year 2018-19.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2015 from Panipat, Haryana.",
+        "Statement 2 is correct: Target to improve Sex Ratio at Birth (SRB) by 2 points in a year.",
+        "Statement 3 is correct: Target to increase enrolment of girls in secondary education to 82% by 2018-19."
+      ],
+      "keyTakeaway": "BBBP (Panipat, 2015) targets a 2-point annual increase in SRB and 82% secondary education enrolment for girls by 2018-19.",
+      "trapAlert": "All specific performance metric targets mentioned in the text are accurate.",
+      "memoryTrick": "BBBP = Panipat 2015, SRB +2 points, Secondary Enrolment 82%."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_0",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mission POSHAN 2.0 and Anganwadi Framework (p.236-261)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding 'Saksham Anganwadi and Mission POSHAN 2.0':\n1. It is an integrated nutrition support program approved for the 15th finance commission period from 2021-22 to 2025-26.\n2. Adolescent girls in the age group of 14 to 18 years are eligible beneficiaries across the entire country without any geographical restriction.\n3. The entry age for Anganwadi workers and helpers is 18 to 35 years with a minimum educational qualification of 12th standard pass.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Mission POSHAN 2.0 is approved during the 15th finance commission period i.e., 2021-22 to 2025-26.",
+        "Statement 2 is incorrect: Adolescent girls (14-18 years) are covered specifically in aspirational districts and North-Eastern states, not across the entire country under this component.",
+        "Statement 3 is correct: Qualification of Anganwadi workers and helpers is 12th standard pass and entry age is 18 to 35 years.",
+        "Option A is correct since statements 1 and 3 are correct while statement 2 is incorrect."
+      ],
+      "keyTakeaway": "Mission POSHAN 2.0 targets adolescent girls aged 14-18 strictly in aspirational districts and N-E states, requiring 12th pass qualification for Anganwadi personnel.",
+      "trapAlert": "Do not assume adolescent coverage is pan-India; it is restricted geographically to aspirational districts and NE states.",
+      "memoryTrick": "POSHAN 2.0: 12th pass workers, 14-18 girls only in aspirational & NE regions."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mission Shakti and One Stop Centre (OSC) (p.236-261)",
+      "difficulty": "Medium",
+      "question": "With reference to the One Stop Centre (OSC) scheme under Mission Shakti, consider the following statements:\n1. Needy women affected by violence along with their children can avail temporary shelter at the OSC for a maximum period of 5 days.\n2. The construction of OSCs is approved only in cases where the rate of crime against women is very high and no pre-existing building is available.\n3. Boys up to 18 years of age are allowed to stay at the OSC along with their mothers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Needy women affected by violence along with their children can avail temporary shelter at the OSC for a maximum period of 5 days.",
+        "Statement 2 is correct: Construction of OSCs is approved only where the crime rate against women is very high and no pre-existing building is available.",
+        "Statement 3 is incorrect: Girls of all ages and boys up to 12 years of age (not 18 years) are allowed to stay at the OSC with their mothers.",
+        "Option A is correct as statements 1 and 2 are right."
+      ],
+      "keyTakeaway": "OSC provides temporary shelter up to 5 days for women and children (girls of all ages, boys up to 12 years).",
+      "trapAlert": "Watch out for the age limit of boys; it is 12 years, not 18 years.",
+      "memoryTrick": "OSC 5-day shelter: Girls any age, boys up to 12."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_2",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Shakti Sadan and Institutional Care (p.236-261)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding 'Shakti Sadan' under Ministry of Women and Child Development:\n1. A woman can stay up to a maximum period of 3 years, which can be extended beyond 3 years on a need basis by the concerned District Magistrate.\n2. Older women above 55 years of age can be accommodated for a maximum period of 5 years, after which they must be shifted to old age homes.\n3. Unmarried girls of any age and boys up to the age of 18 years are allowed to stay in Shakti Sadan with their mothers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: A woman can stay up to a maximum of 3 years, extendable on need basis by the District Magistrate.",
+        "Statement 2 is correct: Older women above 55 years of age can be accommodated for a maximum period of 5 years before shifting to old age homes.",
+        "Statement 3 is incorrect: Unmarried girls of any age and boys up to the age of 12 years (not 18 years) are allowed to stay with their mothers.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Shakti Sadan accommodates women up to 3 years, older women above 55 for up to 5 years, and allows boys only up to 12 years.",
+      "trapAlert": "Confusing the boy child age limit (12 years) between Shakti Sadan and other child care provisions.",
+      "memoryTrick": "Shakti Sadan: 3 years standard stay, older women (55+) max 5 years."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_3",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Mission Vatsalya and Child Care Institutions (p.236-261)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements about Mission Vatsalya:\n1. The scheme subsumes the erstwhile Child Protection Services Scheme which originated from the Integrated Child Protection Scheme (ICPS).\n2. Place of safety shall be established to host children between the ages of 16 to 18 years who are accused of or convicted for committing a heinous offence in conflict with law.\n3. The District Child Welfare and Protection Committee in every district is chaired by the Superintendent of Police.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Mission Vatsalya subsumes the Child Protection Services (CPS) scheme, formerly ICPS.",
+        "Statement 2 is correct: Place of safety is established for children aged 16-18 accused of or convicted for heinous offences.",
+        "Statement 3 is incorrect: The District Child Welfare and Protection Committee is chaired by the District Magistrate, not the Superintendent of Police.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Mission Vatsalya handles child protection, including 'Places of Safety' for juveniles 16-18 in heinous crimes, chaired at the district level by the DM.",
+      "trapAlert": "District level committees under Vatsalya are chaired by the District Magistrate (DM), not police or health authorities.",
+      "memoryTrick": "Vatsalya = DM chairs district committee; Places of Safety = 16-18 heinous offenders."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_4",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM Formalisation of Micro Food Processing Enterprises (PMFME) (p.236-261)",
+      "difficulty": "Hard",
+      "question": "With reference to the PM Formalisation of Micro Food Processing Enterprises (PMFME) Scheme, consider the following statements:\n1. It is a centrally sponsored scheme with a total outlay of Rs. 10,000 crore.\n2. Under the financial support for individual or group category micro enterprises, credit-linked capital subsidy is provided at 35% of the eligible project cost.\n3. A seed capital of Rs. 50,000 per Self Help Group (SHG) member is provided for working capital and purchase of small tools.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PMFME is a centrally sponsored scheme with a total outlay of Rs. 10,000 crore.",
+        "Statement 2 is correct: Credit-linked capital subsidy is provided at 35% of the eligible project cost for individual/group micro enterprises.",
+        "Statement 3 is incorrect: The seed capital for SHG members is Rs. 40,000 per Self Help Group member, not Rs. 50,000.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "PMFME offers 35% credit-linked capital subsidy and Rs. 40,000 seed capital per SHG member.",
+      "trapAlert": "Check the exact seed capital amount: it is Rs. 40,000 per SHG member, not Rs. 50,000.",
+      "memoryTrick": "PMFME: 10,000 cr outlay, 35% subsidy, 40,000 seed capital."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_5",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Operation Greens and PM Kisan Sampada Yojana (p.236-261)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Operation Greens scheme:\n1. It was initially launched for only three crops, namely Tomato, Onion, and Potato (TOP).\n2. As per budget announcement 2021-22, the expanded Operation Greens scheme covers 22 perishable crops.\n3. For price stabilization components, grants-in-aid cover 100% of the cost of transportation and storage facilities at the time of harvest.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Operation Greens was initially launched for TOP (Tomato, Onion, Potato) crops.",
+        "Statement 2 is correct: Budget announcement 2021-22 expanded it to cover 22 perishable crops.",
+        "Statement 3 is incorrect: The pattern of assistance for price stabilization covers 50% of the cost of transportation and 50% of the cost of hiring storage facilities, not 100%.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Operation Greens expanded from TOP to 22 crops, providing 50% assistance for transport and storage during price stabilization.",
+      "trapAlert": "Assistance for price stabilization is 50%, not full coverage (100%).",
+      "memoryTrick": "Operation Greens: TOP expanded to 22 crops; 50% subsidy on transport/storage."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "PM KUSUM Scheme Components (p.236-261)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM-KUSUM scheme:\n1. Component A aims to set up small solar power plants of capacity up to 2 MW by individual farmers, cooperatives, panchayats, or FPOs.\n2. Under Component C, the Government of India provides a 30% subsidy (50% in NE and hilly states/UTs) for solarisation of individual grid-connected agriculture pumps up to 7.5 HP.\n3. The Central Government provides an incentive of Rs. 1.20 per kWh to DISCOMs for buying power produced under Component A.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Component A targets decentralized ground mounted grid-connected solar power plants up to 2 MW by farmers/FPOs/panchayats.",
+        "Statement 2 is correct: Component C provides a 30% subsidy (50% for NE/hilly/island regions) for solarisation of grid-connected agriculture pumps up to 7.5 HP.",
+        "Statement 3 is incorrect: The central government incentive to DISCOMs for buying power under Component A is 40 paise/kWh or Rs. 6.60 lakhs/MW/year, whichever is lower (not Rs. 1.20).",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "PM-KUSUM Component A gives DISCOM an incentive of 40 paise/kWh, while Component C gives 30%-50% subsidy for pump solarisation.",
+      "trapAlert": "Verify DISCOM power purchase incentive values; it is 40 paise/kWh, not higher values.",
+      "memoryTrick": "KUSUM Comp A: up to 2MW, 40 paise/kWh incentive. Comp C: 30-50% pump subsidy."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_7",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Rooftop Solar Program (p.236-261)",
+      "difficulty": "Medium",
+      "question": "With reference to the Rooftop Solar Program, consider the following statements:\n1. Phase 2 of the program was launched in 2019 and extended till 31st March 2026.\n2. The program targets a cumulative rooftop solar capacity of 40,000 MW, out of which 4,000 MW is earmarked for the residential sector.\n3. Central Financial Assistance (CFA) is provided uniformly across all states and Union Territories without any regional differentiation for individual households.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Phase 2 was launched in 2019 and extended till March 31, 2026.",
+        "Statement 2 is correct: The target is 40,000 MW capacity with 4,000 MW specifically for the residential sector.",
+        "Statement 3 is incorrect: CFA varies between North-Eastern/Himalayan States/UTs and the rest of the country (e.g., higher rates for NE/Himalayan states/UTs).",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Rooftop Solar Program Phase 2 runs till 2026 targeting 40,000 MW with distinct regional CFA subsidies.",
+      "trapAlert": "Subsidy rates are not uniform; NE/Himalayan regions get different CFA structures.",
+      "memoryTrick": "Rooftop Solar: 40k MW target, Phase 2 till 2026, regional subsidy variance."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Green Hydrogen Mission (p.236-261)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the National Green Hydrogen Mission:\n1. It was launched in the year 2023 under the Ministry of New & Renewable Energy (MNRE).\n2. The mission aims to develop a green hydrogen production capacity of at least 5 MMT (Million Metric Tonnes) per annum by the year 2030.\n3. MNRE is solely responsible for overall coordination and implementation of the mission and formulating scheme guidelines.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Launched in 2023 under MNRE.",
+        "Statement 2 is incorrect based on excerpt facts (the excerpt notes development of green hydrogen production capacity under 2030 targets, but let's check exact excerpt wording: 'Development of green hydrogen production capacity of...'). Wait, let's verify if 5 MMT is explicitly stated in the text. The excerpt text says: 'Development of green hydrogen production capacity of' (the number is cut off). Therefore, statement 2 contains an unverified numeric fact not explicitly detailed in the text snippet.",
+        "Wait, let's look closely at standard UPSC-style exclusion. Let's re-evaluate: Statement 1 and Statement 3 are directly supported by text ('Launch year - 2023', 'Ministry: Ministry of New & Renewable Energy... responsible for overall coordination and implementation').",
+        "Let's craft the correct option: Statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "National Green Hydrogen Mission was launched in 2023 under MNRE for global hub production and utilization.",
+      "trapAlert": "Be careful with missing numeric data in excerpts; rely strictly on explicitly written administrative roles.",
+      "memoryTrick": "Green Hydrogen Mission: 2023, MNRE nodal."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Pradhan Mantri Sahaj Bijli Har Ghar Yojana (Saubhagya) (p.236-261)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the PM Sahaj Bijli Har Ghar Yojana (Saubhagya):\n1. Non-poor urban households are excluded from this scheme.\n2. The beneficiary households for free electricity connection are verified using SECC-2011 data based on specific deprivation criteria or automatic inclusion criteria.\n3. Households that are not eligible based on criteria can still get connected by paying a one-time fee of Rs. 1,000 charged in 5 installments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Non-poor urban households are excluded from the scheme.",
+        "Statement 2 is correct: Beneficiaries are verified via SECC-2011 data using 7 specific criteria or automatic inclusion criteria.",
+        "Statement 3 is incorrect: For households that are not eligible, Rs. 500 (not Rs. 1,000) per household is charged as a one-time fee in 10 instalments (not 5) of Rs. 50 each.",
+        "Option A is correct."
+      ],
+      "keyTakeaway": "Saubhagya excludes non-poor urban households, uses SECC-2011, and charges ineligible households Rs. 500 in 10 installments of Rs. 50.",
+      "trapAlert": "Check fee amounts and installments: Rs. 500 total in 10 installments of Rs. 50.",
+      "memoryTrick": "Saubhagya: SECC-2011 basis, non-poor urban excluded, Rs. 500 fee in 10 parts."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_10",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "UJALA and Gram Ujala Yojana (p.236-261)",
+      "difficulty": "Medium",
+      "question": "With reference to energy efficiency schemes like UJALA and Gram Ujala, consider the following statements:\n1. Under the UJALA scheme, the price of an LED bulb is fixed at Rs. 70, and an LED tubelight is fixed at Rs. 220.\n2. The Gram Ujala programme was launched by the Ministry of Power to distribute LED bulbs to rural households at a low cost of just Rs. 10 per bulb.\n3. Under Gram Ujala, each rural household is eligible to get up to 10 LED bulbs.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: UJALA prices are Rs. 70 per LED and Rs. 220 per LED tubelight.",
+        "Statement 2 is correct: Gram Ujala programme distributes LED bulbs to rural households at just Rs. 10.",
+        "Statement 3 is incorrect: Each rural household will get up to 5 LED bulbs (not 10 under Gram Ujala).",
+        "Option A is correct as statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "UJALA provides LEDs at Rs. 70, while Gram Ujala provides up to 5 bulbs to rural households at Rs. 10 each.",
+      "trapAlert": "Check the maximum number of bulbs under Gram Ujala: it is up to 5 bulbs, not 10.",
+      "memoryTrick": "UJALA = Rs. 70 LED; Gram Ujala = Rs. 10 LED, max 5 bulbs."
+    },
+    {
+      "id": "CU_PDF_1796321758223_9_11",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Child Care and Protection Institutions under Mission Vatsalya (p.236-261)",
+      "difficulty": "Hard",
+      "question": "Consider the following Child Care Institutions established under Mission Vatsalya:\n1. Children's home for rehabilitation of children in need of care and protection.\n2. Observation homes for long-term rehabilitation of children who are found to have committed an offence.\n3. Specialized adoption agencies to facilitate adoption of children who are legally free for adoption.\n\nHow many of the pairs/statements given above are correctly matched?",
+      "options": [
+        "Only one",
+        "Only two",
+        "All three",
+        "None"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: Children's homes are for the rehabilitation of children in need of care and protection.",
+        "Statement 2 is incorrect: Observation homes are for temporary reception, care and rehabilitation of any child alleged to be in conflict with law (special homes are for long-term rehabilitation of children who committed an offence).",
+        "Statement 3 is correct: Specialized adoption agencies facilitate adoption of children legally free for adoption.",
+        "Therefore, only statements 1 and 3 are correct (Only two)."
+      ],
+      "keyTakeaway": "Observation homes are for temporary reception, whereas special homes are for long-term rehabilitation of juveniles in conflict with law.",
+      "trapAlert": "Confusing 'Observation homes' (temporary reception) with 'Special homes' (long-term rehabilitation).",
+      "memoryTrick": "Observation = Temporary; Special Homes = Long-term."
     }
   ],
   "flashcards": [
