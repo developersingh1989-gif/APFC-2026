@@ -494,6 +494,54 @@ details.acc-panel summary::-webkit-details-marker { display: none; }
 .tts-wave span:nth-child(3) { animation-delay: 0.36s; }
 @keyframes waveAnim { 0%,100% { height: 4px; } 50% { height: 14px; } }
 
+
+/* ==================== ADMIN APPROVAL KNOCK BAR (VISIBLE EVEN IN FOCUS MODE) ==================== */
+.admin-knock-bar {
+  position: fixed; top: calc(12px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+  z-index: 96; width: min(94vw, 520px); display: none; flex-direction: column; gap: 8px;
+}
+.admin-knock-bar.show { display: flex; }
+.knock-card {
+  background: var(--surface); border: 2px solid var(--accent); border-radius: 15px;
+  padding: 12px 14px; box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  animation: slideDownBounce 0.28s cubic-bezier(.22,1.25,.36,1);
+}
+@keyframes slideDownBounce { from { opacity: 0; transform: translateY(-16px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+/* Live Rooms Directory */
+.live-rooms-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px; }
+.room-dir-card {
+  background: var(--surface-2); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 13px 15px; display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; transition: 0.16s;
+}
+.room-dir-card.live-now { border-color: color-mix(in srgb, var(--green) 55%, transparent); background: linear-gradient(120deg, var(--green-bg), var(--surface)); }
+.room-dir-card:hover { border-color: var(--accent); }
+.live-dot {
+  display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,0.28); animation: livePulse 1.6s infinite;
+}
+@keyframes livePulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.25); } }
+
+/* Squad Peer Chat & Doubts / Raised Hands */
+.doubt-card {
+  background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow-sm);
+}
+.doubt-card.hand-open { border-color: var(--amber-border); background: linear-gradient(160deg, var(--amber-bg), var(--surface)); }
+.doubt-card.accepted { border-color: var(--indigo); }
+.doubt-card.resolved { border-color: var(--green-border); opacity: 0.92; }
+.doubt-ans-item {
+  background: var(--surface-2); border-left: 3px solid var(--accent);
+  border-radius: 9px; padding: 8px 11px; font-size: 0.84rem; line-height: 1.55;
+}
+.unread-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+  background: #ef4444; color: #fff; font-size: 0.68rem; font-weight: 800;
+}
+
 /* ==================== CONVERSATIONAL AI MENTOR CHAT DRAWER ==================== */
 .chat-modal-bg {
   position: fixed; inset: 0; z-index: 85; background: rgba(7, 16, 24, 0.54);
@@ -799,16 +847,74 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
   </div>
 </div>
 
-<!-- Host Ended / Session Close Modal -->
+
+<!-- Floating Admin Permission Knock Notification Bar (Visible even in Focus Mode!) -->
+<div class="admin-knock-bar" id="adminKnockBar" role="alert" aria-live="assertive"></div>
+
+<!-- Slide-in Squad Chat & Opponents Doubt / Raise Hand Drawer -->
+<div class="chat-modal-bg" id="squadChatModal" role="dialog" aria-modal="true" aria-labelledby="squadTitle" onclick="if(event.target===this)closeSquadDrawer()">
+  <div class="chat-window">
+    <div class="chat-header">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <div class="ai-pulse-icon" style="background:linear-gradient(135deg,#0f766e,#0284c7);" aria-hidden="true">👥</div>
+        <div style="min-width:0;">
+          <div class="h3" id="squadTitle">Opponents Chat & Peer Doubts</div>
+          <div class="tiny" id="squadSubtitle">Live Room Discussion • Ask Opponents • Raise Hand</div>
+        </div>
+      </div>
+      <div class="btn-row" style="gap:5px;">
+        <button class="btn btn-amber btn-sm" style="min-height:30px;padding:4px 9px;" id="btnDrawerRaiseHand" onclick="raiseHandInRoom()">✋ Raise Hand</button>
+        <button class="icon-btn" title="Close" aria-label="Close squad chat" onclick="closeSquadDrawer()">✕</button>
+      </div>
+    </div>
+
+    <div style="padding:8px 12px 0;background:var(--surface-2);border-bottom:1px solid var(--border);">
+      <div class="seg-bar" style="margin-bottom:8px;">
+        <button class="seg-btn active" id="squadTabChatBtn" onclick="setSquadTab('chat')">💬 Opponents Chat <span id="squadChatUnread"></span></button>
+        <button class="seg-btn" id="squadTabDoubtsBtn" onclick="setSquadTab('doubts')">🙋 Doubts & Hands <span id="squadDoubtsCount"></span></button>
+      </div>
+    </div>
+
+    <!-- Pane 1: Live Opponents Group Chat -->
+    <div id="squadPaneChat" style="display:flex;flex-direction:column;flex:1;min-height:0;">
+      <div class="chat-messages" id="squadChatMessages" aria-live="polite"></div>
+      <div class="chat-quick-bar">
+        <button class="chip" onclick="sendSquadChat('👍 Great point!')">👍 Great point</button>
+        <button class="chip" onclick="sendSquadChat('🔥 Ready for the next question!')">🔥 Ready!</button>
+        <button class="chip" onclick="sendSquadChat('💡 Can someone explain this option?')">💡 Explain?</button>
+        <button class="chip" onclick="sendSquadChat('👏 Well solved!')">👏 Well solved</button>
+      </div>
+      <div class="chat-input-bar">
+        <input class="field" id="squadChatInput" aria-label="Message opponents" placeholder="Chat with opponents in this room..." onkeydown="if(event.key==='Enter')sendSquadChat()">
+        <button class="btn btn-primary" onclick="sendSquadChat()">➤</button>
+      </div>
+    </div>
+
+    <!-- Pane 2: Ask Opponents & Raise Hand / Accept-to-Answer Board -->
+    <div id="squadPaneDoubts" style="display:none;flex-direction:column;flex:1;min-height:0;">
+      <div style="padding:10px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:7px;">
+        <div class="tiny" id="doubtContextLabel" style="font-weight:700;color:var(--accent);">Ask a doubt to all opponents in this room:</div>
+        <div style="display:flex;gap:7px;">
+          <input class="field" id="peerDoubtInput" placeholder="Type your doubt (e.g., Why is Statement 2 incorrect?)..." onkeydown="if(event.key==='Enter')postPeerDoubt()">
+          <button class="btn btn-primary btn-sm" onclick="postPeerDoubt()">🙋 Ask</button>
+        </div>
+      </div>
+      <div class="chat-messages" id="squadDoubtsList" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Room Left / Session Ended Summary Modal (Fixed for Guests & Host!) -->
 <div class="modal-bg" id="endedModal" role="dialog" aria-modal="true" aria-labelledby="endedTitle">
-  <div class="modal-sheet" style="max-width:460px;text-align:center;">
-    <div style="font-size:42px;margin-bottom:8px;">🛑</div>
-    <h2 class="h2" id="endedTitle">Hosting Ended by Admin</h2>
-    <p class="muted" id="endedDesc" style="margin:8px 0 16px;">The room host has closed this live study room.</p>
+  <div class="modal-sheet" style="max-width:490px;text-align:center;">
+    <div style="font-size:42px;margin-bottom:6px;" id="endedIcon">🚪</div>
+    <h2 class="h2" id="endedTitle">Session Summary</h2>
+    <p class="muted" id="endedDesc" style="margin:8px 0 14px;">Review your answers or exit to Live Study Rooms.</p>
     <div class="card-soft" id="endedStats" style="margin-bottom:16px;"></div>
     <div class="btn-row" style="justify-content:center;">
-      <button class="btn btn-primary" onclick="closeEndedModal(true)">📖 Review Solutions</button>
-      <button class="btn" onclick="closeEndedModal(false)">Close</button>
+      <button class="btn btn-primary" id="btnEndedReview" onclick="closeEndedModal('review')">📖 View Results & Answers</button>
+      <button class="btn btn-indigo" id="btnEndedRejoin" style="display:none;" onclick="closeEndedModal('rejoin')">🔄 Request Rejoin</button>
+      <button class="btn" onclick="closeEndedModal('exit')">✕ Close & Exit Room</button>
     </div>
   </div>
 </div>
@@ -1307,25 +1413,63 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
 
       <!-- ==================== 5. LIVE STUDY ROOMS (MULTIPLAYER ARENA) VIEW ==================== -->
       <section class="view" id="view-arena">
-        <!-- Guest Join Banner -->
-        <div class="card" id="arenaGuestJoin" style="display:none;max-width:520px;margin:18px auto;">
-          <div class="pill accent" style="margin-bottom:8px;">⚔️ LIVE UPSC APFC STUDY ROOM</div>
-          <h2 class="h2">Join Live Multiplayer Mock</h2>
+        <!-- Guest Direct Link Join Card -->
+        <div class="card" id="arenaGuestJoin" style="display:none;max-width:540px;margin:14px auto;">
+          <div class="section-head" style="margin-bottom:6px;">
+            <span class="pill accent">⚔️ LIVE UPSC APFC STUDY ROOM</span>
+            <button class="btn btn-sm" onclick="exitGuestModeToApp()">🏠 Full App</button>
+          </div>
+          <h2 class="h2">Request Entry to Live Room</h2>
           <p class="muted" id="guestRoomText">Room Code: ---</p>
           <input class="field" id="guestNameInput" placeholder="Enter your name (e.g., Rahul)" style="margin:10px 0;">
           <div class="btn-row">
-            <button class="btn btn-primary" style="flex:1;" id="btnGuestConnect" onclick="joinRoomAsGuest(false)">🚀 Enter Room</button>
-            <button class="btn" id="btnGuestRejoin" style="display:none;" onclick="joinRoomAsGuest(true)">🔄 Rejoin</button>
+            <button class="btn btn-primary" style="flex:1;" id="btnGuestConnect" onclick="joinRoomAsGuest(false)">✋ Request to Join Room</button>
+            <button class="btn btn-indigo" id="btnGuestRejoin" style="display:none;" onclick="joinRoomAsGuest(true)">🔄 Request Rejoin</button>
           </div>
-          <div class="tiny" id="guestStatusMsg" style="margin-top:8px;"></div>
+          <div class="tiny" id="guestStatusMsg" style="margin-top:8px;">Admin will get a notification to approve your entry.</div>
+        </div>
+
+        <!-- Waiting for Admin Permission Screen -->
+        <div class="card" id="arenaWaitingApproval" style="display:none;max-width:520px;margin:18px auto;text-align:center;padding:26px;">
+          <div style="font-size:40px;margin-bottom:8px;">🔔</div>
+          <h2 class="h2" id="waitApprovalTitle">Waiting for Admin Permission...</h2>
+          <p class="muted" id="waitApprovalDesc" style="margin:8px 0 16px;">Your join request has been sent to the room host. You will enter automatically as soon as Admin approves.</p>
+          <div class="chat-thinking" style="margin:0 auto 16px;justify-content:center;">
+            <span class="think-dots"><span></span><span></span><span></span></span>
+            <span>Notifying Room Admin...</span>
+          </div>
+          <div class="btn-row" style="justify-content:center;">
+            <button class="btn btn-sm" onclick="retryKnockApproval()">🔄 Resend Request</button>
+            <button class="btn btn-danger btn-sm" onclick="cancelPendingKnock()">✕ Cancel</button>
+          </div>
+        </div>
+
+        <!-- Live Study Rooms in Session Directory (Visible to BOTH Host/Users AND Guests when idle!) -->
+        <div class="card" id="liveRoomsDirectoryCard">
+          <div class="section-head">
+            <div>
+              <h2 class="h2">🟢 Live Study Rooms in Session</h2>
+              <div class="tiny">Browse active rooms & knock to join or rejoin with Admin permission</div>
+            </div>
+            <div class="btn-row" style="gap:6px;">
+              <button class="btn btn-sm" id="btnRefreshRooms" onclick="refreshLiveRoomsDirectory(true)">🔄 Refresh Live Rooms</button>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <input class="field" id="dirJoinNameInput" style="flex:1;min-width:140px;" placeholder="Your Name (e.g., Rahul)">
+            <input class="field" id="dirJoinCodeInput" style="flex:1;min-width:150px;text-transform:uppercase;" placeholder="Room Code (e.g., APFC-4821)">
+            <button class="btn btn-primary btn-sm" onclick="requestJoinFromDirectoryInput()">✋ Request Entry</button>
+          </div>
+          <div class="live-rooms-grid" id="liveRoomsGrid"></div>
+          <div class="tiny" id="liveRoomsHint" style="margin-top:8px;">Checking active rooms via Live Registry & P2P probe...</div>
         </div>
 
         <!-- Host Setup Panel (Admin Only) -->
         <div class="card admin-only" id="arenaHostSetup">
           <div class="section-head">
             <div>
-              <h2 class="h2">⚔️ Live Study Room & Multiplayer Arena</h2>
-              <div class="tiny">Persistent Room IDs • Exponential Backoff Reconnect • Non-Blocking PiP (including 3/4th Layout) • Shared Host AI Chat</div>
+              <h2 class="h2">⚔️ Host a New Live Study Room</h2>
+              <div class="tiny">Admin Entry Approval • Opponents Peer Chat & Doubts • Raise Hand • Non-Blocking PiP (incl. 3/4 PiP)</div>
             </div>
           </div>
           <div style="display:grid;gap:12px;margin-top:10px;">
@@ -1353,9 +1497,14 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                 <button class="chip active" onclick="setArenaTime(120,this)">120s (2m)</button>
                 <button class="chip" onclick="setArenaTime(180,this)">180s (3m)</button>
               </div>
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span class="tiny">Manual seconds:</span>
-                <input type="number" class="field" id="arenaManualSec" value="120" min="15" max="600" style="width:110px;padding:7px 10px;">
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="tiny">Manual seconds:</span>
+                  <input type="number" class="field" id="arenaManualSec" value="120" min="15" max="600" style="width:105px;padding:7px 10px;">
+                </div>
+                <label style="display:flex;align-items:center;gap:6px;font-size:0.82rem;font-weight:700;cursor:pointer;">
+                  <input type="checkbox" id="chkRequireApproval" checked> 🔒 Require Admin Permission to Join / Rejoin
+                </label>
               </div>
             </div>
             <div>
@@ -1364,7 +1513,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
             </div>
             <div class="btn-row">
               <button class="btn btn-primary" onclick="createArenaRoom()">🚀 Create Live Room</button>
-              <button class="btn" onclick="openJoinCodePrompt()">🔗 Join / Rejoin via Room Code</button>
+              <button class="btn" onclick="openJoinCodePrompt()">🔗 Join via Room Code</button>
             </div>
           </div>
         </div>
@@ -1378,18 +1527,27 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <span class="pill green" id="lobbyConnBadge">🟢 Online</span>
             </div>
             <div class="btn-row">
-              <button class="btn btn-sm" onclick="reconnectArenaNow()">🔄 Rejoin / Sync</button>
+              <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Squad Chat <span class="unread-badge" id="lobbySquadBadge" style="display:none;">0</span></button>
+              <button class="btn btn-sm" onclick="reconnectArenaNow()">🔄 Sync</button>
               <button class="btn btn-danger btn-sm" id="btnEndLobby" onclick="endOrLeaveArena()">🛑 End Hosting</button>
             </div>
           </div>
           <div class="card-soft admin-only" id="inviteBox" style="margin:10px 0;">
-            <div class="tiny" style="margin-bottom:6px;">Share Invite Link — <b>Safe to switch to WhatsApp or take a call!</b> Room state & ownership auto-recover on return:</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+              <span class="tiny">Share Invite Link — <b>Safe to switch to WhatsApp or take a call!</b></span>
+              <label style="display:flex;align-items:center;gap:5px;font-size:0.75rem;font-weight:700;cursor:pointer;">
+                <input type="checkbox" id="chkLobbyApproval" checked onchange="toggleRoomApprovalMode(this.checked)"> 🔒 Admin Approval ON
+              </label>
+            </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <input class="field" id="inviteLinkField" readonly style="flex:1;min-width:180px;font-size:0.82rem;">
               <button class="btn btn-primary btn-sm" onclick="copyInviteLink()">📋 Copy</button>
               <button class="btn btn-sm" onclick="shareWhatsApp()">💬 WhatsApp</button>
             </div>
           </div>
+          <!-- Admin Pending Knock Requests inside Lobby -->
+          <div id="lobbyPendingKnocks" class="admin-only" style="display:none;margin:10px 0;"></div>
+
           <div style="margin:12px 0;">
             <div class="h3" style="margin-bottom:8px;">Participants in Study Room</div>
             <div id="lobbyPlayersList" style="display:grid;gap:8px;"></div>
@@ -1397,11 +1555,12 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           <div class="btn-row">
             <button class="btn btn-indigo" onclick="joinVoiceVideo(false)">🎙️ Join Voice</button>
             <button class="btn btn-indigo" onclick="joinVoiceVideo(true)">📹 Join Video + Voice</button>
+            <button class="btn btn-amber" onclick="raiseHandInRoom()">✋ Raise Hand</button>
             <button class="btn btn-primary admin-only" id="btnStartMatch" onclick="hostStartMatch()">▶ Start Live Match</button>
           </div>
         </div>
 
-        <!-- Live Match Workspace (Non-Overlapping PiP Modes: Docked, Side Stack, 3/4th PiP, Compact Float, Minimized) -->
+        <!-- Live Match Workspace (Non-Overlapping PiP + Opponents Chat & Doubts + Raise Hand) -->
         <div id="arenaLive" style="display:none;">
           <div class="card focus-dim" style="padding:12px 15px;">
             <div class="section-head" style="margin-bottom:8px;">
@@ -1413,9 +1572,11 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               </div>
               <div class="btn-row" style="gap:6px;">
                 <button class="btn btn-sm" onclick="toggleFocusMode()">🎯 Focus</button>
-                <button class="btn btn-sm" onclick="joinVoiceVideo(false)">🎙️ Voice</button>
-                <button class="btn btn-sm" onclick="joinVoiceVideo(true)">📹 Video</button>
-                <button class="btn btn-sm" title="Rejoin / Sync Room" onclick="reconnectArenaNow()">🔄 Rejoin</button>
+                <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Chat <span class="unread-badge" id="liveSquadBadge" style="display:none;">0</span></button>
+                <button class="btn btn-amber btn-sm" onclick="raiseHandInRoom()">✋ Hand <span id="liveHandCount"></span></button>
+                <button class="btn btn-sm" onclick="joinVoiceVideo(false)">🎙️</button>
+                <button class="btn btn-sm" onclick="joinVoiceVideo(true)">📹</button>
+                <button class="btn btn-sm" title="Rejoin / Sync Room" onclick="reconnectArenaNow()">🔄</button>
                 <button class="btn btn-danger btn-sm" id="btnEndMatch" onclick="endOrLeaveArena()">🛑 End</button>
               </div>
             </div>
@@ -1429,6 +1590,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                 <span class="tiny" style="font-weight:800;">LIVE SYNCHRONIZED MOCK</span>
                 <div class="btn-row" style="gap:6px;">
                   <button class="btn btn-sm" onclick="speakCurrentQuestion('arena')">🔊 Read Q</button>
+                  <button class="btn btn-sm" title="Ask Opponents a Doubt" onclick="openSquadDrawer('doubts')">🙋 Ask Opponents</button>
                   <button class="btn btn-sm" id="btnArenaReview" onclick="toggleReviewCurrent('arena')">🚩</button>
                   <button class="btn btn-sm" id="btnArenaBookmark" onclick="toggleBookmarkCurrent('arena')">🔖</button>
                 </div>
@@ -1437,12 +1599,13 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
               <div class="opt-list" id="arenaOpts"></div>
               <div id="arenaWaitNotice" class="tiny" style="margin-top:10px;display:none;color:var(--amber);font-weight:700;"></div>
 
-              <!-- Arena 9-Point Analysis + Shared Room AI Chat -->
+              <!-- Arena 9-Point Analysis + Shared Room AI Chat + Ask Opponents -->
               <div class="analysis-shell" id="arenaAnalysisCard" style="display:none;">
                 <div class="section-head" style="margin-bottom:10px;">
                   <span class="h3">📊 Live Match Answer Analysis</span>
                   <div class="btn-row" style="gap:6px;">
                     <button class="btn btn-sm" onclick="speakCurrentAnalysis('arena', 'all')">🔊 Listen</button>
+                    <button class="btn btn-sm" onclick="openSquadDrawer('doubts')">👥 Ask Opponents <span id="arenaDoubtBadge"></span></button>
                     <button class="btn btn-indigo btn-sm" id="btnArenaOpenChat" onclick="openAiChat('arena')">🤖 Shared Room AI Chat <span id="arenaChatBadge"></span></button>
                   </div>
                 </div>
@@ -1461,8 +1624,8 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
                 </div>
                 <div class="btn-row" style="justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
                   <div class="btn-row">
-                    <button class="btn btn-indigo btn-sm" onclick="openAiChat('arena')">🤖 Shared Room AI Chat</button>
-                    <button class="btn btn-sm" onclick="speakCurrentAnalysis('arena', 'all')">🔊 Listen Explanation</button>
+                    <button class="btn btn-sm" onclick="openSquadDrawer('doubts')">👥 Ask Opponents / ✋ Raise Hand</button>
+                    <button class="btn btn-indigo btn-sm" onclick="openAiChat('arena')">🤖 Shared Room AI</button>
                   </div>
                   <button class="btn btn-primary btn-sm" onclick="markArenaReady()">✋ Ready for Next →</button>
                 </div>
@@ -1496,11 +1659,17 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
           </div>
         </div>
 
-        <!-- Post-Match Full Review -->
+        <!-- Post-Match & Post-Leave Complete Results + Detailed Answers Review -->
         <div class="card" id="arenaFinishCard" style="display:none;">
           <div class="section-head">
-            <h2 class="h2">🏁 Match Complete — Solution Review</h2>
-            <button class="btn btn-sm" onclick="resetArenaUI()">Done</button>
+            <div>
+              <h2 class="h2" id="finishCardTitle">🏁 Match Results & Full Answer Review</h2>
+              <div class="tiny" id="finishCardSub">Complete scoreboard, your picks, correct answers, and explanations</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-indigo btn-sm" id="btnFinishRejoin" style="display:none;" onclick="requestRejoinFromFinish()">🔄 Request Rejoin</button>
+              <button class="btn btn-primary btn-sm" onclick="resetArenaUI()">✓ Exit to Live Rooms</button>
+            </div>
           </div>
           <div id="arenaFinalBoard" style="margin-bottom:14px;"></div>
           <div id="arenaFullReviewList"></div>
@@ -1658,7 +1827,7 @@ html[data-zoom-tier="max"] .mock-cards-grid { grid-template-columns: 1fr !import
 
 <script>
 /* ============================================================================
-   APFC 2026 PRO — COMPLETE PRODUCTION ENGINE (v12 — Merged v11 + v10 Design Polish)
+   APFC 2026 PRO — COMPLETE PRODUCTION ENGINE (v13 — Live Rooms Directory, Admin Approval, Opponents Chat & Doubts, Guaranteed Leave + Review)
    10 Modular DBs • Auto Focus Mode • 9-Point Analysis • Streaming AI Chat
    Non-Overlapping PiP (5 Modes incl. 3/4 PiP) • Exponential Backoff Room Sync
    TTS Reader w/ Live Highlighting • Desktop Zoom Reflow • Auto-Save & Resume
@@ -1709,12 +1878,15 @@ const state = {
   cards: { subTab: 'study', idx: 0, flipped: false, activeDetailCard: null },
   arena: {
     isGuest: false, roomCode: '', myId: '', myName: 'Admin', playerKey: '', peer: null,
-    conns: {}, hostConn: null, players: {},
+    conns: {}, hostConn: null, players: {}, pendingKnocks: {}, requireApproval: true,
+    voluntaryLeft: false, waitingApproval: false, lastRoomCode: '',
     status: 'idle', timeFactor: 120, selectedSubjs: new Set(DEFAULT_MODULES.map(m => m.id)),
     queue: [], idx: 0, timer: 120, timerInt: null, frozen: false, myAnswer: null, myReady: false,
     history: [], heartbeatInt: null, reconnectTimer: null, backoffStep: 0,
     commsLayout: 'docked', localStream: null, micOn: true, camOn: false, mentorBusy: false,
-    tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null
+    tabId: 'TAB_' + Math.random().toString(36).slice(2, 8), bc: null,
+    squadOpen: false, squadTab: 'chat', squadMessages: [], peerDoubts: [], unreadSquad: 0,
+    liveDirectory: {}
   },
   deferredPrompt: null,
   activeTab: 'home'
@@ -1858,7 +2030,7 @@ function mergeRemoteBucket(sid, remote, overwriteClean) {
 /* ==================== FOCUS MODE & WAKE LOCK ==================== */
 function syncAutoFocus() {
   let shouldFocus = false;
-  if (state.ui.focusEnabled && !state.ui.focusManualOff && !state.chat.open) {
+  if (state.ui.focusEnabled && !state.ui.focusManualOff && !state.chat.open && !state.arena.squadOpen) {
     if (state.activeTab === 'solo' && state.solo.queue.length) {
       const q = state.solo.queue[state.solo.idx];
       if (q && state.solo.answers[q.id] === undefined) shouldFocus = true;
@@ -2431,6 +2603,7 @@ function switchTab(tab) {
   if (tab === 'solo' && state.solo.queue.length === 0) buildSoloSession(false);
   if (tab === 'analytics') renderAnalyticsView();
   if (tab === 'cards') renderCardsArea();
+  if (tab === 'arena' && state.arena.status === 'idle') refreshLiveRoomsDirectory(false);
   if (tab === 'bank') renderDbFilesTable();
   syncAutoFocus();
   updateFabNext();
@@ -3361,7 +3534,7 @@ function onFabNextClick() {
   else if (state.activeTab === 'arena') markArenaReady();
 }
 
-/* ==================== LIVE STUDY ROOMS (PERSISTENT, BACKOFF RECONNECT, DUPLICATE GUARD) ==================== */
+/* ==================== LIVE STUDY ROOMS v13 (LIVE DIRECTORY, ADMIN APPROVAL, CLEAN EXIT + REVIEW, OPPONENTS CHAT & DOUBTS) ==================== */
 let peerJsLoaded = false;
 function loadPeerJs() {
   if (peerJsLoaded || window.Peer) return Promise.resolve();
@@ -3381,6 +3554,30 @@ const RTC_CFG = {
 };
 const BACKOFF_MS = [1500, 3000, 6000, 10000, 15000];
 
+function playNotifyChime(tone = 'knock') {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.type = 'sine';
+    const now = ctx.currentTime;
+    if (tone === 'knock') {
+      osc.frequency.setValueAtTime(660, now);
+      osc.frequency.setValueAtTime(880, now + 0.11);
+    } else if (tone === 'hand') {
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.setValueAtTime(740, now + 0.12);
+    } else {
+      osc.frequency.setValueAtTime(580, now);
+    }
+    gain.gain.setValueAtTime(0.08, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc.start(now); osc.stop(now + 0.29);
+  } catch {}
+}
+
 function initDuplicateTabGuard() {
   if (!('BroadcastChannel' in window)) return;
   state.arena.bc = new BroadcastChannel('apfc_arena_tab_guard');
@@ -3389,6 +3586,12 @@ function initDuplicateTabGuard() {
     if (d.tabId === state.arena.tabId) return;
     if (d.type === 'ROOM_CLAIMED' && d.roomCode === state.arena.roomCode && state.arena.status !== 'idle') {
       toast('⚠️ This room is already open in another tab — preventing duplicate session.', 'amber');
+    } else if (d.type === 'LIVE_ROOM_UPDATE') {
+      if (d.room && d.room.roomCode) {
+        if (d.room.ended) delete state.arena.liveDirectory[d.room.roomCode];
+        else state.arena.liveDirectory[d.room.roomCode] = d.room;
+        renderLiveRoomsDirectory();
+      }
     }
   };
 }
@@ -3397,6 +3600,253 @@ function getOrCreatePlayerKey() {
   if (!k) { k = 'PL_' + Math.random().toString(36).slice(2, 10); lsSet('player_key', k); }
   return k;
 }
+function rememberKnownRoom(roomObj) {
+  if (!roomObj || !roomObj.roomCode) return;
+  const known = lsGet('known_live_rooms', {});
+  known[roomObj.roomCode] = { ...(known[roomObj.roomCode] || {}), ...roomObj, updatedAt: Date.now() };
+  lsSet('known_live_rooms', known);
+}
+function markLocalRoomRegistry(roomCode, dataOrNull) {
+  const reg = lsGet('local_live_rooms', {});
+  if (!dataOrNull) {
+    delete reg[roomCode];
+    state.arena.bc?.postMessage({ type:'LIVE_ROOM_UPDATE', tabId:state.arena.tabId, room:{ roomCode, ended:true } });
+  } else {
+    reg[roomCode] = { ...dataOrNull, roomCode, updatedAt: Date.now() };
+    rememberKnownRoom(reg[roomCode]);
+    state.arena.bc?.postMessage({ type:'LIVE_ROOM_UPDATE', tabId:state.arena.tabId, room:reg[roomCode] });
+  }
+  lsSet('local_live_rooms', reg);
+}
+
+/* Cross-device Live Room Registry sync via existing GitHub PAT (if configured) */
+async function syncLiveRoomToGitHub(roomCode, roomDataOrNull) {
+  const c = getGhConfig();
+  if (!c.owner || !c.repo || !c.token) return;
+  const apiUrl = `https://api.github.com/repos/${c.owner}/${c.repo}/contents/data/live_rooms.json`;
+  const headers = { Authorization:`Bearer ${c.token}`, Accept:'application/vnd.github+json', 'Content-Type':'application/json' };
+  try {
+    let sha, rooms = {};
+    const gRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(c.branch || 'main')}`, { headers });
+    if (gRes.ok) {
+      const gd = await gRes.json();
+      sha = gd.sha;
+      try {
+        const parsed = JSON.parse(atob((gd.content || '').replace(/\n/g, '')));
+        rooms = parsed.rooms || {};
+      } catch {}
+    }
+    // Prune stale entries older than 3 hours
+    const now = Date.now();
+    Object.keys(rooms).forEach(k => { if (now - (rooms[k].updatedAt || 0) > 3 * 3600 * 1000) delete rooms[k]; });
+    if (roomDataOrNull) rooms[roomCode] = { ...roomDataOrNull, roomCode, updatedAt: now };
+    else delete rooms[roomCode];
+
+    const putBody = {
+      message: roomDataOrNull ? `Live Room Active: ${roomCode}` : `Live Room Closed: ${roomCode}`,
+      content: utf8ToBase64(JSON.stringify({ updatedAt: new Date().toISOString(), rooms }, null, 2)),
+      branch: c.branch || 'main'
+    };
+    if (sha) putBody.sha = sha;
+    await fetch(apiUrl, { method:'PUT', headers, body:JSON.stringify(putBody) });
+  } catch {}
+}
+
+function publishLiveRoomPresence(isEnded = false) {
+  if (state.arena.isGuest || !state.arena.roomCode) return;
+  if (isEnded) {
+    markLocalRoomRegistry(state.arena.roomCode, null);
+    syncLiveRoomToGitHub(state.arena.roomCode, null);
+    return;
+  }
+  const activeCount = Object.values(state.arena.players).filter(p => p.online !== false || p.isHost).length;
+  const payload = {
+    roomCode: state.arena.roomCode,
+    hostName: state.arena.myName || 'Admin',
+    status: state.arena.status,
+    playerCount: activeCount,
+    qIndex: state.arena.idx + 1,
+    qTotal: state.arena.queue.length || parseInt(getVal('arenaQCount') || '10', 10),
+    timeFactor: state.arena.timeFactor,
+    requireApproval: state.arena.requireApproval
+  };
+  markLocalRoomRegistry(state.arena.roomCode, payload);
+  syncLiveRoomToGitHub(state.arena.roomCode, payload);
+}
+
+/* Discover ALL live rooms in session (GitHub live_rooms.json + Local Registry + Live PeerJS Probe!) */
+async function refreshLiveRoomsDirectory(showFeedback = false) {
+  const hint = document.getElementById('liveRoomsHint');
+  const btn = document.getElementById('btnRefreshRooms');
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Checking...'; }
+  if (hint) hint.textContent = 'Scanning live rooms & probing active hosts...';
+
+  const now = Date.now();
+  const candidates = {};
+
+  // 1. Local same-browser registry
+  const localReg = lsGet('local_live_rooms', {});
+  Object.values(localReg).forEach(r => {
+    if (r && r.roomCode && now - (r.updatedAt || 0) < 3 * 3600 * 1000) candidates[r.roomCode] = { ...r, source:'local' };
+  });
+
+  // 2. Known/visited rooms (so an opponent who left can immediately see & request rejoin!)
+  const known = lsGet('known_live_rooms', {});
+  Object.values(known).forEach(r => {
+    if (r && r.roomCode && now - (r.updatedAt || 0) < 6 * 3600 * 1000 && !candidates[r.roomCode]) {
+      candidates[r.roomCode] = { ...r, source:'recent', unverified:true };
+    }
+  });
+  if (state.arena.lastRoomCode && !candidates[state.arena.lastRoomCode]) {
+    candidates[state.arena.lastRoomCode] = { roomCode:state.arena.lastRoomCode, hostName:'Room Host', status:'live', unverified:true, source:'recent' };
+  }
+
+  // 3. Cross-device GitHub live_rooms.json (works on GitHub Pages across all phones/desktops!)
+  try {
+    const r = await fetch('./data/live_rooms.json?t=' + Date.now());
+    if (r.ok) {
+      const d = await r.json();
+      Object.values(d.rooms || {}).forEach(rm => {
+        if (rm && rm.roomCode && now - (rm.updatedAt || 0) < 3 * 3600 * 1000) {
+          candidates[rm.roomCode] = { ...rm, source:'cloud' };
+        }
+      });
+    }
+  } catch {}
+  // Also try GitHub API raw read if user has owner/repo configured (bypasses GitHub Pages 60s CDN cache!)
+  try {
+    const gh = getGhConfig();
+    if (gh.owner && gh.repo) {
+      const headers = { Accept:'application/vnd.github+json' };
+      if (gh.token) headers.Authorization = `Bearer ${gh.token}`;
+      const gr = await fetch(`https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/data/live_rooms.json?ref=${encodeURIComponent(gh.branch||'main')}&t=${Date.now()}`, { headers });
+      if (gr.ok) {
+        const gd = await gr.json();
+        const parsed = JSON.parse(atob((gd.content || '').replace(/\n/g, '')));
+        Object.values(parsed.rooms || {}).forEach(rm => {
+          if (rm && rm.roomCode && now - (rm.updatedAt || 0) < 3 * 3600 * 1000) {
+            candidates[rm.roomCode] = { ...rm, source:'cloud' };
+          }
+        });
+      }
+    }
+  } catch {}
+
+  state.arena.liveDirectory = candidates;
+  renderLiveRoomsDirectory();
+
+  // 4. Real-time PeerJS probe of candidate room codes to verify live status right now
+  const codes = Object.keys(candidates);
+  if (codes.length) {
+    await probeLiveRoomsP2P(codes);
+  }
+
+  if (btn) { btn.disabled = false; btn.textContent = '🔄 Refresh Live Rooms'; }
+  const liveCount = Object.values(state.arena.liveDirectory).filter(r => r.verifiedLive || !r.offline).length;
+  if (hint) {
+    hint.textContent = liveCount
+      ? `✅ Showing ${liveCount} room(s). Tap "Request to Join / Rejoin" — Room Admin gets an instant permission alert.`
+      : 'No active rooms detected yet. Host a new room below or enter a Room Code above to send a Join Request.';
+  }
+  if (showFeedback) toast('Live rooms list refreshed!', 'green');
+}
+
+async function probeLiveRoomsP2P(codes) {
+  try {
+    await loadPeerJs();
+    const probePeer = new Peer({ config: RTC_CFG });
+    await new Promise(resolve => {
+      const doneTimer = setTimeout(() => { try { probePeer.destroy(); } catch {} resolve(); }, 3400);
+      probePeer.on('open', () => {
+        let pending = codes.length;
+        codes.forEach(code => {
+          try {
+            const c = probePeer.connect(code, { reliable: true });
+            const cTimer = setTimeout(() => {
+              if (state.arena.liveDirectory[code] && state.arena.liveDirectory[code].unverified) {
+                state.arena.liveDirectory[code].offline = true;
+              }
+              if (--pending <= 0) { clearTimeout(doneTimer); try { probePeer.destroy(); } catch {} resolve(); }
+            }, 2400);
+            c.on('open', () => c.send({ type:'PROBE_ROOM' }));
+            c.on('data', msg => {
+              if (msg && msg.type === 'PROBE_REPLY') {
+                clearTimeout(cTimer);
+                state.arena.liveDirectory[code] = { ...msg, verifiedLive:true, offline:false, unverified:false };
+                rememberKnownRoom(state.arena.liveDirectory[code]);
+                renderLiveRoomsDirectory();
+                try { c.close(); } catch {}
+                if (--pending <= 0) { clearTimeout(doneTimer); try { probePeer.destroy(); } catch {} resolve(); }
+              }
+            });
+            c.on('error', () => {
+              clearTimeout(cTimer);
+              if (state.arena.liveDirectory[code] && state.arena.liveDirectory[code].unverified) state.arena.liveDirectory[code].offline = true;
+              if (--pending <= 0) { clearTimeout(doneTimer); try { probePeer.destroy(); } catch {} resolve(); }
+            });
+          } catch {
+            if (--pending <= 0) { clearTimeout(doneTimer); try { probePeer.destroy(); } catch {} resolve(); }
+          }
+        });
+      });
+      probePeer.on('error', () => { clearTimeout(doneTimer); try { probePeer.destroy(); } catch {} resolve(); });
+    });
+    renderLiveRoomsDirectory();
+  } catch {}
+}
+
+function renderLiveRoomsDirectory() {
+  const grid = document.getElementById('liveRoomsGrid');
+  if (!grid) return;
+  const list = Object.values(state.arena.liveDirectory || {}).filter(r => !r.offline);
+  if (!list.length) {
+    grid.innerHTML = `<div class="card-soft tiny" style="text-align:center;padding:16px;">No live study rooms are currently in session. Create one below or enter a Room Code above to send an Admin join request.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(r => {
+    const isLiveMatch = r.status === 'live';
+    const isRejoin = (r.roomCode === state.arena.lastRoomCode);
+    const statusBadge = isLiveMatch
+      ? `<span class="pill amber"><span class="live-dot" style="background:#f59e0b;"></span> Live Match • Q ${r.qIndex||1}/${r.qTotal||10}</span>`
+      : `<span class="pill green"><span class="live-dot"></span> Live in Lobby</span>`;
+    return `<div class="room-dir-card ${r.verifiedLive ? 'live-now' : ''}">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <b style="font-size:0.94rem;">${esc(r.roomCode)}</b>
+          ${statusBadge}
+          ${r.requireApproval !== false ? '<span class="pill" style="font-size:0.68rem;">🔒 Admin Approval</span>' : ''}
+        </div>
+        <div class="tiny">Host: <b>${esc(r.hostName || 'Admin')}</b> • 👥 ${r.playerCount || 1} participant(s) • ⏱️ ${r.timeFactor || 120}s/Q</div>
+      </div>
+      <button class="btn ${isRejoin ? 'btn-indigo' : 'btn-primary'} btn-sm" onclick="knockRoomByCode('${esc(r.roomCode)}', ${isRejoin})">
+        ${isRejoin ? '🔄 Request Rejoin' : '✋ Request to Join'}
+      </button>
+    </div>`;
+  }).join('');
+}
+
+function requestJoinFromDirectoryInput() {
+  const code = getVal('dirJoinCodeInput').trim().toUpperCase();
+  const name = getVal('dirJoinNameInput').trim() || getVal('guestNameInput').trim() || state.profile.name || 'Candidate';
+  if (!code) { toast('Enter a Room Code (e.g., APFC-4821)!', 'amber'); return; }
+  setVal('guestNameInput', name);
+  knockRoomByCode(code, code === state.arena.lastRoomCode);
+}
+
+function knockRoomByCode(code, isRejoin = false) {
+  const cleanCode = String(code || '').trim().toUpperCase();
+  if (!cleanCode) return;
+  const name = getVal('dirJoinNameInput').trim() || getVal('guestNameInput').trim() || state.arena.myName || (state.profile.name !== 'Admin' ? state.profile.name : '') || prompt('Enter your display name to join:') || 'Candidate';
+  state.arena.isGuest = true;
+  state.arena.roomCode = cleanCode;
+  state.arena.lastRoomCode = cleanCode;
+  state.arena.myName = name.trim() || 'Candidate';
+  state.arena.voluntaryLeft = false;
+  setVal('guestNameInput', state.arena.myName);
+  setVal('dirJoinNameInput', state.arena.myName);
+  joinRoomAsGuest(isRejoin, true);
+}
+
 function saveArenaSession() {
   if (state.arena.status !== 'lobby' && state.arena.status !== 'live') return;
   lsSet('active_arena_session', {
@@ -3404,7 +3854,8 @@ function saveArenaSession() {
     playerKey:state.arena.playerKey, status:state.arena.status, timeFactor:state.arena.timeFactor,
     queue:state.arena.queue, idx:state.arena.idx, timer:state.arena.timer, frozen:state.arena.frozen,
     myAnswer:state.arena.myAnswer, myReady:state.arena.myReady, players:state.arena.players,
-    history:state.arena.history, savedAt:Date.now()
+    history:state.arena.history, requireApproval:state.arena.requireApproval,
+    squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts, savedAt:Date.now()
   });
 }
 function clearSavedArenaSession() {
@@ -3415,7 +3866,7 @@ function checkSavedArenaBanner() {
   const s = lsGet('active_arena_session', null), banner = document.getElementById('globalResumeBanner');
   if (!banner) return;
   if (s && (Date.now() - (s.savedAt || 0) < 4 * 3600 * 1000) && state.arena.status === 'idle') {
-    setText('resumeBannerTitle', `⚔️ Active Study Room ${s.roomCode} (${s.isGuest ? 'Guest' : 'Admin Host'})`);
+    setText('resumeBannerTitle', `⚔️ Active Study Room ${s.roomCode} (${s.isGuest ? 'Participant' : 'Admin Host'})`);
     setText('resumeBannerDesc', `Status: ${s.status.toUpperCase()} • Tap Rejoin Room to restore your session without losing progress.`);
     banner.classList.add('show');
   } else banner.classList.remove('show');
@@ -3428,7 +3879,7 @@ async function reenterSavedArenaRoom() {
     state.arena.isGuest = true; state.arena.roomCode = s.roomCode; state.arena.myName = s.myName;
     state.arena.playerKey = s.playerKey || getOrCreatePlayerKey();
     setVal('guestNameInput', s.myName);
-    await joinRoomAsGuest(true);
+    await joinRoomAsGuest(true, false);
   } else {
     await createArenaRoom(s);
   }
@@ -3446,30 +3897,42 @@ function setArenaTime(sec, el) {
 }
 function openJoinCodePrompt() {
   const code = prompt('Enter Room Code to Join or Rejoin (e.g., APFC-4821):');
-  if (code) {
-    const url = new URL(window.location.href);
-    url.searchParams.set('room', code.trim().toUpperCase());
-    window.location.href = url.toString();
-  }
+  if (code) knockRoomByCode(code, false);
+}
+function toggleRoomApprovalMode(val) {
+  state.arena.requireApproval = !!val;
+  const c1 = document.getElementById('chkRequireApproval'), c2 = document.getElementById('chkLobbyApproval');
+  if (c1) c1.checked = state.arena.requireApproval;
+  if (c2) c2.checked = state.arena.requireApproval;
+  publishLiveRoomPresence(false);
+  toast(state.arena.requireApproval ? '🔒 Admin Permission ON for all joins/rejoins' : '🔓 Open Join ON', 'green');
 }
 
+/* ==================== HOST CREATION & ADMIN PERMISSION ENGINE ==================== */
 async function createArenaRoom(restoreData = null) {
   try {
     await loadPeerJs();
     const code = restoreData ? restoreData.roomCode : ('APFC-' + Math.floor(1000 + Math.random() * 9000));
     const name = restoreData ? restoreData.myName : (getVal('hostNameInput').trim() || state.profile.name || 'Admin');
     const sec = restoreData ? restoreData.timeFactor : Math.max(15, parseInt(getVal('arenaManualSec') || '120', 10));
+    const reqApp = restoreData ? (restoreData.requireApproval !== false) : (document.getElementById('chkRequireApproval')?.checked !== false);
     const pKey = getOrCreatePlayerKey();
 
-    state.arena.isGuest = false; state.arena.roomCode = code; state.arena.myName = name;
-    state.arena.playerKey = pKey; state.arena.timeFactor = sec; state.arena.backoffStep = 0;
+    state.arena.isGuest = false; state.arena.roomCode = code; state.arena.lastRoomCode = code;
+    state.arena.myName = name; state.arena.playerKey = pKey; state.arena.timeFactor = sec;
+    state.arena.requireApproval = reqApp; state.arena.backoffStep = 0; state.arena.voluntaryLeft = false;
     state.arena.status = restoreData ? restoreData.status : 'lobby';
-    state.arena.conns = {}; state.arena.players = restoreData ? restoreData.players : {};
+    state.arena.conns = {}; state.arena.pendingKnocks = {};
+    state.arena.players = restoreData ? restoreData.players : {};
+    state.arena.squadMessages = restoreData?.squadMessages || [];
+    state.arena.peerDoubts = restoreData?.peerDoubts || [];
+    state.arena.unreadSquad = 0;
     if (restoreData) {
       state.arena.queue = restoreData.queue || []; state.arena.idx = restoreData.idx || 0;
       state.arena.frozen = !!restoreData.frozen; state.arena.myAnswer = restoreData.myAnswer;
       state.arena.myReady = !!restoreData.myReady; state.arena.history = restoreData.history || [];
     }
+    const c2 = document.getElementById('chkLobbyApproval'); if (c2) c2.checked = reqApp;
     state.arena.bc?.postMessage({ type:'ROOM_CLAIMED', roomCode:code, tabId:state.arena.tabId });
     initHostPeer(code, name, pKey, !!restoreData);
     requestWakeLock();
@@ -3503,15 +3966,18 @@ function initHostPeer(code, name, pKey, isRestore) {
     setArenaConnStatus('🟢 Online', 'green');
     setText('lobbyRoomBadge', 'ROOM: ' + code);
     setText('lobbyTimeBadge', `⏱️ ${state.arena.timeFactor}s / Q`);
+    setText('btnEndLobby', '🛑 End Hosting');
+    setText('btnEndMatch', '🛑 End');
     setVal('inviteLinkField', `${location.origin}${location.pathname}?room=${code}`);
     saveArenaSession();
+    publishLiveRoomPresence(false);
 
     if (isRestore && state.arena.status === 'live' && state.arena.queue.length) {
       showArenaPanel('live'); renderRestoredArenaQuestion();
       toast(`🔄 Admin ownership recovered for ${code}!`, 'green');
     } else {
       showArenaPanel('lobby'); renderLobbyPlayers();
-      toast(isRestore ? `🔄 Re-hosted Room ${code}!` : `Room ${code} live! Safe to share on WhatsApp.`, 'green');
+      toast(isRestore ? `🔄 Re-hosted Room ${code}!` : `Room ${code} live! Appears in Live Rooms Directory.`, 'green');
       if (!isRestore) logActivity('⚔️', `Created Live Study Room ${code}`);
     }
   });
@@ -3526,21 +3992,24 @@ function initHostPeer(code, name, pKey, isRestore) {
     conn.on('open', () => { state.arena.conns[conn.peer] = conn; });
     conn.on('data', msg => handleHostData(conn, msg));
     conn.on('close', () => {
+      // Remove any pending knock if socket closed
+      if (state.arena.pendingKnocks[conn.peer]) {
+        delete state.arena.pendingKnocks[conn.peer];
+        renderAdminKnockUI();
+      }
       const entry = Object.entries(state.arena.players).find(([, p]) => p.peerId === conn.peer);
-      if (entry) {
+      if (entry && entry[1].status !== 'left') {
         entry[1].online = false; delete state.arena.conns[conn.peer];
         broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
         renderLobbyPlayers(); renderArenaScoreboard();
-        toast(`📱 ${entry[1].name} away (session preserved for rejoin).`, 'amber');
+        toast(`📱 ${entry[1].name} away (can rejoin anytime).`, 'amber');
       }
     });
   });
 
   peer.on('call', handleIncomingCall);
   peer.on('error', e => {
-    if (e && e.type === 'unavailable-id') {
-      setArenaConnStatus('🟡 Reclaiming room...', 'amber');
-    }
+    if (e && e.type === 'unavailable-id') setArenaConnStatus('🟡 Reclaiming room...', 'amber');
     scheduleHostBackoff(code, name, pKey);
   });
 
@@ -3560,44 +4029,146 @@ function broadcastArena(payload) {
   Object.values(state.arena.conns).forEach(c => { try { if (c.open) c.send(payload); } catch {} });
 }
 
+function renderAdminKnockUI() {
+  const bar = document.getElementById('adminKnockBar');
+  const lobbyBox = document.getElementById('lobbyPendingKnocks');
+  const list = Object.values(state.arena.pendingKnocks || {});
+  if (!list.length) {
+    if (bar) { bar.innerHTML = ''; bar.classList.remove('show'); }
+    if (lobbyBox) { lobbyBox.innerHTML = ''; lobbyBox.style.display = 'none'; }
+    return;
+  }
+  const cardsHtml = list.map(k => `
+    <div class="knock-card">
+      <div>
+        <div style="font-weight:800;font-size:0.88rem;">🔔 ${esc(k.name)} wants to ${k.isRejoin ? 'REJOIN' : 'JOIN'} ${esc(state.arena.roomCode)}</div>
+        <div class="tiny">${k.isRejoin ? 'Returning participant (score will be restored)' : 'New participant requesting entry'}</div>
+      </div>
+      <div class="btn-row" style="gap:6px;">
+        <button class="btn btn-primary btn-sm" onclick="approveKnock('${esc(k.peerId)}')">✅ Allow</button>
+        <button class="btn btn-danger btn-sm" onclick="denyKnock('${esc(k.peerId)}')">❌ Deny</button>
+      </div>
+    </div>`).join('');
+  if (bar) { bar.innerHTML = cardsHtml; bar.classList.add('show'); }
+  if (lobbyBox) { lobbyBox.innerHTML = `<div class="tiny" style="font-weight:800;margin-bottom:6px;color:var(--accent);">PENDING JOIN REQUESTS (${list.length})</div>` + cardsHtml; lobbyBox.style.display = 'block'; }
+}
+
+function approveKnock(peerId) {
+  const k = state.arena.pendingKnocks[peerId];
+  if (!k) return;
+  delete state.arena.pendingKnocks[peerId];
+  renderAdminKnockUI();
+  admitParticipantHost(k.conn, k.name, k.playerKey);
+}
+
+function denyKnock(peerId) {
+  const k = state.arena.pendingKnocks[peerId];
+  if (!k) return;
+  delete state.arena.pendingKnocks[peerId];
+  renderAdminKnockUI();
+  try { k.conn.send({ type:'JOIN_DENIED', reason:'Admin declined the join request for this room.' }); } catch {}
+  setTimeout(() => { try { k.conn.close(); } catch {} }, 250);
+  toast(`Declined join request from ${k.name}.`, 'amber');
+}
+
+function admitParticipantHost(conn, name, pKey) {
+  const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (name || '').toLowerCase() && !p.isHost);
+  const assignedKey = existing ? Object.keys(state.arena.players).find(k => state.arena.players[k] === existing) : pKey;
+  if (existing) {
+    if (existing.peerId && existing.peerId !== conn.peer && state.arena.conns[existing.peerId]) {
+      try { state.arena.conns[existing.peerId].close(); } catch {}
+      delete state.arena.conns[existing.peerId];
+    }
+    existing.peerId = conn.peer;
+    existing.online = true;
+    existing.status = state.arena.status === 'live' ? (existing.answer !== null ? 'answered' : 'thinking') : 'lobby';
+  } else {
+    state.arena.players[assignedKey] = {
+      peerId:conn.peer, name:name||'Candidate', score:0,
+      status: state.arena.status === 'live' ? 'thinking' : 'lobby',
+      answer:null, ready:false, online:true
+    };
+  }
+  state.arena.conns[conn.peer] = conn;
+  saveArenaSession();
+  publishLiveRoomPresence(false);
+
+  if (state.arena.status === 'live') {
+    const curQ = state.arena.queue[state.arena.idx];
+    const chatKey = 'arena_' + state.arena.roomCode + '_' + (curQ?.id || '');
+    conn.send({
+      type:'REJOIN_LIVE_SYNC', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor,
+      queue:state.arena.queue, idx:state.arena.idx, timer:state.arena.timer, frozen:state.arena.frozen,
+      players:state.arena.players, chatThread:state.chat.threads[chatKey] || [],
+      squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts
+    });
+    toast(`✅ Allowed ${state.arena.players[assignedKey].name} into live match!`, 'green');
+  } else {
+    conn.send({
+      type:'JOIN_OK', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor,
+      players:state.arena.players, squadMessages:state.arena.squadMessages, peerDoubts:state.arena.peerDoubts
+    });
+    toast(`🎉 ${state.arena.players[assignedKey].name} entered the lobby!`, 'green');
+  }
+  broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
+  broadcastArena({ type:'ACTIVITY', text:`🎉 ${state.arena.players[assignedKey].name} joined the room!`, tone:'green' });
+  renderLobbyPlayers(); renderArenaScoreboard();
+}
+
 function handleHostData(conn, msg) {
   const pKey = msg.playerKey || conn.peer;
-  if (msg.type === 'JOIN_REQ' || msg.type === 'REJOIN_REQ') {
-    // Deduplicate by persistent playerKey OR matching name
-    const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (msg.name || '').toLowerCase() && !p.isHost);
-    if (state.arena.status === 'live' && !existing) {
-      conn.send({ type:'JOIN_REJECTED', reason:'Mock already in progress. Returning participants can rejoin with their original name.' });
-      return;
-    }
-    const assignedKey = existing ? Object.keys(state.arena.players).find(k => state.arena.players[k] === existing) : pKey;
-    if (existing) {
-      if (existing.peerId && existing.peerId !== conn.peer && state.arena.conns[existing.peerId]) {
-        try { state.arena.conns[existing.peerId].close(); } catch {}
-        delete state.arena.conns[existing.peerId];
-      }
-      existing.peerId = conn.peer; existing.online = true;
-    } else {
-      state.arena.players[assignedKey] = { peerId:conn.peer, name:msg.name||'Candidate', score:0, status:'lobby', answer:null, ready:false, online:true };
-    }
-    state.arena.conns[conn.peer] = conn;
-    saveArenaSession();
 
-    if (state.arena.status === 'live') {
-      const curQ = state.arena.queue[state.arena.idx];
-      const chatKey = 'arena_' + state.arena.roomCode + '_' + (curQ?.id || '');
-      conn.send({
-        type:'REJOIN_LIVE_SYNC', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor,
-        queue:state.arena.queue, idx:state.arena.idx, timer:state.arena.timer, frozen:state.arena.frozen,
-        players:state.arena.players, chatThread:state.chat.threads[chatKey] || []
-      });
-      toast(`🔄 ${state.arena.players[assignedKey].name} rejoined the live match!`, 'green');
+  if (msg.type === 'PROBE_ROOM') {
+    const activeCount = Object.values(state.arena.players).filter(p => p.online !== false || p.isHost).length;
+    conn.send({
+      type:'PROBE_REPLY', roomCode:state.arena.roomCode, hostName:state.arena.myName || 'Admin',
+      status:state.arena.status, playerCount:activeCount,
+      qIndex:state.arena.idx + 1, qTotal:state.arena.queue.length || parseInt(getVal('arenaQCount')||'10',10),
+      timeFactor:state.arena.timeFactor, requireApproval:state.arena.requireApproval
+    });
+    return;
+  }
+
+  if (msg.type === 'JOIN_REQ' || msg.type === 'REJOIN_REQ' || msg.type === 'JOIN_KNOCK') {
+    const existing = state.arena.players[pKey] || Object.values(state.arena.players).find(p => p.name.toLowerCase() === (msg.name || '').toLowerCase() && !p.isHost);
+    // Silent background auto-reconnect (e.g., phone call / WhatsApp switch) is admitted automatically if they didn't voluntarily leave
+    const isSilentReconnect = (msg.type === 'REJOIN_REQ' && !msg.explicitKnock && existing && existing.status !== 'left');
+    if (!state.arena.requireApproval || isSilentReconnect) {
+      admitParticipantHost(conn, msg.name || 'Candidate', pKey);
     } else {
-      conn.send({ type:'JOIN_OK', roomCode:state.arena.roomCode, assignedKey, timeFactor:state.arena.timeFactor, players:state.arena.players });
-      toast(`🎉 ${state.arena.players[assignedKey].name} joined the lobby!`, 'green');
+      // Queue for explicit Admin Permission!
+      state.arena.pendingKnocks[conn.peer] = {
+        peerId: conn.peer, conn, name: msg.name || 'Candidate', playerKey: pKey,
+        isRejoin: !!existing || !!msg.isRejoin, ts: Date.now()
+      };
+      conn.send({ type:'WAITING_APPROVAL', roomCode:state.arena.roomCode, hostName:state.arena.myName || 'Admin' });
+      playNotifyChime('knock');
+      renderAdminKnockUI();
+      toast(`🔔 ${msg.name || 'Candidate'} is requesting permission to enter!`, 'amber');
     }
-    broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
-    renderLobbyPlayers(); renderArenaScoreboard();
-  } else if (msg.type === 'PICK_ANSWER') {
+    return;
+  }
+
+  if (msg.type === 'PLAYER_LEFT') {
+    const p = state.arena.players[pKey] || Object.values(state.arena.players).find(x => x.peerId === conn.peer);
+    if (p) {
+      p.online = false; p.status = 'left';
+      delete state.arena.conns[conn.peer];
+      broadcastArena({ type:'PLAYERS_SYNC', players:state.arena.players });
+      broadcastArena({ type:'ACTIVITY', text:`🚪 ${p.name} left the room.`, tone:'amber' });
+      toast(`🚪 ${p.name} left the room.`, 'amber');
+      renderLobbyPlayers(); renderArenaScoreboard();
+      publishLiveRoomPresence(false);
+      // Ensure remaining players are never stuck waiting for someone who left!
+      if (state.arena.status === 'live') {
+        if (!state.arena.frozen) checkAllAnsweredHost();
+        else checkAllReadyHost();
+      }
+    }
+    return;
+  }
+
+  if (msg.type === 'PICK_ANSWER') {
     const p = state.arena.players[pKey]; if (!p || p.answer !== null) return;
     p.answer = msg.choice; p.status = 'answered';
     const q = state.arena.queue[state.arena.idx];
@@ -3619,77 +4190,139 @@ function handleHostData(conn, msg) {
     const qText = String(msg.query || '').trim(); if (!qText) return;
     if (state.arena.mentorBusy) { conn.send({ type:'ACTIVITY', text:'⏳ Room AI Mentor is answering another doubt...', tone:'amber' }); return; }
     processHostArenaMentor(p ? p.name : 'Guest', qText, msg.qId);
+  } else if (msg.type === 'SQUAD_CHAT_SEND') {
+    const p = state.arena.players[pKey];
+    const item = {
+      id:'SC_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
+      sender: p ? p.name : (msg.sender || 'Opponent'), isHost: !!(p && p.isHost),
+      text: String(msg.text || '').trim().slice(0, 500),
+      time: new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
+    };
+    if (!item.text) return;
+    state.arena.squadMessages.push(item);
+    state.arena.squadMessages = state.arena.squadMessages.slice(-80);
+    broadcastArena({ type:'SQUAD_CHAT_EVENT', item });
+    handleSquadChatEvent(item);
+    saveArenaSession();
+  } else if (msg.type === 'DOUBT_POST' || msg.type === 'DOUBT_ACCEPT' || msg.type === 'DOUBT_ANSWER' || msg.type === 'DOUBT_UPVOTE' || msg.type === 'DOUBT_RESOLVE') {
+    handleHostDoubtAction(pKey, msg);
   }
 }
 
+/* ==================== GUEST JOIN, KNOCK APPROVAL & BACKOFF RECONNECT ==================== */
 function scheduleGuestBackoff(code, name, pKey) {
   clearTimeout(state.arena.reconnectTimer);
-  if (!state.arena.isGuest || state.arena.status === 'ended' || state.arena.status === 'finished') return;
+  if (!state.arena.isGuest || state.arena.voluntaryLeft || state.arena.status === 'ended' || state.arena.status === 'finished') return;
   const delay = BACKOFF_MS[Math.min(state.arena.backoffStep, BACKOFF_MS.length - 1)];
   state.arena.backoffStep++;
   setArenaConnStatus(`🟡 Reconnecting (${state.arena.backoffStep})...`, 'amber');
-  setText('guestStatusMsg', `⏳ Waiting for Host (auto-retry #${state.arena.backoffStep} in ${Math.round(delay/1000)}s)...`);
+  setText('guestStatusMsg', `⏳ Connecting to Host (auto-retry #${state.arena.backoffStep} in ${Math.round(delay/1000)}s)...`);
   const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
-  state.arena.reconnectTimer = setTimeout(() => connectGuestToHost(code, name, pKey, true), delay);
+  state.arena.reconnectTimer = setTimeout(() => connectGuestToHost(code, name, pKey, true, state.arena.waitingApproval), delay);
 }
 
-async function joinRoomAsGuest(isRejoin = false) {
+async function joinRoomAsGuest(isRejoin = false, explicitKnock = true) {
   const name = getVal('guestNameInput').trim() || state.arena.myName || 'Candidate';
   const code = state.arena.roomCode;
   const pKey = state.arena.playerKey || getOrCreatePlayerKey();
   state.arena.myName = name; state.arena.playerKey = pKey; state.arena.backoffStep = 0;
-  setText('guestStatusMsg', (isRejoin ? 'Rejoining room ' : 'Connecting to room ') + code + '...');
+  state.arena.voluntaryLeft = false; state.arena.lastRoomCode = code;
+  setText('guestStatusMsg', (isRejoin ? 'Requesting rejoin to ' : 'Requesting entry to ') + code + '...');
   try {
     await loadPeerJs();
     try { state.arena.peer?.destroy(); } catch {}
     const peer = new Peer({ config: RTC_CFG });
     state.arena.peer = peer;
-    peer.on('open', id => { state.arena.myId = id; connectGuestToHost(code, name, pKey, isRejoin); });
-    peer.on('disconnected', () => { setArenaConnStatus('🟡 Reconnecting...', 'amber'); try { peer.reconnect(); } catch {} });
+    peer.on('open', id => { state.arena.myId = id; connectGuestToHost(code, name, pKey, isRejoin, explicitKnock); });
+    peer.on('disconnected', () => {
+      if (state.arena.voluntaryLeft) return;
+      setArenaConnStatus('🟡 Reconnecting...', 'amber');
+      try { peer.reconnect(); } catch {}
+    });
     peer.on('call', handleIncomingCall);
     peer.on('error', () => scheduleGuestBackoff(code, name, pKey));
     requestWakeLock();
   } catch (e) { setText('guestStatusMsg', '❌ ' + e.message); }
 }
 
-function connectGuestToHost(code, name, pKey, isRejoin) {
-  if (!state.arena.peer || state.arena.peer.destroyed) { joinRoomAsGuest(true); return; }
+function connectGuestToHost(code, name, pKey, isRejoin, explicitKnock = false) {
+  if (state.arena.voluntaryLeft) return;
+  if (!state.arena.peer || state.arena.peer.destroyed) { joinRoomAsGuest(isRejoin, explicitKnock); return; }
   const conn = state.arena.peer.connect(code, { reliable: true });
   state.arena.hostConn = conn;
   conn.on('open', () => {
     state.arena.backoffStep = 0;
     setArenaConnStatus('🟢 Connected', 'green');
-    conn.send({ type: isRejoin ? 'REJOIN_REQ' : 'JOIN_REQ', name, playerKey: pKey });
+    conn.send({
+      type: explicitKnock ? 'JOIN_KNOCK' : (isRejoin ? 'REJOIN_REQ' : 'JOIN_REQ'),
+      name, playerKey: pKey, isRejoin: !!isRejoin, explicitKnock: !!explicitKnock
+    });
   });
   conn.on('data', handleGuestData);
   conn.on('close', () => {
-    if (state.arena.status === 'lobby' || state.arena.status === 'live') {
+    if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
       toast('📶 Connection paused — auto-reconnecting to Host...', 'amber');
       scheduleGuestBackoff(code, name, pKey);
     }
   });
 }
 
+function retryKnockApproval() {
+  if (!state.arena.roomCode) return;
+  joinRoomAsGuest(true, true);
+  toast('🔄 Resent permission request to Admin!', 'amber');
+}
+function cancelPendingKnock() {
+  state.arena.waitingApproval = false;
+  state.arena.voluntaryLeft = true;
+  clearTimeout(state.arena.reconnectTimer);
+  try { state.arena.hostConn?.close(); state.arena.peer?.destroy(); } catch {}
+  resetArenaUI();
+  toast('Join request cancelled.');
+}
+
 function handleGuestData(msg) {
   if (msg.type === 'HEARTBEAT') { setArenaConnStatus('🟢 Live', 'green'); return; }
-  if (msg.type === 'JOIN_REJECTED') { setText('guestStatusMsg', '🔒 ' + msg.reason); toast(msg.reason, 'amber'); }
-  else if (msg.type === 'JOIN_OK') {
+  if (msg.type === 'WAITING_APPROVAL') {
+    state.arena.waitingApproval = true;
+    showArenaPanel('waiting');
+    setText('waitApprovalTitle', `Waiting for ${msg.hostName || 'Admin'}'s Approval...`);
+    setText('waitApprovalDesc', `Request sent for Room ${msg.roomCode}. Once Admin taps Allow, you'll enter automatically.`);
+    rememberKnownRoom({ roomCode:msg.roomCode, hostName:msg.hostName, status:'lobby' });
+  } else if (msg.type === 'JOIN_DENIED' || msg.type === 'JOIN_REJECTED') {
+    state.arena.waitingApproval = false;
+    state.arena.voluntaryLeft = true;
+    clearTimeout(state.arena.reconnectTimer);
+    try { state.arena.hostConn?.close(); } catch {}
+    toast('🔒 ' + (msg.reason || 'Join request declined by Admin.'), 'amber');
+    resetArenaUI();
+    setText('guestStatusMsg', '🔒 ' + (msg.reason || 'Declined by Admin'));
+  } else if (msg.type === 'JOIN_OK') {
+    state.arena.waitingApproval = false; state.arena.voluntaryLeft = false;
     state.arena.status = 'lobby'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.timeFactor = msg.timeFactor; state.arena.players = msg.players;
+    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
+    state.arena.lastRoomCode = msg.roomCode;
+    rememberKnownRoom({ roomCode:msg.roomCode, status:'lobby', timeFactor:msg.timeFactor });
     showArenaPanel('lobby'); setText('lobbyRoomBadge', 'ROOM: ' + msg.roomCode);
     setText('lobbyTimeBadge', `⏱️ ${msg.timeFactor}s / Q`);
     setText('btnEndLobby', '🚪 Leave Room'); setText('btnEndMatch', '🚪 Leave');
-    setArenaConnStatus('🟢 Online', 'green'); renderLobbyPlayers(); saveArenaSession();
+    setArenaConnStatus('🟢 Online', 'green'); renderLobbyPlayers(); updateSquadBadges(); saveArenaSession();
+    toast(`✅ Entered Room ${msg.roomCode}!`, 'green');
   } else if (msg.type === 'REJOIN_LIVE_SYNC') {
+    state.arena.waitingApproval = false; state.arena.voluntaryLeft = false;
     state.arena.status = 'live'; state.arena.playerKey = msg.assignedKey || state.arena.playerKey;
     state.arena.queue = msg.queue; state.arena.idx = msg.idx; state.arena.timeFactor = msg.timeFactor;
     state.arena.timer = msg.timer; state.arena.frozen = msg.frozen; state.arena.players = msg.players;
+    state.arena.squadMessages = msg.squadMessages || []; state.arena.peerDoubts = msg.peerDoubts || [];
+    state.arena.lastRoomCode = msg.roomCode;
+    rememberKnownRoom({ roomCode:msg.roomCode, status:'live', timeFactor:msg.timeFactor });
     const me = msg.players[state.arena.playerKey];
     state.arena.myAnswer = me ? me.answer : null; state.arena.myReady = me ? !!me.ready : false;
     const curQ = msg.queue[msg.idx];
     if (curQ && Array.isArray(msg.chatThread)) state.chat.threads['arena_' + state.arena.roomCode + '_' + curQ.id] = msg.chatThread;
-    setText('btnEndMatch', '🚪 Leave'); showArenaPanel('live'); renderRestoredArenaQuestion(); saveArenaSession();
-    toast('🔄 Seamlessly rejoined live study room!', 'green');
+    setText('btnEndMatch', '🚪 Leave'); showArenaPanel('live'); renderRestoredArenaQuestion(); updateSquadBadges(); saveArenaSession();
+    toast('🔄 Entered live study room!', 'green');
   } else if (msg.type === 'PLAYERS_SYNC') { state.arena.players = msg.players; renderLobbyPlayers(); renderArenaScoreboard(); updateFabNext(); }
   else if (msg.type === 'ACTIVITY') toast(msg.text, msg.tone || 'amber');
   else if (msg.type === 'MATCH_START') {
@@ -3699,16 +4332,23 @@ function handleGuestData(msg) {
   else if (msg.type === 'NEXT_Q') { state.arena.players = msg.players; startArenaQuestion(msg.idx); }
   else if (msg.type === 'MATCH_END') { state.arena.players = msg.players; finishArenaMatch(); }
   else if (msg.type === 'MENTOR_LOADING' || msg.type === 'MENTOR_RESPONSE' || msg.type === 'MENTOR_ERROR') handleArenaMentorEvent(msg);
-  else if (msg.type === 'HOST_ENDED') { clearSavedArenaSession(); showHostEndedModal('Hosting Ended by Admin.'); }
+  else if (msg.type === 'SQUAD_CHAT_EVENT') handleSquadChatEvent(msg.item);
+  else if (msg.type === 'DOUBTS_SYNC') handleDoubtsSync(msg.doubts, msg.announce);
+  else if (msg.type === 'HOST_ENDED') {
+    if (msg.finalPlayers) state.arena.players = msg.finalPlayers;
+    snapshotSeenArenaQuestions();
+    clearSavedArenaSession();
+    showHostEndedModal('The room admin has ended this live session. You can view your full results & answers below.', '🛑 Hosting Ended by Admin', false);
+  }
 }
 
 function reconnectArenaNow() {
   if (state.arena.status === 'idle') { reenterSavedArenaRoom(); return; }
-  state.arena.backoffStep = 0;
+  state.arena.backoffStep = 0; state.arena.voluntaryLeft = false;
   setArenaConnStatus('🟡 Rejoining...', 'amber');
   if (state.arena.isGuest) {
     if (state.arena.peer && state.arena.peer.disconnected && !state.arena.peer.destroyed) { try { state.arena.peer.reconnect(); } catch {} }
-    connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true);
+    connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true, false);
   } else {
     if (state.arena.peer && !state.arena.peer.destroyed && state.arena.peer.disconnected) { try { state.arena.peer.reconnect(); } catch {} }
     else if (!state.arena.peer || state.arena.peer.destroyed) initHostPeer(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true);
@@ -3718,20 +4358,312 @@ function reconnectArenaNow() {
   toast('🔄 Room sync requested!', 'green');
 }
 
-// Page Lifecycle Handlers (App Switching, Incoming Calls, Screen Lock, Network Drop)
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'hidden') {
     saveSoloProgress();
     saveArenaSession();
   } else if (document.visibilityState === 'visible') {
-    if (state.arena.status === 'lobby' || state.arena.status === 'live') {
+    if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
       requestWakeLock();
       reconnectArenaNow();
     }
   }
 });
-window.addEventListener('online', () => { if (state.arena.status === 'lobby' || state.arena.status === 'live') reconnectArenaNow(); });
+window.addEventListener('online', () => { if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) reconnectArenaNow(); });
 window.addEventListener('beforeunload', () => { saveSoloProgress(); saveArenaSession(); });
+
+/* ==================== OPPONENTS PEER CHAT + ASK OPPONENTS DOUBTS + RAISE HAND ==================== */
+function openSquadDrawer(tab = 'chat') {
+  state.arena.squadOpen = true;
+  state.arena.unreadSquad = 0;
+  setSquadTab(tab);
+  document.getElementById('squadChatModal').classList.add('open');
+  syncAutoFocus();
+  updateSquadBadges();
+  const q = state.arena.queue[state.arena.idx];
+  setText('doubtContextLabel', (state.arena.status === 'live' && q)
+    ? `📌 Linked to Q ${state.arena.idx + 1} (${q.shortSubject}) — Opponents can accept & answer:`
+    : '📌 Ask any APFC doubt to opponents in this room:');
+  setTimeout(() => document.getElementById(tab === 'chat' ? 'squadChatInput' : 'peerDoubtInput')?.focus(), 160);
+}
+function closeSquadDrawer() {
+  state.arena.squadOpen = false;
+  document.getElementById('squadChatModal').classList.remove('open');
+  syncAutoFocus();
+}
+function setSquadTab(tab) {
+  state.arena.squadTab = tab;
+  document.getElementById('squadTabChatBtn')?.classList.toggle('active', tab === 'chat');
+  document.getElementById('squadTabDoubtsBtn')?.classList.toggle('active', tab === 'doubts');
+  document.getElementById('squadPaneChat').style.display = tab === 'chat' ? 'flex' : 'none';
+  document.getElementById('squadPaneDoubts').style.display = tab === 'doubts' ? 'flex' : 'none';
+  if (tab === 'chat') renderSquadChat();
+  else renderPeerDoubts();
+}
+
+function sendSquadChat(preset) {
+  const inp = document.getElementById('squadChatInput');
+  const text = (preset || (inp ? inp.value : '')).trim();
+  if (!text) return;
+  if (!preset && inp) inp.value = '';
+  if (state.arena.isGuest) {
+    if (!state.arena.hostConn || !state.arena.hostConn.open) { toast('Not connected to room host.', 'amber'); return; }
+    state.arena.hostConn.send({ type:'SQUAD_CHAT_SEND', text, sender:state.arena.myName, playerKey:state.arena.playerKey });
+  } else {
+    const item = {
+      id:'SC_'+Date.now(), sender:state.arena.myName || 'Admin', isHost:true, text,
+      time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
+    };
+    state.arena.squadMessages.push(item);
+    state.arena.squadMessages = state.arena.squadMessages.slice(-80);
+    broadcastArena({ type:'SQUAD_CHAT_EVENT', item });
+    handleSquadChatEvent(item);
+    saveArenaSession();
+  }
+}
+function handleSquadChatEvent(item) {
+  if (!item) return;
+  if (!state.arena.squadMessages.some(m => m.id === item.id)) {
+    state.arena.squadMessages.push(item);
+    state.arena.squadMessages = state.arena.squadMessages.slice(-80);
+  }
+  if (!state.arena.squadOpen || state.arena.squadTab !== 'chat') {
+    if (item.sender !== state.arena.myName) {
+      state.arena.unreadSquad++;
+      toast(`💬 ${item.sender}: ${item.text.slice(0, 60)}`, 'green');
+    }
+  } else {
+    renderSquadChat();
+  }
+  updateSquadBadges();
+}
+function renderSquadChat() {
+  const box = document.getElementById('squadChatMessages');
+  if (!box) return;
+  if (!state.arena.squadMessages.length) {
+    box.innerHTML = `<div class="card-soft" style="text-align:center;margin:auto 0;padding:20px;">
+      <div style="font-size:28px;margin-bottom:6px;">💬</div>
+      <div style="font-weight:800;">Opponents Group Chat</div>
+      <div class="tiny" style="margin-top:4px;">Discuss questions, share shortcuts, or switch to the <b>🙋 Doubts & Hands</b> tab to ask a structured doubt!</div>
+    </div>`;
+    return;
+  }
+  box.innerHTML = state.arena.squadMessages.map(m => {
+    const isMe = m.sender === state.arena.myName;
+    return `<div class="chat-msg ${isMe ? 'user' : 'ai'}">
+      <div class="chat-msg-meta">
+        <span>${m.isHost ? '👑' : '👤'} ${esc(m.sender)} ${m.isHost ? '(Admin)' : ''}</span>
+        <span>${esc(m.time || '')}</span>
+      </div>
+      <div>${esc(m.text)}</div>
+    </div>`;
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+/* Peer Doubts & Raise Hand / Accept-to-Answer System */
+function postPeerDoubt(isHandOnly = false) {
+  const inp = document.getElementById('peerDoubtInput');
+  const q = state.arena.queue[state.arena.idx];
+  const qLabel = (state.arena.status === 'live' && q) ? `Q${state.arena.idx + 1} • ${q.shortSubject}` : 'General APFC Doubt';
+  const text = isHandOnly
+    ? `✋ Raised hand on ${qLabel} — looking for an opponent to explain!`
+    : (inp ? inp.value : '').trim();
+  if (!text) { toast('Type your doubt first, or tap ✋ Raise Hand!', 'amber'); return; }
+  if (!isHandOnly && inp) inp.value = '';
+
+  const payload = {
+    type:'DOUBT_POST', playerKey:state.arena.playerKey, sender:state.arena.myName || 'Participant',
+    text, qLabel, isHand:!!isHandOnly
+  };
+  if (state.arena.isGuest) {
+    if (!state.arena.hostConn || !state.arena.hostConn.open) { toast('Reconnecting to room...', 'amber'); return; }
+    state.arena.hostConn.send(payload);
+  } else {
+    handleHostDoubtAction(state.arena.playerKey, payload);
+  }
+}
+function raiseHandInRoom() {
+  postPeerDoubt(true);
+  if (!state.arena.squadOpen) openSquadDrawer('doubts');
+  else setSquadTab('doubts');
+}
+function acceptPeerDoubt(doubtId) {
+  const payload = { type:'DOUBT_ACCEPT', doubtId, playerKey:state.arena.playerKey, sender:state.arena.myName || 'Opponent' };
+  if (state.arena.isGuest) state.arena.hostConn?.send(payload);
+  else handleHostDoubtAction(state.arena.playerKey, payload);
+  setTimeout(() => document.getElementById('ansInput_' + doubtId)?.focus(), 140);
+}
+function submitPeerDoubtAnswer(doubtId) {
+  const inp = document.getElementById('ansInput_' + doubtId);
+  const text = (inp ? inp.value : '').trim();
+  if (!text) { toast('Write your answer before sending!', 'amber'); return; }
+  if (inp) inp.value = '';
+  const payload = { type:'DOUBT_ANSWER', doubtId, text, playerKey:state.arena.playerKey, sender:state.arena.myName || 'Opponent' };
+  if (state.arena.isGuest) state.arena.hostConn?.send(payload);
+  else handleHostDoubtAction(state.arena.playerKey, payload);
+}
+function upvotePeerAnswer(doubtId, ansId) {
+  const payload = { type:'DOUBT_UPVOTE', doubtId, ansId, playerKey:state.arena.playerKey };
+  if (state.arena.isGuest) state.arena.hostConn?.send(payload);
+  else handleHostDoubtAction(state.arena.playerKey, payload);
+}
+function resolvePeerDoubt(doubtId) {
+  const payload = { type:'DOUBT_RESOLVE', doubtId, playerKey:state.arena.playerKey, sender:state.arena.myName || 'Participant' };
+  if (state.arena.isGuest) state.arena.hostConn?.send(payload);
+  else handleHostDoubtAction(state.arena.playerKey, payload);
+}
+
+function handleHostDoubtAction(pKey, msg) {
+  const p = state.arena.players[pKey];
+  const actor = p ? p.name : (msg.sender || 'Participant');
+  let announce = null;
+
+  if (msg.type === 'DOUBT_POST') {
+    const d = {
+      id:'DB_'+Date.now()+'_'+Math.random().toString(36).slice(2,5),
+      askerKey:pKey, asker:actor, qLabel:msg.qLabel || 'Room Doubt',
+      text:String(msg.text || '').slice(0, 400), isHand:!!msg.isHand,
+      status:'open', acceptedBy:'', acceptedKey:'', answers:[],
+      time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
+    };
+    state.arena.peerDoubts.unshift(d);
+    state.arena.peerDoubts = state.arena.peerDoubts.slice(0, 40);
+    announce = { text: d.isHand ? `✋ ${actor} raised hand (${d.qLabel}) — tap Doubts to Accept & Answer!` : `🙋 ${actor} asked a doubt (${d.qLabel}) — tap to Accept & Answer!`, tone:'amber', chime:'hand' };
+  } else if (msg.type === 'DOUBT_ACCEPT') {
+    const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
+    if (d && d.status !== 'resolved') {
+      d.status = 'accepted'; d.acceptedBy = actor; d.acceptedKey = pKey;
+      announce = { text:`🤝 ${actor} accepted ${d.asker}'s doubt & is answering...`, tone:'green' };
+    }
+  } else if (msg.type === 'DOUBT_ANSWER') {
+    const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
+    if (d) {
+      d.answers.push({
+        id:'DA_'+Date.now(), by:actor, byKey:pKey,
+        text:String(msg.text || '').slice(0, 800), votes:[],
+        time:new Date().toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' })
+      });
+      d.status = 'answered';
+      announce = { text:`💡 ${actor} answered ${d.asker}'s doubt! Everyone can view it now.`, tone:'green', chime:'msg' };
+    }
+  } else if (msg.type === 'DOUBT_UPVOTE') {
+    const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
+    const a = d?.answers.find(x => x.id === msg.ansId);
+    if (a) {
+      if (!a.votes.includes(pKey)) a.votes.push(pKey);
+      else a.votes = a.votes.filter(x => x !== pKey);
+    }
+  } else if (msg.type === 'DOUBT_RESOLVE') {
+    const d = state.arena.peerDoubts.find(x => x.id === msg.doubtId);
+    if (d) {
+      d.status = 'resolved';
+      announce = { text:`✅ ${d.asker}'s doubt marked Resolved!`, tone:'green' };
+    }
+  }
+
+  broadcastArena({ type:'DOUBTS_SYNC', doubts:state.arena.peerDoubts, announce });
+  handleDoubtsSync(state.arena.peerDoubts, announce);
+  saveArenaSession();
+}
+
+function handleDoubtsSync(doubts, announce) {
+  state.arena.peerDoubts = Array.isArray(doubts) ? doubts : [];
+  if (announce && announce.text) {
+    toast(announce.text, announce.tone || 'amber');
+    if (announce.chime) playNotifyChime(announce.chime);
+  }
+  if (!state.arena.squadOpen || state.arena.squadTab !== 'doubts') {
+    if (announce) state.arena.unreadSquad++;
+  } else {
+    renderPeerDoubts();
+  }
+  updateSquadBadges();
+}
+
+function renderPeerDoubts() {
+  const box = document.getElementById('squadDoubtsList');
+  if (!box) return;
+  if (!state.arena.peerDoubts.length) {
+    box.innerHTML = `<div class="card-soft" style="text-align:center;margin:auto 0;padding:20px;">
+      <div style="font-size:28px;margin-bottom:6px;">🙋</div>
+      <div style="font-weight:800;">No Peer Doubts or Raised Hands Yet</div>
+      <div class="tiny" style="margin-top:4px;">Ask a doubt above or tap <b>✋ Raise Hand</b>. Any opponent in the room can click <b>🤝 Accept & Answer</b> and share the explanation with everyone!</div>
+    </div>`;
+    return;
+  }
+  box.innerHTML = state.arena.peerDoubts.map(d => {
+    const isAsker = d.askerKey === state.arena.playerKey;
+    const isAcceptedByMe = d.acceptedKey === state.arena.playerKey;
+    const canResolve = isAsker || !state.arena.isGuest;
+    const cardCls = d.status === 'resolved' ? 'resolved' : (d.status === 'accepted' ? 'accepted' : 'hand-open');
+    const stPill = d.status === 'resolved'
+      ? '<span class="pill green">✅ Resolved</span>'
+      : (d.status === 'answered'
+        ? '<span class="pill accent">💡 Answered</span>'
+        : (d.status === 'accepted'
+          ? `<span class="pill purple">🤝 Answering: ${esc(d.acceptedBy)}</span>`
+          : '<span class="pill amber">🟡 Open — Needs Answer</span>'));
+
+    const ansHtml = (d.answers || []).map(a => `
+      <div class="doubt-ans-item">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+          <b style="color:var(--accent);font-size:0.78rem;">💡 ${esc(a.by)} <span class="tiny">• ${esc(a.time)}</span></b>
+          <div class="btn-row" style="gap:4px;">
+            <button class="btn btn-sm" style="min-height:24px;padding:2px 7px;font-size:0.68rem;" onclick="speakPeerAnswer('${esc(d.id)}','${esc(a.id)}')">🔊</button>
+            <button class="btn btn-sm" style="min-height:24px;padding:2px 7px;font-size:0.68rem;" onclick="upvotePeerAnswer('${esc(d.id)}','${esc(a.id)}')">👍 ${(a.votes||[]).length}</button>
+          </div>
+        </div>
+        <div>${esc(a.text)}</div>
+      </div>`).join('');
+
+    const showComposer = (d.status !== 'resolved') && (isAcceptedByMe || d.status === 'answered');
+    return `<div class="doubt-card ${cardCls}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span class="pill">${esc(d.qLabel)}</span>
+        ${stPill}
+      </div>
+      <div style="font-weight:800;font-size:0.88rem;">${d.isHand ? '✋' : '🙋'} ${esc(d.asker)}: <span style="font-weight:600;">${esc(d.text)}</span></div>
+      ${ansHtml}
+      <div class="btn-row" style="gap:6px;">
+        ${(!isAsker && d.status === 'open') ? `<button class="btn btn-primary btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}')">🤝 Accept & Answer</button>` : ''}
+        ${(!isAsker && d.status === 'accepted' && !isAcceptedByMe) ? `<button class="btn btn-sm" onclick="acceptPeerDoubt('${esc(d.id)}')">➕ Help Answer Too</button>` : ''}
+        ${(canResolve && d.status !== 'resolved') ? `<button class="btn btn-sm" onclick="resolvePeerDoubt('${esc(d.id)}')">✅ Mark Resolved</button>` : ''}
+      </div>
+      ${showComposer ? `<div style="display:flex;gap:6px;margin-top:4px;">
+        <input class="field" id="ansInput_${esc(d.id)}" style="padding:7px 10px;font-size:0.84rem;" placeholder="Write your answer for everyone in the room..." onkeydown="if(event.key==='Enter')submitPeerDoubtAnswer('${esc(d.id)}')">
+        <button class="btn btn-primary btn-sm" onclick="submitPeerDoubtAnswer('${esc(d.id)}')">📤 Send</button>
+      </div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function speakPeerAnswer(doubtId, ansId) {
+  const d = (state.arena.peerDoubts || []).find(x => x.id === doubtId);
+  const a = d?.answers?.find(x => x.id === ansId);
+  if (a) speakText(`${a.by} answered: ${a.text}`, 'Reading Opponent Answer');
+}
+function speakReviewItem(idx) {
+  const h = (state.arena.history || [])[idx];
+  if (!h || !h.q) return;
+  const q = h.q, letters = ['A','B','C','D'];
+  const rLet = letters[q.answer];
+  const why = (q.rationale?.[q.answer] || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
+  speakText(`Question ${idx+1}. Correct answer is Option ${rLet}, ${q.options[q.answer]}. ${why}`, `Reading Q${idx+1} Answer`);
+}
+function updateSquadBadges() {
+  const openCount = (state.arena.peerDoubts || []).filter(d => d.status === 'open' || d.status === 'accepted').length;
+  const unread = state.arena.unreadSquad || 0;
+  ['lobbySquadBadge', 'liveSquadBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (unread > 0) { el.textContent = unread; el.style.display = 'inline-flex'; }
+    else el.style.display = 'none';
+  });
+  setText('liveHandCount', openCount ? `(${openCount})` : '');
+  setText('arenaDoubtBadge', state.arena.peerDoubts.length ? `(${state.arena.peerDoubts.length})` : '');
+  setText('squadDoubtsCount', openCount ? `(${openCount})` : '');
+}
 
 /* ==================== ARENA SHARED ROOM AI MENTOR ==================== */
 async function processHostArenaMentor(askerName, query, qId) {
@@ -3783,7 +4715,7 @@ function updateArenaChatBadge() {
   badge.textContent = cnt ? `(${cnt})` : '';
 }
 
-/* ==================== ARENA MATCH EXECUTION ==================== */
+/* ==================== ARENA MATCH EXECUTION & GUARANTEED EXIT / FULL REVIEW ==================== */
 function hostStartMatch() {
   const pool = state.questions.filter(q => state.arena.selectedSubjs.has(q.subjectId));
   let unseen = shuffle(pool.filter(q => !state.seenIds.has(q.id)));
@@ -3792,19 +4724,21 @@ function hostStartMatch() {
   const queue = unseen.slice(0, count);
   if (!queue.length) { toast('No questions in selected modules!', 'amber'); return; }
   state.arena.status = 'live'; state.arena.queue = queue; state.arena.history = [];
-  Object.values(state.arena.players).forEach(p => { p.score = 0; p.answer = null; p.ready = false; p.status = 'thinking'; });
+  Object.values(state.arena.players).forEach(p => { if (p.status !== 'left') { p.score = 0; p.answer = null; p.ready = false; p.status = 'thinking'; } });
   broadcastArena({ type:'MATCH_START', queue, timeFactor:state.arena.timeFactor });
+  publishLiveRoomPresence(false);
   showArenaPanel('live'); startArenaQuestion(0);
 }
 function startArenaQuestion(idx) {
   clearInterval(state.arena.timerInt); stopTts();
   state.arena.idx = idx; state.arena.frozen = false; state.arena.myAnswer = null; state.arena.myReady = false;
   state.arena.mentorBusy = false; state.ui.focusManualOff = false;
-  Object.values(state.arena.players).forEach(p => { p.answer = null; p.ready = false; p.status = 'thinking'; });
+  Object.values(state.arena.players).forEach(p => { if (p.status !== 'left') { p.answer = null; p.ready = false; p.status = 'thinking'; } });
   const q = state.arena.queue[idx];
   state.seenIds.add(q.id); saveUserProgress();
   state.arena.timer = state.arena.timeFactor;
   renderArenaQuestionUI(); startArenaCountdown(); saveArenaSession();
+  if (!state.arena.isGuest) publishLiveRoomPresence(false);
 }
 function renderRestoredArenaQuestion() {
   clearInterval(state.arena.timerInt); renderArenaQuestionUI();
@@ -3827,7 +4761,7 @@ function renderArenaQuestionUI() {
       <span class="opt-left"><span class="opt-letter">${letters[i]}</span><span>${esc(formatMath(op))}</span></span>
     </button>`;
   }).join('');
-  updateArenaTimerDisplay(); renderArenaScoreboard(); updateArenaChatBadge(); syncAutoFocus(); updateFabNext();
+  updateArenaTimerDisplay(); renderArenaScoreboard(); updateArenaChatBadge(); updateSquadBadges(); syncAutoFocus(); updateFabNext();
 }
 function startArenaCountdown() {
   clearInterval(state.arena.timerInt);
@@ -3836,7 +4770,7 @@ function startArenaCountdown() {
     if (state.arena.timer <= 0) {
       clearInterval(state.arena.timerInt);
       if (!state.arena.isGuest) {
-        Object.values(state.arena.players).forEach(p => { if (p.answer === null) { p.answer = -1; p.status = 'answered'; } });
+        Object.values(state.arena.players).forEach(p => { if (p.status !== 'left' && p.answer === null) { p.answer = -1; p.status = 'answered'; } });
         broadcastArena({ type:'FREEZE_REVEAL', players:state.arena.players });
         freezeAndRevealArena();
       }
@@ -3867,7 +4801,7 @@ function pickArenaOption(choice) {
   saveArenaSession();
 }
 function checkAllAnsweredHost() {
-  const active = Object.values(state.arena.players).filter(p => p.online !== false || p.isHost);
+  const active = Object.values(state.arena.players).filter(p => p.status !== 'left' && (p.online !== false || p.isHost));
   if (active.length && active.every(p => p.answer !== null) && !state.arena.frozen) {
     broadcastArena({ type:'FREEZE_REVEAL', players:state.arena.players });
     freezeAndRevealArena();
@@ -3885,7 +4819,7 @@ function freezeAndRevealArena(isRestore = false) {
   });
   renderAnalysisBlock('arena', q, chosen);
   document.getElementById('arenaAnalysisCard').style.display = 'block';
-  renderArenaScoreboard(); updateArenaChatBadge(); syncAutoFocus(); updateFabNext(); saveArenaSession();
+  renderArenaScoreboard(); updateArenaChatBadge(); updateSquadBadges(); syncAutoFocus(); updateFabNext(); saveArenaSession();
 }
 function markArenaReady() {
   if (!state.arena.frozen || state.arena.myReady) return;
@@ -3900,11 +4834,11 @@ function markArenaReady() {
   updateFabNext();
 }
 function checkAllReadyHost() {
-  const active = Object.values(state.arena.players).filter(p => p.online !== false || p.isHost);
-  if (!active.every(p => p.ready)) return;
+  const active = Object.values(state.arena.players).filter(p => p.status !== 'left' && (p.online !== false || p.isHost));
+  if (!active.length || !active.every(p => p.ready)) return;
   const nxt = state.arena.idx + 1;
   if (nxt < state.arena.queue.length) {
-    Object.values(state.arena.players).forEach(p => { p.answer = null; p.ready = false; p.status = 'thinking'; });
+    Object.values(state.arena.players).forEach(p => { if (p.status !== 'left') { p.answer = null; p.ready = false; p.status = 'thinking'; } });
     broadcastArena({ type:'NEXT_Q', idx:nxt, players:state.arena.players });
     startArenaQuestion(nxt);
   } else {
@@ -3912,81 +4846,224 @@ function checkAllReadyHost() {
     finishArenaMatch();
   }
 }
+
 function renderLobbyPlayers() {
   const el = document.getElementById('lobbyPlayersList'); if (!el) return;
-  el.innerHTML = Object.values(state.arena.players).map(p =>
-    `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;">
+  el.innerHTML = Object.values(state.arena.players).map(p => {
+    const cls = p.status === 'left' ? 'red' : (p.online === false ? 'amber' : 'green');
+    const txt = p.status === 'left' ? 'Left Room' : (p.online === false ? 'Away (Preserved)' : 'Ready');
+    return `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;">
       <b>${esc(p.name)} ${p.isHost ? '(Admin Host)' : ''}</b>
-      <span class="pill ${p.online === false ? 'amber' : 'green'}">${p.online === false ? 'Away (Preserved)' : 'Ready'}</span>
-    </div>`
-  ).join('');
+      <span class="pill ${cls}">${txt}</span>
+    </div>`;
+  }).join('');
 }
 function renderArenaScoreboard() {
   const el = document.getElementById('arenaScoreboard'); if (!el) return;
   const letters = ['A', 'B', 'C', 'D'];
   el.innerHTML = Object.values(state.arena.players).map(p => {
-    let badge = p.online === false ? '📱 Away' : '🤔 Thinking';
-    if (p.ready) badge = '✅ Ready';
-    else if (p.answer !== null) badge = state.arena.frozen ? `Pick: ${p.answer>=0?letters[p.answer]:'Skip'}` : '🔒 Locked';
-    return `<span class="pill ${p.ready?'green':(p.answer!==null?'amber':'')}">${esc(p.name)}: <b>${p.score}</b> • ${badge}</span>`;
+    let badge = p.status === 'left' ? '🚪 Left' : (p.online === false ? '📱 Away' : '🤔 Thinking');
+    if (p.status !== 'left') {
+      if (p.ready) badge = '✅ Ready';
+      else if (p.answer !== null) badge = state.arena.frozen ? `Pick: ${p.answer>=0?letters[p.answer]:'Skip'}` : '🔒 Locked';
+    }
+    return `<span class="pill ${p.status==='left'?'red':(p.ready?'green':(p.answer!==null?'amber':''))}">${esc(p.name)}: <b>${p.score}</b> • ${badge}</span>`;
   }).join('');
 }
-function finishArenaMatch() {
-  clearInterval(state.arena.timerInt); state.arena.status = 'finished'; clearSavedArenaSession();
-  showArenaPanel('finish'); syncAutoFocus(); updateFabNext();
-  const sorted = Object.values(state.arena.players).sort((a, b) => b.score - a.score);
-  document.getElementById('arenaFinalBoard').innerHTML = sorted.map((p, i) =>
-    `<div class="card-soft" style="display:flex;justify-content:space-between;margin-bottom:6px;"><b>#${i+1} ${esc(p.name)}</b><span class="pill accent">${p.score} Marks</span></div>`
-  ).join('');
-  renderFullReviewList(); fireConfetti();
-  logActivity('⚔️', `Completed Arena Match in ${state.arena.roomCode}`);
-}
-function renderFullReviewList() {
-  const letters = ['A', 'B', 'C', 'D'];
-  document.getElementById('arenaFullReviewList').innerHTML = state.arena.history.map((h, i) => `
-    <div class="card-soft" style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-        <span class="pill accent">Q${i+1} • ${esc(h.q.shortSubject)}</span>
-        <span class="pill ${h.chosen === h.q.answer ? 'green' : 'red'}">Your: ${h.chosen>=0?letters[h.chosen]:'Skip'} | Right: ${letters[h.q.answer]}</span>
-      </div>
-      ${renderQuestionHTML(h.q.question)}
-      <div class="insight-box concept" style="margin-top:8px;"><b>Concept:</b> ${esc(formatMath(h.q.keyTakeaway || ''))}</div>
-    </div>`).join('');
-}
-function endOrLeaveArena() {
-  if (!state.arena.isGuest && !confirm('End hosting for ALL participants in this study room?')) return;
-  clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
-  clearSavedArenaSession();
-  if (!state.arena.isGuest) {
-    broadcastArena({ type:'HOST_ENDED' });
-    setTimeout(() => { try { state.arena.peer?.destroy(); } catch {} }, 300);
-    stopMedia(); resetArenaUI(); toast('Hosting ended for all participants.', 'amber');
-  } else {
-    try { state.arena.hostConn?.close(); state.arena.peer?.destroy(); } catch {}
-    stopMedia(); showHostEndedModal('You left the live study room.');
+
+/* Guarantee every seen question up to current idx is captured for full answer review! */
+function snapshotSeenArenaQuestions() {
+  if (!state.arena.queue.length) return;
+  const limit = Math.min(state.arena.idx, state.arena.queue.length - 1);
+  for (let i = 0; i <= limit; i++) {
+    const q = state.arena.queue[i];
+    if (!q) continue;
+    if (!state.arena.history.some(h => h.q.id === q.id)) {
+      const chosen = (i === state.arena.idx && state.arena.myAnswer !== null) ? state.arena.myAnswer : -1;
+      state.arena.history.push({ q, chosen });
+    }
   }
 }
-function showHostEndedModal(reason) {
+
+function renderFinalScoreboard() {
+  const sorted = Object.values(state.arena.players).sort((a, b) => b.score - a.score);
+  const el = document.getElementById('arenaFinalBoard');
+  if (!el) return;
+  el.innerHTML = sorted.length
+    ? `<div class="h3" style="margin-bottom:8px;">🏆 Final Scoreboard</div>` + sorted.map((p, i) =>
+        `<div class="card-soft" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding:10px 13px;">
+          <b>#${i+1} ${esc(p.name)} ${p.isHost ? '(Admin)' : ''}</b>
+          <span class="pill accent">${p.score} Marks</span>
+        </div>`
+      ).join('')
+    : '';
+}
+
+function renderFullReviewList() {
+  const letters = ['A', 'B', 'C', 'D'];
+  const el = document.getElementById('arenaFullReviewList');
+  if (!el) return;
+  if (!state.arena.history.length) {
+    el.innerHTML = `<div class="card-soft muted" style="text-align:center;padding:20px;">No questions were attempted before exiting the room.</div>`;
+    return;
+  }
+  el.innerHTML = `<div class="h3" style="margin:12px 0 10px;">📖 Detailed Question-by-Question Answers & Explanations (${state.arena.history.length})</div>` +
+    state.arena.history.map((h, i) => {
+      const q = h.q;
+      const rLet = letters[q.answer];
+      const rightWhy = formatMath((q.rationale && q.rationale[q.answer]) || q.keyTakeaway || '').replace(/^Correct:\s*/i, '');
+      const statusCls = h.chosen === q.answer ? 'green' : (h.chosen >= 0 ? 'red' : 'amber');
+      const statusLbl = h.chosen === q.answer ? '✅ Correct (+2.50)' : (h.chosen >= 0 ? `❌ Picked ${letters[h.chosen]} (−0.833)` : '⏱️ Unattempted (0)');
+      const wrongList = (q.options || []).map((op, oi) => {
+        if (oi === q.answer) return '';
+        const rw = formatMath((q.rationale && q.rationale[oi]) || 'Incorrect option.').replace(/^Incorrect:\s*/i, '');
+        return `<div class="wrong-row"><span class="wrong-badge">${letters[oi]}</span><div><b>${esc(formatMath(op))}</b><div class="tiny">${esc(rw)}</div></div></div>`;
+      }).join('');
+      return `<div class="card" style="margin-bottom:12px;padding:15px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+          <span class="pill accent">Q${i+1} • ${esc(q.shortSubject || q.subject)} • ${esc(q.difficulty || 'UPSC')}</span>
+          <div class="btn-row" style="gap:6px;">
+            <span class="pill ${statusCls}">${statusLbl}</span>
+            <button class="btn btn-sm" style="min-height:28px;padding:3px 9px;" onclick="speakReviewItem(${i})">🔊</button>
+          </div>
+        </div>
+        ${renderQuestionHTML(q.question)}
+        <div class="verdict-card ok" style="margin-top:10px;margin-bottom:10px;">
+          <div class="verdict-top"><span>✅ Correct Answer: ${rLet} — ${esc(formatMath(q.options[q.answer] || ''))}</span></div>
+          <div class="verdict-why"><b>Why Correct:</b> ${esc(rightWhy)}</div>
+        </div>
+        <details class="acc-panel" style="margin-bottom:8px;">
+          <summary><span>❌ Why Other Options Are Incorrect</span><span class="tiny">Tap to expand</span></summary>
+          <div class="wrong-list">${wrongList}</div>
+        </details>
+        <div class="insight-box concept" style="margin-bottom:6px;"><b>💡 Concept:</b> ${esc(formatMath(q.keyTakeaway || rightWhy))}</div>
+        <div class="insight-box trap"><b>⚠️ Exam Tip:</b> ${esc(formatMath(q.trapAlert || 'Review qualifiers and statutory thresholds carefully.'))}</div>
+      </div>`;
+    }).join('');
+}
+
+function finishArenaMatch() {
+  clearInterval(state.arena.timerInt); state.arena.status = 'finished'; clearSavedArenaSession();
+  if (!state.arena.isGuest) publishLiveRoomPresence(true);
+  snapshotSeenArenaQuestions();
+  setText('finishCardTitle', '🏁 Match Complete — Results & Full Answer Review');
+  const rBtn = document.getElementById('btnFinishRejoin'); if (rBtn) rBtn.style.display = 'none';
+  showArenaPanel('finish'); syncAutoFocus(); updateFabNext();
+  renderFinalScoreboard();
+  renderFullReviewList();
+  fireConfetti();
+  logActivity('⚔️', `Completed Live Room Match in ${state.arena.roomCode}`);
+}
+
+function endOrLeaveArena() {
+  if (!state.arena.isGuest) {
+    if (!confirm('End hosting for ALL participants in this study room?')) return;
+    clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
+    snapshotSeenArenaQuestions();
+    broadcastArena({ type:'HOST_ENDED', finalPlayers:state.arena.players });
+    publishLiveRoomPresence(true);
+    clearSavedArenaSession();
+    state.arena.pendingKnocks = {}; renderAdminKnockUI();
+    setTimeout(() => { try { state.arena.peer?.destroy(); } catch {} }, 250);
+    stopMedia(); closeSquadDrawer();
+    if (state.arena.history.length) {
+      showHostEndedModal('Hosting ended for all participants. Review your results & solutions below or exit.', '🛑 Hosting Ended by Admin', false);
+    } else {
+      resetArenaUI();
+      toast('Hosting ended for all participants.', 'amber');
+    }
+  } else {
+    if (state.arena.status === 'live' && !confirm('Leave this live mock? You will get your score & full answer review and can request to rejoin anytime.')) return;
+    state.arena.voluntaryLeft = true;
+    clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
+    snapshotSeenArenaQuestions();
+    state.arena.lastRoomCode = state.arena.roomCode || state.arena.lastRoomCode;
+    rememberKnownRoom({ roomCode:state.arena.lastRoomCode, status:state.arena.status, timeFactor:state.arena.timeFactor });
+    try { state.arena.hostConn?.send({ type:'PLAYER_LEFT', playerKey:state.arena.playerKey, name:state.arena.myName }); } catch {}
+    setTimeout(() => { try { state.arena.hostConn?.close(); state.arena.peer?.destroy(); } catch {} }, 150);
+    clearSavedArenaSession();
+    stopMedia(); closeSquadDrawer();
+    showHostEndedModal('You have cleanly left the study room. View your results & full answers below, request to rejoin, or exit to Live Rooms.', '🚪 You Left the Study Room', true);
+  }
+}
+
+function showHostEndedModal(reason, customTitle = '🛑 Hosting Ended by Admin', allowRejoin = false) {
   clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
   state.arena.status = 'ended'; stopMedia();
-  setText('endedTitle', 'Hosting Ended by Admin'); setText('endedDesc', reason);
+  setText('endedIcon', allowRejoin ? '🚪' : '🛑');
+  setText('endedTitle', customTitle);
+  setText('endedDesc', reason);
   const me = state.arena.players[state.arena.playerKey];
-  document.getElementById('endedStats').innerHTML = `<b>Attempted:</b> ${state.arena.history.length} Qs • <b>Score:</b> ${me ? me.score : 0} Marks`;
-  document.getElementById('endedModal').classList.add('open'); syncAutoFocus(); updateFabNext();
+  const rightCnt = state.arena.history.filter(h => h.chosen === h.q.answer).length;
+  const wrongCnt = state.arena.history.filter(h => h.chosen >= 0 && h.chosen !== h.q.answer).length;
+  document.getElementById('endedStats').innerHTML = `<b>Questions Reviewed:</b> ${state.arena.history.length} • <b>Correct:</b> ${rightCnt} • <b>Wrong:</b> ${wrongCnt} • <b>Score:</b> ${me ? me.score : 0} Marks`;
+  const revBtn = document.getElementById('btnEndedReview');
+  if (revBtn) revBtn.style.display = state.arena.history.length ? 'inline-flex' : 'none';
+  const rejBtn = document.getElementById('btnEndedRejoin');
+  if (rejBtn) rejBtn.style.display = (allowRejoin && state.arena.lastRoomCode) ? 'inline-flex' : 'none';
+  document.getElementById('endedModal').classList.add('open');
+  syncAutoFocus(); updateFabNext();
 }
-function closeEndedModal(openReview) {
+
+function closeEndedModal(action) {
   document.getElementById('endedModal').classList.remove('open');
-  if (openReview && state.arena.history.length) { showArenaPanel('finish'); renderFullReviewList(); }
-  else if (!state.arena.isGuest) resetArenaUI();
+  if (action === 'review' || action === true) {
+    setText('finishCardTitle', '📊 Your Session Results & Full Answers');
+    const rBtn = document.getElementById('btnFinishRejoin');
+    if (rBtn) rBtn.style.display = (state.arena.isGuest && state.arena.lastRoomCode) ? 'inline-flex' : 'none';
+    renderFinalScoreboard();
+    renderFullReviewList();
+    showArenaPanel('finish');
+    syncAutoFocus(); updateFabNext();
+  } else if (action === 'rejoin') {
+    knockRoomByCode(state.arena.lastRoomCode || state.arena.roomCode, true);
+  } else {
+    // Guaranteed clean exit out of the room for BOTH Host and Guest!
+    resetArenaUI();
+  }
 }
+
+function requestRejoinFromFinish() {
+  const code = state.arena.lastRoomCode || state.arena.roomCode;
+  if (code) knockRoomByCode(code, true);
+  else resetArenaUI();
+}
+
+function exitGuestModeToApp() {
+  state.arena.isGuest = false;
+  document.body.classList.remove('guest-mode');
+  const url = new URL(window.location.href);
+  url.searchParams.delete('room');
+  window.history.replaceState({}, '', url.toString());
+  resetArenaUI();
+  switchTab('home');
+  toast('Opened full APFC 2026 Pro workspace!', 'green');
+}
+
 function showArenaPanel(which) {
-  ['arenaGuestJoin','arenaHostSetup','arenaLobby','arenaLive','arenaFinishCard'].forEach(id => {
+  ['arenaGuestJoin','arenaWaitingApproval','liveRoomsDirectoryCard','arenaHostSetup','arenaLobby','arenaLive','arenaFinishCard'].forEach(id => {
     const el = document.getElementById(id); if (el) el.style.display = 'none';
   });
-  const t = document.getElementById({ guest:'arenaGuestJoin', setup:'arenaHostSetup', lobby:'arenaLobby', live:'arenaLive', finish:'arenaFinishCard' }[which]);
-  if (t) t.style.display = 'block';
+  if (which === 'idle') {
+    document.getElementById('liveRoomsDirectoryCard').style.display = 'block';
+    if (state.arena.isGuest) document.getElementById('arenaGuestJoin').style.display = 'block';
+    else document.getElementById('arenaHostSetup').style.display = 'block';
+    return;
+  }
+  const map = { guest:'arenaGuestJoin', waiting:'arenaWaitingApproval', setup:'arenaHostSetup', lobby:'arenaLobby', live:'arenaLive', finish:'arenaFinishCard' };
+  const t = document.getElementById(map[which]); if (t) t.style.display = 'block';
+  if (which === 'guest') document.getElementById('liveRoomsDirectoryCard').style.display = 'block';
 }
-function resetArenaUI() { state.arena.status = 'idle'; showArenaPanel(state.arena.isGuest ? 'guest' : 'setup'); syncAutoFocus(); updateFabNext(); checkSavedArenaBanner(); }
+
+function resetArenaUI() {
+  clearInterval(state.arena.timerInt); clearInterval(state.arena.heartbeatInt); clearTimeout(state.arena.reconnectTimer);
+  state.arena.status = 'idle'; state.arena.waitingApproval = false;
+  state.arena.pendingKnocks = {}; renderAdminKnockUI();
+  stopMedia(); closeSquadDrawer();
+  showArenaPanel('idle');
+  syncAutoFocus(); updateFabNext(); checkSavedArenaBanner();
+  refreshLiveRoomsDirectory(false);
+}
 function copyInviteLink() {
   const v = getVal('inviteLinkField');
   navigator.clipboard?.writeText(v).then(() => toast('Invite link copied! Safe to switch to WhatsApp.', 'green')).catch(() => toast(v));
@@ -4118,7 +5195,7 @@ document.addEventListener('keydown', e => {
 
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
   const k = e.key.toLowerCase();
-  if (k === 'escape' && state.chat.open) { closeAiChat(); return; }
+  if (k === 'escape') { if (state.chat.open) { closeAiChat(); return; } if (state.arena.squadOpen) { closeSquadDrawer(); return; } }
   if (state.activeTab === 'solo') {
     if (['a','b','c','d'].includes(k)) pickSoloOption(['a','b','c','d'].indexOf(k));
     if (k === 'enter' || k === 'n' || e.key === 'ArrowRight') soloStep(1);
@@ -4154,14 +5231,18 @@ document.addEventListener('keydown', e => {
   const roomParam = new URLSearchParams(window.location.search).get('room');
   if (roomParam) {
     state.arena.isGuest = true; state.arena.roomCode = roomParam.trim().toUpperCase();
+    state.arena.lastRoomCode = state.arena.roomCode;
+    rememberKnownRoom({ roomCode: state.arena.roomCode, status: 'lobby' });
     document.body.classList.add('guest-mode');
     switchTab('arena'); showArenaPanel('guest');
     setText('guestRoomText', 'Room Code: ' + state.arena.roomCode);
     const saved = lsGet('active_arena_session', null);
     if (saved && saved.roomCode === state.arena.roomCode && saved.myName) {
       setVal('guestNameInput', saved.myName);
+      setVal('dirJoinNameInput', saved.myName);
       const rBtn = document.getElementById('btnGuestRejoin'); if (rBtn) rBtn.style.display = 'inline-flex';
     }
+    refreshLiveRoomsDirectory(false);
   } else {
     checkSavedArenaBanner();
   }

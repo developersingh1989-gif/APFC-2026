@@ -1,4 +1,4 @@
-const CACHE_NAME = 'apfc-2026-pro-v12';
+const CACHE_NAME = 'apfc-2026-pro-v13';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -37,6 +37,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Never serve stale live_rooms.json from cache
+  if (url.pathname.endsWith('/live_rooms.json')) return;
 
   event.respondWith(
     fetch(event.request)
