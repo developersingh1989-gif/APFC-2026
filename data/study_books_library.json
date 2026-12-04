@@ -7,8 +7,8 @@
       "title": "A brief history of Modern India - Rajiv Ahir",
       "fileName": "A brief history of Modern India - Rajiv Ahir.pdf",
       "numPages": 805,
-      "savedAt": "2026-12-04T08:46:11.341Z",
-      "pushedToGhAt": "2026-12-04T08:46:12.354Z",
+      "savedAt": "2026-12-04T08:49:40.259Z",
+      "pushedToGhAt": "2026-12-04T08:49:41.040Z",
       "liveTrends": [],
       "units": [
         {
@@ -386,7 +386,158 @@
           "excerpt": "[p.747] Developments under Nehru’s Leadership (1947-64) 725 from this time around displayed an unmistakable ‘urban bias’ as well as the industry was wrongly given priority over agriculture. Under the guidance of Nehru, who believed in ‘democratic socialism’, India opted for a ‘mixed economy’ , i.e., elements from the capitalis [p.748] 726 A Brief History of Modern India Resolution, acknowledging the role of science and technology in the economic, social and cultural advancement of the country, was passed by the Lok Sabha in March 1958. But prior to the passing of SPR in 1958 many scientific and technological institutes were set up in the country. To [p.749] Developments under Nehru’s Leadership (1947-64) 727 1951 and 1961 school enrolment doubled for boys and tripled for girls. Through the personal interest and efforts of Nehru, several policies were introduced to improve the educational situation. By 1964, the number of universities increased from 18 (in 1947) to 54. In  [p.750] 728 A Brief History of Modern India There was much more that needed to be done for Hindu women too. Foreign Policy To pursue an independent foreign policy, for a nascent nation, was a great challenge for the leaders of independent India. The broad parameters which had evolved during the freedom struggle had to be kept  [p.751] Developments under Nehru’s Leadership (1947-64) 729 Relations with Neighbours India and Pakistan The unnaturalness and artificiality of partition impelled Pakistan to try and establish its identity independent of India, of which it was till 1947 a part by geography, history, "
         }
       ],
-      "lessons": {}
+      "lessons": {
+        "TU_0_hinglish_v16": {
+          "subjectId": "history",
+          "whyTrending": "UPSC EPFO APFC exam consistently tests how administrative control and financial extraction evolved from trading companies into sovereign rule. Understanding imperial consolidation helps officers decode modern bureaucratic structures.",
+          "statutoryNumbers": [
+            "Battle of Plassey: 1757",
+            "Diwani Rights granted: 1765",
+            "Treaty of Salbai: 1782",
+            "Annexation of Awadh: 1856"
+          ],
+          "upscTraps": [
+            "UPSC often states that the British deliberately planned the conquest of India from day one. Beat it by remembering it happened gradually, often in a fit of absent-mindedness or opportunistic expansion.",
+            "Trap: Confusing Wellesley's Subsidiary Alliance with Dalhousie's Doctrine of Lapse. Remember: Subsidiary Alliance targeted foreign policy & military control, while Doctrine of Lapse targeted succession failure."
+          ],
+          "memoryHook": "Remember the expansion phases with the acronym B-M-M-P: Bengal first, Mysore next, Marathas checked, Punjab last!",
+          "scenes": [
+            {
+              "shortLabel": "Hook",
+              "badge": "Real-Life Context",
+              "title": "Why This Matters",
+              "boardType": "mindmap",
+              "boardHeading": "From Traders to Rulers: The British Journey",
+              "visualData": {
+                "center": "British Expansion",
+                "branches": [
+                  "Commercial Intent",
+                  "Political Vacuum",
+                  "Financial Superiority",
+                  "Divide and Rule"
+                ]
+              },
+              "chalkPoints": [
+                "Company came purely for trade and profit",
+                "India lacked political unity among regional powers",
+                "Strong financial backup fueled military campaigns"
+              ],
+              "teacherScript": "Dekho beta, isko ek real-life example se samajhte hain. Jaise aaj ke waqt mein koi MNC kisi country mein sirf software export karne aati hai, aur dheere-dheere wahan ki local politics aur policies ko control karne lagti hai, bilkul waise hi British East India Company bhi 1600 mein sirf trade karne aayi thi. Par unhone dekha ki yahan ke rajaon mein aapas mein hi ladai chal rahi hai aur koi central authority nahi hai. Bas yahin se shuru hui India ko conquer karne ki kahani. UPSC yahi poochhta hai ki kya yeh conquest pehle se planned tha ya achanak hua."
+            },
+            {
+              "shortLabel": "Concept",
+              "badge": "Deep Mechanism",
+              "title": "Step-by-Step Logic",
+              "boardType": "flowchart",
+              "boardHeading": "Mechanics of British Conquest",
+              "visualData": {
+                "nodes": [
+                  {
+                    "label": "Trade & Factories",
+                    "sub": "Establishing footholds"
+                  },
+                  {
+                    "label": "Military Supremacy",
+                    "sub": "Plassey & Buxar victories"
+                  },
+                  {
+                    "label": "Revenue Extraction",
+                    "sub": "Diwani rights in 1765"
+                  }
+                ]
+              },
+              "chalkPoints": [
+                "Step 1: Secure trading rights and build fortified settlements",
+                "Step 2: Exploit regional rivalries to defeat local rulers",
+                "Step 3: Acquire Diwani rights to fund wars using Indian revenue",
+                "Step 4: Impose Subsidiary Alliance or Doctrine of Lapse"
+              ],
+              "teacherScript": "Ab iska step-by-step logic dekho. Britishers ne kabhi bhi apni pocket se saare wars ka kharcha nahi uthaya. Unhone kya kiya? Pehle battle jeeti, jaise Plassey 1757 mein, phir 1765 mein Bengal, Bihar, aur Orissa ki Diwani hasil kar li. Matlab tax collect karne ka poora adhikar unke paas aa gaya. Ab socho, jab tax ka paisa yahin ke logon ka hai, aur army Britishers ki hai, toh war fund karna kitna asaan ho gaya. Yeh financial self-sufficiency hi unki sabse badi taakat thi jo exam mein baar-baar poochhi jaati hai."
+            },
+            {
+              "shortLabel": "Facts",
+              "badge": "Key Dates & Comparison",
+              "title": "Numbers, Acts & Comparison",
+              "boardType": "comparison",
+              "boardHeading": "Indian Rulers vs British Administration",
+              "visualData": {
+                "leftTitle": "Indian Rulers",
+                "leftPoints": [
+                  "Personal despotism & weak succession laws",
+                  "Irregular salary leading to mercenary disloyalty",
+                  "Lack of pan-Indian national consciousness"
+                ],
+                "rightTitle": "British Company",
+                "rightPoints": [
+                  "Strong financial backup & regular salaries",
+                  "Strict military discipline & modern weaponry",
+                  "Shrewd diplomacy & subsidiary treaties"
+                ]
+              },
+              "chalkPoints": [
+                "Treaty of Salbai ended First Anglo-Maratha War in 1782",
+                "Wellesley introduced Subsidiary Alliance in 1798",
+                "Punjab was annexed entirely in 1849"
+              ],
+              "teacherScript": "Chalo ab kuch important facts aur comparison table dekhte hain. Ek taraf hamare Indian rulers the jo purani feudal traditions aur personal loyalty par chalte the, jahan soldiers ko time par salary nahi milti thi. Doosri taraf Britishers the jinke paas strict military discipline tha, London se strong financial backup tha, aur sabse badi baat, professional loyalty thi. Jab Maratha ya Mysore ke raja aapas mein lad rahe the, toh British ne divide and rule policy lagai. Yeh comparison aapko clear hona chahiye kyunki APFC ke statements mein yeh distinction bahut kaam aayega."
+            },
+            {
+              "shortLabel": "Example",
+              "badge": "Worked Scenario",
+              "title": "Concrete Example / Formula",
+              "boardType": "formula",
+              "boardHeading": "The Subsidiary Alliance Model",
+              "visualData": {
+                "formula": "Indian Ruler + British Army + Resident = Loss of Sovereignty",
+                "steps": [
+                  "Station British troops in native state",
+                  "Force ruler to pay heavy maintenance subsidy",
+                  "Surrender foreign policy and territory control"
+                ]
+              },
+              "chalkPoints": [
+                "Hyderabad was the first major state to accept it in 1798",
+                "Ruler could not employ any other European without consent",
+                "Failure to pay subsidy resulted in territory annexation"
+              ],
+              "teacherScript": "Ek worked example se isko bilkul lock kar lete hain दिमाग mein. Lord Wellesley ka Subsidiary Alliance formula dekho. Maan lijiye aap kisi state ke nawab hain. Wellesley aapse kehta hai ki hum apni army aapke defence ke liye raakhenge, par uska kharcha aapko dena padega. Agar aap paisa nahi de paye, toh aapka ilaaka hum annex kar lenge. Is formula se nawab ki apni army khatam ho gayi, foreign policy British ke paas chali gayi, aur bina ek bhi bada war lade, state andar se khookhla ho gaya. Hyderabad ne sabse pehle 1798 mein is trap ko accept kiya tha."
+            },
+            {
+              "shortLabel": "UPSC Trap",
+              "badge": "Exam Trap & Brain Lock",
+              "title": "How UPSC Tests This",
+              "boardType": "trap",
+              "boardHeading": "UPSC Exam Traps to Bypass",
+              "visualData": {
+                "trap": "Option stating Doctrine of Lapse was introduced by Warren Hastings",
+                "safeRule": "Always attribute Doctrine of Lapse strictly to Lord Dalhousie (1848)"
+              },
+              "chalkPoints": [
+                "Watch out for chronological mixing of Maratha and Anglo-Mysore wars",
+                "Remember Awadh was annexed in 1856 on grounds of maladministration, not lapse",
+                "Use the B-M-M-P memory trick in the exam hall"
+              ],
+              "teacherScript": "Aakhri mein dekhte hain ki UPSC aapke saath kaisa khel khelta hai. Exam mein statement aa sakta hai ki Doctrine of Lapse Warren Hastings ne shuru kiya tha. Bilkul nahi! Hastings ring-fence policy ke liye jaane jaate hain, jabki Doctrine of Lapse Lord Dalhousie ka masterstroke tha 1848 mein. Aur haan, Awadh ko lapse se nahi balki maladministration ke naam par 1856 mein annex kiya gaya tha. In choti-choti baton par dhyan dena. Mnemonic yaad rakhna: B-M-M-P. Bas, revision karte raho aur confidence high rakho!"
+            }
+          ],
+          "title": "Expansion and Consolidation of British Power in India",
+          "lang": "hinglish",
+          "excerpt": "[Page 115]\nIndia on the Eve of British Conquest 85 them to the European and American market. Abyssinian slaves were sold at Surat, Madras and Calcutta. Development in Art, Architecture and Culture The decline of the imperial Mughals forced talented people to seek the patronage of newly established state courts like Hyderabad, Luc\n\n[Page 116]\n86 A Brief History of Modern India Summary Why the Mughal Empire Declined ● Weak Successors The Mughal empire was a personal despotism and its success depended upon a strong and capable monarch. ● Absence of Definite Law of Succession Continuous wars of succession (absence of law of primogeniture) fostered partisanship\n\n[Page 117]\nIndia on the Eve of British Conquest 87 ● Peasants paid revenues to state, zamindars, jagirdars and revenue-farmers. ● Major produce/crops: rice, wheat, sugar, pepper, spices, cotton, etc. Trade and Industry Trade flourished. Cotton textiles, raw silk, silk fabrics, hardware, indigo, saltpetre, opium, rice, wheat, suga\n\n[Page 118]\n88 A Brief History of Modern India 5 Expansion and Consolidation of British Power in India The British Imperial History The entire imperial history of Britain can be periodised into two phases, the ‘first empire’ stretching across the Atlantic towards America and the West Indies, and the ‘second empire’ beginning aroun\n\n[Page 119]\nExpansion and Consolidation of British Power 89 accidentally, and in a “fit of absent-mindedness”. This school of opinion argues that the British came to trade in India and had no desire to acquire territories or to squander their profits on war waged for t",
+          "corePoints": [
+            "Company came purely for trade and profit",
+            "India lacked political unity among regional powers",
+            "Step 1: Secure trading rights and build fortified settlements",
+            "Step 2: Exploit regional rivalries to defeat local rulers",
+            "Treaty of Salbai ended First Anglo-Maratha War in 1782",
+            "Wellesley introduced Subsidiary Alliance in 1798",
+            "Hyderabad was the first major state to accept it in 1798",
+            "Ruler could not employ any other European without consent",
+            "Watch out for chronological mixing of Maratha and Anglo-Mysore wars",
+            "Remember Awadh was annexed in 1856 on grounds of maladministration, not lapse"
+          ],
+          "spokenLecture": "Dekho beta, isko ek real-life example se samajhte hain. Jaise aaj ke waqt mein koi MNC kisi country mein sirf software export karne aati hai, aur dheere-dheere wahan ki local politics aur policies ko control karne lagti hai, bilkul waise hi British East India Company bhi 1600 mein sirf trade karne aayi thi. Par unhone dekha ki yahan ke rajaon mein aapas mein hi ladai chal rahi hai aur koi central authority nahi hai. Bas yahin se shuru hui India ko conquer karne ki kahani. UPSC yahi poochhta hai ki kya yeh conquest pehle se planned tha ya achanak hua. Ab iska step-by-step logic dekho. Britishers ne kabhi bhi apni pocket se saare wars ka kharcha nahi uthaya. Unhone kya kiya? Pehle battle jeeti, jaise Plassey 1757 mein, phir 1765 mein Bengal, Bihar, aur Orissa ki Diwani hasil kar li. Matlab tax collect karne ka poora adhikar unke paas aa gaya. Ab socho, jab tax ka paisa yahin ke logon ka hai, aur army Britishers ki hai, toh war fund karna kitna asaan ho gaya. Yeh financial self-sufficiency hi unki sabse badi taakat thi jo exam mein baar-baar poochhi jaati hai. Chalo ab kuch important facts aur comparison table dekhte hain. Ek taraf hamare Indian rulers the jo purani feudal traditions aur personal loyalty par chalte the, jahan soldiers ko time par salary nahi milti thi. Doosri taraf Britishers the jinke paas strict military discipline tha, London se strong financial backup tha, aur sabse badi baat, professional loyalty thi. Jab Maratha ya Mysore ke raja aapas mein lad rahe the, toh British ne divide and rule policy lagai. Yeh comparison aapko clear hona chahiye kyunki APFC ke statements mein yeh distinction bahut kaam aayega. Ek worked example se isko bilkul lock kar lete hain दिमाग mein. Lord Wellesley ka Subsidiary Alliance formula dekho. Maan lijiye aap kisi state ke nawab hain. Wellesley aapse kehta hai ki hum apni army aapke defence ke liye raakhenge, par uska kharcha aapko dena padega. Agar aap paisa nahi de paye, toh aapka ilaaka hum annex kar lenge. Is formula se nawab ki apni army khatam ho gayi, foreign policy British ke paas chali gayi, aur bina ek bhi bada war lade, state andar se khookhla ho gaya. Hyderabad ne sabse pehle 1798 mein is trap ko accept kiya tha. Aakhri mein dekhte hain ki UPSC aapke saath kaisa khel khelta hai. Exam mein statement aa sakta hai ki Doctrine of Lapse Warren Hastings ne shuru kiya tha. Bilkul nahi! Hastings ring-fence policy ke liye jaane jaate hain, jabki Doctrine of Lapse Lord Dalhousie ka masterstroke tha 1848 mein. Aur haan, Awadh ko lapse se nahi balki maladministration ke naam par 1856 mein annex kiya gaya tha. In choti-choti baton par dhyan dena. Mnemonic yaad rakhna: B-M-M-P. Bas, revision karte raho aur confidence high rakho!"
+        }
+      }
     }
   ]
 }
