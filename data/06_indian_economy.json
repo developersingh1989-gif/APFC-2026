@@ -477,6 +477,53 @@
       "keyTakeaway": "Nehru's mixed economy, state control of heavy industries, and the urban/industrial bias critique.",
       "trapAlert": "Do not think mixed economy meant state control of all sectors; agriculture and trade remained mostly private.",
       "memoryTrick": "Mixed Economy = Private Agri/Trade + State Heavy Industry + Urban Industrial Bias."
+    },
+    {
+      "id": "EC_PDF_1796388157796_13_8",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Cooperative Federalism & Federal Dynamics (p.406-436)",
+      "difficulty": "Medium",
+      "question": "Which of the following best distinguishes 'Cooperative Federalism' from 'Competitive Federalism' in the context of Indian polity and economic reforms?",
+      "options": [
+        "Cooperative federalism involves vertical hierarchy between Centre and states, whereas competitive federalism involves horizontal cooperation.",
+        "Cooperative federalism emphasizes horizontal partnership and joint problem-solving between Centre and states, whereas competitive federalism focuses on states competing with each other and the Centre for investments and growth, gaining prominence post-1991 economic reforms.",
+        "Cooperative federalism refers to financial emergency measures, whereas competitive federalism refers to state budget allocations.",
+        "Cooperative federalism is mandated by the Preamble, whereas competitive federalism is an unconstitutional practice."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Cooperative federalism implies harmonious relations and mutual assistance (horizontal/inter-dependent engagement) between the Centre and states.",
+        "Competitive federalism (gaining prominence post-1991 reforms) treats states as autonomous units competing with one another for economic growth, foreign investments, and fiscal efficiency."
+      ],
+      "keyTakeaway": "Post-1991 reforms shifted Indian federalism towards greater competitive federalism alongside cooperative frameworks like NITI Aayog.",
+      "trapAlert": "Do not confuse cooperative federalism with vertical subjugation of states.",
+      "memoryTrick": "Cooperative = Team India working together; Competitive = States racing for investments."
+    },
+    {
+      "id": "EC_PDF_1796388335941_17_9",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "GST and Constitutional Amendment (p.531-561)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the introduction of Goods and Services Tax (GST) in India:\n1. A constitutional amendment was necessitated because the Constitution earlier clearly divided taxation powers between the Centre and States, preventing states from taxing services and the centre from taxing goods beyond manufacturing.\n2. Article 246A was inserted into the Constitution to confer simultaneous power on Parliament and State Legislatures to make laws with respect to GST.\n3. GST is a non-constitutional framework administered entirely through executive resolutions.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Seventh Schedule tax divisions prevented Centre from general sales tax and States from service tax, requiring an amendment.",
+        "Statement 2 is correct: Article 246A introduced concurrent/simultaneous taxation powers for GST.",
+        "Statement 3 is incorrect: GST is backed by a major constitutional amendment (101st Amendment Act)."
+      ],
+      "keyTakeaway": "GST required the 101st Constitutional Amendment and Article 246A to overcome federal taxation barriers.",
+      "trapAlert": "Thinking GST could be implemented without changing the Constitution.",
+      "memoryTrick": "GST = 101st Amendment & Article 246A (Concurrent tax power)."
     }
   ],
   "flashcards": [
