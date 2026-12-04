@@ -5218,55 +5218,132 @@
       "keyTakeaway": "Project O2 ensures medical oxygen security via the Office of the Principal Scientific Adviser, while I-STEM serves as a broad R&D resource-sharing web portal.",
       "trapAlert": "Confusing specialized sub-components (like WEST for women on I-STEM) with the entire scope of the main portal.",
       "memoryTrick": "Project O2 = Medical Oxygen & Zeolites; I-STEM = General R&D Portal with WEST for women."
+    },
+    {
+      "id": "CU_PDF_1796388371512_19_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Member of Parliament Local Area Development Scheme (MPLADS) (p.593-624)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Member of Parliament Local Area Development Scheme (MPLADS):\n1. It is a Central Sector Scheme fully funded by the Government of India.\n2. The scheme was launched in December 1993.\n3. Funds released under MPLADS are non-lapsable in nature.\n4. The per MP annual fund entitlement under the scheme stands at Rs. 5 crore.\n\nWhich of the statements given above are correct?\n1 and 2 only\n1, 2 and 3 only\n2, 3 and 4 only\n1, 2, 3 and 4",
+      "options": [
+        "1 and 2 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "answer": 3,
+      "rationale": [
+        "MPLADS is entirely funded by the Central Government as a Central Sector Scheme.",
+        "It was launched in December 1993 to enable MPs to recommend developmental works.",
+        "Funds under MPLADS are non-lapsable, meaning unspent balances carry forward.",
+        "The annual entitlement per MP is Rs. 5 crores (released in installments)."
+      ],
+      "keyTakeaway": "MPLADS is a 100% centrally funded scheme providing non-lapsable funds of Rs. 5 crore annually per MP for community assets.",
+      "trapAlert": "Thinking MPLADS funds lapse at the end of the financial year like regular budgetary allocations.",
+      "memoryTrick": "MPLADS = December 1993, 5 Crores, Non-lapsable Central Sector."
+    },
+    {
+      "id": "CU_PDF_1796395887000_0_6",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "GST Implementation and Acceleration of Labour Reforms (p.1-7)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the policy momentum behind the enactment of the Labour Codes:\n1. The acceleration of labour law reforms drew inspiration from the consensus-driven implementation of GST ('One Nation, One Tax').\n2. The brainstorming and legislative finalization of the four Labour Codes were fast-tracked following extensive consultations and political consensus.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: The text notes that brainstorming on Labour Codes was fast-tracked when GST as 'One Nation One Tax' was made applicable with consensus.",
+        "Statement 2 is correct: Progressive thinking and tough decision-making speeded up reforms in labour laws after extensive discussions.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "The successful rollout of GST served as a policy benchmark for achieving consensus on complex structural reforms like Labour Codes.",
+      "trapAlert": "Watch for misleading assertions that labour codes were passed abruptly without precedent of similar consensus-building models like GST.",
+      "memoryTrick": "GST ('One Nation One Tax') momentum paved the way for labour code codification."
+    },
+    {
+      "id": "CU_PDF_1796395887002_0_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Labour Reform Milestones and Dates (2014-2020) (p.1-7)",
+      "difficulty": "Hard",
+      "question": "Consider the following chronological events associated with Indian labour reforms:\n1. Launch of the 'Shramev Jayate' scheme by the Prime Minister in October 2014.\n2. Submission of the Second National Commission on Labour report recommending codification.\n3. Passage of the Labour Reforms Bills in Parliament on September 23, 2020.\n\nWhich of the following represents the correct chronological sequence of these events from earliest to latest?",
+      "options": [
+        "2, 1, 3",
+        "1, 2, 3",
+        "2, 3, 1",
+        "1, 3, 2"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Event 2 occurred in 2002 (Second National Commission on Labour report submission).",
+        "Event 1 occurred on October 16, 2014 (Launch of Shramev Jayate scheme).",
+        "Event 3 occurred on September 23, 2020 (Passing of Labour Reforms Bill in Parliament).",
+        "Correct sequence: 2 (2002) -> 1 (2014) -> 3 (2020)."
+      ],
+      "keyTakeaway": "Chronology: 2002 (National Commission Report) -> Oct 2014 (Shramev Jayate) -> Sept 2020 (Labour Codes Parliament passage).",
+      "trapAlert": "Do not mistake the launch of Shramev Jayate (2014) as preceding the Second National Commission report (2002).",
+      "memoryTrick": "2002 Commission -> 2014 Shramev Jayate -> 2020 Labour Codes."
+    },
+    {
+      "id": "CU_PDF_1796395932532_2_9",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "National Portals and Welfare Integration Schemes (p.15-21)",
+      "difficulty": "Moderate",
+      "question": "With reference to the welfare integration and portability mechanisms for workers discussed in recent government policy, consider the following statements:\n1. The 'One Nation - One Ration Card' initiative enables inter-state migrant workers to access ration facilities where they work while their families access rations at their native residence.\n2. Helpline facilities mandated in every state are designed specifically for the resolution of grievances of inter-state migrant workers.\n3. The registration on the national portal for migrant workers serves solely statistical purposes and has no linkage to social security entitlements.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: 'One Nation - One Ration Card' allows workers to get rations in their working State and family members to get rations in their home State.",
+        "Statement 2 is correct: Mandatory helpline facilities are established in every State specifically for grievance redressal of inter-state migrant workers.",
+        "Statement 3 is incorrect: Registration on the national portal provides migrant workers with a legal identity that directly enables them to access benefits of all social security schemes, not just for statistics.",
+        "Therefore, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "One Nation - One Ration Card provides split-location family food security, and portal registration secures legal identity for welfare schemes.",
+      "trapAlert": "Assuming government portals are purely for 'statistical purposes' while ignoring their legal entitlement linkage is a frequent trap.",
+      "memoryTrick": "ONORC = Split-family ration portability. Portals = Legal identity + Welfare."
+    },
+    {
+      "id": "CU_PDF_1796396052319_4_1",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Gig and Platform Workers Welfare Schemes under Recent Labour Reforms (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the inclusion and welfare of atypical workforce segments under the recent Labour Codes:\n1. The codes formally recognize gig and platform workers, bringing them under the ambit of structured social security schemes.\n2. The statutory framework empowers the government to frame specific welfare schemes for unorganised workers, gig workers, and platform workers funded potentially through contributions from aggregators.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: The Labour Codes explicitly recognize temporary, gig, and platform workers, ensuring they are no longer excluded from statutory social security nets.",
+        "Statement 2 is correct: The codes outline mechanisms for formulating social security schemes for unorganised, gig, and platform workers, which can include funding streams via aggregator contributions.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "Gig and platform workers have been brought into the formal social security architecture for the first time through specific statutory provisions in the Labour Codes.",
+      "trapAlert": "Confusing voluntary corporate welfare with mandatory statutory social security frameworks mandated for aggregators under the codes.",
+      "memoryTrick": "Gig & Platform = Statutory Social Security + Aggregator Contributions."
     }
   ],
   "flashcards": [
-    {
-      "id": "FC_CA_1796392886981",
-      "subjectId": "current_schemes",
-      "subject": "Schemes & CA",
-      "front": "परिसीमन विधेयक (Delimitation Bill) - गहरी समझ",
-      "back": "Core Objective: लोकसभा और विधानसभा सीटों के पुनर्निर्धारण (Redrawing boundaries) के लिए राज्यों के बीच सीटों का न्यायसंगत वितरण।\nNumbers: आखिरी परिसीमन 2002 में (2001 की जनगणना पर आधारित)। इसे 2026 के बाद होने वाली पहली जनगणना तक स्थगित किया गया है (84वें संशोधन अधिनियम 2001 द्वारा)।",
-      "hint": "संविधान का अनुच्छेद 82 - प्रत्येक जनगणना के बाद संसद एक परिसीमन अधिनियम बनाएगी।",
-      "tag": "UPSC Polity",
-      "isScheme": true,
-      "isCurrentAffairs": true,
-      "date": "2026-12-04",
-      "detailedAnalysis": {
-        "overview": "परिसीमन का अर्थ है देश में लोकसभा और विधानसभा निर्वाचन क्षेत्र की सीमाओं का निर्धारण करना। इसका मुख्य उद्देश्य जनसंख्या में बदलाव के बावजूद सभी निर्वाचन क्षेत्रों में लगभग समान मतदाताओं का प्रतिनिधित्व सुनिश्चित करना है।",
-        "keyProvisions": [
-          "परिसीमन आयोग (Delimitation Commission) का गठन राष्ट्रपति द्वारा किया जाता है और यह चुनाव आयोग के साथ मिलकर काम करता है।",
-          "इसके आदेशों को किसी भी अदालत में चुनौती नहीं दी जा सकती (Final and binding)।",
-          "जनसंख्या नियंत्रण करने वाले दक्षिण भारत के राज्यों को डर है कि निष्पक्ष परिसीमन से उनकी लोकसभा सीटें कम हो जाएंगी और उत्तर भारत (जहाँ जनसंख्या अधिक है) का वर्चस्व बढ़ेगा।",
-          "संविधान के अनुच्छेद 81 के तहत राज्यों को लोकसभा में सीटें उनकी जनसंख्या के अनुपात में आवंटित की जाती हैं।"
-        ],
-        "apfcRelevance": "UPSC EPFO APFC परीक्षा के 'Indian Polity and Labour Laws' खंड के अंतर्गत संवैधानिक निकायों (Constitutional Bodies) और विधायी प्रक्रियाओं को समझने के लिए अति महत्वपूर्ण।",
-        "examTrap": "छात्र अक्सर सोचते हैं कि परिसीमन आयोग के फैसलों के खिलाफ उच्च न्यायालय (High Court) में अपील की जा सकती है, जबकि इसके आदेश कानून का बल रखते हैं और इन्हें अदालत में चुनौती नहीं दी जा सकती।"
-      }
-    },
-    {
-      "id": "FC_CA_1796392776971",
-      "subjectId": "current_schemes",
-      "subject": "Schemes & CA",
-      "front": "Parisiman Bill / Delimitation Commission",
-      "back": "Redrawing of Lok Sabha and Assembly constituencies based on the latest census to ensure equal representation. Historically held in 1952, 1963, 1973, and 2002.",
-      "hint": "PARISIman = Boundary setting (Siman = boundary in Hindi). Next due post-2026 census.",
-      "tag": "Indian Polity & Governance",
-      "isScheme": true,
-      "isCurrentAffairs": true,
-      "date": "2026-12-04",
-      "detailedAnalysis": {
-        "overview": "The Delimitation Commission (Parisiman Ayog) is a high-powered body empowered by an Act of Parliament to redraw boundaries of electoral constituencies. Its orders have the force of law and cannot be challenged in any court.",
-        "keyProvisions": [
-          "Appointed by the President of India and works in collaboration with the Election Commission of India.",
-          "Constituency readjustment is currently frozen until the first census after 2026 (per the 84th Amendment Act, 2001) to incentivize population control.",
-          "Reserved seats for SCs and STs are determined based on their proportion in the population as per the latest census.",
-          "Decisions are final, and draft proposals are published in the Gazette for public feedback before finalization."
-        ],
-        "apfcRelevance": "Directly linked to 'Indian Polity and Governance' and 'Current Events of National Importance' in the UPSC EPFO APFC syllabus, focusing on federalism and representation.",
-        "examTrap": "UPSC often traps aspirants by stating that Delimitation orders can be challenged in a High Court or Supreme Court, or that the commission is a permanent constitutional body (it is an ad-hoc statutory body)."
-      }
-    },
     {
       "id": "FC_CA_1796356772816",
       "subjectId": "current_schemes",
