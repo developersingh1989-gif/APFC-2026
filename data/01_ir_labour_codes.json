@@ -3,7 +3,7 @@
   "subjectName": "Industrial Relations, Labour Codes & Social Security",
   "shortName": "IR & Labour",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "IR001",
@@ -1007,6 +1007,87 @@
     }
   ],
   "flashcards": [
+    {
+      "id": "FC_AI_ir_labour_1796356956244_3",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Which category of workers has been specifically included for the first time under the ambit of social security via the Code on Social Security, 2020?",
+      "back": "Gig workers and Platform workers",
+      "hint": "Think of modern app-based delivery partners, ride-hailing drivers, and freelance digital contractors.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Recognizing the rise of the gig economy, the Code on Social Security, 2020 creates a legal framework to extend social security benefits to non-traditional workforce segments.",
+        "keyProvisions": [
+          "Mandates compulsory registration of gig and platform workers on a national database using Aadhaar.",
+          "Empowers the Central and State governments to frame welfare schemes regarding life/disability cover, health, maternity benefits, and old age protection.",
+          "Envisages contributions from aggregators (like online platforms) ranging from 1% to 2% of their annual turnover, capped at 5% of payments made to workers."
+        ],
+        "apfcRelevance": "Very high probability of being asked due to the contemporary relevance of the gig economy and social security administration.",
+        "examTrap": "Confusing 'gig workers' with traditional 'unorganized workers'; while there is overlap, the Code creates distinct definitions and aggregator-funding mechanisms for gig/platform workers."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796356956244_2",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "What is the primary objective of introducing 'Fixed Term Employment' (FTE) under the Industrial Relations Code, 2020?",
+      "back": "To allow employers to hire workers for a fixed duration with statutory benefits (like gratuity and pro-rata leave) identical to permanent employees, eliminating middlemen/contractors.",
+      "hint": "It bridges the gap between permanent jobs and contract labor while ensuring parity in benefits.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Fixed Term Employment provides flexibility to industries with seasonal demand fluctuations without exploiting workers through third-party contractors.",
+        "keyProvisions": [
+          "FTE workers are entitled to all statutory benefits (PF, ESI, bonus) on par with permanent workers doing the same work.",
+          "No notice period or retrenchment compensation is required at the end of the specified tenure.",
+          "Pro-rata gratuity is applicable even if the tenure is less than the mandatory 5 years required for permanent employees."
+        ],
+        "apfcRelevance": "Crucial for conceptual clarity in social security and labour flexibilization topics tested in APFC.",
+        "examTrap": "Believing that FTE workers can be denied social security benefits like Provident Fund or medical insurance."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796356956244_1",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Under the Industrial Relations Code, 2020, prior government approval for retrenchment and closure is mandated for establishments with how many workers?",
+      "back": "300 or more workers",
+      "hint": "The threshold was increased from the archaic limit of 100 workers to provide greater operational flexibility to employers.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "To improve the 'Ease of Doing Business' and curb the 'Inspector Raj', the threshold for seeking prior government permission before laying off workers, retrenchment, or closure was raised.",
+        "keyProvisions": [
+          "Earlier Industrial Disputes Act, 1947 mandated permission for units with 100+ workers (and in some states 300+ via amendments).",
+          "The IR Code, 2020 standardizes this threshold uniformly to 300 workers across the country.",
+          "Includes provisions for a 'Re-skilling Fund' for retrenched workers, funded by the employer."
+        ],
+        "apfcRelevance": "Direct factual question potential in the APFC exam regarding industrial dispute thresholds and employer obligations.",
+        "examTrap": "Assuming the old limit of 100 workers still applies uniformly under the new Code."
+      }
+    },
+    {
+      "id": "FC_AI_ir_labour_1796356956244_0",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "What are the four new Labour Codes that amalgamate 29 central labour laws in India?",
+      "back": "1. Code on Wages, 2019\n2. Industrial Relations Code, 2020\n3. Code on Social Security, 2020\n4. Occupational Safety, Health and Working Conditions Code, 2020",
+      "hint": "Think of the four pillars of labour reform covering wages, relations, security, and working conditions.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "The government has rationalized 29 central labour enactments into four comprehensive Labour Codes to simplify compliance, reduce litigation, and expand social security coverage to both organized and unorganized workers.",
+        "keyProvisions": [
+          "Code on Wages: Universalizes minimum wage and statutory floor wage applicability.",
+          "IR Code: Introduces Fixed Term Employment and streamlines conditions for retrenchment.",
+          "Social Security Code: Mandates registration of gig and platform workers on a national portal.",
+          "OSH Code: Subsumes laws relating to factories, mines, and migrant workers."
+        ],
+        "apfcRelevance": "High-yield for UPSC EPFO APFC as questions frequently test the names, enactment years, and structural changes brought by these codes.",
+        "examTrap": "Confusing the Code on Wages (passed in 2019) with the other three codes which were passed in Parliament in 2020."
+      }
+    },
     {
       "id": "FC_AI_ir_labour_1796270729760_3",
       "subjectId": "ir_labour",
