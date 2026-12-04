@@ -758,6 +758,81 @@
   ],
   "flashcards": [
     {
+      "id": "FC_AI_english_1796357086281_3",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What is the correct active voice conversion of the passive sentence: 'Let the door be shut.'?",
+      "back": "'Shut the door.' (Imperative sentence conversion).",
+      "hint": "Imperative sentences expressing command or order drop the subject 'you' in active voice.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Voice transformation tests structural grammar competency, specifically handling imperative and modal verbs.",
+        "keyProvisions": [
+          "Passive structure: Let + object + be + past participle.",
+          "Active structure: Verb (base form) + object."
+        ],
+        "apfcRelevance": "Active-passive and direct-indirect transformations form the backbone of structural sentence transformation questions.",
+        "examTrap": "Adding 'You should shut the door' is sometimes accepted in general English, but the direct imperative 'Shut the door' is the standard precise conversion."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796357086281_2",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "Identify the error in the sentence: 'Neither of the two candidates have submitted their reports on time.'",
+      "back": "Replace 'have' with 'has' and 'their' with 'his or her' (or restructure for gender neutrality). 'Neither' is singular.",
+      "hint": "Look closely at distributive pronouns like 'Each', 'Either', and 'Neither' and their agreement with verbs.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Subject-Verb Agreement is the most heavily tested grammar concept in UPSC English language papers.",
+        "keyProvisions": [
+          "Pronouns like 'each', 'either', and 'neither' are strictly singular when acting as subjects and take singular verbs.",
+          "Possessive pronoun must also align to singular gender rules."
+        ],
+        "apfcRelevance": "Spotting the Error questions in APFC rely heavily on tricky subject-verb inversions and distributive pronouns.",
+        "examTrap": "Candidates incorrectly assume 'two candidates' implies a plural verb for 'Neither'."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796357086281_1",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What does the idiom 'To miss the bus' mean in professional and general contexts?",
+      "back": "To lose an opportunity by being slow to act, arriving too late, or failing to take timely advantage of a situation.",
+      "hint": "Imagine arriving at the station just as public transport departs without you.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Idioms and phrases test a candidate's grasp of figurative language used in everyday and professional English.",
+        "keyProvisions": [
+          "Originates from physical missed transport, metaphorically extended to missed career, financial, or strategic opportunities."
+        ],
+        "apfcRelevance": "Direct questions matching idioms with their correct meanings appear regularly in UPSC recruitment exams.",
+        "examTrap": "Literal interpretation of idioms (e.g., confusing it with actually missing a commute) should be avoided."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796357086281_0",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What is the primary difference between 'Complement' and 'Compliment'?",
+      "back": "'Complement' (with an 'e') refers to something that completes or brings to perfection. 'Compliment' (with an 'i') refers to a polite expression of praise or admiration.",
+      "hint": "Think of 'Compliment' having 'I' like 'I like you', and 'Complement' having 'e' for 'enhance/complete'.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Confusables are a staple in UPSC EPFO English sections to test precision in vocabulary and spelling.",
+        "keyProvisions": [
+          "Complement (noun/verb): To add to something in a way that enhances or improves it.",
+          "Compliment (noun/verb): A polite remark of praise or respect."
+        ],
+        "apfcRelevance": "Spotting errors and sentence improvement questions frequently feature homophones and confusable word pairs.",
+        "examTrap": "Swapping the vowels 'e' and 'i' in formal administrative drafting is a common negative marking trap."
+      }
+    },
+    {
       "id": "FC_AI_english_1796356964574_3",
       "subjectId": "english",
       "subject": "English",
