@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T10:23:10.182Z",
+  "updatedAt": "2026-12-04T10:23:24.294Z",
   "rooms": {
     "APFC-1558": {
       "roomCode": "APFC-1558",
@@ -11,7 +11,7 @@
       "qTotal": 10,
       "timeFactor": 120,
       "requireApproval": false,
-      "updatedAt": 1796379790182
+      "updatedAt": 1796379804294
     }
   }
 }
