@@ -1811,6 +1811,230 @@ details.unit-study-notes summary::-webkit-details-marker { display: none; }
 details.unit-study-notes ul { margin: 6px 0 4px 16px; padding: 0; }
 details.unit-study-notes li { margin-bottom: 4px; }
 
+
+/* ==================== v17: TUTOR MOBILE LAYOUT FIX + GITHUB OFFLINE BOOK LIBRARY ==================== */
+#view-tutor,
+#view-tutor .card,
+#view-tutor .card-soft,
+#view-tutor .tutor-hero,
+#view-tutor .tutor-classroom {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.trend-chip-grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+@media (min-width: 640px) {
+  .trend-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+.tutor-unit-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 12px !important;
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .tutor-unit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+.tutor-unit-card {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  width: 100%;
+  overflow: hidden;
+  padding: 13px 13px !important;
+  gap: 8px !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.tutor-unit-card.unit-studied {
+  border-color: color-mix(in srgb, var(--green) 52%, var(--border));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--green-bg) 38%, var(--surface)), var(--surface));
+}
+.tutor-unit-card.unit-bookmarked {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--amber) 45%, transparent), var(--shadow-sm);
+}
+/* CRITICAL MOBILE FIX: allow pills & chips inside unit cards and study notes to wrap cleanly! */
+.tutor-unit-card .pill,
+details.unit-study-notes .pill,
+.tutor-unit-card .chip,
+.tutor-saved-books-list .pill {
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+  max-width: 100% !important;
+  height: auto;
+  line-height: 1.35;
+  text-align: left;
+}
+.tutor-unit-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.tutor-unit-badges {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+.tutor-unit-marks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.unit-mark-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: 0.15s;
+}
+.unit-mark-btn:hover { border-color: var(--accent); color: var(--text); }
+.unit-mark-btn.done-on { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+.unit-mark-btn.bm-on { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber); }
+
+details.unit-study-notes {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 8px 10px;
+}
+details.unit-study-notes summary {
+  gap: 8px;
+  flex-wrap: wrap;
+  line-height: 1.35;
+}
+details.unit-study-notes ul {
+  margin: 7px 0 3px 16px;
+  padding: 0;
+}
+details.unit-study-notes li {
+  margin-bottom: 5px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.unit-num-chips {
+  margin-top: 7px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+}
+.unit-num-pill {
+  display: inline-block;
+  font-size: 0.71rem;
+  font-weight: 700;
+  line-height: 1.38;
+  padding: 4px 8px;
+  border-radius: 9px;
+  background: var(--amber-bg);
+  color: var(--amber);
+  border: 1px solid var(--amber-border);
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.tutor-unit-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+.tutor-unit-actions .btn {
+  min-height: 34px;
+  padding: 5px 6px;
+  font-size: 0.74rem;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 380px) {
+  .tutor-unit-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Saved Books Library & GitHub Push Action Strip */
+.tutor-lib-bar {
+  background: var(--surface-2);
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.tutor-saved-books-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  min-width: 0;
+}
+.tutor-book-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  max-width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.tutor-book-pill:hover { border-color: var(--accent); }
+.tutor-book-pill.active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.tutor-sync-action-bar {
+  background: linear-gradient(125deg, color-mix(in srgb, var(--green-bg) 55%, var(--surface)), var(--surface-2));
+  border: 1.5px solid color-mix(in srgb, var(--green) 42%, var(--border));
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+}
+.tutor-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -2899,7 +3123,49 @@ details.unit-study-notes li { margin-bottom: 4px; }
             <div class="prog-bar" style="height:8px;"><div class="prog-fill" id="tutorScanFill" style="width:0%;"></div></div>
           </div>
 
-          <div id="tutorScanStatus" class="tiny" style="margin-bottom:10px;"></div>
+          <div id="tutorScanStatus" class="tiny" style="margin-bottom:10px;overflow-wrap:anywhere;word-break:break-word;"></div>
+
+          <!-- Saved Offline & GitHub Books Library Shelf -->
+          <div class="tutor-lib-bar" id="tutorSavedBooksBar" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="font-weight:800;font-size:0.82rem;color:var(--accent);">📚 Saved Offline / GitHub Study Books</div>
+              <div class="btn-row" style="gap:5px;">
+                <button class="btn btn-sm" style="min-height:28px;padding:3px 9px;font-size:0.72rem;" id="btnSyncBooksFromGh" onclick="loadSavedStudyBooks(true)">🔄 Sync GitHub</button>
+                <button class="btn btn-sm" style="min-height:28px;padding:3px 9px;font-size:0.72rem;" onclick="exportActiveStudyBookJson()">⬇️ JSON</button>
+              </div>
+            </div>
+            <div class="tutor-saved-books-list" id="tutorSavedBooksList"></div>
+          </div>
+
+          <!-- 1-Click Push Extracted Book Study Material to GitHub + Offline Revision Toolbar -->
+          <div class="tutor-sync-action-bar" id="tutorBookSyncBar" style="display:none;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:800;font-size:0.85rem;" id="tutorActiveBookTitle">📘 Book Study Material Ready</div>
+                <div class="tiny" id="tutorBookSyncStatus">Saved offline on this device. Push to GitHub to sync across all devices &amp; keep permanent offline backup.</div>
+              </div>
+              <span class="pill amber" id="tutorBookSyncBadge" style="font-size:0.69rem;padding:3px 8px;">⚡ Local Only</span>
+            </div>
+            <div class="btn-row" style="gap:6px;">
+              <button class="btn btn-primary btn-sm" id="btnPushTutorBookGh" onclick="pushStudyBookToGitHub()">☁️ Push Study Material to GitHub</button>
+              <button class="btn btn-indigo btn-sm" id="btnBookFullMock" onclick="startMockFromBookUnits()">🎯 Book Mock</button>
+              <button class="btn btn-sm" onclick="saveAllBookUnitsToFlashcards()">🃏 Save All as Cards</button>
+              <button class="btn btn-sm" id="btnToggleAllNotes" onclick="toggleAllUnitNotes()">📖 Expand All Notes</button>
+            </div>
+          </div>
+
+          <!-- Quick Filter Strip (All / Very High / Bookmarked / Unread / Done) -->
+          <div class="tutor-filter-row" id="tutorUnitFilterRow" style="display:none;">
+            <div class="chip-wrap" id="tutorUnitFilterChips">
+              <button class="chip active" data-uf="all" onclick="setTutorUnitFilter('all')">All</button>
+              <button class="chip" data-uf="veryhigh" onclick="setTutorUnitFilter('veryhigh')">🔴 Very High</button>
+              <button class="chip" data-uf="bookmarked" onclick="setTutorUnitFilter('bookmarked')">🔖 Marked</button>
+              <button class="chip" data-uf="unread" onclick="setTutorUnitFilter('unread')">⏳ Unread</button>
+              <button class="chip" data-uf="done" onclick="setTutorUnitFilter('done')">✅ Done</button>
+            </div>
+            <span class="tiny" id="tutorUnitProgressLbl" style="font-weight:700;"></span>
+          </div>
+
           <div class="tutor-unit-grid" id="tutorUnitsGrid"></div>
         </div>
 
@@ -4852,7 +5118,7 @@ const UI_SKIP_CONTAINERS = new Set([
   'arenaFullReviewList', 'fcDeckArea', 'schemeCardsGrid', 'vaultGrid', 'liveNewsGrid', 'liveRoomsGrid',
   'homeSubjGrid', 'homeWeakList', 'homeActivityList', 'analyticsBarChart', 'analyticsSuggestions',
   'dbFilesTable', 'lobbyPlayersList', 'arenaScoreboard', 'arenaFinalBoard', 'soloSubjChips', 'arenaSubjChips',
-  'toastStack', 'adminKnockBar', 'lobbyPendingKnocks', 'liveHandAlertStrip', 'lobbyHandStrip', 'commsVideos', 'pdfGenLog', 'pdfGenStatus', 'pdfFileNameLbl', 'pdfMetaPill', 'pdfProgLabel', 'pdfProgPct', 'indiaTrendStatus', 'indiaTrendBriefBox', 'apfc15YrRadarGrid', 'tutorPdfPill', 'tutorScanLbl', 'tutorScanPct', 'tutorScanStatus', 'tutorUnitsGrid', 'tutorLessonBody', 'tcTitle', 'tcPrioBadge', 'tcSubjBadge', 'tcPagesBadge', 'rqmList', 'readQSummaryLine', 'rqmCountPill', 'rqmBinPill'
+  'toastStack', 'adminKnockBar', 'lobbyPendingKnocks', 'liveHandAlertStrip', 'lobbyHandStrip', 'commsVideos', 'pdfGenLog', 'pdfGenStatus', 'pdfFileNameLbl', 'pdfMetaPill', 'pdfProgLabel', 'pdfProgPct', 'indiaTrendStatus', 'indiaTrendBriefBox', 'apfc15YrRadarGrid', 'tutorPdfPill', 'tutorScanLbl', 'tutorScanPct', 'tutorScanStatus', 'tutorUnitsGrid', 'tutorLessonBody', 'tcTitle', 'tcPrioBadge', 'tcSubjBadge', 'tcPagesBadge', 'rqmList', 'readQSummaryLine', 'rqmCountPill', 'rqmBinPill', 'tutorSavedBooksList', 'tutorActiveBookTitle', 'tutorBookSyncStatus', 'tutorBookSyncBadge', 'tutorUnitProgressLbl'
 ]);
 const UI_DYNAMIC_IDS = new Set([
   'hdrCountdown', 'hdrXp', 'sidebarCountdown', 'sidebarDbStatus', 'heroGreeting', 'homeRankPill',
@@ -13743,6 +14009,13 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     if (unitObj.pageStart && tutorState.activeBookPages.length) {
       const slice = tutorState.activeBookPages.filter(p => p.page >= unitObj.pageStart && p.page <= unitObj.pageEnd);
       excerpt = buildSampledChunkText(slice.length ? slice : tutorState.activeBookPages.slice(0, 12), 18000);
+    } else {
+      const parts = [];
+      if (unitObj.excerpt) parts.push(unitObj.excerpt);
+      if (Array.isArray(unitObj.keyNumbers) && unitObj.keyNumbers.length) parts.push('KEY NUMBERS/DATES: ' + unitObj.keyNumbers.join(' | '));
+      if (Array.isArray(unitObj.examNotes) && unitObj.examNotes.length) parts.push('EXAM NOTES:\n- ' + unitObj.examNotes.join('\n- '));
+      if (unitObj.pyqAngle) parts.push('UPSC PYQ ANGLE: ' + unitObj.pyqAngle);
+      excerpt = parts.join('\n\n').slice(0, 14000);
     }
 
     const langSpec = lang === 'hi'
@@ -13859,7 +14132,11 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
   window.teachTutorUnit = async function (idx, autoSpeak = false) {
     const u = tutorState.units[idx];
     if (!u) return;
-    if (!getGemConfig().key) { toast('Set your Gemini API Key in Settings/DB Sync first!', 'amber'); return; }
+    const _quickCk = `${u.id}_${classState.lang}_v16`;
+    const _anyCachedKey = tutorState.lessonCache[_quickCk]
+      ? _quickCk
+      : Object.keys(tutorState.lessonCache || {}).find(k => k.startsWith(u.id + '_'));
+    if (!_anyCachedKey && !getGemConfig().key) { toast('Set your Gemini API Key in Settings/DB Sync first!', 'amber'); return; }
 
     stopClassroomPlayback();
     tutorState.activeUnitIdx = idx;
@@ -13876,8 +14153,11 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
     if (card) { card.style.display = 'block'; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
     const cacheKey = `${u.id}_${classState.lang}_v16`;
-    if (tutorState.lessonCache[cacheKey]) {
-      const cached = tutorState.lessonCache[cacheKey];
+    const resolvedCacheKey = tutorState.lessonCache[cacheKey]
+      ? cacheKey
+      : (!navigator.onLine || !getGemConfig().key ? _anyCachedKey : '');
+    if (resolvedCacheKey && tutorState.lessonCache[resolvedCacheKey]) {
+      const cached = tutorState.lessonCache[resolvedCacheKey];
       tutorState.activeLesson = cached;
       tutorState.activeLessonText = cached.spokenLecture;
       renderSmartClassroomUI('tutorLessonBody', cached, 0, 'personal');
@@ -14565,6 +14845,714 @@ SCENES: ${(d.scenes || []).map(s => s.title + ': ' + (s.chalkPoints || []).join(
   const spSel = document.getElementById('tcSpeedSel');
   if (spSel) spSel.value = String(aiVoice.pace || 0.93);
   setVal('aiVoicePersonaSel', aiVoice.persona || 'Charon');
+})();
+</script>
+
+
+<script id="apfc-v17-study-books-github-layout">
+(function () {
+  if (window.__APFC_V17_BOOKS) return;
+  window.__APFC_V17_BOOKS = true;
+
+  const BOOKS_LS_KEY = 'tutor_books_lib_v1';
+  const BOOKS_GH_FILE = 'data/study_books_library.json';
+
+  const bookLib = window.__apfcBookLib = {
+    books: [],
+    activeBookId: '',
+    unitFilter: 'all',
+    allNotesExpanded: false,
+    dirty: false
+  };
+
+  function resolveSidSafe(rawSid, fallbackSid = 'ir_labour') {
+    if (typeof window.resolveSubjectId === 'function') return window.resolveSubjectId(rawSid, fallbackSid);
+    return fallbackSid;
+  }
+
+  function loadBooksFromLocal() {
+    const saved = lsGet(BOOKS_LS_KEY, null);
+    if (saved && Array.isArray(saved.books)) {
+      bookLib.books = saved.books;
+      bookLib.activeBookId = saved.activeBookId || (saved.books[0]?.id || '');
+      bookLib.dirty = !!saved.dirty;
+    }
+  }
+
+  function saveBooksToLocal() {
+    lsSet(BOOKS_LS_KEY, {
+      version: '2026.2',
+      updatedAt: new Date().toISOString(),
+      activeBookId: bookLib.activeBookId,
+      dirty: bookLib.dirty,
+      books: bookLib.books.slice(0, 20)
+    });
+  }
+
+  function getActiveBook() {
+    return bookLib.books.find(b => b.id === bookLib.activeBookId) || null;
+  }
+
+  function buildCompactExcerptForUnit(pages, pStart, pEnd, maxChars = 1600) {
+    if (!Array.isArray(pages) || !pages.length) return '';
+    const slice = pages.filter(p => p.page >= pStart && p.page <= pEnd);
+    const chosen = slice.length ? slice : pages.slice(0, 4);
+    const perPg = Math.max(220, Math.floor(maxChars / Math.min(5, chosen.length)));
+    return chosen.slice(0, 5).map(p => `[p.${p.page}] ${p.text.slice(0, perPg)}`).join(' ').slice(0, maxChars);
+  }
+
+  function syncActiveBookFromTutorState(fileName, numPages) {
+    if (!Array.isArray(tutorState.units) || !tutorState.units.length) return null;
+    const cleanName = String(fileName || pdfBatch.fileName || 'APFC Study Book').trim();
+    const idSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 42) || 'book';
+    const bookId = 'BOOK_' + idSlug;
+    const existingIdx = bookLib.books.findIndex(b => b.id === bookId);
+    const prevLessons = existingIdx >= 0 ? (bookLib.books[existingIdx].lessons || {}) : {};
+    const prevMarks = {};
+    if (existingIdx >= 0 && Array.isArray(bookLib.books[existingIdx].units)) {
+      bookLib.books[existingIdx].units.forEach(u => {
+        prevMarks[u.title] = { studied: !!u.studied, bookmarked: !!u.bookmarked };
+      });
+    }
+
+    const enrichedUnits = tutorState.units.map((u, idx) => {
+      const m = prevMarks[u.title] || {};
+      const excerpt = u.excerpt || buildCompactExcerptForUnit(tutorState.activeBookPages, u.pageStart || 1, u.pageEnd || (numPages || 1), 1600);
+      return {
+        ...u,
+        id: u.id || ('TU_' + idx),
+        studied: typeof u.studied === 'boolean' ? u.studied : !!m.studied,
+        bookmarked: typeof u.bookmarked === 'boolean' ? u.bookmarked : !!m.bookmarked,
+        excerpt
+      };
+    });
+    tutorState.units = enrichedUnits;
+
+    const lessons = { ...prevLessons };
+    const unitIds = new Set(enrichedUnits.map(u => u.id));
+    Object.entries(tutorState.lessonCache || {}).forEach(([k, val]) => {
+      const uid = k.split('_').slice(0, 2).join('_');
+      if (unitIds.has(uid) || enrichedUnits.some(u => k.startsWith(u.id + '_'))) {
+        const copy = { ...val };
+        if (copy.excerpt && copy.excerpt.length > 1600) copy.excerpt = copy.excerpt.slice(0, 1600);
+        lessons[k] = copy;
+      }
+    });
+
+    const bookObj = {
+      id: bookId,
+      title: cleanName.replace(/\.pdf$/i, ''),
+      fileName: cleanName,
+      numPages: numPages || pdfBatch.numPages || (existingIdx >= 0 ? bookLib.books[existingIdx].numPages : 0),
+      savedAt: new Date().toISOString(),
+      pushedToGhAt: existingIdx >= 0 ? (bookLib.books[existingIdx].pushedToGhAt || '') : '',
+      liveTrends: (tutorState.liveTrends || []).slice(0, 8),
+      units: enrichedUnits,
+      lessons
+    };
+
+    if (existingIdx >= 0) bookLib.books[existingIdx] = bookObj;
+    else bookLib.books.unshift(bookObj);
+
+    bookLib.activeBookId = bookId;
+    bookLib.dirty = true;
+    saveBooksToLocal();
+    renderSavedBooksUI();
+    return bookObj;
+  }
+
+  function renderSavedBooksUI() {
+    const bar = document.getElementById('tutorSavedBooksBar');
+    const listEl = document.getElementById('tutorSavedBooksList');
+    const syncBar = document.getElementById('tutorBookSyncBar');
+    const filterRow = document.getElementById('tutorUnitFilterRow');
+
+    if (bar && listEl) {
+      if (bookLib.books.length) {
+        bar.style.display = 'flex';
+        listEl.innerHTML = bookLib.books.map(b => {
+          const isAct = b.id === bookLib.activeBookId;
+          const total = (b.units || []).length;
+          const done = (b.units || []).filter(u => u.studied).length;
+          const lessonCnt = Object.keys(b.lessons || {}).length;
+          const ghIcon = b.pushedToGhAt ? '☁️' : '📱';
+          return `<div class="tutor-book-pill ${isAct ? 'active' : ''}" onclick="openSavedStudyBook('${esc(b.id)}')">
+            <span>${ghIcon}</span>
+            <span style="min-width:0;overflow-wrap:anywhere;"><b>${esc(b.title.slice(0, 42))}</b> <span class="tiny">(${total} Units${done ? ` • ${done}✅` : ''}${lessonCnt ? ` • ${lessonCnt}🎓` : ''})</span></span>
+            <button type="button" title="Delete saved book" style="margin-left:2px;font-size:0.75rem;opacity:0.72;padding:0 3px;" onclick="event.stopPropagation();deleteSavedStudyBook('${esc(b.id)}')">✕</button>
+          </div>`;
+        }).join('');
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    const active = getActiveBook();
+    const hasUnits = Array.isArray(tutorState.units) && tutorState.units.length > 0;
+    if (syncBar) {
+      if (hasUnits) {
+        syncBar.style.display = 'flex';
+        const title = active ? active.title : (pdfBatch.fileName ? pdfBatch.fileName.replace(/\.pdf$/i, '') : 'Extracted Study Material');
+        const total = tutorState.units.length;
+        const done = tutorState.units.filter(u => u.studied).length;
+        const bm = tutorState.units.filter(u => u.bookmarked).length;
+        const lessonCnt = active ? Object.keys(active.lessons || {}).length : 0;
+        setText('tutorActiveBookTitle', `📘 ${title} (${total} Units${active?.numPages ? ` • ${active.numPages} pgs` : ''})`);
+        const badge = document.getElementById('tutorBookSyncBadge');
+        if (active && active.pushedToGhAt && !bookLib.dirty) {
+          if (badge) { badge.className = 'pill green'; badge.textContent = '☁️ Synced on GitHub'; }
+          setText('tutorBookSyncStatus', `✅ Offline + GitHub synced (${BOOKS_GH_FILE}) • ${done}/${total} Done • ${bm} Marked${lessonCnt ? ` • ${lessonCnt} Saved AI Classes` : ''}`);
+        } else {
+          if (badge) { badge.className = 'pill amber'; badge.textContent = '⚡ Unpushed Changes'; }
+          setText('tutorBookSyncStatus', `📱 Saved offline on device (${done}/${total} Done • ${bm} Marked). Tap "☁️ Push Study Material to GitHub" to sync permanently!`);
+        }
+      } else {
+        syncBar.style.display = 'none';
+      }
+    }
+
+    if (filterRow) {
+      filterRow.style.display = hasUnits ? 'flex' : 'none';
+      if (hasUnits) {
+        const done = tutorState.units.filter(u => u.studied).length;
+        const bm = tutorState.units.filter(u => u.bookmarked).length;
+        setText('tutorUnitProgressLbl', `✅ ${done}/${tutorState.units.length} Studied • 🔖 ${bm} Marked`);
+        document.querySelectorAll('#tutorUnitFilterChips .chip').forEach(ch => {
+          ch.classList.toggle('active', ch.getAttribute('data-uf') === bookLib.unitFilter);
+        });
+      }
+    }
+  }
+
+  window.openSavedStudyBook = function (bookId, silent = false) {
+    const b = bookLib.books.find(x => x.id === bookId);
+    if (!b) return;
+    bookLib.activeBookId = b.id;
+    tutorState.units = (b.units || []).map(u => ({ ...u }));
+    if (Array.isArray(b.liveTrends) && b.liveTrends.length && !tutorState.liveTrends.length) {
+      tutorState.liveTrends = b.liveTrends;
+    }
+    Object.entries(b.lessons || {}).forEach(([k, v]) => {
+      tutorState.lessonCache[k] = v;
+    });
+    setText('tutorPdfPill', `📚 Offline Ready (${tutorState.units.length} Units)`);
+    const st = document.getElementById('tutorScanStatus');
+    if (st) {
+      st.innerHTML = `<span style="color:var(--green)">📚 Loaded saved book <b>${esc(b.title)}</b> (${tutorState.units.length} units) — Offline reading, marking &amp; mocks ready!</span>`;
+    }
+    saveBooksToLocal();
+    renderSavedBooksUI();
+    window.renderTutorUnits();
+    if (!silent) toast(`📚 Loaded "${b.title}" offline!`, 'green');
+  };
+
+  window.loadSavedStudyBooks = async function (showToast = false) {
+    loadBooksFromLocal();
+    if (bookLib.books.length && !tutorState.units.length) {
+      window.openSavedStudyBook(bookLib.activeBookId || bookLib.books[0].id, true);
+    } else {
+      renderSavedBooksUI();
+    }
+
+    const btn = document.getElementById('btnSyncBooksFromGh');
+    if (showToast && btn) { btn.disabled = true; btn.textContent = '⏳ Syncing...'; }
+    try {
+      const r = await fetch('./' + BOOKS_GH_FILE + '?t=' + Date.now());
+      if (r.ok) {
+        const remote = await r.json();
+        if (remote && Array.isArray(remote.books) && remote.books.length) {
+          const map = new Map();
+          remote.books.forEach(rb => map.set(rb.id, { ...rb, pushedToGhAt: rb.pushedToGhAt || remote.updatedAt || new Date().toISOString() }));
+          bookLib.books.forEach(lb => {
+            const ex = map.get(lb.id);
+            if (!ex) {
+              map.set(lb.id, lb);
+            } else {
+              const lbTime = new Date(lb.savedAt || 0).getTime();
+              const exTime = new Date(ex.savedAt || 0).getTime();
+              const mergedLessons = { ...(ex.lessons || {}), ...(lb.lessons || {}) };
+              if (lbTime > exTime) {
+                map.set(lb.id, { ...lb, lessons: mergedLessons });
+              } else {
+                const markMap = new Map((lb.units || []).map(u => [u.title, { studied: !!u.studied, bookmarked: !!u.bookmarked }]));
+                const mergedUnits = (ex.units || []).map(u => {
+                  const m = markMap.get(u.title);
+                  return m ? { ...u, studied: u.studied || m.studied, bookmarked: u.bookmarked || m.bookmarked } : u;
+                });
+                map.set(lb.id, { ...ex, units: mergedUnits, lessons: mergedLessons });
+              }
+            }
+          });
+          bookLib.books = [...map.values()].sort((a, b) => new Date(b.savedAt || 0) - new Date(a.savedAt || 0));
+          saveBooksToLocal();
+          if (!tutorState.units.length && bookLib.books.length) {
+            window.openSavedStudyBook(bookLib.activeBookId || bookLib.books[0].id, true);
+          } else {
+            renderSavedBooksUI();
+          }
+          if (showToast) toast(`☁️ Synced ${bookLib.books.length} study book(s) from GitHub!`, 'green');
+        } else if (showToast) {
+          toast('No study books found on GitHub yet — scan a book & tap Push!', 'amber');
+        }
+      } else if (showToast) {
+        toast('GitHub library file not created yet — push your first book!', 'amber');
+      }
+    } catch {
+      if (showToast) toast('Offline mode: showing locally saved study books.', 'amber');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 Sync GitHub'; }
+    }
+  };
+
+  window.pushStudyBookToGitHub = async function () {
+    if (!tutorState.units || !tutorState.units.length) {
+      toast('Pehle koi Book PDF scan karein ya topic add karein!', 'amber');
+      return;
+    }
+    const active = syncActiveBookFromTutorState(getActiveBook()?.fileName || pdfBatch.fileName || 'APFC Study Notes', getActiveBook()?.numPages || pdfBatch.numPages || 0);
+
+    const gh = getGhConfig();
+    if (!gh.owner || !gh.repo || !gh.token) {
+      toast('📱 Book saved OFFLINE locally! GitHub par push karne ke liye Sync/Settings mein GitHub PAT token save karein.', 'amber');
+      renderSavedBooksUI();
+      return;
+    }
+
+    const btn = document.getElementById('btnPushTutorBookGh');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Pushing to GitHub...'; }
+
+    const apiUrl = `https://api.github.com/repos/${gh.owner}/${gh.repo}/contents/${BOOKS_GH_FILE}`;
+    const headers = {
+      Authorization: `Bearer ${gh.token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    };
+
+    try {
+      let sha;
+      let remoteBooks = [];
+      const gRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(gh.branch || 'main')}`, { headers });
+      if (gRes.ok) {
+        const gd = await gRes.json();
+        sha = gd.sha;
+        try {
+          const bin = atob((gd.content || '').replace(/\n/g, ''));
+          const bytes = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          const decoded = new TextDecoder().decode(bytes);
+          const parsed = JSON.parse(decoded);
+          if (Array.isArray(parsed.books)) remoteBooks = parsed.books;
+        } catch {}
+      }
+
+      const nowIso = new Date().toISOString();
+      const map = new Map();
+      remoteBooks.forEach(rb => map.set(rb.id, rb));
+      bookLib.books.forEach(lb => {
+        map.set(lb.id, { ...lb, pushedToGhAt: nowIso });
+      });
+      const mergedBooks = [...map.values()].sort((a, b) => new Date(b.savedAt || 0) - new Date(a.savedAt || 0)).slice(0, 20);
+
+      const payload = {
+        version: '2026.2',
+        updatedAt: nowIso.slice(0, 10),
+        books: mergedBooks
+      };
+
+      const putBody = {
+        message: `APFC Study Library Sync: ${active?.title || 'Book'} (${tutorState.units.length} units)`,
+        content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+        branch: gh.branch || 'main'
+      };
+      if (sha) putBody.sha = sha;
+
+      const pRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+      if (!pRes.ok) {
+        const err = await pRes.json().catch(() => ({}));
+        throw new Error(`HTTP ${pRes.status}: ${err.message || 'Check GitHub Token permissions (Contents: Read & Write)'}`);
+      }
+
+      bookLib.books = mergedBooks;
+      bookLib.dirty = false;
+      saveBooksToLocal();
+      renderSavedBooksUI();
+      logActivity('☁️', `Pushed Book Notes to GitHub: ${(active?.title || 'Book').slice(0, 32)}`);
+      toast(`☁️ "${active?.title || 'Book'}" GitHub (${BOOKS_GH_FILE}) par push ho gaya — ab Offline bhi available!`, 'green');
+    } catch (e) {
+      toast('GitHub Push Error: ' + e.message, 'amber');
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '☁️ Push Study Material to GitHub'; }
+    }
+  };
+
+  window.deleteSavedStudyBook = async function (bookId) {
+    const b = bookLib.books.find(x => x.id === bookId);
+    if (!b) return;
+    if (!confirm(`Delete "${b.title}" from Saved Offline Books?`)) return;
+    bookLib.books = bookLib.books.filter(x => x.id !== bookId);
+    if (bookLib.activeBookId === bookId) {
+      bookLib.activeBookId = bookLib.books[0]?.id || '';
+      if (bookLib.activeBookId) window.openSavedStudyBook(bookLib.activeBookId, true);
+      else { tutorState.units = []; window.renderTutorUnits(); }
+    }
+    bookLib.dirty = true;
+    saveBooksToLocal();
+    renderSavedBooksUI();
+    toast('🗑️ Book removed locally. Tap Push to update GitHub.', 'amber');
+  };
+
+  window.exportActiveStudyBookJson = function () {
+    const active = getActiveBook();
+    const data = active || { title: 'APFC_Study_Plan', units: tutorState.units || [], exportedAt: new Date().toISOString() };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+    a.download = (data.title || 'study_book').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 40) + '_notes.json';
+    a.click();
+    toast('⬇️ Study Material JSON exported!', 'green');
+  };
+
+  window.toggleUnitStudied = function (origIdx) {
+    const u = tutorState.units[origIdx];
+    if (!u) return;
+    u.studied = !u.studied;
+    const active = getActiveBook();
+    if (active && active.units[origIdx]) active.units[origIdx].studied = u.studied;
+    bookLib.dirty = true;
+    saveBooksToLocal();
+    if (u.studied) addXp(15, `Completed Chapter: ${u.title.slice(0, 28)}`);
+    renderSavedBooksUI();
+    window.renderTutorUnits();
+  };
+
+  window.toggleUnitBookmarked = function (origIdx) {
+    const u = tutorState.units[origIdx];
+    if (!u) return;
+    u.bookmarked = !u.bookmarked;
+    const active = getActiveBook();
+    if (active && active.units[origIdx]) active.units[origIdx].bookmarked = u.bookmarked;
+    bookLib.dirty = true;
+    saveBooksToLocal();
+    toast(u.bookmarked ? `🔖 Marked "${u.title.slice(0, 30)}" for Revision!` : 'Removed chapter mark', 'green');
+    renderSavedBooksUI();
+    window.renderTutorUnits();
+  };
+
+  window.setTutorUnitFilter = function (f) {
+    bookLib.unitFilter = f || 'all';
+    renderSavedBooksUI();
+    window.renderTutorUnits();
+  };
+
+  window.toggleAllUnitNotes = function () {
+    bookLib.allNotesExpanded = !bookLib.allNotesExpanded;
+    document.querySelectorAll('#tutorUnitsGrid details.unit-study-notes').forEach(d => {
+      d.open = bookLib.allNotesExpanded;
+    });
+    setText('btnToggleAllNotes', bookLib.allNotesExpanded ? '📕 Collapse Notes' : '📖 Expand All Notes');
+  };
+
+  window.speakUnitNotesOffline = function (origIdx) {
+    const u = tutorState.units[origIdx];
+    if (!u) return;
+    const parts = [
+      `${u.title}.`,
+      u.whyImportant ? `Why important: ${u.whyImportant}.` : '',
+      u.pyqAngle ? `UPSC angle: ${u.pyqAngle}.` : '',
+      (u.keyNumbers && u.keyNumbers.length) ? `Key numbers and facts: ${u.keyNumbers.join('. ')}.` : '',
+      (u.examNotes && u.examNotes.length) ? `Study notes: ${u.examNotes.join('. ')}` : ''
+    ].filter(Boolean);
+    speakText(parts.join(' '), `Notes: ${u.title.slice(0, 24)}`);
+  };
+
+  window.saveAllBookUnitsToFlashcards = async function () {
+    if (!tutorState.units || !tutorState.units.length) return;
+    const touched = new Set();
+    let count = 0;
+    tutorState.units.forEach((u, idx) => {
+      const sid = resolveSidSafe(u.subjectId, 'ir_labour');
+      const m = state.modules.find(x => x.id === sid) || state.modules[0];
+      const backParts = [...(u.keyNumbers || []).slice(0, 2), ...(u.examNotes || []).slice(0, 2)];
+      addCardToSubjectDb(sid, {
+        id: 'FC_BK_' + (bookLib.activeBookId || 'CUR') + '_' + idx,
+        subjectId: sid,
+        subject: m.short,
+        front: `${u.title} (Book Notes)`,
+        back: backParts.join(' | ') || u.whyImportant,
+        hint: u.pyqAngle || (u.keyTerms || []).slice(0, 3).join(', '),
+        tag: 'Book Notes',
+        date: new Date().toISOString().slice(0, 10),
+        detailedAnalysis: {
+          overview: u.whyImportant || '',
+          keyProvisions: [...(u.keyNumbers || []), ...(u.examNotes || [])],
+          apfcRelevance: u.pyqAngle || m.name,
+          examTrap: (u.keyTerms || []).join(', ')
+        }
+      }, true);
+      touched.add(sid);
+      count++;
+    });
+    rebuildFlatArrays();
+    saveDbCache();
+    refreshAllUI();
+    toast(`🃏 Saved ${count} Book Units as Offline Flashcards!`, 'green');
+    const gh = getGhConfig();
+    if (gh.autoPush && gh.token) {
+      for (const sid of touched) await pushSubjectToGitHub(sid, true);
+    }
+  };
+
+  window.startUnitQuickMock = async function (origIdx) {
+    const u = tutorState.units[origIdx];
+    if (!u) return;
+    const sid = resolveSidSafe(u.subjectId, 'ir_labour');
+    const hasOnlineAi = navigator.onLine && !!getGemConfig().key;
+
+    if (!hasOnlineAi) {
+      const kw = String(u.title || '').toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3);
+      const subjQs = state.questions.filter(q => q.subjectId === sid);
+      const matched = subjQs.filter(q => {
+        const hay = (q.topic + ' ' + q.question).toLowerCase();
+        return kw.some(w => hay.includes(w));
+      });
+      const pick = (matched.length >= 3 ? matched : subjQs).slice(0, 10);
+      if (!pick.length) {
+        toast('Offline bank mein is subject ke questions nahi mile. Online aakar AI mock generate karein!', 'amber');
+        return;
+      }
+      state.solo.mode = 'teacher';
+      state.solo.queue = shuffle(pick).slice(0, 10);
+      state.solo.idx = 0; state.solo.answers = {}; state.solo.paused = false; state.ui.focusManualOff = false;
+      switchTab('solo');
+      renderSoloQuestion();
+      toast(`📴 Offline Mock Ready: ${state.solo.queue.length} Qs for "${u.title.slice(0, 32)}"!`, 'green');
+      return;
+    }
+
+    toast(`⏳ Creating 5 UPSC MCQs from "${u.title.slice(0, 30)}"...`, 'amber');
+    const dedupe = typeof window.buildGlobalDedupeIndex === 'function' ? window.buildGlobalDedupeIndex(true) : null;
+    const prompt = `You are a UPSC EPFO APFC 2026 examiner. Create 5 hard, exam-grade multi-statement MCQs strictly testing the study unit below.
+Return STRICT JSON array ONLY (double-quoted keys & strings, no trailing commas):
+[{"subjectId":"${sid}","topic":"${u.title}","difficulty":"Hard","question":"Stem\n1. Stmt 1\n2. Stmt 2\n3. Stmt 3\n\nWhich of the statements given above is/are correct?","options":["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"answer":0,"rationale":["R0","R1","R2","R3"],"keyTakeaway":"...","trapAlert":"...","memoryTrick":"..."}]
+
+UNIT: ${u.title}
+WHY IMPORTANT: ${u.whyImportant || ''}
+UPSC ANGLE: ${u.pyqAngle || ''}
+KEY NUMBERS: ${(u.keyNumbers || []).join(' | ')}
+EXAM NOTES:
+${(u.examNotes || []).join('\n')}
+${u.excerpt ? '\nBOOK EXCERPT:\n' + u.excerpt.slice(0, 3500) : ''}`;
+
+    try {
+      const res = await callGemini(prompt, true);
+      const arr = window.safeParseJson(res.text);
+      if (!Array.isArray(arr) || !arr.length) throw new Error('Could not generate MCQs');
+      const m = state.modules.find(x => x.id === sid) || state.modules[0];
+      if (!state.dbMap[sid]) state.dbMap[sid] = { subjectId: sid, subjectName: m.name, shortName: m.short, version: '2026.2', questions: [], flashcards: [] };
+      const readyQs = [];
+      arr.forEach((q, i) => {
+        if (!q || !q.question || !Array.isArray(q.options) || q.options.length !== 4) return;
+        if (dedupe && dedupe.isDuplicate(q)) return;
+        const obj = {
+          id: `${sid.slice(0, 2).toUpperCase()}_UMK_${Date.now()}_${i}`,
+          subjectId: sid, subject: m.name, shortSubject: m.short,
+          topic: q.topic || u.title, difficulty: q.difficulty || 'Hard',
+          question: q.question, options: q.options,
+          answer: Math.max(0, Math.min(3, Number(q.answer) || 0)),
+          rationale: Array.isArray(q.rationale) ? q.rationale : [],
+          keyTakeaway: q.keyTakeaway || '', trapAlert: q.trapAlert || '', memoryTrick: q.memoryTrick || ''
+        };
+        state.dbMap[sid].questions.push(obj);
+        if (dedupe) dedupe.register(obj);
+        state.dirtySubjects.add(sid);
+        readyQs.push(obj);
+      });
+      rebuildFlatArrays(); saveDbCache(); refreshAllUI();
+      if (!readyQs.length) { toast('All generated questions already exist in your bank!', 'amber'); return; }
+      state.solo.mode = 'teacher';
+      state.solo.queue = readyQs;
+      state.solo.idx = 0; state.solo.answers = {}; state.solo.paused = false; state.ui.focusManualOff = false;
+      switchTab('solo');
+      renderSoloQuestion();
+      toast(`🎯 Started ${readyQs.length}Q Focused Mock on "${u.title.slice(0, 32)}"!`, 'green');
+    } catch (e) {
+      toast('Mock error: ' + e.message, 'amber');
+    }
+  };
+
+  window.startMockFromBookUnits = async function () {
+    if (!tutorState.units || !tutorState.units.length) return;
+    const bookSubjs = new Set(tutorState.units.map(u => resolveSidSafe(u.subjectId, 'ir_labour')));
+    if (navigator.onLine && getGemConfig().key) {
+      const btn = document.getElementById('btnBookFullMock');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Building Mock...'; }
+      try {
+        const topUnits = tutorState.units.filter(u => u.priority !== 'Low').slice(0, 8);
+        const brief = topUnits.map((u, i) => `${i + 1}. ${u.title} [${u.subjectId}]: ${(u.keyNumbers || []).slice(0, 2).join('; ')} | ${(u.examNotes || []).slice(0, 2).join('; ')}`).join('\n');
+        const primarySid = resolveSidSafe(topUnits[0]?.subjectId, 'ir_labour');
+        const prompt = `You are a UPSC EPFO APFC 2026 examiner. Create 8 hard, exam-grade multi-statement MCQs covering the high-yield chapters of this book below.
+Return STRICT JSON array ONLY (double-quoted keys & strings, no trailing commas):
+[{"subjectId":"${primarySid}","topic":"Chapter Topic","difficulty":"Hard","question":"Stem\n1. Stmt 1\n2. Stmt 2\n3. Stmt 3\n\nWhich of the statements given above is/are correct?","options":["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],"answer":0,"rationale":["R0","R1","R2","R3"],"keyTakeaway":"...","trapAlert":"...","memoryTrick":"..."}]
+
+BOOK HIGH-YIELD UNITS:
+${brief}`;
+        const res = await callGemini(prompt, true);
+        const arr = window.safeParseJson(res.text);
+        if (!Array.isArray(arr) || !arr.length) throw new Error('Could not generate Book Mock');
+        const dedupe = typeof window.buildGlobalDedupeIndex === 'function' ? window.buildGlobalDedupeIndex(true) : null;
+        const readyQs = [];
+        arr.forEach((q, i) => {
+          if (!q || !q.question || !Array.isArray(q.options) || q.options.length !== 4) return;
+          if (dedupe && dedupe.isDuplicate(q)) return;
+          const sid = resolveSidSafe(q.subjectId, primarySid);
+          const m = state.modules.find(x => x.id === sid) || state.modules[0];
+          if (!state.dbMap[sid]) state.dbMap[sid] = { subjectId: sid, subjectName: m.name, shortName: m.short, version: '2026.2', questions: [], flashcards: [] };
+          const obj = {
+            id: `${sid.slice(0, 2).toUpperCase()}_BMK_${Date.now()}_${i}`,
+            subjectId: sid, subject: m.name, shortSubject: m.short,
+            topic: q.topic || 'Book Mock', difficulty: q.difficulty || 'Hard',
+            question: q.question, options: q.options,
+            answer: Math.max(0, Math.min(3, Number(q.answer) || 0)),
+            rationale: Array.isArray(q.rationale) ? q.rationale : [],
+            keyTakeaway: q.keyTakeaway || '', trapAlert: q.trapAlert || '', memoryTrick: q.memoryTrick || ''
+          };
+          state.dbMap[sid].questions.push(obj);
+          if (dedupe) dedupe.register(obj);
+          state.dirtySubjects.add(sid);
+          readyQs.push(obj);
+        });
+        rebuildFlatArrays(); saveDbCache(); refreshAllUI();
+        if (readyQs.length) {
+          state.solo.mode = 'teacher';
+          state.solo.queue = readyQs;
+          state.solo.idx = 0; state.solo.answers = {}; state.solo.paused = false; state.ui.focusManualOff = false;
+          switchTab('solo');
+          renderSoloQuestion();
+          toast(`🎯 Started ${readyQs.length}Q Book Mock!`, 'green');
+          return;
+        }
+      } catch (e) {
+        toast('Switching to offline subject mock: ' + e.message, 'amber');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🎯 Book Mock'; }
+      }
+    }
+    state.solo.mode = 'teacher';
+    state.solo.selectedSubjs = bookSubjs.size ? bookSubjs : new Set(state.modules.map(m => m.id));
+    renderFilterChips();
+    switchTab('solo');
+    buildSoloSession(true);
+  };
+
+  window.renderTutorUnits = function () {
+    const grid = document.getElementById('tutorUnitsGrid');
+    if (!grid) return;
+    renderSavedBooksUI();
+    const showLow = document.getElementById('chkTutorShowLow')?.checked || false;
+    let list = (tutorState.units || []).filter(u => showLow || u.priority !== 'Low');
+
+    if (bookLib.unitFilter === 'veryhigh') list = list.filter(u => u.priority === 'Very High');
+    else if (bookLib.unitFilter === 'bookmarked') list = list.filter(u => u.bookmarked);
+    else if (bookLib.unitFilter === 'unread') list = list.filter(u => !u.studied);
+    else if (bookLib.unitFilter === 'done') list = list.filter(u => u.studied);
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="tiny" style="padding:8px 2px;">${tutorState.units.length
+        ? 'No chapters match this filter. Tap "All" above to view all extracted units.'
+        : 'Upload a PDF book and click "Fetch Trends & Build Priority Plan", or open a Saved Book above to study offline.'}</div>`;
+      return;
+    }
+
+    const activeBook = getActiveBook();
+    const cachedLessonKeys = new Set([
+      ...Object.keys(tutorState.lessonCache || {}),
+      ...Object.keys(activeBook?.lessons || {})
+    ]);
+
+    grid.innerHTML = list.map((u, visIdx) => {
+      const origIdx = tutorState.units.indexOf(u);
+      const m = state.modules.find(x => x.id === u.subjectId);
+      const pCls = u.priority === 'Very High' ? 'prio-very-high' : (u.priority === 'High' ? 'prio-high' : 'prio-low');
+      const pillCls = u.priority === 'Very High' ? 'red' : (u.priority === 'High' ? 'amber' : '');
+      const pillIcon = u.priority === 'Very High' ? '🔴 Very High' : (u.priority === 'High' ? '🟠 High' : '⚪ Low');
+      const hasNotes = (u.examNotes && u.examNotes.length) || (u.keyNumbers && u.keyNumbers.length);
+      const hasOfflineClass = [...cachedLessonKeys].some(k => k.startsWith(u.id + '_'));
+      const openByDefault = bookLib.allNotesExpanded || visIdx === 0;
+
+      return `<div class="tutor-unit-card ${pCls} ${u.studied ? 'unit-studied' : ''} ${u.bookmarked ? 'unit-bookmarked' : ''}">
+        <div class="tutor-unit-head">
+          <div class="tutor-unit-badges">
+            <span class="pill ${pillCls}" style="font-size:0.67rem;padding:2px 7px;">${pillIcon}</span>
+            <span class="pill accent" style="font-size:0.67rem;padding:2px 7px;">${esc(m ? modShort(m) : u.subjectId)}</span>
+            <span class="tiny" style="font-weight:700;">${u.pageStart ? `p.${u.pageStart}–${u.pageEnd}` : 'Live'}</span>
+            ${hasOfflineClass ? '<span class="pill green" style="font-size:0.64rem;padding:1px 6px;">📴 Class Saved</span>' : ''}
+          </div>
+          <div class="tutor-unit-marks">
+            <button type="button" class="unit-mark-btn ${u.bookmarked ? 'bm-on' : ''}" title="Mark / Bookmark chapter" onclick="toggleUnitBookmarked(${origIdx})">${u.bookmarked ? '🔖' : '☆'}</button>
+            <button type="button" class="unit-mark-btn ${u.studied ? 'done-on' : ''}" title="Mark chapter as studied" onclick="toggleUnitStudied(${origIdx})">${u.studied ? '✅ Done' : '○ Done'}</button>
+          </div>
+        </div>
+
+        <div style="font-weight:800;font-size:0.95rem;line-height:1.38;">${esc(u.title)}</div>
+        <div class="tiny" style="color:var(--text);opacity:0.9;line-height:1.48;">🎯 ${esc(u.whyImportant)}</div>
+        ${u.pyqAngle ? `<div class="tiny" style="color:var(--indigo);font-weight:700;line-height:1.45;">📌 UPSC Angle: ${esc(u.pyqAngle)}</div>` : ''}
+        ${u.keyTerms?.length ? `<div class="chip-wrap" style="gap:5px;">${u.keyTerms.map(k => `<span class="chip" style="padding:2px 8px;font-size:0.69rem;">${esc(k)}</span>`).join('')}</div>` : ''}
+
+        ${hasNotes ? `<details class="unit-study-notes" ${openByDefault ? 'open' : ''}>
+          <summary><span>📖 Exam Study Notes (${(u.examNotes||[]).length + (u.keyNumbers||[]).length} facts)</span><span class="tiny">Toggle ▾</span></summary>
+          ${u.keyNumbers?.length ? `<div class="unit-num-chips">${u.keyNumbers.map(n => `<span class="unit-num-pill">🔢 ${esc(formatMath(n))}</span>`).join('')}</div>` : ''}
+          ${u.examNotes?.length ? `<ul>${u.examNotes.map(n => `<li>${esc(formatMath(n))}</li>`).join('')}</ul>` : ''}
+        </details>` : ''}
+
+        <div class="tutor-unit-actions">
+          <button class="btn btn-primary btn-sm" onclick="teachTutorUnit(${origIdx})">▶ Teach</button>
+          <button class="btn btn-sm" onclick="speakUnitNotesOffline(${origIdx})">🔊 Listen</button>
+          <button class="btn btn-indigo btn-sm" onclick="startUnitQuickMock(${origIdx})">🎯 Mock</button>
+        </div>
+      </div>`;
+    }).join('');
+  };
+
+  const _origScan = window.scanBookForHighYieldTopics;
+  if (typeof _origScan === 'function') {
+    window.scanBookForHighYieldTopics = async function () {
+      await _origScan.apply(this, arguments);
+      if (Array.isArray(tutorState.units) && tutorState.units.length) {
+        syncActiveBookFromTutorState(pdfBatch.fileName || 'Scanned Book', pdfBatch.numPages || 0);
+        window.renderTutorUnits();
+      }
+    };
+  }
+
+  const _origTeach = window.teachTutorUnit;
+  if (typeof _origTeach === 'function') {
+    window.teachTutorUnit = async function (idx, autoSpeak = false) {
+      const u = tutorState.units[idx];
+      const active = getActiveBook();
+      if (u && active && active.lessons) {
+        Object.entries(active.lessons).forEach(([k, v]) => {
+          if (!tutorState.lessonCache[k]) tutorState.lessonCache[k] = v;
+        });
+      }
+      await _origTeach.apply(this, arguments);
+      if (u && tutorState.activeLesson && active) {
+        const lang = tutorState.activeLesson.lang || 'hinglish';
+        const ck = `${u.id}_${lang}_v16`;
+        const copy = { ...tutorState.activeLesson };
+        if (copy.excerpt && copy.excerpt.length > 1600) copy.excerpt = copy.excerpt.slice(0, 1600);
+        if (!active.lessons) active.lessons = {};
+        active.lessons[ck] = copy;
+        bookLib.dirty = true;
+        saveBooksToLocal();
+        renderSavedBooksUI();
+      }
+    };
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => setTimeout(() => window.loadSavedStudyBooks(false), 350));
+  } else {
+    setTimeout(() => window.loadSavedStudyBooks(false), 250);
+  }
 })();
 </script>
 
