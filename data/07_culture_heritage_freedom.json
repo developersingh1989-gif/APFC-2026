@@ -5123,6 +5123,131 @@
       "keyTakeaway": "External revolutionary organizations (Ghadar, Independence League) and Home Rule factions are crucial high-yield areas.",
       "trapAlert": "Rashbehari Bose escaped to Japan after the Delhi conspiracy case and later handed over the INA leadership to Subhash Chandra Bose.",
       "memoryTrick": "Japan/League = Rashbehari; Home Rule = Tilak & Besant; Ghadar = Har Dayal."
+    },
+    {
+      "id": "HI_PDF_1796387649744_0_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Historical Background - Regulating Act 1773 (p.1-31)",
+      "difficulty": "Hard",
+      "question": "Which of the following provisions were introduced under the Regulating Act of 1773?\n1. It designated the Governor of Bengal as the 'Governor-General of Bengal'.\n2. It made the presidencies of Bombay and Madras subordinate to the Presidency of Bengal in matters of war and peace.\n3. It established a Supreme Court at Calcutta consisting of a Chief Justice and three other judges.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Act created the office of Governor-General of Bengal.",
+        "Statement 2 is correct: Bombay and Madras presidencies were subordinated to Bengal regarding war and peace.",
+        "Statement 3 is correct: A Supreme Court was established in Calcutta in 1774 under this Act.",
+        "Therefore, all three statements are correct."
+      ],
+      "keyTakeaway": "Regulating Act 1773 laid the foundation for centralized administration by subordinating Bombay and Madras to Bengal.",
+      "trapAlert": "Confusing the Supreme Court established in 1774 with the later Federal Court of 1935.",
+      "memoryTrick": "1773 = Bengal takes charge, subordinates Bombay/Madras, and gets a Supreme Court."
+    },
+    {
+      "id": "HI_PDF_1796387649744_0_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Charter Act of 1833 (p.1-31)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Charter Act of 1833:\n1. It made the Governor-General of Bengal as the Governor-General of India, vesting in him all civil and military powers.\n2. Lord William Bentinck was the first Governor-General of India.\n3. It ended the commercial activities of the East India Company, turning it into a purely administrative body.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Act centralized administration by creating the Governor-General of India.",
+        "Statement 2 is correct: Lord William Bentinck became the first Governor-General of India.",
+        "Statement 3 is correct: The commercial privileges of the Company were completely ended, making it exclusively an administrative arm of the British Crown.",
+        "All statements are correct."
+      ],
+      "keyTakeaway": "Charter Act of 1833 marked the final step towards centralization in British India.",
+      "trapAlert": "Confusing Charter Act 1813 (which ended trade monopoly except tea and China trade) with Charter Act 1833 (which ended all commercial activities completely).",
+      "memoryTrick": "1833 = Total winding up of EIC commercial business + Birth of Governor-General of India."
+    },
+    {
+      "id": "HI_PDF_1796387649745_0_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Councils Act of 1861 (p.1-31)",
+      "difficulty": "Hard",
+      "question": "Which of the following significant changes were introduced by the Indian Councils Act of 1861?\n1. It empowered the Viceroy to issue ordinances during an emergency without the concurrence of the legislative council.\n2. It initiated the process of decentralization by restoring legislative powers to the Bombay and Madras presidencies.\n3. It introduced the portfolio system, recognizing members in charge of specific government departments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Viceroy was given ordinance-making power valid for 6 months.",
+        "Statement 2 is correct: Decentralization began by restoring legislative powers to Bombay and Madras.",
+        "Statement 3 is correct: Lord Canning introduced the portfolio system in 1859, given statutory recognition by this Act.",
+        "All statements are correct."
+      ],
+      "keyTakeaway": "The Indian Councils Act 1861 reversed the extreme centralization of 1833 and introduced ordinance and portfolio powers.",
+      "trapAlert": "Assuming decentralization started only in the 20th century; it actually began with the 1861 Act.",
+      "memoryTrick": "1861 = Decentralization + Ordinances + Portfolios."
+    },
+    {
+      "id": "HI_PDF_1796387649745_0_6",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Indian Councils Act of 1892 (p.1-31)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Indian Councils Act of 1892:\n1. It explicitly used the word 'election' for the first time to fill up non-official seats in the legislative councils.\n2. It increased the number of additional (non-official) members in the Central and Provincial legislative councils.\n3. It empowered members of the legislative councils to discuss the budget and ask supplementary questions.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: The Act introduced an indirect system of selection/representation, but the word 'election' was *not* explicitly used in the Act.",
+        "Statement 2 is correct: Non-official membership was increased in both central and provincial councils.",
+        "Statement 3 is incorrect: Members were given the right to discuss the budget and ask questions, but they were *not* given the right to ask supplementary questions (which came later in 1909).",
+        "Therefore, only statement 2 is correct."
+      ],
+      "keyTakeaway": "1892 Act introduced indirect elections implicitly without using the term, and allowed budget discussion without supplementary questions.",
+      "trapAlert": "A common trap is assuming the word 'election' appeared in 1892 or that supplementary questions were allowed.",
+      "memoryTrick": "1892 = Budget discussion yes, Supplementary questions NO, Word 'Election' NO."
+    },
+    {
+      "id": "HI_PDF_1796387649746_0_8",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Government of India Act 1919 (p.1-31)",
+      "difficulty": "Hard",
+      "question": "Which of the following bodies or posts were created or introduced under the Government of India Act, 1919 (Montagu-Chelmsford Reforms)?\n1. Chamber of Princes (Narendra Mandal)\n2. Office of the High Commissioner for India in London\n3. Bicameralism at the Central Legislature\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Chamber of Princes was established in 1921 as a consultative body based on the 1919 Act.",
+        "Statement 2 is correct: The office of the High Commissioner for India was created in London to take over some functions previously performed by the Secretary of State.",
+        "Statement 3 is correct: Bicameralism (Council of State and Legislative Assembly) was introduced at the Centre.",
+        "All statements are correct."
+      ],
+      "keyTakeaway": "GOI Act 1919 brought bicameralism, dyarchy, High Commissioner post, and Chamber of Princes.",
+      "trapAlert": "Confusing the creation of the High Commissioner post (1919) with the Secretary of State post (created in 1858).",
+      "memoryTrick": "1919 = Bicameral Centre + High Commissioner + Chamber of Princes."
     }
   ],
   "flashcards": [
