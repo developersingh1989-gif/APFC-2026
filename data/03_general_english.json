@@ -907,6 +907,132 @@
       "keyTakeaway": "In UPSC English testing, vocabulary must be evaluated strictly based on the logical flow and tone of formal administrative or historical discourse.",
       "trapAlert": "Aspirants might pick complex-sounding words without checking if they reverse or destroy the sentence's intended meaning.",
       "memoryTrick": "Intractable deadlock = hard to manage/solve = unresolved."
+    },
+    {
+      "id": "EN_PDF_1796395887000_0_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary and Formal Inference (p.1-7)",
+      "difficulty": "Medium",
+      "passage": "These are futuristic legislations which will empower enterprises by reducing compliance, red-tapism and 'Inspector Raj.' These reforms also seek to harness the power of technology for the betterment of the workers and industry both.",
+      "question": "Which of the following best captures the contextual meaning of the term 'red-tapism' as used in the passage and standard bureaucratic literature?",
+      "options": [
+        "Excessive adherence to official rules and formalities causing delay or obstruction",
+        "Financial subvention provided by the state to nascent industrial enterprises",
+        "Rigid enforcement of occupational health and safety standards in factories",
+        "The digital transformation of administrative record-keeping systems"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Option A is correct: 'Red-tapism' refers to excessive bureaucracy, rigid adherence to rules, and administrative delays, which the new codes aim to reduce.",
+        "Option B is incorrect: Subvention relates to financial subsidies, not bureaucratic delay.",
+        "Option C is incorrect: Safety standards are compliance mechanisms, whereas red-tapism specifically denotes bureaucratic procedural delays.",
+        "Option D is incorrect: Digital transformation is the antidote/solution mentioned ('harness the power of technology'), not red-tapism itself."
+      ],
+      "keyTakeaway": "Red-tapism signifies bureaucratic bottlenecks and excessive official formalities.",
+      "trapAlert": "Do not confuse red-tapism with legal compliance or safety regulations; it specifically denotes obstructive bureaucracy.",
+      "memoryTrick": "Red tape = Bureaucratic knots and delays."
+    },
+    {
+      "id": "EN_PDF_1796395904718_1_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary and Formal Inference (p.8-14)",
+      "difficulty": "Medium",
+      "passage": "Through continuous reforms and by taking care of the interest of workers, the Modi Government started the initiative of providing social security to old age workers of unorganized sector... The web of legislations was such that workers had to fill four forms to claim a single benefit. Therefore, the present Government has repealed the non-useful Labour Laws. Now 29 Labour Laws have been codified into 4 Labour Codes.",
+      "question": "In the context of the passage, which of the following words is most nearly the **OPPOSITE** in meaning to the word **'repealed'** as used in relation to outdated labour laws?",
+      "options": [
+        "Enacted",
+        "Abrogated",
+        "Rescinded",
+        "Annulled"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Option A is correct: 'Repealed' means revoked or annulled. Its opposite is 'Enacted' (passed or brought into law).",
+        "Option B is incorrect: 'Abrogated' is a synonym, meaning repealed or revoked.",
+        "Option C is incorrect: 'Rescinded' is a synonym, meaning revoked or cancelled.",
+        "Option D is incorrect: 'Annulled' is a synonym, meaning declared invalid."
+      ],
+      "keyTakeaway": "Vocabulary contextual mastery: 'Repeal' (revoke) vs 'Enact/Adopt' (pass/legislate).",
+      "trapAlert": "Picking a synonym like abrogated or rescinded when an antonym is requested.",
+      "memoryTrick": "Repeal = Take away law; Enact = Put in law."
+    },
+    {
+      "id": "EN_PDF_1796395932529_2_6",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary and Formal Inferential Passage Analysis (p.15-21)",
+      "difficulty": "Hard",
+      "passage": "Read the following sentence excerpt from administrative documentation: 'To ensure security for all workers, the Central Government has amalgamated 9 Labour Laws into the Social Security Code in order to create a comprehensive legal framework, institutionalizing employer-employee contributions and expanding safety nets.'",
+      "question": "Which of the following words is the most appropriate contextual antonym for the word 'amalgamated' as used in the passage?\n1. Integrated\n2. Fragmented\n3. Consolidated\n4. Synthesized\n\nSelect the correct option:",
+      "options": [
+        "2 only",
+        "1 and 3 only",
+        "2 and 4 only",
+        "1, 3 and 4"
+      ],
+      "answer": 0,
+      "rationale": [
+        "In the passage, 'amalgamated' means combined, integrated, or consolidated into a single code.",
+        "Therefore, its antonym must denote separation, division, or breaking down into parts.",
+        "Options 1 (Integrated), 3 (Consolidated), and 4 (Synthesized) are synonyms of amalgamated.",
+        "Option 2 (Fragmented) means broken into pieces or scattered, making it the correct antonym."
+      ],
+      "keyTakeaway": "Amalgamated means merged/combined; its polar opposite in legal consolidation contexts is fragmented.",
+      "trapAlert": "UPSC English questions often list synonyms among the options to trap candidates looking for antonyms.",
+      "memoryTrick": "Amalgamated = Joined together. Fragmented = Broken apart."
+    },
+    {
+      "id": "EN_PDF_1796396052322_4_3",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary in Labour and Governance Discourse (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "Read the following sentence based on administrative transformations in Indian labour governance:\n\"The systemic transition toward a transparent and accountable implementation mechanism aims to eradicate archaic bottlenecks and ensure the **universalization** of welfare benefits.\"\n\nWhich of the following words is the most appropriate **antonym** for the highlighted word \"universalization\" in this context?",
+      "options": [
+        "Exclusion",
+        "Generalization",
+        "Comprehensive outreach",
+        "Standardization"
+      ],
+      "answer": 0,
+      "rationale": [
+        "The term \"universalization\" means making something accessible to all segments universally.",
+        "Option A ('Exclusion') means leaving out or restricting access, which is the exact opposite (antonym).",
+        "Option B ('Generalization') and Option D ('Standardization') are unrelated or partial synonyms.",
+        "Option C ('Comprehensive outreach') is a synonym, not an antonym."
+      ],
+      "keyTakeaway": "Universalization implies inclusive coverage across all demographics, making exclusion its direct antonym.",
+      "trapAlert": "Confusing synonyms of policy terms with antonyms when asked to identify opposites.",
+      "memoryTrick": "Universalization (All-inclusive) vs Exclusion (Left out)."
+    },
+    {
+      "id": "EN_PDF_1796396052325_4_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Formal Sentence Correction and Prepositional Usage in Labour Law Contexts (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "Identify the segment in the following formal sentence that contains a grammatical or prepositional error:\n\"The new labour provisions are aimed (A) / to ensure comprehensive (B) / social security benefits (C) / for all unorganised workers. (D)\"",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Segment A uses 'are aimed to ensure'. In standard English usage, when 'aim' is used in the passive voice with a purpose, it takes the preposition 'at followed by a gerund (-ing form), i.e., 'are aimed at ensuring'. Alternatively, 'aim to ensure' can be used in the active voice.",
+        "Therefore, segment A contains the error."
+      ],
+      "keyTakeaway": "The phrase 'aimed at' must be followed by a gerund (-ing), whereas the verb 'aim' in active voice takes the infinitive ('aim to').",
+      "trapAlert": "Confusing 'aimed to' with 'aimed at doing' in passive constructions.",
+      "memoryTrick": "Aimed AT doing something."
     }
   ],
   "flashcards": [
