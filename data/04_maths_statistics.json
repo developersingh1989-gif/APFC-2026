@@ -3,7 +3,7 @@
   "subjectName": "Quant, Statistics & Mental Ability",
   "shortName": "Maths & Stats",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "MS001",
@@ -504,6 +504,31 @@
       "keyTakeaway": "Compound Interest multiplies geometrically: if k times in t years, then k^m times in m * t years (here 2^3 = 8x in 3 * 5 = 15 yrs).",
       "trapAlert": "Applying the Simple Interest formula ((8-1)*5 = 35 yrs) to a Compound Interest problem!",
       "memoryTrick": "CI Doubling: 2^m times = m x t years | SI: (n-1) x t years."
+    },
+    {
+      "id": "MA_PDF_1796396052324_4_6",
+      "subjectId": "maths_stats",
+      "subject": "Quant, Statistics & Mental Ability",
+      "shortSubject": "Maths & Stats",
+      "topic": "Data Interpretation and Statistical Growth in Institutional Membership (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "An institutional social security fund reports that its active membership base increased from 10 million to 13.5 million members following a nationwide expansion campaign across districts. What is the percentage increase in the membership base?",
+      "options": [
+        "25%",
+        "30%",
+        "35%",
+        "40%"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Initial Membership = 10 million",
+        "Final Membership = 13.5 million",
+        "Absolute Increase = 13.5 - 10 = 3.5 million",
+        "Percentage Increase = (3.5 / 10) * 100 = 35%"
+      ],
+      "keyTakeaway": "Percentage increase formula: (Final - Initial) / Initial * 100.",
+      "trapAlert": "Subtracting incorrectly or dividing by the final value instead of the initial baseline value.",
+      "memoryTrick": "Difference over Initial times 100."
     }
   ],
   "flashcards": [
