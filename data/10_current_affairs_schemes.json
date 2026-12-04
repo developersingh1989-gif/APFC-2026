@@ -5218,34 +5218,32 @@
       "keyTakeaway": "Project O2 ensures medical oxygen security via the Office of the Principal Scientific Adviser, while I-STEM serves as a broad R&D resource-sharing web portal.",
       "trapAlert": "Confusing specialized sub-components (like WEST for women on I-STEM) with the entire scope of the main portal.",
       "memoryTrick": "Project O2 = Medical Oxygen & Zeolites; I-STEM = General R&D Portal with WEST for women."
-    },
-    {
-      "id": "CU_PDF_1796388371512_19_8",
-      "subjectId": "current_schemes",
-      "subject": "Current Events & Govt Policies / Schemes",
-      "shortSubject": "Schemes & CA",
-      "topic": "Member of Parliament Local Area Development Scheme (MPLADS) (p.593-624)",
-      "difficulty": "Medium",
-      "question": "Consider the following statements regarding the Member of Parliament Local Area Development Scheme (MPLADS):\n1. It is a Central Sector Scheme fully funded by the Government of India.\n2. The scheme was launched in December 1993.\n3. Funds released under MPLADS are non-lapsable in nature.\n4. The per MP annual fund entitlement under the scheme stands at Rs. 5 crore.\n\nWhich of the statements given above are correct?\n1 and 2 only\n1, 2 and 3 only\n2, 3 and 4 only\n1, 2, 3 and 4",
-      "options": [
-        "1 and 2 only",
-        "1, 2 and 3 only",
-        "2, 3 and 4 only",
-        "1, 2, 3 and 4"
-      ],
-      "answer": 3,
-      "rationale": [
-        "MPLADS is entirely funded by the Central Government as a Central Sector Scheme.",
-        "It was launched in December 1993 to enable MPs to recommend developmental works.",
-        "Funds under MPLADS are non-lapsable, meaning unspent balances carry forward.",
-        "The annual entitlement per MP is Rs. 5 crores (released in installments)."
-      ],
-      "keyTakeaway": "MPLADS is a 100% centrally funded scheme providing non-lapsable funds of Rs. 5 crore annually per MP for community assets.",
-      "trapAlert": "Thinking MPLADS funds lapse at the end of the financial year like regular budgetary allocations.",
-      "memoryTrick": "MPLADS = December 1993, 5 Crores, Non-lapsable Central Sector."
     }
   ],
   "flashcards": [
+    {
+      "id": "FC_CA_1796392776971",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Parisiman Bill / Delimitation Commission",
+      "back": "Redrawing of Lok Sabha and Assembly constituencies based on the latest census to ensure equal representation. Historically held in 1952, 1963, 1973, and 2002.",
+      "hint": "PARISIman = Boundary setting (Siman = boundary in Hindi). Next due post-2026 census.",
+      "tag": "Indian Polity & Governance",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "The Delimitation Commission (Parisiman Ayog) is a high-powered body empowered by an Act of Parliament to redraw boundaries of electoral constituencies. Its orders have the force of law and cannot be challenged in any court.",
+        "keyProvisions": [
+          "Appointed by the President of India and works in collaboration with the Election Commission of India.",
+          "Constituency readjustment is currently frozen until the first census after 2026 (per the 84th Amendment Act, 2001) to incentivize population control.",
+          "Reserved seats for SCs and STs are determined based on their proportion in the population as per the latest census.",
+          "Decisions are final, and draft proposals are published in the Gazette for public feedback before finalization."
+        ],
+        "apfcRelevance": "Directly linked to 'Indian Polity and Governance' and 'Current Events of National Importance' in the UPSC EPFO APFC syllabus, focusing on federalism and representation.",
+        "examTrap": "UPSC often traps aspirants by stating that Delimitation orders can be challenged in a High Court or Supreme Court, or that the commission is a permanent constitutional body (it is an ad-hoc statutory body)."
+      }
+    },
     {
       "id": "FC_CA_1796356772816",
       "subjectId": "current_schemes",
