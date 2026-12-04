@@ -5868,6 +5868,32 @@
   ],
   "flashcards": [
     {
+      "id": "FC_TUT_1796367866125",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "modern history — Key APFC Rules & Numbers",
+      "back": "फैक्ट्री एक्ट 1881 | एटक स्थापना 1920 | ट्रेड यूनियन अधिनियम 1926",
+      "hint": "याद रखें मैनचेस्टर का दबाव और लोखंडे का संघर्ष, यही है आधुनिक श्रम इतिहास का मूल मंत्र।",
+      "tag": "AI Tutor",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "UPSC APFC consistently tests structural evolution of modern Indian history and labour reforms to check administrative acumen.",
+        "keyProvisions": [
+          "आधुनिक श्रम इतिहास औपनिवेशिक आर्थिक नीतियों और भारतीय प्रतिरोध का परिणाम है",
+          "पहला कारखाना अधिनियम 1881 बाल श्रम और काम के घंटों को नियंत्रित करने वाला पहला प्रयास था",
+          "व्हिट्ली कमीशन 1931 ने आधुनिक भारतीय श्रम न्यायशास्त्र की नींव रखी",
+          "ट्रेड यूनियन अधिनियम 1926 ने श्रमिक संगठनों को कानूनी वैधता प्रदान की",
+          "राष्ट्रीय स्वाधीनता आंदोलन और श्रमिक संघर्ष एक दूसरे के पूरक रहे हैं",
+          "फैक्ट्री एक्ट 1881",
+          "एटक स्थापना 1920",
+          "ट्रेड यूनियन अधिनियम 1926",
+          "व्हिट्ली कमीशन रिपोर्ट 1931"
+        ],
+        "apfcRelevance": "Industrial Relations, Labour Codes & Social Security",
+        "examTrap": "यह सोचना कि ब्रिटिश सरकार ने मजदूरों के कल्याण के लिए स्वेच्छा से कानून बनाए • एक्ट्स के वर्षों और उनके मुख्य उद्देश्यों को आपस में मिला देना • राष्ट्रवादी आंदोलनों और श्रमिक हड़तालों को अलग-अलग घटनाएं मानना"
+      }
+    },
+    {
       "id": "FC_AI_ir_labour_1796356956244_3",
       "subjectId": "ir_labour",
       "subject": "IR & Labour",
@@ -6140,6 +6166,27 @@
         ],
         "apfcRelevance": "Core institutional knowledge specifically tested for Assistant Provident Fund Commissioner (APFC).",
         "examTrap": "Incorrectly assuming employee pays 0.5% to EDLI or that EPS gets 8.33% on unlimited actual basic salary."
+      }
+    },
+    {
+      "id": "FC_W_IR031",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "Collective Bargaining Types (Walton & McKersie): In Richard Walton and Robert McKersie's behavioural theory of Collective Bargaining, which type of bargaining is describ",
+      "back": "Distributive Bargaining — Walton & McKersie 4 sub-processes: Distributive (win-lose), Integrative (win-win), Attitudinal Structuring (trust/climate), Intra-organisational (internal consensus).",
+      "hint": "Distribute = Divide fixed pie (Win-Lose) | Integrate = Grow pie (Win-Win).",
+      "tag": "From Mistake",
+      "date": "2026-12-03",
+      "detailedAnalysis": {
+        "overview": "Walton & McKersie 4 sub-processes: Distributive (win-lose), Integrative (win-win), Attitudinal Structuring (trust/climate), Intra-organisational (internal consensus).",
+        "keyProvisions": [
+          "Incorrect: Integrative (win-win) bargaining expands the pie through mutual problem-solving.",
+          "Correct: Distributive (conjunctive/win-lose) bargaining splits a fixed pie—one side's gain equals the other's loss.",
+          "Incorrect: Attitudinal structuring focuses on shaping mutual trust, hostility, and interpersonal relationships.",
+          "Incorrect: Intra-organisational bargaining builds consensus WITHIN the union's or management's own ranks."
+        ],
+        "apfcRelevance": "Direct practice concept from Industrial Relations, Labour Codes & Social Security.",
+        "examTrap": "Confusing Distributive (win-lose) with Integrative (win-win)."
       }
     }
   ]
