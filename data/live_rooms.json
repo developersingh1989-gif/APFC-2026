@@ -1,33 +1,9 @@
 {
-  "updatedAt": "2026-12-03T15:53:51.556Z",
+  "updatedAt": "2026-12-04T10:14:45.195Z",
   "rooms": {
-    "APFC-6429": {
-      "roomCode": "APFC-6429",
-      "hostPeerId": "APFC-6429",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 1,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1796309207950
-    },
-    "APFC-8303": {
-      "roomCode": "APFC-8303",
-      "hostPeerId": "APFC-8303",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 1,
-      "qIndex": 1,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1796312133301
-    },
-    "APFC-7242": {
-      "roomCode": "APFC-7242",
-      "hostPeerId": "APFC-7242",
+    "APFC-1558": {
+      "roomCode": "APFC-1558",
+      "hostPeerId": "APFC-1558",
       "hostName": "D Singh",
       "status": "lobby",
       "playerCount": 1,
@@ -35,7 +11,7 @@
       "qTotal": 10,
       "timeFactor": 120,
       "requireApproval": false,
-      "updatedAt": 1796313231555
+      "updatedAt": 1796379285194
     }
   }
 }
