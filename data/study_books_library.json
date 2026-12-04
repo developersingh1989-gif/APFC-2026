@@ -1,0 +1,392 @@
+{
+  "version": "2026.2",
+  "updatedAt": "2026-12-04",
+  "books": [
+    {
+      "id": "BOOK_a_brief_history_of_modern_india_rajiv_ahir",
+      "title": "A brief history of Modern India - Rajiv Ahir",
+      "fileName": "A brief history of Modern India - Rajiv Ahir.pdf",
+      "numPages": 805,
+      "savedAt": "2026-12-04T08:46:11.341Z",
+      "pushedToGhAt": "2026-12-04T08:46:12.354Z",
+      "liveTrends": [],
+      "units": [
+        {
+          "id": "TU_0",
+          "title": "Expansion and Consolidation of British Power in India",
+          "subjectId": "history",
+          "priority": "Very High",
+          "pageStart": 115,
+          "pageEnd": 229,
+          "whyImportant": "Forms the core foundation for Modern Indian History questions in UPSC APFC, covering territorial expansion, treaties, and administrative policies.",
+          "pyqAngle": "Questions frequently test specific treaty names, years, and Governors-General responsible for annexations (e.g., Sindh, Punjab, Awadh).",
+          "keyTerms": [
+            "Subsidiary Alliance",
+            "Doctrine of Lapse",
+            "Treaty of Sagauli",
+            "Treaty of Lhasa",
+            "Forward Policy"
+          ],
+          "keyNumbers": [
+            "1816 (Treaty of Sagauli)",
+            "1843 (Conquest of Sindh)",
+            "1848-1856 (Dalhousie's Annexations)",
+            "1904 (Treaty of Lhasa)"
+          ],
+          "examNotes": [
+            "Lord Ellenborough was the Governor-General of India during the conquest of Sindh in 1843.",
+            "Awadh was annexed in 1856 on the explicit charges of maladministration under Nawab Wajid Ali Shah.",
+            "Anglo-Nepal relations were solidified through the Treaty of Sagauli in 1816.",
+            "The Doctrine of Lapse targeted Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), Jhansi (1855), and Awadh (1856)."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.115] India on the Eve of British Conquest 85 them to the European and American market. Abyssinian slaves were sold at Surat, Madras and Calcutta. Development in Art, Architecture and Culture The decline of the imperial Mughals forced talented people to seek the patronage of newly established state courts like Hyderabad, Luc [p.116] 86 A Brief History of Modern India Summary Why the Mughal Empire Declined ● Weak Successors The Mughal empire was a personal despotism and its success depended upon a strong and capable monarch. ● Absence of Definite Law of Succession Continuous wars of succession (absence of law of primogeniture) fostered partisanship [p.117] India on the Eve of British Conquest 87 ● Peasants paid revenues to state, zamindars, jagirdars and revenue-farmers. ● Major produce/crops: rice, wheat, sugar, pepper, spices, cotton, etc. Trade and Industry Trade flourished. Cotton textiles, raw silk, silk fabrics, hardware, indigo, saltpetre, opium, rice, wheat, suga [p.118] 88 A Brief History of Modern India 5 Expansion and Consolidation of British Power in India The British Imperial History The entire imperial history of Britain can be periodised into two phases, the ‘first empire’ stretching across the Atlantic towards America and the West Indies, and the ‘second empire’ beginning aroun [p.119] Expansion and Consolidation of British Power 89 accidentally, and in a “fit of absent-mindedness”. This school of opinion argues that the British came to trade in India and had no desire to acquire territories or to squander their profits on war waged for territorial expansio"
+        },
+        {
+          "id": "TU_1",
+          "title": "The Revolt of 1857 and Post-1857 Administrative Changes",
+          "subjectId": "history",
+          "priority": "Very High",
+          "pageStart": 230,
+          "pageEnd": 287,
+          "whyImportant": "Watershed event in Indian history shifting power from East India Company to the British Crown, heavily scrutinized in administrative exams.",
+          "pyqAngle": "Focuses on the transfer of power, Queen's Proclamation of 1858, centres of revolt, and leaders associated with specific regions.",
+          "keyTerms": [
+            "Queen's Proclamation",
+            "Paramountcy",
+            "Whiteman's Burden",
+            "Divide and Rule",
+            "Viceroy"
+          ],
+          "keyNumbers": [
+            "1858 (Year of Proclamation)",
+            "1857 (Year of Revolt)",
+            "1876 (Royal Titles Act)"
+          ],
+          "examNotes": [
+            "The Queen's Proclamation of 1858 ended the era of annexations and promised to respect native princes and religious freedom.",
+            "Post-1857, the British military structure was remodelled to maintain a European communal monopoly on key artillery and commissions.",
+            "The policy of 'divide and rule' started in earnest after 1857 to counter growing middle-class nationalism.",
+            "The Secretary of State for India position was created in the British cabinet by the Government of India Act 1858."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.230] The Revolt of 1857 201 As per the Queen’s proclamation, the era of annexations and expansion had ended and the British promised to respect the dignity and rights of the native princes. The Indian states were henceforth to recognise the paramountcy of the British Crown and were to be treated as parts of a single charge. [p.231] 202 A Brief History of Modern India no Indian was thought fit to deserve the king’s commission and a new English recruit was considered superior to an Indian officer holding the viceroy’s commission. The earlier reformist zeal of a self-confident Victorian liberalism evaporated as many liberals in Britain began to beli [p.232] The Revolt of 1857 203 Empire in India more autocratic; it began to deny the aspirations of the educated Indians for sharing power. In the long term, this new British attitude proved counter-productive for the Empire, as this caused frustrations in the educated Indian middle classes and gave rise to modern nationalism  [p.233] 204 A Brief History of Modern India subjected them to insults and contempt. The complete structure of the Indian government was remodelled and based on the notion of a master race—justifying the philosophy of the ‘Whiteman’s burden’. This widened the gulf between the rulers and the ruled, besides causing eruptions of p [p.234] The Revolt of 1857 205 Summary Revolt —a product of character and policies of colonial rule. Economic causes—heavy taxation under new revenue settlement, summary evictions, discriminatory tariff policy against Indian products, destruction of traditional handicrafts industry, "
+        },
+        {
+          "id": "TU_2",
+          "title": "Survey of Socio-Cultural Reform Movements",
+          "subjectId": "history",
+          "priority": "Very High",
+          "pageStart": 288,
+          "pageEnd": 344,
+          "whyImportant": "Essential for understanding the awakening of modern Indian national consciousness and social legislation.",
+          "pyqAngle": "Matching reform organizations with their founders, years, and specific socio-religious goals.",
+          "keyTerms": [
+            "Brahmo Samaj",
+            "Arya Samaj",
+            "Aligarh Movement",
+            "Rahnumai Mazdayasnan Sabha",
+            "Singh Sabha Movement"
+          ],
+          "keyNumbers": [
+            "1828 (Brahmo Samaj)",
+            "1875 (Arya Samaj)",
+            "1866 (East India Association)",
+            "1875 (Aligarh Movement)"
+          ],
+          "examNotes": [
+            "Socio-cultural movements had a narrow social base, primarily engaging urban educated middle classes.",
+            "Movements among Muslims included the Wahabi/Walliullah Movement, Ahmadiyya Movement, Aligarh Movement, and Deoband Movement.",
+            "The Rahnumai Mazdayasnan Sabha was founded in 1851 for the regeneration of the Parsi social and religious life.",
+            "The Singh Sabha Movement was founded at Amritsar in 1873 to restore Sikhism to its pristine purity."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.288] 260 A Brief History of Modern India outlook. This was possibly due to the divergent duality of cultural and political struggles, resulting in cultural backwardness despite political advancement. Negative Aspects One of the major limitations of the religious reform movements was that they had a narrow social base, namel [p.289] Survey of Socio-Cultural Reform Movements 261 communal consciousness—along with national consciousness among the middle classes. Many other factors were certainly responsible for the birth of communalism in modern times, but undoubtedly the nature of religious reform movements also contributed to it. On the whole, howe [p.290] 262 A Brief History of Modern India ● ● ● ● ● Among Muslims Wahabi/Walliullah Movement Ahmadiyya Movement Syed Ahmed Khan and Aligarh Movement Deoband Movement ● ● ● ● ● Among Parsis Rahnumai Mazdayasnan Sabha ● ● ● ● ● Among Sikhs Singh Sabha Movement Akali Movement ● ● ● ● ● Positive Aspects Liberation of individual  [p.291] The Struggle Begins U NIT V [p.292] Beginning of Modern Nationalism in India 265 10 265 Beginning of Modern Nationalism in India Factors in the Growth of Modern Nationalism The rise and growth of Indian nationalism has been traditionally explained in terms of Indian response to the stimulus generated by the British Raj through creation of new institution"
+        },
+        {
+          "id": "TU_3",
+          "title": "Civil Disobedience Movement and Round Table Conferences",
+          "subjectId": "history",
+          "priority": "Very High",
+          "pageStart": 460,
+          "pageEnd": 516,
+          "whyImportant": "Covers high-stakes negotiations, the Communal Award, and the crucial Poona Pact.",
+          "pyqAngle": "Direct factual questions on Poona Pact provisions, signatories, seat counts, and RTC boycotts.",
+          "keyTerms": [
+            "Communal Award",
+            "Poona Pact",
+            "Gandhi-Irwin Pact",
+            "Dandi March",
+            "Round Table Conference"
+          ],
+          "keyNumbers": [
+            "1930 (CDM / First RTC)",
+            "1931 (Second RTC / Gandhi-Irwin Pact)",
+            "1932 (Poona Pact & Communal Award)"
+          ],
+          "examNotes": [
+            "The Poona Pact was signed on September 24, 1932, by B.R. Ambedkar on behalf of depressed classes and Madan Mohan Malaviya (for Gandhi).",
+            "Seats reserved for depressed classes under the Poona Pact increased from 71 to 147 in provincial legislatures.",
+            "The Communal Award was announced by British Prime Minister Ramsay MacDonald in August 1932.",
+            "The Congress boycotted the First Round Table Conference but participated in the Second through Gandhi."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.460] CDM and Round Table Conferences 435 had attempted to compromise with Gandhi on reserved seats in a common electorate, but Gandhi, who had declared himself the sole representative of India’s oppressed masses, rejected Ambedkar’s proposal, and denounced the other delegates as unrepresentative. Further, Gandhi attempted t [p.461] 436 A Brief History of Modern India ● Allocation of seats were to be made for labourers, landlords, traders and industrialists. ● In the province of Bombay, 7 seats were to be allocated for the Marathas. Congress Stand Though opposed to separate electorates, the Congress was not in favour of changing the Communal Award [p.462] CDM and Round Table Conferences 437 Poona Pact Signed by B.R. Ambedkar on behalf of the depressed classes on September 24, 1932, the Poona Pact abandoned the idea of separate electorates for the depressed classes. But the seats reserved for the depressed classes were increased from 71 to 147 in provincial legislatures  [p.463] 438 A Brief History of Modern India and safeguards for the Dalits in the Constitution of independent India. Joint Electorates and Its Impact on Depressed Classes The Working Committee of the All India Scheduled Caste Federation alleged that in the last elections held under the Government of India Act, 1935, the system  [p.464] CDM and Round Table Conferences 439 covering 20,000 km, collecting money for his newly set up Harijan Sevak Sangh, and propagating removal of untouchability in all its forms. He urged political workers to go to villages and work for social, economic, political and cultural up"
+        },
+        {
+          "id": "TU_4",
+          "title": "Independence with Partition and Challenges Before the New-born Nation",
+          "subjectId": "history",
+          "priority": "Very High",
+          "pageStart": 575,
+          "pageEnd": 689,
+          "whyImportant": "Examines the transfer of power, Mountbatten Plan, Radcliffe Line, and immediate post-independence rehabilitation challenges.",
+          "pyqAngle": "Chronology of final plans (Cabinet Mission, Mountbatten Plan, Indian Independence Act) and partition mechanics.",
+          "keyTerms": [
+            "Mountbatten Plan",
+            "Radcliffe Line",
+            "Partition Council",
+            "Princely States Integration",
+            "Red Fort Trials"
+          ],
+          "keyNumbers": [
+            "June 3 Plan (1947)",
+            "August 15, 1947 (Independence Date)",
+            "1947 (Indian Independence Act)"
+          ],
+          "examNotes": [
+            "The Indian Independence Act 1947 was based on the Mountbatten Plan (June 3 Plan).",
+            "The Partition Council was presided over by the Governor-General to divide civil government resources and military forces.",
+            "Radcliffe Line demarcated boundaries for Punjab and Bengal, creating massive refugee crises and communal violence.",
+            "Referendums were held in NWFP and the Sylhet district of Assam to determine their affiliation."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.575] Independence with Partition 551 Why a Date Fixed by Government for Withdrawal ● The government hoped that a fixed date would shock the parties into an agreement on the main question. ● The government was keen to avert the developing constitutional crisis. ● The government hoped to convince the Indians of British sincer [p.576] 552 A Brief History of Modern India Mission’s was the best solution if carried out; the only real alternative was the partition of Punjab and Bengal. In April 1947 , the Congress president, Kripalani, communicated to the viceroy— “... rather than have a battle, we shall let them have their Pakistan provided you allow B [p.577] Independence with Partition 553 partition. If a simple majority of either group voted for partition, then these provinces would be partitioned. ● In case of partition, two dominions and two consti- tuent assemblies would be created. ● Sindh would take its own decision. ● Referendums in NWFP and Sylhet district of Benga [p.578] 554 A Brief History of Modern India Rationale for an Early Date (August 15, 1947) Britain wanted to secure Congress’ agreement to the dominion status. At the same time, the British could escape the responsibility for the communal situation. The plan was put into effect without the slightest delay. The legislative assem [p.579] Independence with Partition 555 Indian Independence Act On July 5, 1947 the British Parliament passed the Indian Independence Act which was based on the Mountbatten Plan, and the Act got royal assent on June 18, 1947. The Act was implemented on August 15, 1947. The Act provid"
+        },
+        {
+          "id": "TU_5",
+          "title": "Economic Impact of British Rule in India",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 632,
+          "pageEnd": 689,
+          "whyImportant": "Directly links historical economic exploitation with modern economic history and land revenue systems.",
+          "pyqAngle": "Drain of wealth theory, land revenue settlements (Permanent, Ryotwari, Mahalwari), and deindustrialization.",
+          "keyTerms": [
+            "Drain of Wealth",
+            "Commercialisation of Agriculture",
+            "Permanent Settlement",
+            "Sub-infeudation",
+            "Deindustrialization"
+          ],
+          "keyNumbers": [
+            "1793 (Permanent Settlement)",
+            "1820s (Ryotwari System)",
+            "1860s (Cotton Boom and Slump)"
+          ],
+          "examNotes": [
+            "Permanent Settlement introduced in Bengal created absentee landlordism and rampant sub-infeudation.",
+            "Commercialisation of agriculture linked Indian peasant production to international market fluctuations, worsening famines.",
+            "Dadabhai Naoroji propounded the 'Drain of Wealth' theory, highlighting unilateral transfer of wealth to Britain.",
+            "Deindustrialization ruined traditional artisans and pushed population pressure back onto agriculture."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.632] Economic Impact of British Rule in India 609 Impoverishment of Peasantry The government, only interested in maximisation of rents and in securing its share of revenue, had enforced the Permanent Settlement system in large parts. Transferability of land was one feature of the new settlement which caused great insecurity [p.633] 610 A Brief History of Modern India Emergence of Intermediaries, Absentee Landlordism, Ruin of Old Zamindars By 1815, half of the total land in Bengal had passed into new hands—merchants, moneylenders and other moneyed classes living in towns. The new zamindars, with increased powers but with little or no avenues for n [p.634] Economic Impact of British Rule in India 611 Commercialisation of Indian Agriculture In the latter half of the nineteenth century, another significant trend was the emergence of the commercialisation of agriculture. So far, agriculture had been a way of life rather than a business enterprise. Now agriculture began to b [p.635] 612 A Brief History of Modern India which he lived, while commercialisation linked Indian agriculture with international market trends and their fluctuations. For instance, the cotton of the 1860s pushed up prices but this mostly benefited the intermediaries, and when the slump in prices came in 1866, it hit the cultiv [p.636] Economic Impact of British Rule in India 613 restricted by being forced to produce a higher standard of steel for British use. The firms were not able to produce the lower standard of steel at the same time, so they were left out of the larger market that demanded the lower q"
+        },
+        {
+          "id": "TU_6",
+          "title": "Advent of the Europeans in India",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 58,
+          "pageEnd": 114,
+          "whyImportant": "Foundation of modern Indian chronology, establishing trade settlements and European rivalry.",
+          "pyqAngle": "Chronological order of European arrival, foundation of factories, and key governors.",
+          "keyTerms": [
+            "Alfonso de Albuquerque",
+            "Nino da Cunha",
+            "Blue Water Policy",
+            "Cartaz System",
+            "Factorie"
+          ],
+          "keyNumbers": [
+            "1498 (Vasco da Gama arrives at Calicut)",
+            "1505 (Francisco de Almeida)",
+            "1510 (Capture of Goa)"
+          ],
+          "examNotes": [
+            "Alfonso de Albuquerque is regarded as the real founder of Portuguese power in the East, securing strategic control of the Indian Ocean.",
+            "Nino da Cunha shifted the Portuguese headquarters from Cochin to Goa in 1530.",
+            "Pedro Alvarez Cabral established the first factory at Calicut in September 1500.",
+            "The Portuguese enforced the 'Cartaz' system, requiring permits for ships navigating the Indian Ocean."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.58] 28 A Brief History of Modern India spend ten times as much for the same amount of pepper. Not surprisingly, other profit-seeking merchants of European nations were tempted to come to India and trade directly. A voyage was undertaken by Pedro Alvarez Cabral to trade for spices, negotiating and establishing a factory at  [p.59] Advent of the Europeans in India 29 of the Portuguese when Vasco Da Gama combined commercial greed with ferocious hostility and wreaked vengeance on Arab shipping wherever he could. His rupture with the Zamorin thus became total and complete. Vasco da Gama set up a trading factory at Cannanore. Gradually, Calicut, Cann [p.60] 30 A Brief History of Modern India Alfonso de Albuquerque Albuquerque, who succeeded Almeida as the Portuguese governor in India, was the real founder of the Portuguese power in the East, a task he completed before his death. He secured for Portugal the strategic control of the Indian Ocean by establishing bases overlo [p.61] Advent of the Europeans in India 31 Nino da Cunha Nino da Cunha assumed office of the governor of Portuguese interests in India in November 1529 and almost one year later shifted the headquarters of the Portuguese government in India from Cochin to Goa. Bahadur Shah of Gujarat, during his conflict with the Mughal emper [p.62] 32 A Brief History of Modern India of India had come under Portuguese power within fifty years of Vasco da Gama’s arrival. The Portuguese had occupied some sixty miles of coast around Goa. On the west coast from Mumbai to Daman and Diu to the approaches to Gujarat, they controlled"
+        },
+        {
+          "id": "TU_7",
+          "title": "India on the Eve of British Conquest & Mughal Decline",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 115,
+          "pageEnd": 172,
+          "whyImportant": "Explains the political vacuum and socio-economic conditions that facilitated British expansion.",
+          "pyqAngle": "Causes of Mughal decline, agrarian economy, and successor states.",
+          "keyTerms": [
+            "Jagirdari Crisis",
+            "Mansabdari System",
+            "Successor States",
+            "Bada Imambara",
+            "Asaf-ud-Daula"
+          ],
+          "keyNumbers": [
+            "1707 (Death of Aurangzeb)",
+            "1739 (Nadir Shah's Invasion)",
+            "1761 (Third Battle of Panipat)"
+          ],
+          "examNotes": [
+            "The absence of a definite law of primogeniture and continuous wars of succession crippled the Mughal state.",
+            "Aurangzeb’s prolonged Deccan campaigns and hardline religious policy severely strained imperial resources and unity.",
+            "Asaf-ud-Daula built the Bada Imambara at Lucknow during the cultural patronage era of successor states.",
+            "Major agricultural exports included cotton textiles, raw silk, indigo, saltpetre, and opium."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.115] India on the Eve of British Conquest 85 them to the European and American market. Abyssinian slaves were sold at Surat, Madras and Calcutta. Development in Art, Architecture and Culture The decline of the imperial Mughals forced talented people to seek the patronage of newly established state courts like Hyderabad, Luc [p.116] 86 A Brief History of Modern India Summary Why the Mughal Empire Declined ● Weak Successors The Mughal empire was a personal despotism and its success depended upon a strong and capable monarch. ● Absence of Definite Law of Succession Continuous wars of succession (absence of law of primogeniture) fostered partisanship [p.117] India on the Eve of British Conquest 87 ● Peasants paid revenues to state, zamindars, jagirdars and revenue-farmers. ● Major produce/crops: rice, wheat, sugar, pepper, spices, cotton, etc. Trade and Industry Trade flourished. Cotton textiles, raw silk, silk fabrics, hardware, indigo, saltpetre, opium, rice, wheat, suga [p.118] 88 A Brief History of Modern India 5 Expansion and Consolidation of British Power in India The British Imperial History The entire imperial history of Britain can be periodised into two phases, the ‘first empire’ stretching across the Atlantic towards America and the West Indies, and the ‘second empire’ beginning aroun [p.119] Expansion and Consolidation of British Power 89 accidentally, and in a “fit of absent-mindedness”. This school of opinion argues that the British came to trade in India and had no desire to acquire territories or to squander their profits on war waged for territorial expansio"
+        },
+        {
+          "id": "TU_8",
+          "title": "First Phase of Revolutionary Activities (1907-1917)",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 345,
+          "pageEnd": 402,
+          "whyImportant": "Traces militant nationalism, secret societies, and early overseas revolutionary movements.",
+          "pyqAngle": "Newspapers, secret societies, foreign branches (Ghadr Party), and trials of revolutionaries.",
+          "keyTerms": [
+            "Abhinav Bharat",
+            "Anushilan Samiti",
+            "Ghadr Party",
+            "Zimmerman Plan",
+            "Jugantar"
+          ],
+          "keyNumbers": [
+            "1905 (Partition of Bengal)",
+            "1913 (Ghadr Party founded)",
+            "1915 (Indo-German Conspiracy)"
+          ],
+          "examNotes": [
+            "The Ghadr Party was organized around the weekly newspaper 'The Ghadr' with headquarters in San Francisco.",
+            "The Jugantar party raised funds through taxicab and boat dacoities for Indo-German conspiracy plans.",
+            "Damodar and Balkrishna Chapekar murdered the Plague Commissioner of Pune, Rand, in 1897.",
+            "Lala Lajpat Rai and Ajit Singh were deported to Mandalay in May 1907 due to agrarian unrest in Punjab."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.345] First Phase of Revolutionary Activities (1907-1917) 319 take charge of Upper India, aiming to bring about an all-India insurrection in what has come to be called the ‘German Plot’ or the ‘Zimmerman Plan’. The Jugantar party raised funds through a series of dacoities which came to be known as taxicab dacoities and boat  [p.346] 320 A Brief History of Modern India communication lines. It hoped to raise funds for its activities through dacoities. It was suppressed prematurely. During the 1890s, Tilak propagated a spirit of militant nationalism, including use of violence, through Ganapati and Shivaji festivals and his journals Kesari and Maharat [p.347] First Phase of Revolutionary Activities (1907-1917) 321 leaders included Aga Haidar, Syed Haider Raza, Bhai Parmanand and the radical Urdu poet, Lalchand ‘Falak’. Extremism in the Punjab died down quickly after the government struck in May 1907 with a ban on political meetings and the deportation of Lajpat Rai and Ajit [p.348] 322 A Brief History of Modern India revolutionary who had developed contacts with French socialists and who brought out Bande Mataram, and Ajit Singh operated. And after 1909 when Anglo-German relations deteriorated, Virendranath Chattopadhyaya chose Berlin as his base. ● ● ● ● ● The Ghadr The Ghadr Party was a revolut [p.349] First Phase of Revolutionary Activities (1907-1917) 323 1911. To carry out revolutionary activities, the earlier activists had set up a ‘Swadesh Sevak Home’ at Vancouver and ‘United India House’ at Seattle. Finally in 1913, the Ghadr was established. The Ghadr programme was t"
+        },
+        {
+          "id": "TU_9",
+          "title": "Emergence of Swarajists, Socialist Ideas, and Revolutionary Activities",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 403,
+          "pageEnd": 459,
+          "whyImportant": "Covers the post-Non-Cooperation ideological split and the rise of left-wing and revolutionary youth movements.",
+          "pyqAngle": "Differentiating Swarajists from No-Changers, HSRA formation, and Meerut Conspiracy Case.",
+          "keyTerms": [
+            "Swarajists",
+            "No-Changers",
+            "HSRA",
+            "C.R. Das",
+            "Motilal Nehru"
+          ],
+          "keyNumbers": [
+            "1922 (Gaya Session / Chauri Chaura)",
+            "1923 (Swarajya Party formation)",
+            "1928 (HSRA at Ferozshah Kotla)"
+          ],
+          "examNotes": [
+            "The Congress-Khilafat Swarajya Party was formed by C.R. Das and Motilal Nehru after the Gaya session in Dec 1922.",
+            "The No-Changers (C. Rajagopalachari, Vallabhbhai Patel, Rajendra Prasad) opposed council entry and favoured constructive work.",
+            "The Hindustan Socialist Republican Association (HSRA) was established under Bhagat Singh and Chandrashekhar Azad at Ferozshah Kotla in 1928.",
+            "Both Swarajists and No-Changers maintained organizational unity and accepted Gandhi’s ultimate leadership."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.403] 378 A Brief History of Modern India Summary ● ● ● ● ● Khilafat-Non-Cooperation Movement * Three demands— 1. Favourable treaty for Turkey 2. Redressal of Punjab wrongs 3. Establishment of swaraj * Techniques used Boycott of government-run schools, colleges, law courts, municipality and government service, foreign cloth, [p.404] Emergence of Swarajists, Socialist Ideas, ... 379 17 379 Emergence of Swarajists, Socialist Ideas, Revolutionary Activities and Other New Forces Swarajists and No-Changers Genesis of Congress-Khilafat Swarajya Party After Gandhi’s arrest (March 1922), there was disintegration, disorganisation and demoralisation among n [p.405] 380 A Brief History of Modern India thought led by C. Rajagopalachari, Vallabhbhai Patel, Rajendra Prasad and M.A. Ansari came to be known as the ‘No- changers’. The ‘No-changers’ opposed council entry, advocated concentration on constructive work, and continuation of boycott and non-cooperation, and quiet preparation  [p.406] Emergence of Swarajists, Socialist Ideas, ... 381 Agree to Disagree Both sides, however, wanted to avoid a 1907-type split and kept in touch with Gandhi who was in jail. Both sides also realised the significance of putting up a united front to get a mass movement to force the government to introduce reforms, and both s [p.407] 382 A Brief History of Modern India Gandhi’s Attitude Gandhi was initially opposed to the Swarajist proposal of council entry. But after his release from prison on health grounds in February 1924, he gradually moved towards a reconciliation with the Swarajists. ● He felt publ"
+        },
+        {
+          "id": "TU_10",
+          "title": "Nationalist Response in the Wake of World War II",
+          "subjectId": "history",
+          "priority": "High",
+          "pageStart": 517,
+          "pageEnd": 574,
+          "whyImportant": "Covers wartime diplomacy, August Offer, Individual Satyagraha, Cripps Mission, and Quit India Movement.",
+          "pyqAngle": "Proposals of Cripps Mission, objectives of Individual Satyagraha, and Nehru vs. Gandhi ideological debates.",
+          "keyTerms": [
+            "August Offer",
+            "Individual Satyagraha",
+            "Cripps Mission",
+            "Quit India Movement",
+            "Do or Die"
+          ],
+          "keyNumbers": [
+            "1940 (August Offer / Individual Satyagraha)",
+            "1942 (Cripps Mission & Quit India)",
+            "1946 (Cabinet Mission)"
+          ],
+          "examNotes": [
+            "Individual Satyagraha was launched in 1940 to demonstrate that nationalist patience was not due to weakness and oppose war participation.",
+            "Acharya Vinoba Bhave was the first individual satyagrahi, followed by Jawaharlal Nehru as the second.",
+            "The Cripps Mission (1942) offered dominion status after the war and constitution-making bodies, which Gandhi termed a 'post-dated cheque'.",
+            "Nehru believed in the modern State to reform society, whereas Gandhi was sceptical of state power, relying on individual conscience."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.517] Nationalist Response in the Wake of World War II 493 Responses The Congress rejected the August Offer. Nehru said, “Dominion status concept is dead as a doornail.” Gandhi said that the declaration had widened the gulf between the nationalists and the British rulers. The Muslim League welcomed the veto assurance given t [p.518] 494 A Brief History of Modern India satyagraha on an individual basis by a few selected individuals in every locality. The aims of launching individual satyagraha were—(i) to show that nationalist patience was not due to weakness; (ii) to express people’s feeling that they were not interested in the war and that they m [p.519] Nationalist Response in the Wake of World War II 495 was the only solution to the acute and widespread poverty of India, while Gandhi called for the reviving of the rural economy. Nehru believed in the powers of the modern State to elevate and reform society, while Gandhi was sceptical of State power, trusting instead  [p.520] 496 A Brief History of Modern India ● There was pressure on Britain from the Allies (USA, USSR, China) to seek Indian cooperation. ● Indian nationalists had agreed to support the Allied cause if substantial power was transferred immediately and complete independence given after the war. Main Proposals The main proposal [p.521] Nationalist Response in the Wake of World War II 497 ● Free India could withdraw from the Commonwealth. ● Indians were allowed a large share in the administration in the interim period. Why Cripps Mission Failed The Cripps Mission proposals failed to satisfy Indian nationalis"
+        },
+        {
+          "id": "TU_11",
+          "title": "Developments under Nehru’s Leadership (1947-64)",
+          "subjectId": "history",
+          "priority": "Low",
+          "pageStart": 747,
+          "pageEnd": 805,
+          "whyImportant": "Covers early nation-building, mixed economy framework, scientific policy resolutions, and educational expansion.",
+          "pyqAngle": "Institutional evolution (University Education Commission, Scientific Policy Resolution) and economic planning models.",
+          "keyTerms": [
+            "Mixed Economy",
+            "Scientific Policy Resolution",
+            "Dr. S. Radhakrishnan Commission",
+            "Democratic Socialism",
+            "Non-Alignment"
+          ],
+          "keyNumbers": [
+            "1949 (University Education Commission)",
+            "1958 (Scientific Policy Resolution)",
+            "1964 (University expansion count)"
+          ],
+          "examNotes": [
+            "India opted for a 'mixed economy' model blending capitalist and socialist features under the guidance of Nehru.",
+            "The Indian University Education Commission was established in 1949 under the chairmanship of Dr. S. Radhakrishnan.",
+            "The Scientific Policy Resolution was passed by the Lok Sabha in March 1958, highlighting the role of technology in national advancement.",
+            "By 1964, the number of universities in India increased significantly from 18 in 1947 to 54."
+          ],
+          "studied": false,
+          "bookmarked": false,
+          "excerpt": "[p.747] Developments under Nehru’s Leadership (1947-64) 725 from this time around displayed an unmistakable ‘urban bias’ as well as the industry was wrongly given priority over agriculture. Under the guidance of Nehru, who believed in ‘democratic socialism’, India opted for a ‘mixed economy’ , i.e., elements from the capitalis [p.748] 726 A Brief History of Modern India Resolution, acknowledging the role of science and technology in the economic, social and cultural advancement of the country, was passed by the Lok Sabha in March 1958. But prior to the passing of SPR in 1958 many scientific and technological institutes were set up in the country. To [p.749] Developments under Nehru’s Leadership (1947-64) 727 1951 and 1961 school enrolment doubled for boys and tripled for girls. Through the personal interest and efforts of Nehru, several policies were introduced to improve the educational situation. By 1964, the number of universities increased from 18 (in 1947) to 54. In  [p.750] 728 A Brief History of Modern India There was much more that needed to be done for Hindu women too. Foreign Policy To pursue an independent foreign policy, for a nascent nation, was a great challenge for the leaders of independent India. The broad parameters which had evolved during the freedom struggle had to be kept  [p.751] Developments under Nehru’s Leadership (1947-64) 729 Relations with Neighbours India and Pakistan The unnaturalness and artificiality of partition impelled Pakistan to try and establish its identity independent of India, of which it was till 1947 a part by geography, history, "
+        }
+      ],
+      "lessons": {}
+    }
+  ]
+}
