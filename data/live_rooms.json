@@ -1,17 +1,4 @@
 {
-  "updatedAt": "2026-12-04T15:16:00.348Z",
-  "rooms": {
-    "APFC-2763": {
-      "roomCode": "APFC-2763",
-      "hostPeerId": "APFC-2763",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 2,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1796397360348
-    }
-  }
+  "updatedAt": "2026-12-04T15:18:58.982Z",
+  "rooms": {}
 }
