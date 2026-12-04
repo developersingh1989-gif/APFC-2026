@@ -3,7 +3,7 @@
   "subjectName": "Culture, Heritage & Freedom Movement",
   "shortName": "History",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "HI001",
@@ -1147,6 +1147,296 @@
     }
   ],
   "flashcards": [
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_11",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Developments under Nehru’s Leadership (1947-64) (Book Notes)",
+      "back": "1949 (University Education Commission) | 1958 (Scientific Policy Resolution) | India opted for a 'mixed economy' model blending capitalist and socialist features under the guidance of Nehru. | The Indian University Education Commission was established in 1949 under the chairmanship of Dr. S. Radhakrishnan.",
+      "hint": "Institutional evolution (University Education Commission, Scientific Policy Resolution) and economic planning models.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Covers early nation-building, mixed economy framework, scientific policy resolutions, and educational expansion.",
+        "keyProvisions": [
+          "1949 (University Education Commission)",
+          "1958 (Scientific Policy Resolution)",
+          "1964 (University expansion count)",
+          "India opted for a 'mixed economy' model blending capitalist and socialist features under the guidance of Nehru.",
+          "The Indian University Education Commission was established in 1949 under the chairmanship of Dr. S. Radhakrishnan.",
+          "The Scientific Policy Resolution was passed by the Lok Sabha in March 1958, highlighting the role of technology in national advancement.",
+          "By 1964, the number of universities in India increased significantly from 18 in 1947 to 54."
+        ],
+        "apfcRelevance": "Institutional evolution (University Education Commission, Scientific Policy Resolution) and economic planning models.",
+        "examTrap": "Mixed Economy, Scientific Policy Resolution, Dr. S. Radhakrishnan Commission, Democratic Socialism, Non-Alignment"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_10",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Nationalist Response in the Wake of World War II (Book Notes)",
+      "back": "1940 (August Offer / Individual Satyagraha) | 1942 (Cripps Mission & Quit India) | Individual Satyagraha was launched in 1940 to demonstrate that nationalist patience was not due to weakness and oppose war participation. | Acharya Vinoba Bhave was the first individual satyagrahi, followed by Jawaharlal Nehru as the second.",
+      "hint": "Proposals of Cripps Mission, objectives of Individual Satyagraha, and Nehru vs. Gandhi ideological debates.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Covers wartime diplomacy, August Offer, Individual Satyagraha, Cripps Mission, and Quit India Movement.",
+        "keyProvisions": [
+          "1940 (August Offer / Individual Satyagraha)",
+          "1942 (Cripps Mission & Quit India)",
+          "1946 (Cabinet Mission)",
+          "Individual Satyagraha was launched in 1940 to demonstrate that nationalist patience was not due to weakness and oppose war participation.",
+          "Acharya Vinoba Bhave was the first individual satyagrahi, followed by Jawaharlal Nehru as the second.",
+          "The Cripps Mission (1942) offered dominion status after the war and constitution-making bodies, which Gandhi termed a 'post-dated cheque'.",
+          "Nehru believed in the modern State to reform society, whereas Gandhi was sceptical of state power, relying on individual conscience."
+        ],
+        "apfcRelevance": "Proposals of Cripps Mission, objectives of Individual Satyagraha, and Nehru vs. Gandhi ideological debates.",
+        "examTrap": "August Offer, Individual Satyagraha, Cripps Mission, Quit India Movement, Do or Die"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_9",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Emergence of Swarajists, Socialist Ideas, and Revolutionary Activities (Book Notes)",
+      "back": "1922 (Gaya Session / Chauri Chaura) | 1923 (Swarajya Party formation) | The Congress-Khilafat Swarajya Party was formed by C.R. Das and Motilal Nehru after the Gaya session in Dec 1922. | The No-Changers (C. Rajagopalachari, Vallabhbhai Patel, Rajendra Prasad) opposed council entry and favoured constructive work.",
+      "hint": "Differentiating Swarajists from No-Changers, HSRA formation, and Meerut Conspiracy Case.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Covers the post-Non-Cooperation ideological split and the rise of left-wing and revolutionary youth movements.",
+        "keyProvisions": [
+          "1922 (Gaya Session / Chauri Chaura)",
+          "1923 (Swarajya Party formation)",
+          "1928 (HSRA at Ferozshah Kotla)",
+          "The Congress-Khilafat Swarajya Party was formed by C.R. Das and Motilal Nehru after the Gaya session in Dec 1922.",
+          "The No-Changers (C. Rajagopalachari, Vallabhbhai Patel, Rajendra Prasad) opposed council entry and favoured constructive work.",
+          "The Hindustan Socialist Republican Association (HSRA) was established under Bhagat Singh and Chandrashekhar Azad at Ferozshah Kotla in 1928.",
+          "Both Swarajists and No-Changers maintained organizational unity and accepted Gandhi’s ultimate leadership."
+        ],
+        "apfcRelevance": "Differentiating Swarajists from No-Changers, HSRA formation, and Meerut Conspiracy Case.",
+        "examTrap": "Swarajists, No-Changers, HSRA, C.R. Das, Motilal Nehru"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_8",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "First Phase of Revolutionary Activities (1907-1917) (Book Notes)",
+      "back": "1905 (Partition of Bengal) | 1913 (Ghadr Party founded) | The Ghadr Party was organized around the weekly newspaper 'The Ghadr' with headquarters in San Francisco. | The Jugantar party raised funds through taxicab and boat dacoities for Indo-German conspiracy plans.",
+      "hint": "Newspapers, secret societies, foreign branches (Ghadr Party), and trials of revolutionaries.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Traces militant nationalism, secret societies, and early overseas revolutionary movements.",
+        "keyProvisions": [
+          "1905 (Partition of Bengal)",
+          "1913 (Ghadr Party founded)",
+          "1915 (Indo-German Conspiracy)",
+          "The Ghadr Party was organized around the weekly newspaper 'The Ghadr' with headquarters in San Francisco.",
+          "The Jugantar party raised funds through taxicab and boat dacoities for Indo-German conspiracy plans.",
+          "Damodar and Balkrishna Chapekar murdered the Plague Commissioner of Pune, Rand, in 1897.",
+          "Lala Lajpat Rai and Ajit Singh were deported to Mandalay in May 1907 due to agrarian unrest in Punjab."
+        ],
+        "apfcRelevance": "Newspapers, secret societies, foreign branches (Ghadr Party), and trials of revolutionaries.",
+        "examTrap": "Abhinav Bharat, Anushilan Samiti, Ghadr Party, Zimmerman Plan, Jugantar"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_7",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "India on the Eve of British Conquest & Mughal Decline (Book Notes)",
+      "back": "1707 (Death of Aurangzeb) | 1739 (Nadir Shah's Invasion) | The absence of a definite law of primogeniture and continuous wars of succession crippled the Mughal state. | Aurangzeb’s prolonged Deccan campaigns and hardline religious policy severely strained imperial resources and unity.",
+      "hint": "Causes of Mughal decline, agrarian economy, and successor states.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Explains the political vacuum and socio-economic conditions that facilitated British expansion.",
+        "keyProvisions": [
+          "1707 (Death of Aurangzeb)",
+          "1739 (Nadir Shah's Invasion)",
+          "1761 (Third Battle of Panipat)",
+          "The absence of a definite law of primogeniture and continuous wars of succession crippled the Mughal state.",
+          "Aurangzeb’s prolonged Deccan campaigns and hardline religious policy severely strained imperial resources and unity.",
+          "Asaf-ud-Daula built the Bada Imambara at Lucknow during the cultural patronage era of successor states.",
+          "Major agricultural exports included cotton textiles, raw silk, indigo, saltpetre, and opium."
+        ],
+        "apfcRelevance": "Causes of Mughal decline, agrarian economy, and successor states.",
+        "examTrap": "Jagirdari Crisis, Mansabdari System, Successor States, Bada Imambara, Asaf-ud-Daula"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_6",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Advent of the Europeans in India (Book Notes)",
+      "back": "1498 (Vasco da Gama arrives at Calicut) | 1505 (Francisco de Almeida) | Alfonso de Albuquerque is regarded as the real founder of Portuguese power in the East, securing strategic control of the Indian Ocean. | Nino da Cunha shifted the Portuguese headquarters from Cochin to Goa in 1530.",
+      "hint": "Chronological order of European arrival, foundation of factories, and key governors.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Foundation of modern Indian chronology, establishing trade settlements and European rivalry.",
+        "keyProvisions": [
+          "1498 (Vasco da Gama arrives at Calicut)",
+          "1505 (Francisco de Almeida)",
+          "1510 (Capture of Goa)",
+          "Alfonso de Albuquerque is regarded as the real founder of Portuguese power in the East, securing strategic control of the Indian Ocean.",
+          "Nino da Cunha shifted the Portuguese headquarters from Cochin to Goa in 1530.",
+          "Pedro Alvarez Cabral established the first factory at Calicut in September 1500.",
+          "The Portuguese enforced the 'Cartaz' system, requiring permits for ships navigating the Indian Ocean."
+        ],
+        "apfcRelevance": "Chronological order of European arrival, foundation of factories, and key governors.",
+        "examTrap": "Alfonso de Albuquerque, Nino da Cunha, Blue Water Policy, Cartaz System, Factorie"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_5",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Economic Impact of British Rule in India (Book Notes)",
+      "back": "1793 (Permanent Settlement) | 1820s (Ryotwari System) | Permanent Settlement introduced in Bengal created absentee landlordism and rampant sub-infeudation. | Commercialisation of agriculture linked Indian peasant production to international market fluctuations, worsening famines.",
+      "hint": "Drain of wealth theory, land revenue settlements (Permanent, Ryotwari, Mahalwari), and deindustrialization.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Directly links historical economic exploitation with modern economic history and land revenue systems.",
+        "keyProvisions": [
+          "1793 (Permanent Settlement)",
+          "1820s (Ryotwari System)",
+          "1860s (Cotton Boom and Slump)",
+          "Permanent Settlement introduced in Bengal created absentee landlordism and rampant sub-infeudation.",
+          "Commercialisation of agriculture linked Indian peasant production to international market fluctuations, worsening famines.",
+          "Dadabhai Naoroji propounded the 'Drain of Wealth' theory, highlighting unilateral transfer of wealth to Britain.",
+          "Deindustrialization ruined traditional artisans and pushed population pressure back onto agriculture."
+        ],
+        "apfcRelevance": "Drain of wealth theory, land revenue settlements (Permanent, Ryotwari, Mahalwari), and deindustrialization.",
+        "examTrap": "Drain of Wealth, Commercialisation of Agriculture, Permanent Settlement, Sub-infeudation, Deindustrialization"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_4",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Independence with Partition and Challenges Before the New-born Nation (Book Notes)",
+      "back": "June 3 Plan (1947) | August 15, 1947 (Independence Date) | The Indian Independence Act 1947 was based on the Mountbatten Plan (June 3 Plan). | The Partition Council was presided over by the Governor-General to divide civil government resources and military forces.",
+      "hint": "Chronology of final plans (Cabinet Mission, Mountbatten Plan, Indian Independence Act) and partition mechanics.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Examines the transfer of power, Mountbatten Plan, Radcliffe Line, and immediate post-independence rehabilitation challenges.",
+        "keyProvisions": [
+          "June 3 Plan (1947)",
+          "August 15, 1947 (Independence Date)",
+          "1947 (Indian Independence Act)",
+          "The Indian Independence Act 1947 was based on the Mountbatten Plan (June 3 Plan).",
+          "The Partition Council was presided over by the Governor-General to divide civil government resources and military forces.",
+          "Radcliffe Line demarcated boundaries for Punjab and Bengal, creating massive refugee crises and communal violence.",
+          "Referendums were held in NWFP and the Sylhet district of Assam to determine their affiliation."
+        ],
+        "apfcRelevance": "Chronology of final plans (Cabinet Mission, Mountbatten Plan, Indian Independence Act) and partition mechanics.",
+        "examTrap": "Mountbatten Plan, Radcliffe Line, Partition Council, Princely States Integration, Red Fort Trials"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_3",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Civil Disobedience Movement and Round Table Conferences (Book Notes)",
+      "back": "1930 (CDM / First RTC) | 1931 (Second RTC / Gandhi-Irwin Pact) | The Poona Pact was signed on September 24, 1932, by B.R. Ambedkar on behalf of depressed classes and Madan Mohan Malaviya (for Gandhi). | Seats reserved for depressed classes under the Poona Pact increased from 71 to 147 in provincial legislatures.",
+      "hint": "Direct factual questions on Poona Pact provisions, signatories, seat counts, and RTC boycotts.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Covers high-stakes negotiations, the Communal Award, and the crucial Poona Pact.",
+        "keyProvisions": [
+          "1930 (CDM / First RTC)",
+          "1931 (Second RTC / Gandhi-Irwin Pact)",
+          "1932 (Poona Pact & Communal Award)",
+          "The Poona Pact was signed on September 24, 1932, by B.R. Ambedkar on behalf of depressed classes and Madan Mohan Malaviya (for Gandhi).",
+          "Seats reserved for depressed classes under the Poona Pact increased from 71 to 147 in provincial legislatures.",
+          "The Communal Award was announced by British Prime Minister Ramsay MacDonald in August 1932.",
+          "The Congress boycotted the First Round Table Conference but participated in the Second through Gandhi."
+        ],
+        "apfcRelevance": "Direct factual questions on Poona Pact provisions, signatories, seat counts, and RTC boycotts.",
+        "examTrap": "Communal Award, Poona Pact, Gandhi-Irwin Pact, Dandi March, Round Table Conference"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_2",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Survey of Socio-Cultural Reform Movements (Book Notes)",
+      "back": "1828 (Brahmo Samaj) | 1875 (Arya Samaj) | Socio-cultural movements had a narrow social base, primarily engaging urban educated middle classes. | Movements among Muslims included the Wahabi/Walliullah Movement, Ahmadiyya Movement, Aligarh Movement, and Deoband Movement.",
+      "hint": "Matching reform organizations with their founders, years, and specific socio-religious goals.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Essential for understanding the awakening of modern Indian national consciousness and social legislation.",
+        "keyProvisions": [
+          "1828 (Brahmo Samaj)",
+          "1875 (Arya Samaj)",
+          "1866 (East India Association)",
+          "1875 (Aligarh Movement)",
+          "Socio-cultural movements had a narrow social base, primarily engaging urban educated middle classes.",
+          "Movements among Muslims included the Wahabi/Walliullah Movement, Ahmadiyya Movement, Aligarh Movement, and Deoband Movement.",
+          "The Rahnumai Mazdayasnan Sabha was founded in 1851 for the regeneration of the Parsi social and religious life.",
+          "The Singh Sabha Movement was founded at Amritsar in 1873 to restore Sikhism to its pristine purity."
+        ],
+        "apfcRelevance": "Matching reform organizations with their founders, years, and specific socio-religious goals.",
+        "examTrap": "Brahmo Samaj, Arya Samaj, Aligarh Movement, Rahnumai Mazdayasnan Sabha, Singh Sabha Movement"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_1",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "The Revolt of 1857 and Post-1857 Administrative Changes (Book Notes)",
+      "back": "1858 (Year of Proclamation) | 1857 (Year of Revolt) | The Queen's Proclamation of 1858 ended the era of annexations and promised to respect native princes and religious freedom. | Post-1857, the British military structure was remodelled to maintain a European communal monopoly on key artillery and commissions.",
+      "hint": "Focuses on the transfer of power, Queen's Proclamation of 1858, centres of revolt, and leaders associated with specific regions.",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Watershed event in Indian history shifting power from East India Company to the British Crown, heavily scrutinized in administrative exams.",
+        "keyProvisions": [
+          "1858 (Year of Proclamation)",
+          "1857 (Year of Revolt)",
+          "1876 (Royal Titles Act)",
+          "The Queen's Proclamation of 1858 ended the era of annexations and promised to respect native princes and religious freedom.",
+          "Post-1857, the British military structure was remodelled to maintain a European communal monopoly on key artillery and commissions.",
+          "The policy of 'divide and rule' started in earnest after 1857 to counter growing middle-class nationalism.",
+          "The Secretary of State for India position was created in the British cabinet by the Government of India Act 1858."
+        ],
+        "apfcRelevance": "Focuses on the transfer of power, Queen's Proclamation of 1858, centres of revolt, and leaders associated with specific regions.",
+        "examTrap": "Queen's Proclamation, Paramountcy, Whiteman's Burden, Divide and Rule, Viceroy"
+      }
+    },
+    {
+      "id": "FC_BK_BOOK_a_brief_history_of_modern_india_rajiv_ahir_0",
+      "subjectId": "history",
+      "subject": "History",
+      "front": "Expansion and Consolidation of British Power in India (Book Notes)",
+      "back": "1816 (Treaty of Sagauli) | 1843 (Conquest of Sindh) | Lord Ellenborough was the Governor-General of India during the conquest of Sindh in 1843. | Awadh was annexed in 1856 on the explicit charges of maladministration under Nawab Wajid Ali Shah.",
+      "hint": "Questions frequently test specific treaty names, years, and Governors-General responsible for annexations (e.g., Sindh, Punjab, Awadh).",
+      "tag": "Book Notes",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Forms the core foundation for Modern Indian History questions in UPSC APFC, covering territorial expansion, treaties, and administrative policies.",
+        "keyProvisions": [
+          "1816 (Treaty of Sagauli)",
+          "1843 (Conquest of Sindh)",
+          "1848-1856 (Dalhousie's Annexations)",
+          "1904 (Treaty of Lhasa)",
+          "Lord Ellenborough was the Governor-General of India during the conquest of Sindh in 1843.",
+          "Awadh was annexed in 1856 on the explicit charges of maladministration under Nawab Wajid Ali Shah.",
+          "Anglo-Nepal relations were solidified through the Treaty of Sagauli in 1816.",
+          "The Doctrine of Lapse targeted Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), Jhansi (1855), and Awadh (1856)."
+        ],
+        "apfcRelevance": "Questions frequently test specific treaty names, years, and Governors-General responsible for annexations (e.g., Sindh, Punjab, Awadh).",
+        "examTrap": "Subsidiary Alliance, Doctrine of Lapse, Treaty of Sagauli, Treaty of Lhasa, Forward Policy"
+      }
+    },
     {
       "id": "FC_HI01",
       "subjectId": "history",
