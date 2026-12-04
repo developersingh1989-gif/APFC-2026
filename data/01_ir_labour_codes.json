@@ -5868,6 +5868,27 @@
   ],
   "flashcards": [
     {
+      "id": "FC_W_IR021",
+      "subjectId": "ir_labour",
+      "subject": "IR & Labour",
+      "front": "OSH Code: Working Hours, Leave & Women Night Shift: With reference to the Occupational Safety, Health and Working Conditions (OSH) Code, 2020, consider the following statem",
+      "back": "1 and 2 only — OSH Code: 8 hrs/day; Annual leave eligibility cut from 240 to 180 days (1 per 20 days, max carry-forward 30 days); Women allowed night shifts with consent + safety.",
+      "hint": "8h/day | 180d Leave (1/20, max 30) | Women Night Shift = Consent + Safety.",
+      "tag": "From Mock",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "OSH Code: 8 hrs/day; Annual leave eligibility cut from 240 to 180 days (1 per 20 days, max carry-forward 30 days); Women allowed night shifts with consent + safety.",
+        "keyProvisions": [
+          "Correct: Daily limit = 8 hours, consent needed for OT; Annual leave eligibility reduced from 240 days to 180 days (1 day per 20 days worked).",
+          "Incorrect: Statement 3 is FALSE—Section 43 permits women to work in ALL establishments including night shifts (before 6 AM / beyond 7 PM) with their consent and mandatory safety/transport safeguards.",
+          "Incorrect: Statement 3 reflects the outdated restriction removed by the OSH Code, 2020.",
+          "Incorrect: Statement 3 is false."
+        ],
+        "apfcRelevance": "Industrial Relations, Labour Codes & Social Security",
+        "examTrap": "Remembering the old Factories Act 240-day leave eligibility instead of the new 180-day rule!"
+      }
+    },
+    {
       "id": "FC_TUT_1796367866125",
       "subjectId": "ir_labour",
       "subject": "IR & Labour",
