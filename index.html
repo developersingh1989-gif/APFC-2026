@@ -3178,6 +3178,8 @@ details.unit-study-notes li {
                 <span class="pill accent" id="tcSubjBadge">IR &amp; Labour</span>
                 <span class="pill" id="tcPagesBadge">Pages --</span>
                 <span class="pill purple" id="tcLangPill">🇮🇳 Hinglish Class</span>
+                <span class="pill amber" id="tcDurationPill" style="display:none;">⏱️ ~12–15 min</span>
+                <span class="pill accent" id="tcVoiceLockPill">🔒 Charon</span>
                 <span class="pill green" id="tcPrewarmPill" style="display:none;">⚡ Voice Ready</span>
               </div>
               <h2 class="h2" id="tcTitle" style="font-size:1.18rem;">Interactive AI Classroom</h2>
@@ -3188,6 +3190,10 @@ details.unit-study-notes li {
                 <button class="lang-btn" data-class-lang="hi" onclick="setClassroomLanguage('hi')">हिंदी</button>
                 <button class="lang-btn" data-class-lang="en" onclick="setClassroomLanguage('en')">EN</button>
               </div>
+              <select class="field" id="tcDepthSel" title="Lecture Depth & Duration" style="width:auto;min-height:32px;padding:4px 8px;font-size:0.74rem;font-weight:700;" onchange="setClassroomDepth(this.value)">
+                <option value="deep" selected>🎓 12–15m Deep</option>
+                <option value="quick">⚡ 5m Quick</option>
+              </select>
               <select class="field" id="tcSpeedSel" title="Teacher Speaking Pace" style="width:auto;min-height:32px;padding:4px 8px;font-size:0.74rem;font-weight:700;" onchange="setClassroomPace(this.value)">
                 <option value="0.85">🐢 0.85x Calm</option>
                 <option value="0.93" selected>👨‍🏫 0.93x Teacher</option>
@@ -13409,19 +13415,93 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
   };
 
   /* ============================================================================
-     3. GEMINI-FIRST NATURAL VOICE ENGINE + ZERO-DELAY PRE-WARMING + QUALITY OFFLINE FALLBACK
+     3. STRICT SINGLE-TEACHER VOICE LOCK ENGINE (v19 — ZERO VOICE / ACCENT SHIFTING)
+        - Locks ONE Gemini persona + ONE model (gemini-2.5-flash-preview-tts) for entire class
+        - Never mixes Gemini voice with random Female/Male Browser voices mid-lecture
+        - Uses Devanagari Hindi + crisp English UPSC terms for Hinglish (eliminates weird foreign accent)
+        - Coherent long chunks (~380c opening, ~860c steady) + polite 1-ahead prefetch (prevents 429 bursts)
+        - Offline/Browser mode locks ONE single gender-matched SpeechSynthesisVoice for ALL chunks
      ============================================================================ */
   const aiVoice = window.__apfcAiVoice || {
     mode: lsGet('ai_voice_mode', 'gemini'),
     persona: lsGet('ai_voice_persona', 'Charon'),
     audioEl: null, queue: [], idx: 0, active: false, paused: false, cache: new Map(), abortSeq: 0
   };
+  window.__apfcAiVoice = aiVoice;
+
+  const VOICE_PROFILES = {
+    Charon: {
+      gender: 'male',
+      short: 'Charon • Male Prof',
+      geminiCue: 'Voice identity lock: Speak as ONE consistent, calm, mature Indian male UPSC professor (deep, warm baritone male voice, natural Indian accent, unhurried classroom rhythm). Keep the EXACT same male speaker, pitch, and clear Indian accent throughout every sentence without shifting speaker or accent.'
+    },
+    Puck: {
+      gender: 'male',
+      short: 'Puck • Male Coach',
+      geminiCue: 'Voice identity lock: Speak as ONE consistent, energetic, articulate Indian male UPSC mentor (clear medium-pitch male voice, natural Indian accent, steady rhythm). Keep the EXACT same male speaker, pitch, and clear Indian accent throughout every sentence without shifting speaker or accent.'
+    },
+    Kore: {
+      gender: 'female',
+      short: 'Kore • Female Mentor',
+      geminiCue: 'Voice identity lock: Speak as ONE consistent, calm, warm Indian female UPSC professor (graceful, clear female voice, natural Indian accent, steady classroom rhythm). Keep the EXACT same female speaker, pitch, and clear Indian accent throughout every sentence without shifting speaker or accent.'
+    },
+    Aoede: {
+      gender: 'female',
+      short: 'Aoede • Female Lecturer',
+      geminiCue: 'Voice identity lock: Speak as ONE consistent, articulate, poised Indian female UPSC lecturer (clear expressive female voice, natural Indian accent, steady rhythm). Keep the EXACT same female speaker, pitch, and clear Indian accent throughout every sentence without shifting speaker or accent.'
+    }
+  };
+
   if (!lsGet('ai_voice_persona', '')) {
-    aiVoice.persona = 'Charon'; // Default natural male professor voice
+    aiVoice.persona = 'Charon';
     lsSet('ai_voice_persona', 'Charon');
   }
-  aiVoice.inFlight = new Map();
+  aiVoice.inFlight = aiVoice.inFlight || new Map();
   aiVoice.pace = parseFloat(lsGet('classroom_pace', '0.93')) || 0.93;
+
+  function getVoiceProfile(persona) {
+    return VOICE_PROFILES[persona] || VOICE_PROFILES.Charon;
+  }
+
+  function updateVoiceLockBadgeUI(overrideText = '') {
+    const pill = document.getElementById('tcVoiceLockPill');
+    const engineBadge = document.getElementById('ttsEngineBadge');
+    const prof = getVoiceProfile(aiVoice.persona);
+    const isGem = aiVoice.mode === 'gemini' && !!getGemConfig().key && navigator.onLine;
+    if (pill) {
+      pill.textContent = overrideText || (isGem ? `🔒 ${prof.short}` : `🔒 Offline (${prof.gender === 'male' ? 'Male' : 'Female'})`);
+    }
+    if (engineBadge) {
+      engineBadge.textContent = isGem ? `🔒 AI: ${aiVoice.persona}` : '🔒 Browser Voice';
+    }
+  }
+
+  // Override saveAiVoicePrefs & toggleAiVoiceEngine so 07 and 08 stay 100% unified!
+  const _origSaveAiVoicePrefs = window.saveAiVoicePrefs;
+  window.saveAiVoicePrefs = function () {
+    aiVoice.mode = getVal('aiVoiceModeSel') || 'gemini';
+    aiVoice.persona = getVal('aiVoicePersonaSel') || 'Charon';
+    lsSet('ai_voice_mode', aiVoice.mode);
+    lsSet('ai_voice_persona', aiVoice.persona);
+    stopClassroomPlayback();
+    updateVoiceLockBadgeUI();
+    if (typeof _origSaveAiVoicePrefs === 'function') {
+      try { _origSaveAiVoicePrefs(); } catch {}
+    }
+    updateVoiceLockBadgeUI();
+  };
+
+  const _origToggleAiVoiceEngine = window.toggleAiVoiceEngine;
+  window.toggleAiVoiceEngine = function () {
+    aiVoice.mode = aiVoice.mode === 'gemini' ? 'browser' : 'gemini';
+    lsSet('ai_voice_mode', aiVoice.mode);
+    setVal('aiVoiceModeSel', aiVoice.mode);
+    stopClassroomPlayback();
+    updateVoiceLockBadgeUI();
+    toast(aiVoice.mode === 'gemini'
+      ? `🔒 Locked to Gemini AI Voice (${getVoiceProfile(aiVoice.persona).short})`
+      : '🔒 Locked to Single Offline Browser Voice', 'green');
+  };
 
   function pcmB64ToWavUrlV16(b64, sampleRate = 24000) {
     const bin = atob(b64);
@@ -13439,9 +13519,13 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
   }
 
-  // Smart micro-chunker: FIRST chunk is ultra-short (~165 chars = ~1s TTS latency!), later chunks ~480 chars for smooth flow
-  function splitForZeroDelaySpeech(text, firstMax = 165, nextMax = 480) {
-    const clean = cleanForSpeech(text);
+  // Coherent paragraph-sized chunks: ~380 chars first chunk (~2s latency), ~860 chars subsequent (~45-55s continuous speech!)
+  // Fewer independent TTS calls = rock-steady single speaker + zero 429 burst throttling!
+  function splitForLockedVoiceSpeech(text, firstMax = 380, nextMax = 860) {
+    const clean = cleanForSpeech(text)
+      .replace(/\s*\(\s*\)\s*/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
     if (!clean) return [];
     const sents = clean.split(/(?<=[।.!?])\s+/).map(s => s.trim()).filter(Boolean);
     const chunks = [];
@@ -13459,24 +13543,24 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     return chunks;
   }
 
-  async function fetchGeminiTtsUrlV16(textChunk, langHint = 'hinglish') {
+  // Single-model Gemini TTS (ONLY gemini-2.5-flash-preview-tts — NEVER switches models mid-lecture!)
+  async function fetchGeminiTtsLocked(textChunk, langHint = 'hinglish', lockedPersona = '') {
     const g = getGemConfig();
     if (!g.key || !navigator.onLine) throw new Error('OFFLINE_OR_NO_KEY');
-    const persona = aiVoice.persona || 'Charon';
-    const cacheKey = `${persona}|${langHint}|${textChunk}`;
+    const persona = lockedPersona || aiVoice.persona || 'Charon';
+    const prof = getVoiceProfile(persona);
+    const cacheKey = `v19|${persona}|${langHint}|${textChunk}`;
     if (aiVoice.cache.has(cacheKey)) return aiVoice.cache.get(cacheKey);
     if (aiVoice.inFlight.has(cacheKey)) return aiVoice.inFlight.get(cacheKey);
 
-    const isDevHi = /[\u0900-\u097F]/.test(textChunk) || langHint === 'hi';
-    const isHinglish = langHint === 'hinglish';
-    const stylePrefix = isDevHi
-      ? 'एक शांत, अनुभवी और आत्मीय भारतीय यूपीएससी शिक्षक की तरह धीमे, स्पष्ट उच्चारण और स्वाभाविक विराम के साथ पढ़ाएँ: '
-      : (isHinglish
-        ? 'Speak slowly, warmly, and naturally like a respected Indian UPSC classroom teacher speaking Hinglish with clear pauses and engaging tone: '
-        : 'Speak calmly, warmly, and clearly like a senior Indian UPSC professor explaining step by step with natural pauses: ');
+    const langCue = langHint === 'en'
+      ? 'Read the following UPSC classroom lecture smoothly in clear Indian English with warm, natural pauses:'
+      : (langHint === 'hi'
+        ? 'निम्नलिखित यूपीएससी कक्षा व्याख्यान को स्पष्ट, शुद्ध और स्वाभाविक भारतीय हिंदी उच्चारण के साथ शांत और आत्मीय शिक्षक शैली में पढ़ें:'
+        : 'Read the following Indian UPSC classroom lecture smoothly in natural Indian Hindi-English (Devanagari Hindi with English technical terms) with authentic Indian pronunciation and warm, unhurried pauses:');
 
     const body = {
-      contents: [{ role: 'user', parts: [{ text: stylePrefix + textChunk }] }],
+      contents: [{ role: 'user', parts: [{ text: `${prof.geminiCue}\n${langCue}\n\n${textChunk}` }] }],
       generationConfig: {
         responseModalities: ['AUDIO'],
         speechConfig: {
@@ -13486,27 +13570,32 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     };
 
     const p = (async () => {
-      // Strictly prefer Gemini AI Voice with smart retry before ever falling back!
-      const attempts = [
-        { mdl: 'gemini-2.5-flash-preview-tts', wait: 0 },
-        { mdl: 'gemini-2.5-flash-preview-tts', wait: 900 },
-        { mdl: 'gemini-2.5-pro-preview-tts', wait: 600 }
-      ];
+      // Strictly ONE model for consistent voice timbre; smart backoff handles temporary 429/503 without changing speaker!
+      const waits = [0, 2600, 5800, 9500];
       let lastErr = null;
-      for (const att of attempts) {
-        if (att.wait) await new Promise(r => setTimeout(r, att.wait));
+      const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent';
+      for (let i = 0; i < waits.length; i++) {
+        if (waits[i] > 0) await new Promise(r => setTimeout(r, waits[i]));
         try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${att.mdl}:generateContent`;
           const r = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-goog-api-key': g.key },
             body: JSON.stringify(body)
           });
-          if (!r.ok) { lastErr = new Error('HTTP ' + r.status); continue; }
+          if (r.status === 400 || r.status === 401 || r.status === 403) {
+            const errBody = await r.text().catch(() => '');
+            const e = new Error(`HTTP ${r.status} ${errBody.slice(0, 80)}`);
+            e.fatal = true;
+            throw e;
+          }
+          if (!r.ok) {
+            lastErr = new Error('HTTP ' + r.status);
+            continue;
+          }
           const d = await r.json();
           const parts = d?.candidates?.[0]?.content?.parts || [];
           const audioPart = parts.find(pt => pt.inlineData && pt.inlineData.data);
-          if (!audioPart) continue;
+          if (!audioPart) { lastErr = new Error('Empty audio payload'); continue; }
           const mime = String(audioPart.inlineData.mimeType || 'audio/L16;codec=pcm;rate=24000');
           let blobUrl;
           if (mime.toLowerCase().includes('pcm') || mime.toLowerCase().includes('l16')) {
@@ -13515,10 +13604,10 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
           } else {
             const bin = atob(audioPart.inlineData.data);
             const arr = new Uint8Array(bin.length);
-            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
             blobUrl = URL.createObjectURL(new Blob([arr], { type: mime }));
           }
-          if (aiVoice.cache.size > 55) {
+          if (aiVoice.cache.size > 75) {
             const fk = aiVoice.cache.keys().next().value;
             try { URL.revokeObjectURL(aiVoice.cache.get(fk)); } catch {}
             aiVoice.cache.delete(fk);
@@ -13527,6 +13616,7 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
           return blobUrl;
         } catch (e) {
           lastErr = e;
+          if (e && e.fatal) throw e;
         }
       }
       throw lastErr || new Error('Gemini TTS unavailable');
@@ -13537,59 +13627,86 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     finally { aiVoice.inFlight.delete(cacheKey); }
   }
 
-  // High-quality Offline Browser Neural Voice picker (strictly fallback when offline or no key)
-  window.pickBestVoice = function (text) {
+  // Strictly lock ONE gender-matched & language-matched Browser Voice for the entire session (never shifts mid-lecture!)
+  function pickLockedBrowserVoice(langHint = 'hinglish', persona = '') {
     if (!('speechSynthesis' in window)) return null;
     const voices = window.speechSynthesis.getVoices() || [];
-    const wantHi = /[\u0900-\u097F]/.test(text);
-    const wantMale = (aiVoice.persona === 'Charon' || aiVoice.persona === 'Puck');
+    if (!voices.length) return null;
+    const prof = getVoiceProfile(persona || aiVoice.persona);
+    const wantMale = prof.gender === 'male';
+    const wantHi = (langHint === 'hi' || langHint === 'hinglish');
+
+    const maleHints = ['madhur', 'prabhat', 'rishi', 'hemant', 'amit', 'ravi', 'david', 'mark', 'daniel', 'male', 'man'];
+    const femaleHints = ['swara', 'neerja', 'kalpana', 'heera', 'veena', 'lekha', 'samantha', 'zira', 'female', 'woman'];
+
     const score = v => {
       const n = (v.name || '').toLowerCase();
       const l = (v.lang || '').toLowerCase();
       let s = 0;
       if (wantHi) {
-        if (l.includes('hi-in')) s += 45;
-        else if (l.startsWith('hi')) s += 28;
-        else return -100;
+        if (l.includes('hi-in')) s += 80;
+        else if (l.startsWith('hi')) s += 55;
+        else if (l === 'en-in') s += 20;
+        else return -500;
       } else {
-        if (l === 'en-in') s += 45;
-        else if (l.startsWith('en-gb') || l.startsWith('en-us')) s += 28;
-        else if (l.startsWith('en')) s += 16;
-        else return -100;
+        if (l === 'en-in') s += 80;
+        else if (l.startsWith('en-gb') || l.startsWith('en-us')) s += 40;
+        else if (l.startsWith('en')) s += 20;
+        else return -500;
       }
-      if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 55;
-      if (n.includes('google')) s += 38;
+      if (n.includes('natural') || n.includes('neural') || n.includes('online')) s += 60;
+      if (n.includes('google')) s += 35;
+      const isMaleName = maleHints.some(h => n.includes(h));
+      const isFemaleName = femaleHints.some(h => n.includes(h));
       if (wantMale) {
-        if (n.includes('madhur') || n.includes('prabhat') || n.includes('rishi') || n.includes('hemant') || n.includes('male')) s += 40;
+        if (isMaleName) s += 70;
+        if (isFemaleName) s -= 65;
       } else {
-        if (n.includes('swara') || n.includes('neerja') || n.includes('veena') || n.includes('lekha') || n.includes('samantha')) s += 40;
+        if (isFemaleName) s += 70;
+        if (isMaleName) s -= 65;
       }
-      if (n.includes('swara') || n.includes('madhur') || n.includes('neerja') || n.includes('prabhat')) s += 20;
       return s;
     };
+
     const ranked = [...voices].sort((a, b) => score(b) - score(a));
-    return ranked.length && score(ranked[0]) > 0 ? ranked[0] : null;
+    return ranked.length && score(ranked[0]) > -400 ? ranked[0] : voices[0];
+  }
+
+  window.pickBestVoice = function (text) {
+    const hint = /[\u0900-\u097F]/.test(String(text || '')) ? 'hi' : 'en';
+    return pickLockedBrowserVoice(hint, aiVoice.persona);
   };
 
-  function speakOfflineChunkFallback(text, rate, onDone) {
+  function speakLockedBrowserChunk(text, lockedVoice, langHint, rate, persona, onDone) {
     if (!('speechSynthesis' in window)) { if (onDone) onDone(); return; }
     try { window.speechSynthesis.cancel(); } catch {}
-    const u = new SpeechSynthesisUtterance(cleanForSpeech(text));
-    const v = window.pickBestVoice(text);
-    if (v) { u.voice = v; u.lang = v.lang; }
-    else u.lang = /[\u0900-\u097F]/.test(text) ? 'hi-IN' : 'en-IN';
-    u.rate = rate || 0.94;
-    u.pitch = (aiVoice.persona === 'Charon') ? 0.94 : 1.0;
-    u.onend = () => { if (onDone) onDone(); };
-    u.onerror = () => { if (onDone) onDone(); };
-    window.speechSynthesis.speak(u);
+    // Break into gentle ~240-char sentences for Web Speech stability while using the EXACT SAME lockedVoice!
+    const parts = splitForLockedVoiceSpeech(text, 240, 260);
+    if (!parts.length) { if (onDone) onDone(); return; }
+    let idx = 0;
+    const prof = getVoiceProfile(persona || aiVoice.persona);
+    const speakNext = () => {
+      if (!classState.playing && !classState.roomPlaying && !state.tts.active) { if (onDone) onDone(); return; }
+      if (idx >= parts.length) { if (onDone) onDone(); return; }
+      const u = new SpeechSynthesisUtterance(parts[idx++]);
+      if (lockedVoice) { u.voice = lockedVoice; u.lang = lockedVoice.lang; }
+      else u.lang = (langHint === 'en') ? 'en-IN' : 'hi-IN';
+      u.rate = rate || 0.93;
+      u.pitch = prof.gender === 'male' ? 0.94 : 1.02;
+      u.onend = () => speakNext();
+      u.onerror = () => speakNext();
+      window.speechSynthesis.speak(u);
+    };
+    speakNext();
   }
 
   /* ============================================================================
-     4. DETAILED 5-SCENE HUMAN TEACHER + LIVE ANIMATED BLACKBOARD CLASSROOM ENGINE
+     4. DEEP 10–15 MINUTE CORRELATED MASTERCLASS (8 SCENES • TWO-PHASE SEAMLESS ENGINE)
+        + LIVE ANIMATED SMART BLACKBOARD + LOCKED SINGLE-TEACHER VOICE
      ============================================================================ */
   const classState = {
     lang: lsGet('classroom_lang', 'hinglish'), // 'hinglish' | 'hi' | 'en'
+    depth: lsGet('classroom_depth', 'deep'),   // 'deep' (12-15m, 8 scenes) | 'quick' (5m, 5 scenes)
     sceneIdx: 0,
     playing: false,
     playSeq: 0,
@@ -13601,9 +13718,40 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     roomLang: 'hinglish',
     roomPlaying: false,
     roomFullscreen: false,
-    createMode: 'mock' // 'mock' | 'classroom'
+    createMode: 'mock'
   };
   window.__apfcClassState = classState;
+
+  function countWords(text) {
+    return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+  }
+
+  function estimateLectureMeta(lesson) {
+    if (!lesson || !Array.isArray(lesson.scenes)) return { words: 0, mins: 0, scenes: 0 };
+    const words = lesson.scenes.reduce((acc, s) => acc + countWords(s.teacherScript || ''), 0);
+    // Calm Indian professor pace at ~0.93x is ~132 words/minute (including blackboard transitions & natural pauses)
+    const wpm = 132 * ((aiVoice.pace || 0.93) / 0.93);
+    const mins = Math.max(1, Math.round(words / Math.max(85, wpm)));
+    return { words, mins, scenes: lesson.scenes.length };
+  }
+
+  function updateDurationBadgeUI(lesson, partBLoading = false) {
+    const pill = document.getElementById('tcDurationPill');
+    if (!pill) return;
+    if (!lesson || !Array.isArray(lesson.scenes) || !lesson.scenes.length) {
+      pill.style.display = 'none';
+      return;
+    }
+    const meta = estimateLectureMeta(lesson);
+    pill.style.display = 'inline-flex';
+    if (partBLoading) {
+      pill.textContent = `⏱️ ~${meta.mins}m loaded • ⏳ Adding Scenes 5–8 (12–15m)...`;
+      pill.className = 'pill amber';
+    } else {
+      pill.textContent = `⏱️ ~${meta.mins} min • ${meta.scenes} Scenes (${meta.words} words)`;
+      pill.className = 'pill green';
+    }
+  }
 
   function syncClassroomLangPills(lang) {
     document.querySelectorAll('[data-class-lang]').forEach(b => {
@@ -13611,6 +13759,9 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     });
     const labels = { hinglish: '🇮🇳 Hinglish Class', hi: '🇮🇳 हिंदी कक्षा', en: '🇬🇧 English Class' };
     setText('tcLangPill', labels[lang] || labels.hinglish);
+    const dSel = document.getElementById('tcDepthSel');
+    if (dSel) dSel.value = classState.depth || 'deep';
+    updateVoiceLockBadgeUI();
   }
 
   window.setClassroomPace = function (val) {
@@ -13620,7 +13771,21 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     lsSet('classroom_pace', String(num));
     if (aiVoice.audioEl) aiVoice.audioEl.playbackRate = num;
     setText('btnTtsSpeed', num.toFixed(2).replace(/0$/, '') + 'x');
+    if (tutorState.activeLesson) updateDurationBadgeUI(tutorState.activeLesson, !!tutorState.activeLesson._partBLoading);
     toast(`👨‍🏫 Teacher pace set to ${num}x`, 'green');
+  };
+
+  window.setClassroomDepth = function (depth) {
+    const next = depth === 'quick' ? 'quick' : 'deep';
+    classState.depth = next;
+    lsSet('classroom_depth', next);
+    stopClassroomPlayback();
+    toast(next === 'deep'
+      ? '🎓 Deep Masterclass Mode ON (10–15 min • 8 Correlated Scenes)'
+      : '⚡ Quick Revision Mode ON (~5 min • 5 Scenes)', 'green');
+    if (tutorState.activeUnitIdx >= 0 && tutorState.units[tutorState.activeUnitIdx]) {
+      window.teachTutorUnit(tutorState.activeUnitIdx, false);
+    }
   };
 
   window.setClassroomLanguage = function (lang) {
@@ -13629,11 +13794,9 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     lsSet('classroom_lang', next);
     syncClassroomLangPills(next);
     stopClassroomPlayback();
-    // Immediately switch active lesson to chosen language!
     if (tutorState.activeUnitIdx >= 0 && tutorState.units[tutorState.activeUnitIdx]) {
       window.teachTutorUnit(tutorState.activeUnitIdx, false);
     } else if (tutorState.activeLesson?.title) {
-      // Custom topic loaded without unit idx
       const u = {
         id: 'TU_CUSTOM_' + Date.now(),
         title: tutorState.activeLesson.title,
@@ -13647,7 +13810,6 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     }
   };
 
-  // Sync global EN/हिंदी button with Classroom if classroom is open
   const _origSetAppLangV16 = window.setAppLanguage;
   window.setAppLanguage = function (lang) {
     const res = _origSetAppLangV16.apply(this, arguments);
@@ -13659,20 +13821,21 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     return res;
   };
 
-  // Pre-warm Scene 1 opening micro-chunk silently so Play starts in ~0–1 sec!
+  // Pre-warm ONLY Scene 1 Chunk 0 (1 single polite call — ZERO parallel bursts!)
   async function prewarmLessonOpeningAudio(lesson, lang) {
     const pill = document.getElementById('tcPrewarmPill');
     if (!lesson || !Array.isArray(lesson.scenes) || !lesson.scenes.length) return;
-    if (aiVoice.mode !== 'gemini' || !getGemConfig().key || !navigator.onLine) return;
-    if (pill) { pill.style.display = 'inline-flex'; pill.textContent = '⏳ Warming AI Voice...'; }
+    if (aiVoice.mode !== 'gemini' || !getGemConfig().key || !navigator.onLine) {
+      if (pill) pill.style.display = 'none';
+      return;
+    }
+    if (pill) { pill.style.display = 'inline-flex'; pill.textContent = '⏳ Warming Teacher Voice...'; }
     try {
       const firstScript = lesson.scenes[0]?.teacherScript || lesson.spokenLecture || '';
-      const chunks = splitForZeroDelaySpeech(firstScript, 165, 480);
+      const chunks = splitForLockedVoiceSpeech(firstScript, 380, 860);
       if (chunks[0]) {
-        await fetchGeminiTtsUrlV16(chunks[0], lang);
-        if (pill) { pill.style.display = 'inline-flex'; pill.textContent = '⚡ AI Voice Ready (0s Delay)'; }
-        // Silently warm chunk 2 too
-        if (chunks[1]) fetchGeminiTtsUrlV16(chunks[1], lang).catch(() => {});
+        await fetchGeminiTtsLocked(chunks[0], lang, aiVoice.persona);
+        if (pill) { pill.style.display = 'inline-flex'; pill.textContent = `⚡ ${aiVoice.persona} Voice Ready`; }
       }
     } catch {
       if (pill) pill.style.display = 'none';
@@ -13753,7 +13916,6 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
       </div>`;
     }
 
-    // Default / Flowchart: connected chalk boxes with arrows
     const nodes = Array.isArray(vd.nodes) && vd.nodes.length
       ? vd.nodes.slice(0, 5)
       : (scene.chalkPoints || []).slice(0, 4).map((p, i) => ({ label: `Step ${i + 1}`, sub: String(p).slice(0, 38) }));
@@ -13770,7 +13932,24 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     </div>`;
   }
 
-  /* ---- Render Complete 5-Scene Classroom into ANY Container (Personal Tutor OR Live Study Room) ---- */
+  /* ---- Update ONLY the Scene Tabs Strip (used when Part B Scenes 5-8 arrive while audio is playing!) ---- */
+  function refreshSceneTabsOnly(containerId, lesson, activeIdx, mode = 'personal') {
+    const body = document.getElementById(containerId);
+    if (!body || !lesson || !Array.isArray(lesson.scenes)) return;
+    const strip = body.querySelector('.bb-scene-tabs');
+    if (!strip) return;
+    const isRoom = (mode === 'room');
+    const selectFn = isRoom ? 'selectRoomClassScene' : 'selectClassroomScene';
+    strip.innerHTML = lesson.scenes.map((s, i) => `<button class="bb-scene-tab ${i === activeIdx ? 'active' : ''}" data-sc-idx="${i}" onclick="${selectFn}(${i})">
+      <span>${i + 1}.</span><span>${esc(s.shortLabel || s.badge || ('Scene ' + (i + 1)))}</span>
+    </button>`).join('') + (lesson._partBLoading ? `<span class="bb-scene-tab" style="opacity:0.75;cursor:default;">⏳ Loading Scenes 5–8...</span>` : '');
+    const tag = body.querySelector('.bb-scene-tag');
+    if (tag && lesson.scenes[activeIdx]) {
+      tag.textContent = `🖍️ Scene ${activeIdx + 1}/${lesson.scenes.length} • ${lesson.scenes[activeIdx].badge || 'Classroom Board'}`;
+    }
+  }
+
+  /* ---- Render Complete Masterclass Classroom into ANY Container ---- */
   function renderSmartClassroomUI(containerId, lesson, activeIdx, mode = 'personal') {
     const body = document.getElementById(containerId);
     if (!body || !lesson) return;
@@ -13781,11 +13960,14 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     const isRoom = (mode === 'room');
     const selectFn = isRoom ? 'selectRoomClassScene' : 'selectClassroomScene';
     const playSceneFn = isRoom ? 'playRoomClassScene' : 'playClassroomScene';
+    const scWords = countWords(sc.teacherScript || '');
+    const scMins = Math.max(1, Math.round((scWords / 132) * 10) / 10);
 
     const tabsHtml = `<div class="bb-scene-tabs" role="tablist">
       ${scenes.map((s, i) => `<button class="bb-scene-tab ${i === idx ? 'active' : ''}" data-sc-idx="${i}" onclick="${selectFn}(${i})">
         <span>${i + 1}.</span><span>${esc(s.shortLabel || s.badge || ('Scene ' + (i + 1)))}</span>
       </button>`).join('')}
+      ${lesson._partBLoading ? `<span class="bb-scene-tab" style="opacity:0.78;cursor:default;">⏳ Loading Scenes 5–8 (Deep Mode)...</span>` : ''}
     </div>`;
 
     const visualHtml = renderBlackboardVisualHTML(sc);
@@ -13796,12 +13978,12 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
       <div class="smart-blackboard" id="${mode}_blackboard">
         <div class="bb-header">
           <span class="bb-scene-tag">🖍️ Scene ${idx + 1}/${scenes.length} • ${esc(sc.badge || 'Classroom Board')}</span>
-          <span class="bb-live-chalk-status" id="${mode}_chalkStatus">✨ Interactive Smart Board</span>
+          <span class="bb-live-chalk-status" id="${mode}_chalkStatus">✨ ~${scMins} min • Locked Voice: ${esc(aiVoice.persona || 'Charon')}</span>
         </div>
         <div class="bb-chalk-heading">${esc(formatMath(sc.boardHeading || sc.title || lesson.title))}</div>
         ${visualHtml ? `<div class="bb-visual-stage">${visualHtml}</div>` : ''}
         <ul class="bb-chalk-list" id="${mode}_chalkList">
-          ${chalkPts.map((pt, i) => `<li class="bb-chalk-item ${isTrapScene ? 'chalk-trap' : ''}" style="animation-delay:${180 + i * 160}ms;">
+          ${chalkPts.map((pt, i) => `<li class="bb-chalk-item ${isTrapScene ? 'chalk-trap' : ''}" style="animation-delay:${160 + i * 130}ms;">
             <span style="color:#fef08a;font-weight:800;">▸</span>
             <span>${esc(formatMath(pt))}</span>
           </li>`).join('')}
@@ -13811,7 +13993,7 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     const teacherBoxHtml = `
       <div class="teacher-narration-box" id="${mode}_narrationBox">
         <h4>
-          <span>👨‍🏫 Teacher's Live Explanation (Scene ${idx + 1}: ${esc(sc.title || '')})</span>
+          <span>👨‍🏫 Teacher's Deep Explanation (Scene ${idx + 1}: ${esc(sc.title || '')} • ~${scMins}m)</span>
           <div class="btn-row" style="gap:5px;">
             <button class="btn btn-primary btn-sm" style="min-height:28px;padding:3px 10px;" onclick="${playSceneFn}(${idx})">🎙️ Listen Scene ${idx + 1}</button>
             ${idx > 0 ? `<button class="btn btn-sm" style="min-height:28px;padding:3px 9px;" onclick="${selectFn}(${idx - 1})">← Prev</button>` : ''}
@@ -13826,6 +14008,10 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
         ${lesson.whyTrending ? `<div class="tutor-sec-box" style="background:var(--amber-bg);border-color:var(--amber-border);">
           <h4 style="color:var(--amber);">🎯 Why Very Important (15-Yr APFC Trend)</h4>
           <div>${esc(formatMath(lesson.whyTrending))}</div>
+        </div>` : ''}
+        ${(lesson.crossLinks && lesson.crossLinks.length) ? `<div class="tutor-sec-box" style="background:var(--indigo-soft);border-color:color-mix(in srgb,var(--indigo) 35%,transparent);">
+          <h4 style="color:var(--indigo);">🔗 Cross-Subject Correlations</h4>
+          <ul>${lesson.crossLinks.map(p => `<li>${esc(formatMath(p))}</li>`).join('')}</ul>
         </div>` : ''}
         ${(lesson.statutoryNumbers && lesson.statutoryNumbers.length) ? `<div class="tutor-sec-box" style="background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 32%,transparent);">
           <h4>🔢 Must-Remember Numbers, Sections &amp; Dates</h4>
@@ -13850,16 +14036,18 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
         </div>
         ${summaryCardsHtml}
       </div>`;
+
+    if (mode === 'personal') updateDurationBadgeUI(lesson, !!lesson._partBLoading);
   }
 
-  function highlightChalkLive(mode, chunkIdx, totalChunks) {
+  function highlightChalkLive(mode, chunkIdx, totalChunks, voiceLabel) {
     const items = [...document.querySelectorAll(`#${mode}_chalkList .bb-chalk-item`)];
     items.forEach(el => el.classList.remove('chalk-active'));
     if (!items.length) return;
     const target = Math.min(items.length - 1, Math.floor((chunkIdx / Math.max(1, totalChunks)) * items.length));
     items[target].classList.add('chalk-active');
     const st = document.getElementById(`${mode}_chalkStatus`);
-    if (st) st.textContent = `🖍️ Teacher writing & speaking... (${chunkIdx + 1}/${totalChunks})`;
+    if (st) st.textContent = `🖍️ ${voiceLabel} speaking... (Part ${chunkIdx + 1}/${totalChunks})`;
   }
 
   function stopClassroomPlayback() {
@@ -13873,7 +14061,7 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     if (b2) b2.textContent = '🎙️ Play Class';
   }
 
-  // Play from startSceneIdx through end (or single scene) with synced Blackboard highlights + Zero-Delay Gemini Voice!
+  /* ---- STRICT SINGLE-VOICE CLASSROOM PLAYBACK SESSION (NEVER SHIFTS SPEAKER MID-LECTURE!) ---- */
   async function runClassroomVoiceSession(lesson, startSceneIdx, singleSceneOnly, mode = 'personal', lang = 'hinglish') {
     if (!lesson || !Array.isArray(lesson.scenes) || !lesson.scenes.length) return;
     stopClassroomPlayback();
@@ -13888,10 +14076,31 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     setText('btnTtsSpeed', (aiVoice.pace || 0.93) + 'x');
     if (!aiVoice.audioEl) aiVoice.audioEl = new Audio();
 
-    const endIdx = singleSceneOnly ? startSceneIdx : (lesson.scenes.length - 1);
+    // LOCK ONE SINGLE TEACHER VOICE FOR THIS ENTIRE CLASSROOM SESSION!
+    const lockedPersona = aiVoice.persona || 'Charon';
+    const lockedProf = getVoiceProfile(lockedPersona);
+    const canTryGemini = (aiVoice.mode === 'gemini' && !!getGemConfig().key && navigator.onLine);
+    let sessionEngine = canTryGemini ? 'gemini' : 'browser';
+    let geminiConfirmed = false;
+    const lockedBrowserVoice = pickLockedBrowserVoice(lang, lockedPersona);
 
-    for (let sIdx = startSceneIdx; sIdx <= endIdx; sIdx++) {
+    updateVoiceLockBadgeUI(sessionEngine === 'gemini'
+      ? `🔒 ${lockedProf.short}`
+      : `🔒 Offline: ${(lockedBrowserVoice?.name || lockedProf.gender).slice(0, 18)}`);
+
+    let sIdx = startSceneIdx;
+    while (true) {
       if (seq !== classState.playSeq) return;
+
+      // If we reached end of Phase 1 (Scene 4) while Phase 2 (Scenes 5-8) is still loading, seamlessly wait for Part B!
+      if (!singleSceneOnly && sIdx >= lesson.scenes.length && lesson._partBPromise) {
+        setText('ttsStatusLabel', '⏳ Loading Scenes 5–8 seamlessly...');
+        try { await lesson._partBPromise; } catch {}
+        if (seq !== classState.playSeq) return;
+      }
+
+      if (sIdx >= lesson.scenes.length) break;
+
       if (mode === 'room') {
         classState.roomSceneIdx = sIdx;
         renderSmartClassroomUI('rcLessonBody', lesson, sIdx, 'room');
@@ -13902,62 +14111,89 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
       }
 
       const sc = lesson.scenes[sIdx];
-      const chunks = splitForZeroDelaySpeech(sc.teacherScript || '', 165, 480);
-      if (!chunks.length) continue;
-
-      // Also pre-warm NEXT scene's opening chunk while this scene begins!
-      if (sIdx + 1 <= endIdx && aiVoice.mode === 'gemini' && getGemConfig().key && navigator.onLine) {
-        const nxtChunks = splitForZeroDelaySpeech(lesson.scenes[sIdx + 1]?.teacherScript || '', 165, 480);
-        if (nxtChunks[0]) fetchGeminiTtsUrlV16(nxtChunks[0], lang).catch(() => {});
-      }
-
-      for (let cIdx = 0; cIdx < chunks.length; cIdx++) {
-        if (seq !== classState.playSeq) return;
-        highlightChalkLive(mode, cIdx, chunks.length);
-        setText('ttsStatusLabel', `Scene ${sIdx + 1}/${lesson.scenes.length} • ${sc.shortLabel || sc.badge || 'Teaching'} (${cIdx + 1}/${chunks.length})`);
-
-        // Parallel pre-fetch of next chunk in current scene
-        if (cIdx + 1 < chunks.length && aiVoice.mode === 'gemini' && getGemConfig().key && navigator.onLine) {
-          fetchGeminiTtsUrlV16(chunks[cIdx + 1], lang).catch(() => {});
-        }
-
-        const useGemini = (aiVoice.mode === 'gemini' && !!getGemConfig().key && navigator.onLine);
-        let playedByGemini = false;
-        if (useGemini) {
-          try {
-            const url = await fetchGeminiTtsUrlV16(chunks[cIdx], lang);
-            if (seq !== classState.playSeq) return;
-            await new Promise((resolve) => {
-              const audio = aiVoice.audioEl;
-              aiVoice.active = true; aiVoice.paused = false;
-              state.tts.active = true; state.tts.paused = false;
-              audio.src = url;
-              audio.playbackRate = aiVoice.pace || 0.93;
-              audio.onended = () => resolve();
-              audio.onerror = () => resolve();
-              audio.play().catch(() => resolve());
-            });
-            playedByGemini = true;
-          } catch {
-            playedByGemini = false;
-          }
-        }
-        if (!playedByGemini) {
+      const chunks = splitForLockedVoiceSpeech(sc.teacherScript || '', 380, 860);
+      if (chunks.length) {
+        for (let cIdx = 0; cIdx < chunks.length; cIdx++) {
           if (seq !== classState.playSeq) return;
-          if (!navigator.onLine) {
-            toast('📡 Offline — using Neural Browser Voice', 'amber');
+          highlightChalkLive(mode, cIdx, chunks.length, sessionEngine === 'gemini' ? lockedPersona : 'Offline Teacher');
+          setText('ttsStatusLabel', `Scene ${sIdx + 1}/${lesson.scenes.length} • ${sc.shortLabel || sc.badge || 'Teaching'} (${cIdx + 1}/${chunks.length})`);
+
+          if (sessionEngine === 'gemini') {
+            let blobUrl = '';
+            try {
+              blobUrl = await fetchGeminiTtsLocked(chunks[cIdx], lang, lockedPersona);
+              geminiConfirmed = true;
+            } catch (err) {
+              if (seq !== classState.playSeq) return;
+              if (!geminiConfirmed) {
+                // Failed on VERY FIRST chunk (e.g. offline, bad key, or daily quota exhausted) ->
+                // Lock ENTIRE lecture to ONE single gender-matched Browser Voice from the start!
+                sessionEngine = 'browser';
+                updateVoiceLockBadgeUI(`🔒 Offline (${lockedProf.gender === 'male' ? 'Male' : 'Female'})`);
+                toast('🔊 Switching full lecture cleanly to a single locked Offline Voice (no voice mixing).', 'amber');
+              } else {
+                // Mid-lecture transient error -> DO NOT switch to a different browser voice!
+                // Wait briefly and retry the EXACT SAME Gemini persona cleanly!
+                setText('ttsStatusLabel', `⏳ ${lockedPersona} reconnecting briefly...`);
+                await new Promise(r => setTimeout(r, 4500));
+                if (seq !== classState.playSeq) return;
+                try {
+                  blobUrl = await fetchGeminiTtsLocked(chunks[cIdx], lang, lockedPersona);
+                } catch {
+                  // Still unavailable (e.g. internet dropped mid-class) -> pause cleanly instead of jumping to a random lady voice!
+                  toast(`⚠️ Internet/API paused for ${lockedPersona}. Tap "Play Full Class" to resume from Scene ${sIdx + 1} in the same voice!`, 'amber');
+                  stopClassroomPlayback();
+                  return;
+                }
+              }
+            }
+
+            if (sessionEngine === 'gemini' && blobUrl) {
+              if (seq !== classState.playSeq) return;
+              // Play current chunk AND politely prefetch ONLY 1 single chunk ahead AFTER playback starts!
+              await new Promise((resolve) => {
+                const audio = aiVoice.audioEl;
+                aiVoice.active = true; aiVoice.paused = false;
+                state.tts.active = true; state.tts.paused = false;
+                audio.src = blobUrl;
+                audio.playbackRate = aiVoice.pace || 0.93;
+                audio.onended = () => resolve();
+                audio.onerror = () => resolve();
+                audio.play().then(() => {
+                  // Polite single-chunk-ahead prefetch (1s after start, zero parallel burst!)
+                  setTimeout(() => {
+                    if (seq !== classState.playSeq) return;
+                    if (cIdx + 1 < chunks.length) {
+                      fetchGeminiTtsLocked(chunks[cIdx + 1], lang, lockedPersona).catch(() => {});
+                    } else if (!singleSceneOnly && sIdx + 1 < lesson.scenes.length) {
+                      const nextScChunks = splitForLockedVoiceSpeech(lesson.scenes[sIdx + 1]?.teacherScript || '', 380, 860);
+                      if (nextScChunks[0]) fetchGeminiTtsLocked(nextScChunks[0], lang, lockedPersona).catch(() => {});
+                    }
+                  }, 1200);
+                }).catch(() => resolve());
+              });
+              continue;
+            }
           }
+
+          // Locked Single Browser Voice (used ONLY if sessionEngine === 'browser' for the whole class)
+          if (seq !== classState.playSeq) return;
           await new Promise((resolve) => {
-            speakOfflineChunkFallback(chunks[cIdx], aiVoice.pace || 0.93, resolve);
+            aiVoice.active = false;
+            state.tts.active = true; state.tts.paused = false;
+            speakLockedBrowserChunk(chunks[cIdx], lockedBrowserVoice, lang, aiVoice.pace || 0.93, lockedPersona, resolve);
           });
         }
       }
+
+      if (singleSceneOnly) break;
+      sIdx++;
     }
 
     if (seq === classState.playSeq) {
       stopClassroomPlayback();
       const st = document.getElementById(`${mode}_chalkStatus`);
-      if (st) st.textContent = '✅ Full Class Completed — Ready for Mock Test!';
+      if (st) st.textContent = '✅ Complete Masterclass Finished — Ready for Mock Test!';
     }
   }
 
@@ -13978,7 +14214,6 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
   };
   window.speakCurrentTutorLesson = window.playFullClassroom;
 
-  /* ---- Full-Window Classroom Expand & Close ---- */
   window.toggleClassroomFullscreen = function (forceVal) {
     const card = document.getElementById('tutorClassroomCard');
     const btn = document.getElementById('btnExpandClassroom');
@@ -14003,108 +14238,85 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
     }
   });
 
-  /* ---- Detailed 5-Scene Human-Teacher Lesson Generator (Zero JSON Errors + Auto-Retry!) ---- */
-  async function generateDetailed5SceneLesson(unitObj, lang) {
-    let excerpt = '';
+  /* ---- Helper: Build Excerpt & Strict Language Direction (Devanagari Hinglish for Zero Accent Drift!) ---- */
+  function buildUnitExcerpt(unitObj) {
     if (unitObj.pageStart && tutorState.activeBookPages.length) {
       const slice = tutorState.activeBookPages.filter(p => p.page >= unitObj.pageStart && p.page <= unitObj.pageEnd);
-      excerpt = buildSampledChunkText(slice.length ? slice : tutorState.activeBookPages.slice(0, 12), 18000);
-    } else {
-      const parts = [];
-      if (unitObj.excerpt) parts.push(unitObj.excerpt);
-      if (Array.isArray(unitObj.keyNumbers) && unitObj.keyNumbers.length) parts.push('KEY NUMBERS/DATES: ' + unitObj.keyNumbers.join(' | '));
-      if (Array.isArray(unitObj.examNotes) && unitObj.examNotes.length) parts.push('EXAM NOTES:\n- ' + unitObj.examNotes.join('\n- '));
-      if (unitObj.pyqAngle) parts.push('UPSC PYQ ANGLE: ' + unitObj.pyqAngle);
-      excerpt = parts.join('\n\n').slice(0, 14000);
+      return buildSampledChunkText(slice.length ? slice : tutorState.activeBookPages.slice(0, 12), 18000);
     }
+    const parts = [];
+    if (unitObj.excerpt) parts.push(unitObj.excerpt);
+    if (Array.isArray(unitObj.keyNumbers) && unitObj.keyNumbers.length) parts.push('KEY NUMBERS/DATES: ' + unitObj.keyNumbers.join(' | '));
+    if (Array.isArray(unitObj.examNotes) && unitObj.examNotes.length) parts.push('EXAM NOTES:\n- ' + unitObj.examNotes.join('\n- '));
+    if (unitObj.pyqAngle) parts.push('UPSC PYQ ANGLE: ' + unitObj.pyqAngle);
+    return parts.join('\n\n').slice(0, 14000);
+  }
 
-    const langSpec = lang === 'hi'
-      ? 'LANGUAGE: Write ALL fields (boardHeading, chalkPoints, teacherScript, whyTrending, statutoryNumbers, upscTraps, memoryHook) in pure, warm Devanagari Hindi (हिंदी). Keep standard official Act/Section terms in brackets.'
-      : (lang === 'en'
-        ? 'LANGUAGE: Write ALL fields in clear, engaging Indian UPSC classroom English with smooth conversational teacher pacing.'
-        : 'LANGUAGE: Write teacherScript in warm, natural Indian classroom Hinglish (conversational Hindi + English terms like a beloved Delhi UPSC teacher — e.g., "Dekho beta, isko ek real-life example se samajhte hain..."), and keep boardHeading, chalkPoints, and statutoryNumbers crisp in easy English/Hinglish.');
+  function getTeacherLanguageDirective(lang) {
+    if (lang === 'hi') {
+      return `LANGUAGE RULE (CRITICAL): Write ALL teacherScript and board explanations in pure, warm, natural Devanagari Hindi (हिंदी). Standard official Act names or acronyms (e.g. EPFO, APFC, Article 43) can appear naturally in brackets or clean Hindi transliteration. NEVER use Romanized Hinglish.`;
+    }
+    if (lang === 'en') {
+      return `LANGUAGE RULE (CRITICAL): Write ALL teacherScript and board explanations in clear, warm, deeply explanatory Indian UPSC classroom English with smooth conversational pacing.`;
+    }
+    // HINGLISH CRITICAL ACCENT FIX: Write Hindi words in Devanagari script + keep technical UPSC terms in English!
+    // This makes Gemini TTS and Indian voices pronounce EVERY Hindi word with 100% authentic Indian accent instead of garbled American pronunciation!
+    return `LANGUAGE & PRONUNCIATION RULE (CRITICAL): For "teacherScript", write conversational Indian Hinglish using DEVANAGARI HINDI for all Hindi words and standard English ONLY for technical UPSC terms, Acts, Articles, and keywords (Example: "देखिए, अब हम ध्यान से समझते हैं कि Code on Wages 2019 का 50 percent rule आखिर आपकी basic salary और EPF contribution को कैसे connect करता है..."). NEVER write Hindi words in Roman/English letters like "Dekhiye hum samajhte hain" because Romanized Hindi ruins speech pronunciation! Keep boardHeading, chalkPoints, and statutoryNumbers crisp in English/Hinglish.`;
+  }
 
-    const prompt = `You are India's most beloved UPSC EPFO APFC 2026 classroom teacher.
-Teach "${unitObj.title}" like a real, patient human teacher who connects concepts deeply so they lock into the student's brain — NOT a short bullet summary!
+  /* ---- TWO-PHASE DEEP MASTERCLASS GENERATOR (10–15 MINUTES • 8 CORRELATED SCENES • ~1,800–2,250 WORDS) ---- */
+  async function generateMasterclassPartA(unitObj, lang, excerpt, isDeep) {
+    const langSpec = getTeacherLanguageDirective(lang);
+    const wordsPerScene = isDeep ? '230–280 words' : '125–155 words';
+    const sceneBlueprint = isDeep
+      ? `Generate PART 1 (Scenes 1 to 4 of an 8-scene 12–15 minute Deep Masterclass):
+- Scene 1 ("Origin & Story", boardType: "mindmap"): Start with a rich Indian real-life/historical/economic context. Explain WHY this concept/law was born, what problem existed before it, and how it impacts real Indian workers, officers, or citizens today.
+- Scene 2 ("Core Architecture", boardType: "flowchart"): Break down the core conceptual framework step-by-step with deep cause-and-effect reasoning. Do NOT rush — unpack every layer patiently like a top Delhi UPSC classroom teacher.
+- Scene 3 ("Provisions & Rules", boardType: "timeline"): Deep dive into exact statutory sections, constitutional articles, thresholds, timelines, exceptions, provisos, and institutional authorities.
+- Scene 4 ("Cross-Links", boardType: "mindmap"): Deeply CORRELATE this topic with OTHER UPSC APFC subjects (Constitution / Labour Codes / Accounting / Indian Economy / Social Security / 2025–26 Current Affairs) so the student sees the full interconnected picture.`
+      : `Generate a focused 5-scene Quick Revision class:
+- Scene 1 ("Story & Hook", boardType: "mindmap")
+- Scene 2 ("Deep Concept", boardType: "flowchart")
+- Scene 3 ("Numbers & Compare", boardType: "comparison")
+- Scene 4 ("Worked Case", boardType: "formula")
+- Scene 5 ("UPSC Trap & Lock", boardType: "trap")`;
+
+    const prompt = `You are India's most respected senior UPSC EPFO APFC 2026 classroom professor.
+Teach "${unitObj.title}" in rich, unhurried, deeply correlated classroom detail — NEVER give a shallow bullet summary! Explain the WHY behind every rule, connect ideas across topics, and speak like a patient human professor taking a full lecture.
 ${langSpec}
 
-Build a rich 5-SCENE CONNECTED CLASSROOM LESSON:
-- Scene 1 ("Story & Hook", boardType: "mindmap" or "flowchart"): Start with a relatable Indian real-life/historical/workplace story so the student feels WHY this topic exists.
-- Scene 2 ("Deep Concept", boardType: "flowchart"): Explain the step-by-step logic, cause-and-effect, and connected provisions patiently like a human teacher.
-- Scene 3 ("Numbers & Compare", boardType: "comparison" or "timeline"): Exact years, committees, Acts, constitutional articles, statutory limits, or Old vs New comparisons.
-- Scene 4 ("Worked Case / Example", boardType: "formula" or "flowchart"): Walk through a concrete calculation, historical case, or APFC officer workplace scenario step by step.
-- Scene 5 ("UPSC Trap & Lock", boardType: "trap"): Exact traps UPSC sets in multi-statement questions + an unforgettable 10-second memory trick.
+${sceneBlueprint}
 
-CRITICAL JSON RULES:
+CRITICAL LENGTH & FORMAT RULES:
 - Return ONLY a valid JSON object (double-quoted keys & strings, no markdown fences, no trailing commas, no raw unescaped newlines inside strings).
-- Each scene's "teacherScript" MUST be 95–135 words of smooth, connected, warm human speech (NO asterisks, NO bullet symbols, natural pauses using commas and full stops).
-- Total lesson spoken script ~500–650 words across the 5 scenes.
+- EVERY scene's "teacherScript" MUST be genuinely detailed: **${wordsPerScene}** of smooth, connected, warm human lecture speech (NO asterisks, NO markdown bullets, use commas and full stops for natural pauses).
+- Include 4–5 crisp chalkPoints per scene for the animated blackboard.
 
 JSON SCHEMA:
 {
   "subjectId": "${unitObj.subjectId === 'auto' ? 'ir_labour' : unitObj.subjectId}",
-  "whyTrending": "2 crisp lines on 15-year UPSC APFC & 2026 exam importance",
-  "statutoryNumbers": ["Exact date/section/limit 1", "Limit 2", "Limit 3", "Limit 4"],
-  "upscTraps": ["Exact UPSC trap 1 & how to beat it", "Trap 2"],
+  "whyTrending": "2-3 crisp lines on 15-year UPSC APFC & 2026 exam importance",
+  "crossLinks": ["Direct link to Subject/Law A", "Direct link to Constitution/Economy/CA B", "Direct link to Practice/Compliance C"],
+  "statutoryNumbers": ["Exact date/section/article/threshold 1", "Number 2", "Number 3", "Number 4", "Number 5"],
+  "upscTraps": ["Exact UPSC trap 1 & how to beat it", "Trap 2", "Trap 3"],
   "memoryHook": "Unforgettable 10-second mnemonic or mental anchor",
   "scenes": [
     {
-      "shortLabel": "Hook",
-      "badge": "Real-Life Context",
-      "title": "Why This Matters",
-      "boardType": "mindmap",
+      "shortLabel": "1-2 word tab",
+      "badge": "Module tag",
+      "title": "Scene title",
+      "boardType": "mindmap | flowchart | timeline | comparison | formula | trap",
       "boardHeading": "Chalk heading on blackboard",
-      "visualData": { "center": "Main Topic", "branches": ["Branch 1", "Branch 2", "Branch 3", "Branch 4"] },
-      "chalkPoints": ["Short chalk point 1", "Short chalk point 2", "Short chalk point 3"],
-      "teacherScript": "Warm, connected 100-word human explanation..."
-    },
-    {
-      "shortLabel": "Concept",
-      "badge": "Deep Mechanism",
-      "title": "Step-by-Step Logic",
-      "boardType": "flowchart",
-      "boardHeading": "How It Works Step-by-Step",
-      "visualData": { "nodes": [{"label":"Step 1","sub":"Detail"},{"label":"Step 2","sub":"Detail"},{"label":"Step 3","sub":"Detail"}] },
-      "chalkPoints": ["Point 1", "Point 2", "Point 3", "Point 4"],
-      "teacherScript": "Warm, connected 110-word explanation..."
-    },
-    {
-      "shortLabel": "Facts",
-      "badge": "Key Dates & Comparison",
-      "title": "Numbers, Acts & Comparison",
-      "boardType": "comparison",
-      "boardHeading": "Key Comparison / Timeline",
-      "visualData": { "leftTitle": "Before / Group A", "leftPoints": ["A1","A2","A3"], "rightTitle": "After / Group B", "rightPoints": ["B1","B2","B3"] },
-      "chalkPoints": ["Fact 1", "Fact 2", "Fact 3"],
-      "teacherScript": "Warm, connected 110-word explanation..."
-    },
-    {
-      "shortLabel": "Example",
-      "badge": "Worked Scenario",
-      "title": "Concrete Example / Formula",
-      "boardType": "formula",
-      "boardHeading": "Worked Example on Board",
-      "visualData": { "formula": "Core Rule / Key Formula / Cause -> Effect", "steps": ["Step 1", "Step 2", "Final Result"] },
-      "chalkPoints": ["Example step 1", "Example step 2", "Takeaway"],
-      "teacherScript": "Warm, connected 100-word explanation..."
-    },
-    {
-      "shortLabel": "UPSC Trap",
-      "badge": "Exam Trap & Brain Lock",
-      "title": "How UPSC Tests This",
-      "boardType": "trap",
-      "boardHeading": "Avoid These UPSC Traps",
-      "visualData": { "trap": "Common distractor UPSC puts in options", "safeRule": "Exact rule to verify in exam hall" },
-      "chalkPoints": ["Trap 1", "Trap 2", "Brain Lock Trick"],
-      "teacherScript": "Warm, connected 95-word wrap-up..."
+      "visualData": { "center": "Topic", "branches": ["B1","B2","B3","B4"] },
+      "chalkPoints": ["Chalk point 1", "Chalk point 2", "Chalk point 3", "Chalk point 4"],
+      "teacherScript": "Rich ${wordsPerScene} smooth connected classroom explanation..."
     }
   ]
 }
 ${tutorState.liveBrief ? `\nLIVE ALL-INDIA TREND CONTEXT:\n${tutorState.liveBrief.slice(0, 800)}` : ''}
 ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n${excerpt}` : ''}`;
 
-    let data = null;
-    let lastErr = null;
+    let data = null, lastErr = null;
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
         const res = await callGemini(prompt, true);
@@ -14114,14 +14326,13 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
           break;
         }
         throw new Error('Incomplete scenes array');
-      } catch (e) {
-        lastErr = e;
-      }
+      } catch (e) { lastErr = e; }
     }
-    if (!data) throw lastErr || new Error('Could not prepare detailed classroom');
+    if (!data) throw lastErr || new Error('Could not prepare classroom Part 1');
 
     data.title = unitObj.title;
     data.lang = lang;
+    data.depth = isDeep ? 'deep' : 'quick';
     data.subjectId = resolveSubjectId(data.subjectId, unitObj.subjectId === 'auto' ? 'ir_labour' : unitObj.subjectId);
     data.excerpt = excerpt;
     data.corePoints = data.scenes.flatMap(s => (s.chalkPoints || []).slice(0, 2));
@@ -14129,13 +14340,133 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
     return data;
   }
 
+  async function generateMasterclassPartB(unitObj, lang, partAData) {
+    const langSpec = getTeacherLanguageDirective(lang);
+    const prevSummary = (partAData.scenes || []).map((s, i) => `Scene ${i + 1} (${s.title}): ${(s.chalkPoints || []).join('; ')}`).join('\n');
+
+    const prompt = `You are the SAME senior UPSC EPFO APFC 2026 classroom professor continuing your live 12–15 minute Deep Masterclass on "${unitObj.title}".
+You have ALREADY taught Scenes 1 to 4:
+${prevSummary}
+
+Now generate PART 2 (Scenes 5 to 8) — explicitly CORRELATING back to Scenes 1–4 without repeating them, taking the student from deep understanding to exam mastery!
+${langSpec}
+
+Design EXACTLY 4 detailed scenes (Scenes 5 to 8):
+- Scene 5 ("Compare & Evolve", boardType: "comparison"): Deep side-by-side comparison (Old Law vs New Code / Before vs After / Concept A vs Concept B) with exact numerical, structural, and legal differences. VisualData MUST have leftTitle, leftPoints[], rightTitle, rightPoints[].
+- Scene 6 ("Worked Cases", boardType: "formula"): Walk through 2 concrete, realistic Indian workplace / EPFO officer / numerical / historical case studies step-by-step so the student sees the concept applied in real life. VisualData MUST have formula & steps[].
+- Scene 7 ("UPSC PYQ Lab", boardType: "flowchart"): Analyze how UPSC APFC (2004, 2012, 2015, 2023) & EO/AO actually frame tricky 3-statement questions on this topic, and teach a step-by-step statement-elimination strategy. VisualData MUST have nodes[{label, sub}].
+- Scene 8 ("360° Synthesis", boardType: "trap"): Master synthesis connecting ALL 8 scenes into one cohesive mental map + exact UPSC trap alerts + unforgettable recall formula + confident closing message. VisualData MUST have trap & safeRule.
+
+CRITICAL LENGTH & FORMAT RULES:
+- Return ONLY a valid JSON object (double-quoted keys & strings, no markdown fences, no trailing commas, no raw unescaped newlines inside strings).
+- EVERY scene's "teacherScript" MUST be genuinely detailed: **230–280 words** of smooth, warm, connected human classroom teaching (NO asterisks, NO markdown symbols).
+- Include 4–5 crisp chalkPoints per scene.
+
+JSON SCHEMA:
+{
+  "extraNumbers": ["Additional key number/section/date if any"],
+  "extraTraps": ["Additional subtle UPSC trap if any"],
+  "scenes": [
+    {
+      "shortLabel": "Compare",
+      "badge": "Comparative Analysis",
+      "title": "Old vs New / Comparative Framework",
+      "boardType": "comparison",
+      "boardHeading": "...",
+      "visualData": { "leftTitle": "...", "leftPoints": ["...","...","..."], "rightTitle": "...", "rightPoints": ["...","...","..."] },
+      "chalkPoints": ["...","...","...","..."],
+      "teacherScript": "Rich 230–280 word continuation referencing Scenes 1-4..."
+    },
+    {
+      "shortLabel": "Case Study",
+      "badge": "Real-World Worked Cases",
+      "title": "Practical Indian Scenarios",
+      "boardType": "formula",
+      "boardHeading": "...",
+      "visualData": { "formula": "...", "steps": ["...","...","..."] },
+      "chalkPoints": ["...","...","...","..."],
+      "teacherScript": "Rich 230–280 word worked case walkthrough..."
+    },
+    {
+      "shortLabel": "PYQ Strategy",
+      "badge": "15-Year UPSC APFC Angle",
+      "title": "How UPSC Frames Multi-Statement Qs",
+      "boardType": "flowchart",
+      "boardHeading": "...",
+      "visualData": { "nodes": [{"label":"...","sub":"..."},{"label":"...","sub":"..."},{"label":"...","sub":"..."}] },
+      "chalkPoints": ["...","...","...","..."],
+      "teacherScript": "Rich 230–280 word PYQ & elimination walkthrough..."
+    },
+    {
+      "shortLabel": "360° Lock",
+      "badge": "Final Synthesis & Brain Lock",
+      "title": "Complete Recall & Exam Traps",
+      "boardType": "trap",
+      "boardHeading": "...",
+      "visualData": { "trap": "...", "safeRule": "..." },
+      "chalkPoints": ["...","...","...","..."],
+      "teacherScript": "Rich 230–280 word 360-degree closing synthesis..."
+    }
+  ]
+}
+${partAData.excerpt ? `\nBOOK EXCERPT REFERENCE:\n${partAData.excerpt.slice(0, 9000)}` : ''}`;
+
+    let parsed = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const res = await callGemini(prompt, true);
+        const obj = window.safeParseJson(res.text);
+        if (obj && Array.isArray(obj.scenes) && obj.scenes.length >= 2) {
+          parsed = obj;
+          break;
+        }
+      } catch {}
+    }
+    return parsed;
+  }
+
+  // Backward-compatible wrapper used by Room Classroom too!
+  async function generateDetailed5SceneLesson(unitObj, lang, onPartBReady = null) {
+    const isDeep = (classState.depth || 'deep') === 'deep';
+    const excerpt = buildUnitExcerpt(unitObj);
+    const data = await generateMasterclassPartA(unitObj, lang, excerpt, isDeep);
+
+    if (isDeep) {
+      data._partBLoading = true;
+      data._partBPromise = (async () => {
+        try {
+          const partB = await generateMasterclassPartB(unitObj, lang, data);
+          if (partB && Array.isArray(partB.scenes) && partB.scenes.length) {
+            data.scenes = data.scenes.concat(partB.scenes);
+            if (Array.isArray(partB.extraNumbers) && partB.extraNumbers.length) {
+              data.statutoryNumbers = [...new Set([...(data.statutoryNumbers || []), ...partB.extraNumbers])].slice(0, 8);
+            }
+            if (Array.isArray(partB.extraTraps) && partB.extraTraps.length) {
+              data.upscTraps = [...new Set([...(data.upscTraps || []), ...partB.extraTraps])].slice(0, 6);
+            }
+            data.corePoints = data.scenes.flatMap(s => (s.chalkPoints || []).slice(0, 2));
+            data.spokenLecture = data.scenes.map(s => s.teacherScript || '').join(' ');
+          }
+        } catch {}
+        finally {
+          data._partBLoading = false;
+          data._partBPromise = null;
+          if (typeof onPartBReady === 'function') onPartBReady(data);
+        }
+        return data;
+      })();
+    }
+    return data;
+  }
+
   window.teachTutorUnit = async function (idx, autoSpeak = false) {
     const u = tutorState.units[idx];
     if (!u) return;
-    const _quickCk = `${u.id}_${classState.lang}_v16`;
-    const _anyCachedKey = tutorState.lessonCache[_quickCk]
-      ? _quickCk
-      : Object.keys(tutorState.lessonCache || {}).find(k => k.startsWith(u.id + '_'));
+    const depth = classState.depth || 'deep';
+    const cacheKey = `${u.id}_${classState.lang}_${depth}_v19`;
+    const _anyCachedKey = tutorState.lessonCache[cacheKey]
+      ? cacheKey
+      : Object.keys(tutorState.lessonCache || {}).find(k => k.startsWith(u.id + '_' + classState.lang + '_' + depth));
     if (!_anyCachedKey && !getGemConfig().key) { toast('Set your Gemini API Key in Settings/DB Sync first!', 'amber'); return; }
 
     stopClassroomPlayback();
@@ -14152,7 +14483,6 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
     const sp = document.getElementById('tcSpeedSel'); if (sp) sp.value = String(aiVoice.pace || 0.93);
     if (card) { card.style.display = 'block'; card.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
-    const cacheKey = `${u.id}_${classState.lang}_v16`;
     const resolvedCacheKey = tutorState.lessonCache[cacheKey]
       ? cacheKey
       : (!navigator.onLine || !getGemConfig().key ? _anyCachedKey : '');
@@ -14166,17 +14496,33 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
       return;
     }
 
+    updateDurationBadgeUI(null, false);
     if (body) {
+      const modeLbl = depth === 'deep' ? '12–15 Min Deep Correlated Masterclass (8 Connected Scenes)' : '5 Min Quick Revision Class (5 Scenes)';
       body.innerHTML = `<div class="smart-blackboard" style="text-align:center;padding:28px;">
         <div style="font-size:1.8rem;margin-bottom:8px;">👨‍🏫🖍️</div>
-        <div style="font-weight:800;font-size:1.02rem;color:#fef08a;margin-bottom:6px;">Teacher is stepping up to the blackboard...</div>
-        <div style="font-size:0.82rem;color:#ccfbf1;margin-bottom:14px;">Preparing a detailed 5-scene connected class + animated diagrams in <b>${classState.lang.toUpperCase()}</b></div>
+        <div style="font-weight:800;font-size:1.02rem;color:#fef08a;margin-bottom:6px;">Professor ${esc(aiVoice.persona || 'Charon')} is preparing your full lecture...</div>
+        <div style="font-size:0.82rem;color:#ccfbf1;margin-bottom:14px;">Building <b>${modeLbl}</b> in <b>${classState.lang.toUpperCase()}</b> • 🔒 Single Locked Voice</div>
         ${getInlineShimmerHTML(4)}
       </div>`;
     }
 
     try {
-      const data = await generateDetailed5SceneLesson(u, classState.lang);
+      const data = await generateDetailed5SceneLesson(u, classState.lang, (fullLesson) => {
+        // Callback when Part B (Scenes 5–8) seamlessly completes!
+        tutorState.lessonCache[cacheKey] = fullLesson;
+        if (tutorState.activeLesson === fullLesson) {
+          tutorState.activeLessonText = fullLesson.spokenLecture;
+          updateDurationBadgeUI(fullLesson, false);
+          refreshSceneTabsOnly('tutorLessonBody', fullLesson, classState.sceneIdx || 0, 'personal');
+          const meta = estimateLectureMeta(fullLesson);
+          toast(`🎓 Full ${meta.mins}-min Deep Masterclass (${meta.scenes} Scenes, ${meta.words} words) ready!`, 'green');
+        }
+        if (typeof window.__apfcSyncLessonToBook === 'function') {
+          window.__apfcSyncLessonToBook(u, cacheKey, fullLesson);
+        }
+      });
+
       u.subjectId = data.subjectId;
       const resolvedMod = state.modules.find(x => x.id === data.subjectId);
       if (resolvedMod) setText('tcSubjBadge', modShort(resolvedMod));
@@ -14184,8 +14530,7 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
       tutorState.activeLesson = data;
       tutorState.activeLessonText = data.spokenLecture;
       renderSmartClassroomUI('tutorLessonBody', data, 0, 'personal');
-      logActivity('👨‍🏫', `Attended 5-Scene AI Class: ${u.title.slice(0, 36)}`);
-      // Immediately pre-warm audio in background so Play has ~0 sec delay!
+      logActivity('👨‍🏫', `Started Deep AI Masterclass: ${u.title.slice(0, 36)}`);
       if (autoSpeak) {
         window.playFullClassroom();
       } else {
@@ -14510,7 +14855,7 @@ ${blueprint.join('\n').slice(0, 24000)}`;
     prewarmLessonOpeningAudio(lesson, classState.roomLang);
     if (!state.arena.isGuest) {
       // Send lightweight copy without giant book excerpt to keep P2P instant
-      const slimLesson = { ...lesson, excerpt: '' };
+      const slimLesson = { ...lesson, excerpt: '', _partBPromise: null };
       broadcastArena({ type: 'CLASSROOM_SYNC', lesson: slimLesson, lang: classState.roomLang, sceneIdx: 0 });
       toast('📡 Synced Live AI Classroom to all room participants!', 'green');
     }
@@ -14535,7 +14880,15 @@ ${blueprint.join('\n').slice(0, 24000)}`;
       const matchUnit = (tutorState.units || []).find(u => u.title.toLowerCase() === topic.toLowerCase()) || {
         id: 'ROOM_TU_' + Date.now(), title: topic, subjectId: 'auto', priority: 'Very High', pageStart: 0, pageEnd: 0
       };
-      const lesson = await generateDetailed5SceneLesson(matchUnit, lang);
+      const lesson = await generateDetailed5SceneLesson(matchUnit, lang, (fullLesson) => {
+        if (classState.roomLesson === fullLesson) {
+          refreshSceneTabsOnly('rcLessonBody', fullLesson, classState.roomSceneIdx || 0, 'room');
+          if (!state.arena.isGuest) {
+            const slim = { ...fullLesson, excerpt: '', _partBPromise: null };
+            broadcastArena({ type: 'CLASSROOM_SYNC', lesson: slim, lang: classState.roomLang, sceneIdx: classState.roomSceneIdx || 0 });
+          }
+        }
+      });
       broadcastRoomClassroomLesson(lesson, lang);
     } catch (e) {
       if (body) body.innerHTML = `<div class="card-soft" style="color:var(--red);">❌ ${esc(e.message)}</div>`;
@@ -14713,7 +15066,7 @@ SCENES: ${(d.scenes || []).map(s => s.title + ': ' + (s.chalkPoints || []).join(
   window.renderLobbyPlayers = function () {
     const r = _origRenderLobby.apply(this, arguments);
     if (!state.arena.isGuest && classState.roomLesson && document.getElementById('arenaClassroomPanel')?.style.display === 'block') {
-      const slim = { ...classState.roomLesson, excerpt: '' };
+      const slim = { ...classState.roomLesson, excerpt: '', _partBPromise: null };
       _origBroadcastArena({ type: 'CLASSROOM_SYNC', lesson: slim, lang: classState.roomLang, sceneIdx: classState.roomSceneIdx || 0 });
     }
     return r;
@@ -14745,48 +15098,56 @@ SCENES: ${(d.scenes || []).map(s => s.title + ': ' + (s.chalkPoints || []).join(
     }, 550);
   }
 
-  // Upgrade global speakQueue (Questions, Analysis, AI Chat Listen) to also use Gemini-First Retry + Fast Opening Chunk!
+  // Upgrade global speakQueue (Questions, Analysis, AI Chat Listen) with STRICT Single-Voice Lock (v19)!
   window.speakQueue = function (segments, label = 'Reading aloud...') {
     const valid = (segments || []).map(s => ({ text: cleanForSpeech(s.text), el: s.el || null })).filter(s => s.text.length > 0);
     if (!valid.length) return;
     if (aiVoice.mode === 'gemini' && getGemConfig().key && navigator.onLine) {
-      playGlobalGeminiQueueV16(valid, label);
+      playGlobalGeminiQueueV19(valid, label);
       return;
     }
-    // Offline Neural Browser Fallback
     window.stopTts(true);
     const seq = ++aiVoice.abortSeq;
-    aiVoice.active = true; aiVoice.paused = false; state.tts.active = true;
-    setText('ttsStatusLabel', `🔊 ${label}`);
+    const lockedPersona = aiVoice.persona || 'Charon';
+    const firstLang = /[\u0900-\u097F]/.test(valid[0].text) ? 'hi' : 'en';
+    const lockedBV = pickLockedBrowserVoice(firstLang, lockedPersona);
+    aiVoice.active = false; aiVoice.paused = false; state.tts.active = true;
+    setText('ttsStatusLabel', `🔒 ${label}`);
     document.getElementById('ttsBar')?.classList.add('show');
     (async () => {
       for (let i = 0; i < valid.length; i++) {
-        if (seq !== aiVoice.abortSeq || !aiVoice.active) return;
+        if (seq !== aiVoice.abortSeq || !state.tts.active) return;
         clearTtsHighlight();
         if (valid[i].el) { valid[i].el.classList.add('tts-speaking'); state.tts.activeEl = valid[i].el; }
-        await new Promise(res => speakOfflineChunkFallback(valid[i].text, state.tts.rate || aiVoice.pace || 0.95, res));
+        await new Promise(res => speakLockedBrowserChunk(valid[i].text, lockedBV, firstLang, state.tts.rate || aiVoice.pace || 0.95, lockedPersona, res));
       }
       if (seq === aiVoice.abortSeq) window.stopTts(false);
     })();
   };
 
-  async function playGlobalGeminiQueueV16(segments, label) {
+  async function playGlobalGeminiQueueV19(segments, label) {
     window.stopTts(true);
     const seq = ++aiVoice.abortSeq;
     const flat = [];
     segments.forEach((seg, idx) => {
-      splitForZeroDelaySpeech(seg.text, idx === 0 ? 175 : 480, 480).forEach(part => flat.push({ text: part, el: seg.el }));
+      splitForLockedVoiceSpeech(seg.text, idx === 0 ? 360 : 840, 840).forEach(part => flat.push({ text: part, el: seg.el }));
     });
     if (!flat.length) return;
+    const lockedPersona = aiVoice.persona || 'Charon';
+    const firstLang = /[\u0900-\u097F]/.test(flat[0].text) ? 'hi' : 'en';
+    const lockedBV = pickLockedBrowserVoice(firstLang, lockedPersona);
+    let sessionEngine = 'gemini';
+    let geminiConfirmed = false;
+
     aiVoice.queue = flat; aiVoice.idx = 0; aiVoice.active = true; aiVoice.paused = false;
     state.tts.active = true; state.tts.paused = false;
-    setText('ttsStatusLabel', `✨ ${label}...`);
+    setText('ttsStatusLabel', `🔒 ${lockedPersona}: ${label}...`);
     setText('btnTtsPause', '⏸');
     document.getElementById('ttsBar')?.classList.add('show');
     if (!aiVoice.audioEl) aiVoice.audioEl = new Audio();
 
     for (let i = 0; i < flat.length; i++) {
-      if (seq !== aiVoice.abortSeq || !aiVoice.active) return;
+      if (seq !== aiVoice.abortSeq || (!aiVoice.active && !state.tts.active)) return;
       clearTtsHighlight();
       const item = flat[i];
       if (item.el) {
@@ -14796,30 +15157,47 @@ SCENES: ${(d.scenes || []).map(s => s.title + ': ' + (s.chalkPoints || []).join(
       }
       setText('ttsStatusLabel', `${label} (${i + 1}/${flat.length})`);
       const langHint = /[\u0900-\u097F]/.test(item.text) ? 'hi' : 'en';
-      if (i + 1 < flat.length) {
-        const nxtLang = /[\u0900-\u097F]/.test(flat[i + 1].text) ? 'hi' : 'en';
-        fetchGeminiTtsUrlV16(flat[i + 1].text, nxtLang).catch(() => {});
+
+      if (sessionEngine === 'gemini') {
+        let blobUrl = '';
+        try {
+          blobUrl = await fetchGeminiTtsLocked(item.text, langHint, lockedPersona);
+          geminiConfirmed = true;
+        } catch {
+          if (seq !== aiVoice.abortSeq) return;
+          if (!geminiConfirmed) {
+            sessionEngine = 'browser';
+          } else {
+            await new Promise(r => setTimeout(r, 3500));
+            if (seq !== aiVoice.abortSeq) return;
+            try { blobUrl = await fetchGeminiTtsLocked(item.text, langHint, lockedPersona); }
+            catch { window.stopTts(false); return; }
+          }
+        }
+        if (sessionEngine === 'gemini' && blobUrl) {
+          if (seq !== aiVoice.abortSeq) return;
+          await new Promise(res => {
+            const audio = aiVoice.audioEl;
+            audio.src = blobUrl;
+            audio.playbackRate = state.tts.rate || aiVoice.pace || 0.95;
+            audio.onended = () => res();
+            audio.onerror = () => res();
+            audio.play().then(() => {
+              if (i + 1 < flat.length) {
+                setTimeout(() => {
+                  if (seq !== aiVoice.abortSeq) return;
+                  const nxtLang = /[\u0900-\u097F]/.test(flat[i + 1].text) ? 'hi' : 'en';
+                  fetchGeminiTtsLocked(flat[i + 1].text, nxtLang, lockedPersona).catch(() => {});
+                }, 1000);
+              }
+            }).catch(() => res());
+          });
+          continue;
+        }
       }
-      let ok = false;
-      try {
-        const blobUrl = await fetchGeminiTtsUrlV16(item.text, langHint);
-        if (seq !== aiVoice.abortSeq || !aiVoice.active) return;
-        await new Promise(res => {
-          const audio = aiVoice.audioEl;
-          audio.src = blobUrl;
-          audio.playbackRate = state.tts.rate || aiVoice.pace || 0.95;
-          audio.onended = () => res();
-          audio.onerror = () => res();
-          audio.play().catch(() => res());
-        });
-        ok = true;
-      } catch {
-        ok = false;
-      }
-      if (!ok) {
-        if (seq !== aiVoice.abortSeq || !aiVoice.active) return;
-        await new Promise(res => speakOfflineChunkFallback(item.text, state.tts.rate || aiVoice.pace || 0.95, res));
-      }
+
+      if (seq !== aiVoice.abortSeq) return;
+      await new Promise(res => speakLockedBrowserChunk(item.text, lockedBV, firstLang, state.tts.rate || aiVoice.pace || 0.95, lockedPersona, res));
     }
     if (seq === aiVoice.abortSeq) window.stopTts(false);
   }
@@ -15523,6 +15901,21 @@ ${brief}`;
     };
   }
 
+
+  window.__apfcSyncLessonToBook = function (unitObj, cacheKey, lessonObj) {
+    if (!unitObj || !cacheKey || !lessonObj) return;
+    const active = getActiveBook();
+    if (!active) return;
+    const copy = { ...lessonObj };
+    delete copy._partBPromise;
+    if (copy.excerpt && copy.excerpt.length > 1600) copy.excerpt = copy.excerpt.slice(0, 1600);
+    if (!active.lessons) active.lessons = {};
+    active.lessons[cacheKey] = copy;
+    bookLib.dirty = true;
+    saveBooksToLocal();
+    renderSavedBooksUI();
+  };
+
   const _origTeach = window.teachTutorUnit;
   if (typeof _origTeach === 'function') {
     window.teachTutorUnit = async function (idx, autoSpeak = false) {
@@ -15536,8 +15929,9 @@ ${brief}`;
       await _origTeach.apply(this, arguments);
       if (u && tutorState.activeLesson && active) {
         const lang = tutorState.activeLesson.lang || 'hinglish';
-        const ck = `${u.id}_${lang}_v16`;
-        const copy = { ...tutorState.activeLesson };
+        const depth = (window.__apfcClassState && window.__apfcClassState.depth) || 'deep';
+        const ck = `${u.id}_${lang}_${depth}_v19`;
+        const copy = { ...tutorState.activeLesson }; delete copy._partBPromise;
         if (copy.excerpt && copy.excerpt.length > 1600) copy.excerpt = copy.excerpt.slice(0, 1600);
         if (!active.lessons) active.lessons = {};
         active.lessons[ck] = copy;
