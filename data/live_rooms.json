@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-04T10:15:20.553Z",
+  "updatedAt": "2026-12-04T10:19:17.265Z",
   "rooms": {
     "APFC-1558": {
       "roomCode": "APFC-1558",
       "hostPeerId": "APFC-1558",
       "hostName": "D Singh",
-      "status": "lobby",
+      "status": "live",
       "playerCount": 2,
       "qIndex": 1,
       "qTotal": 10,
       "timeFactor": 120,
       "requireApproval": false,
-      "updatedAt": 1796379320553
+      "updatedAt": 1796379557265
     }
   }
 }
