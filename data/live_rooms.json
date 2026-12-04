@@ -1,17 +1,4 @@
 {
-  "updatedAt": "2026-12-04T11:09:05.094Z",
-  "rooms": {
-    "APFC-4810": {
-      "roomCode": "APFC-4810",
-      "hostPeerId": "APFC-4810",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 1,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1796382545094
-    }
-  }
+  "updatedAt": "2026-12-04T11:18:08.901Z",
+  "rooms": {}
 }
