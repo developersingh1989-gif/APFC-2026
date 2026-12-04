@@ -11996,6 +11996,7 @@ function handleHostMigratedAsGuest(msg) {
     }
     return validIds.has(fallbackSid) ? fallbackSid : 'ir_labour';
   }
+  window.resolveSubjectId = resolveSubjectId;
 
   function updateReadQSummaryUI() {
     const seenCount = state.questions.filter(q => state.seenIds.has(q.id)).length;
@@ -12957,6 +12958,31 @@ ${d.excerpt ? '\nEXCERPT:\n' + d.excerpt.slice(0, 8000) : ''}`;
 
 <script id="apfc-v16-classroom-upgrade">
 (function () {
+  function resolveSubjectId(rawSid, fallbackSid = 'ir_labour') {
+    if (typeof window.resolveSubjectId === 'function') {
+      return window.resolveSubjectId(rawSid, fallbackSid);
+    }
+    const clean = String(rawSid || '').trim().toLowerCase();
+    const mods = (typeof state !== 'undefined' && Array.isArray(state.modules)) ? state.modules : [];
+    const validIds = new Set(mods.map(m => m.id));
+    if (validIds.has(clean)) return clean;
+    const aliases = {
+      'ir': 'ir_labour', 'labour': 'ir_labour', 'labor': 'ir_labour', 'social_security': 'ir_labour', 'industrial_relations': 'ir_labour',
+      'accounts': 'accounts_audit', 'accounting': 'accounts_audit', 'auditing': 'accounts_audit', 'insurance': 'accounts_audit',
+      'general_english': 'english', 'comprehension': 'english', 'rc': 'english',
+      'maths': 'maths_stats', 'quant': 'maths_stats', 'statistics': 'maths_stats', 'mental_ability': 'maths_stats',
+      'constitution': 'polity', 'governance': 'polity',
+      'indian_economy': 'economy', 'economics': 'economy',
+      'culture': 'history', 'freedom': 'history', 'heritage': 'history',
+      'science': 'science_comp', 'computer': 'science_comp',
+      'population': 'pop_dev', 'development': 'pop_dev', 'globalisation': 'pop_dev',
+      'schemes': 'current_schemes', 'current_affairs': 'current_schemes', 'govt_schemes': 'current_schemes'
+    };
+    for (const [k, v] of Object.entries(aliases)) {
+      if (clean.includes(k)) return v;
+    }
+    return validIds.has(fallbackSid) ? fallbackSid : 'ir_labour';
+  }
   if (window.__APFC_V16_UPGRADE) return;
   window.__APFC_V16_UPGRADE = true;
 
@@ -13907,6 +13933,7 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
     const st = document.getElementById('tutorScanStatus');
     if (btn) { btn.disabled = true; btn.textContent = '⏳ Deep-Scanning Book & Study Notes...'; }
     if (progWrap) progWrap.style.display = 'block';
+    if (st) st.innerHTML = '';
 
     try {
       if (!tutorState.lastTrendFetchAt || Date.now() - tutorState.lastTrendFetchAt > 1800000) {
@@ -13917,27 +13944,36 @@ ${excerpt ? `\nBOOK EXCERPT (Pages ${unitObj.pageStart}–${unitObj.pageEnd}):\n
       }
 
       const totalP = pdfBatch.numPages;
-      const pages = [];
-      let totalChars = 0;
-      for (let p = 1; p <= totalP; p++) {
-        const page = await pdfBatch.pdfDoc.getPage(p);
-        const tc = await page.getTextContent();
-        const txt = tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim();
-        if (txt.length > 20) { pages.push({ page: p, text: txt }); totalChars += txt.length; }
-        if (p % 15 === 0 || p === totalP) {
-          const pct = 15 + Math.round((p / totalP) * 45);
-          setText('tutorScanLbl', `Step 2/3: Reading Book Pages ${p}/${totalP}...`);
-          setText('tutorScanPct', pct + '%');
-          document.getElementById('tutorScanFill').style.width = pct + '%';
-          await pdfSleep(6);
+      const cacheSig = `${pdfBatch.fileName}::${totalP}`;
+      let pages = [];
+      if (tutorState.activeBookSig === cacheSig && Array.isArray(tutorState.activeBookPages) && tutorState.activeBookPages.length) {
+        pages = tutorState.activeBookPages;
+        setText('tutorScanLbl', `Step 2/3: Using Cached ${totalP} Book Pages...`);
+        setText('tutorScanPct', '60%');
+        document.getElementById('tutorScanFill').style.width = '60%';
+      } else {
+        let totalChars = 0;
+        for (let p = 1; p <= totalP; p++) {
+          const page = await pdfBatch.pdfDoc.getPage(p);
+          const tc = await page.getTextContent();
+          const txt = tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim();
+          if (txt.length > 20) { pages.push({ page: p, text: txt }); totalChars += txt.length; }
+          if (p % 15 === 0 || p === totalP) {
+            const pct = 15 + Math.round((p / totalP) * 45);
+            setText('tutorScanLbl', `Step 2/3: Reading Book Pages ${p}/${totalP}...`);
+            setText('tutorScanPct', pct + '%');
+            document.getElementById('tutorScanFill').style.width = pct + '%';
+            await pdfSleep(6);
+          }
         }
+        if (totalChars < 400 || (totalChars / Math.max(1, totalP)) < 35) {
+          if (st) st.innerHTML = '<span style="color:var(--amber)">⚠️ Ye scanned/photo PDF lag rahi hai (selectable text nahi mila). PC par updated Python tool chalayein!</span>';
+          toast('Scanned PDF detected — use PC Python tool!', 'amber');
+          return;
+        }
+        tutorState.activeBookPages = pages;
+        tutorState.activeBookSig = cacheSig;
       }
-      if (totalChars < 400 || (totalChars / Math.max(1, totalP)) < 35) {
-        if (st) st.innerHTML = '<span style="color:var(--amber)">⚠️ Ye scanned/photo PDF lag rahi hai (selectable text nahi mila). PC par updated Python tool chalayein!</span>';
-        toast('Scanned PDF detected — use PC Python tool!', 'amber');
-        return;
-      }
-      tutorState.activeBookPages = pages;
 
       const segCount = Math.min(14, Math.max(5, Math.ceil(pages.length / 22)));
       const blueprint = [];
@@ -13962,7 +13998,7 @@ For EVERY unit, ALSO extract concrete, exam-ready study material directly useful
 Return STRICT JSON array ONLY (double-quoted keys & strings, no trailing commas):
 [{
   "title": "Chapter / Unit Title",
-  "subjectId": "ir_labour",
+  "subjectId": "ir_labour (choose strictly one of: ir_labour, accounts_audit, english, maths_stats, polity, economy, history, science_comp, pop_dev, current_schemes)",
   "priority": "Very High",
   "pageStart": 1,
   "pageEnd": 25,
