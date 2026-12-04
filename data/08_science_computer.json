@@ -3,7 +3,7 @@
   "subjectName": "General Science & Computer Applications",
   "shortName": "Sci & Comp",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "SC001",
@@ -404,6 +404,30 @@
       "keyTakeaway": "CPU = ALU + CU + Registers; Universal Gates = NAND & NOR; RAM (SRAM/DRAM) = Volatile; ROM/EEPROM/SSD = Non-Volatile.",
       "trapAlert": "Calling ROM volatile or naming XOR as a universal gate (only NAND and NOR are Universal Gates!).",
       "memoryTrick": "Universal Gates = NAND & NOR | RAM = Volatile | ROM = Non-Volatile."
+    },
+    {
+      "id": "SC_PDF_1796396052328_4_9",
+      "subjectId": "science_comp",
+      "subject": "General Science & Computer Applications",
+      "shortSubject": "Sci & Comp",
+      "topic": "Database Integration and Digital Portals in Social Security Administration (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "With respect to modern e-governance and database integration for social security delivery in India, consider the following statements:\n1. Centralized databases and unified registration portals facilitate seamless portability of social security benefits for migrant and unorganised workers.\n2. Digital public infrastructure in labour administration helps eliminate duplicate registrations and ensures direct tracking of welfare entitlements.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Unified databases and portals enable migrant workers to maintain portability of welfare benefits across state boundaries.",
+        "Statement 2 is correct: Digital integration prevents redundancy, reduces administrative overhead, and streamlines direct benefit transfers and welfare tracking.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "Digital portals and unified databases form the backbone of modern social security implementation under the Labour Codes.",
+      "trapAlert": "Underestimating the role of digital infrastructure in managing unorganised sector mobility and entitlement portability.",
+      "memoryTrick": "Digital Portal = Portability + Transparency + Zero Duplication."
     }
   ],
   "flashcards": [
