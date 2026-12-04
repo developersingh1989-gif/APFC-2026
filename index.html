@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PADHAKU">
-<title>PADHAKU — Focus Mock, Live Study Rooms & AI Mentor</title>
+<meta name="apple-mobile-web-app-title" content="APFC 2026">
+<title>APFC 2026 Pro — Focus Mock, Live Study Rooms & AI Mentor</title>
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -2652,6 +2652,7 @@ details.unit-study-notes li {
         <div class="btn-row" style="justify-content:center;gap:5px;">
           <button class="btn btn-sm" id="btnMicToggle" onclick="toggleMic()">🎙️ On</button>
           <button class="btn btn-sm" id="btnCamToggle" onclick="toggleCam()">📹 Off</button>
+          <button class="btn btn-sm" id="btnCommsScreen" onclick="toggleRoomScreenShare()" title="Share Live Screen">🖥️ Screen</button>
           <button class="btn btn-sm" id="btnVideoFitMode" onclick="toggleVideoFitMode()" title="Switch Video Framing (Fit Full Face vs Fill)">🖼️ Fit: Auto</button>
           <button class="btn btn-sm" id="btnMuteAllOthers" onclick="toggleMuteAllRemotePeers()" title="Mute/Unmute All Other Participants">🔇 Mute All</button>
           <button class="btn btn-sm" onclick="unlockRemoteAudio()" title="Unlock Speaker Audio">🔊 Speaker</button>
@@ -3489,6 +3490,7 @@ details.unit-study-notes li {
                 <span class="pill green" id="rcLiveBadge">🟢 LIVE ROOM AI CLASSROOM</span>
                 <span class="pill accent" id="rcRoomCodeBadge">ROOM: ----</span>
                 <span class="pill purple" id="rcLangBadge">🇮🇳 Hinglish</span>
+                <span class="pill" id="rcViewersBadge">👥 1 Connected</span>
               </div>
               <h2 class="h2" id="rcTitle">AI Classroom Session</h2>
             </div>
@@ -3499,7 +3501,10 @@ details.unit-study-notes li {
                 <button class="lang-btn" data-rclass-lang="en" onclick="hostSwitchRoomClassLang('en')">EN</button>
               </div>
               <button class="btn btn-primary btn-sm" id="btnRcPlay" onclick="playRoomClassroom()">🎙️ Play Class</button>
-              <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Room Chat</button>
+              <button class="btn btn-indigo btn-sm host-only" id="btnRcSyncAll" title="Push Live AI Blackboard to all room members" onclick="syncRoomClassroomToAll(true)">📡 Sync Board</button>
+              <button class="btn btn-sm" id="btnRcShareScreen" title="Share Live Screen in Room" onclick="toggleRoomScreenShare()">🖥️ Screen</button>
+              <button class="btn btn-sm" id="btnRcSyncGuest" title="Sync Room & Live Classroom" onclick="reconnectArenaNow()">🔄 Sync</button>
+              <button class="btn btn-sm" onclick="openSquadDrawer('chat')">💬 Chat</button>
               <button class="btn btn-sm" id="btnRcExpand" onclick="toggleRoomClassroomFullscreen()">⛶ Expand</button>
               <button class="btn btn-sm host-only" onclick="hostCloseRoomClassroom()">↩️ Lobby</button>
             </div>
@@ -15060,17 +15065,7 @@ SCENES: ${(d.scenes || []).map(s => s.title + ': ' + (s.chalkPoints || []).join(
     return _origHandleGuestDataV16.apply(this, arguments);
   };
 
-  // If a guest joins while Host has an active AI Classroom open, auto-sync it to them!
-  const _origBroadcastArena = window.broadcastArena;
-  const _origRenderLobby = window.renderLobbyPlayers;
-  window.renderLobbyPlayers = function () {
-    const r = _origRenderLobby.apply(this, arguments);
-    if (!state.arena.isGuest && classState.roomLesson && document.getElementById('arenaClassroomPanel')?.style.display === 'block') {
-      const slim = { ...classState.roomLesson, excerpt: '', _partBPromise: null };
-      _origBroadcastArena({ type: 'CLASSROOM_SYNC', lesson: slim, lang: classState.roomLang, sceneIdx: classState.roomSceneIdx || 0 });
-    }
-    return r;
-  };
+  // Room classroom sync is now handled via targeted chunked transfer in v20 stability engine.
 
   // Auto-open Shareable Classroom URL (?class=...&lang=...) on boot!
   const _urlParams = new URLSearchParams(window.location.search);
@@ -15947,6 +15942,1084 @@ ${brief}`;
   } else {
     setTimeout(() => window.loadSavedStudyBooks(false), 250);
   }
+})();
+</script>
+
+
+<script id="apfc-v20-room-stability-classroom-sync">
+(function () {
+  if (window.__APFC_V20_STABILITY) return;
+  window.__APFC_V20_STABILITY = true;
+
+  /* ============================================================================
+     1. SAFE CHUNKED WEBRTC TRANSPORT (FIXES 16KB SCTP DROPS & CHANNEL CLOSES!)
+        - Any JSON payload > 9,000 bytes (like 8-scene Devanagari AI Classroom
+          or 30Q Match Start / Rejoin Sync) is automatically chunked into ~7.5KB
+          frames so WebRTC DataChannels NEVER drop or crash on mobile/PC!
+     ============================================================================ */
+  const CHUNK_THRESHOLD = 9000;
+  const CHUNK_SIZE = 7400;
+  const _rxChunks = new Map(); // cid -> { total, parts, got, ts }
+  const _awayGraceTimers = new Map(); // playerKey -> timerId
+  let _lastVisSyncAt = 0;
+  let _pendingSyncAckTimer = null;
+  let _pendingSyncReqId = '';
+  let _lastClassroomVerSent = new Map(); // peerId -> versionKey
+
+  // Periodic cleanup of incomplete chunks older than 20s
+  setInterval(() => {
+    const now = Date.now();
+    _rxChunks.forEach((v, k) => { if (now - v.ts > 20000) _rxChunks.delete(k); });
+  }, 15000);
+
+  function rawSendOrQueue(conn, payload) {
+    if (!conn) return;
+    const doSend = () => {
+      if (!conn.open) return;
+      try {
+        const jsonStr = JSON.stringify(payload);
+        // Estimate UTF-8 byte length accurately (Devanagari = 3 bytes/char!)
+        const byteLen = new Blob([jsonStr]).size;
+        if (byteLen <= CHUNK_THRESHOLD) {
+          conn.send(payload);
+          return;
+        }
+        const cid = 'CK_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const total = Math.ceil(jsonStr.length / CHUNK_SIZE);
+        let idx = 0;
+        const pumpNext = () => {
+          if (!conn.open || idx >= total) return;
+          const dc = conn.dataChannel || conn._dc;
+          if (dc && typeof dc.bufferedAmount === 'number' && dc.bufferedAmount > 48000) {
+            setTimeout(pumpNext, 25);
+            return;
+          }
+          const slice = jsonStr.slice(idx * CHUNK_SIZE, (idx + 1) * CHUNK_SIZE);
+          try {
+            conn.send({ type: '__CHUNK__', cid, idx, total, data: slice });
+          } catch { return; }
+          idx++;
+          if (idx < total) setTimeout(pumpNext, 8);
+        };
+        pumpNext();
+      } catch {
+        try { conn.send(payload); } catch {}
+      }
+    };
+    if (conn.open) doSend();
+    else { try { conn.once('open', doSend); } catch {} }
+  }
+
+  function tryReassembleChunk(msg) {
+    if (!msg || msg.type !== '__CHUNK__' || !msg.cid) return { handled: false, fullMsg: null };
+    let bucket = _rxChunks.get(msg.cid);
+    if (!bucket) {
+      bucket = { total: msg.total, parts: new Array(msg.total), got: 0, ts: Date.now() };
+      _rxChunks.set(msg.cid, bucket);
+    }
+    if (bucket.parts[msg.idx] === undefined) {
+      bucket.parts[msg.idx] = msg.data;
+      bucket.got++;
+      bucket.ts = Date.now();
+    }
+    if (bucket.got >= bucket.total) {
+      _rxChunks.delete(msg.cid);
+      try {
+        const fullMsg = JSON.parse(bucket.parts.join(''));
+        return { handled: true, fullMsg };
+      } catch {
+        return { handled: true, fullMsg: null };
+      }
+    }
+    return { handled: true, fullMsg: null };
+  }
+
+  // Upgrade global safeConnSend & broadcastArena so ALL room payloads are chunk-protected!
+  window.safeConnSend = function (conn, payload) {
+    rawSendOrQueue(conn, payload);
+  };
+
+  window.broadcastArena = function (payload) {
+    const conns = state.arena.conns || {};
+    Object.values(conns).forEach(c => {
+      if (c && c.open && !c._isProbeOnly) rawSendOrQueue(c, payload);
+    });
+  };
+
+  /* ============================================================================
+     2. ROCK-SOLID HOST & GUEST STABILITY (ZERO FAKE "AWAY / REJOINING" LOOPS!)
+     ============================================================================ */
+  const FIXED_RTC_V20 = {
+    iceCandidatePoolSize: 4,
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun2.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' },
+      { urls: 'turn:openrelay.metered.ca:80', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443', username: 'openrelayproject', credential: 'openrelayproject' },
+      { urls: 'turn:openrelay.metered.ca:443?transport=tcp', username: 'openrelayproject', credential: 'openrelayproject' }
+    ]
+  };
+
+  function isRoomClassroomOpen() {
+    const panel = document.getElementById('arenaClassroomPanel');
+    return !!(panel && panel.style.display === 'block' && window.__apfcClassState?.roomLesson);
+  }
+
+  function buildSlimClassroomLesson(lesson) {
+    if (!lesson) return null;
+    return {
+      title: lesson.title || 'Live AI Class',
+      lang: lesson.lang || window.__apfcClassState?.roomLang || 'hinglish',
+      depth: lesson.depth || 'deep',
+      subjectId: lesson.subjectId || 'ir_labour',
+      whyTrending: lesson.whyTrending || '',
+      crossLinks: Array.isArray(lesson.crossLinks) ? lesson.crossLinks : [],
+      statutoryNumbers: Array.isArray(lesson.statutoryNumbers) ? lesson.statutoryNumbers : [],
+      upscTraps: Array.isArray(lesson.upscTraps) ? lesson.upscTraps : [],
+      memoryHook: lesson.memoryHook || '',
+      scenes: Array.isArray(lesson.scenes) ? lesson.scenes : [],
+      spokenLecture: '',
+      excerpt: '',
+      _partBLoading: !!lesson._partBLoading,
+      _ver: lesson._ver || ('LV_' + Date.now())
+    };
+  }
+
+  function updateRoomClassroomViewerBadge() {
+    const active = Object.values(state.arena.players || {}).filter(p => p && p.status !== 'left' && (p.online !== false || p.isHost)).length;
+    setText('rcViewersBadge', `👥 ${Math.max(1, active)} Connected`);
+  }
+
+  function sendClassroomSyncToConn(conn, force = false) {
+    if (!conn || !conn.open || state.arena.isGuest) return;
+    const cs = window.__apfcClassState;
+    if (!cs) return;
+    const panel = document.getElementById('arenaClassroomPanel');
+    if (!panel || panel.style.display !== 'block') return;
+
+    if (cs.roomLesson) {
+      if (!cs.roomLesson._ver) cs.roomLesson._ver = 'LV_' + Date.now();
+      const verKey = `${cs.roomLesson._ver}_${(cs.roomLesson.scenes || []).length}`;
+      if (!force && _lastClassroomVerSent.get(conn.peer) === verKey) {
+        // Just send lightweight scene pointer!
+        rawSendOrQueue(conn, {
+          type: 'CLASSROOM_SCENE',
+          sceneIdx: cs.roomSceneIdx || 0,
+          playing: !!cs.roomPlaying
+        });
+        return;
+      }
+      _lastClassroomVerSent.set(conn.peer, verKey);
+      rawSendOrQueue(conn, {
+        type: 'CLASSROOM_SYNC',
+        lesson: buildSlimClassroomLesson(cs.roomLesson),
+        lang: cs.roomLang || 'hinglish',
+        sceneIdx: cs.roomSceneIdx || 0,
+        playing: !!cs.roomPlaying,
+        silent: !force
+      });
+    } else if (cs.roomPreparingTopic) {
+      rawSendOrQueue(conn, {
+        type: 'CLASSROOM_PREPARING',
+        topic: cs.roomPreparingTopic,
+        lang: cs.roomLang || 'hinglish',
+        hostName: state.arena.myName || 'Host'
+      });
+    }
+  }
+
+  // Fix 1: wireHostPeerListeners — NEVER register PROBE_ROOM into conns, NEVER let stale close delete a live conn, + 4.5s grace period!
+  window.wireHostPeerListeners = function (peer) {
+    if (!peer || peer._hostListenersWiredV20) return;
+    peer._hostListenersWiredV20 = true;
+    peer._hostListenersWired = true;
+
+    peer.on('connection', conn => {
+      if (state.arena.isGuest) return;
+      conn._connectedAt = Date.now();
+      conn._isProbeOnly = false;
+
+      conn.on('data', msg => {
+        if (state.arena.isGuest || !msg) return;
+        const { handled, fullMsg } = tryReassembleChunk(msg);
+        if (handled) {
+          if (fullMsg) window.handleHostData(conn, fullMsg);
+          return;
+        }
+        window.handleHostData(conn, msg);
+      });
+
+      conn.on('close', () => {
+        if (state.arena.isGuest) return;
+        if (conn._isProbeOnly) return;
+        // CRITICAL FIX: Ignore if a newer connection for this peer already replaced this old one!
+        if (state.arena.conns[conn.peer] && state.arena.conns[conn.peer] !== conn) return;
+
+        if (state.arena.pendingKnocks && state.arena.pendingKnocks[conn.peer]) {
+          delete state.arena.pendingKnocks[conn.peer];
+          renderAdminKnockUI();
+        }
+        const entry = Object.entries(state.arena.players || {}).find(([, p]) => p && p.peerId === conn.peer);
+        if (state.arena.conns[conn.peer] === conn) {
+          delete state.arena.conns[conn.peer];
+          _lastClassroomVerSent.delete(conn.peer);
+        }
+        if (entry && entry[1].status !== 'left') {
+          const [pk, playerObj] = entry;
+          // 4.5-second grace period so brief mobile/sync hiccups NEVER flash "away -> rejoined"!
+          clearTimeout(_awayGraceTimers.get(pk));
+          _awayGraceTimers.set(pk, setTimeout(() => {
+            _awayGraceTimers.delete(pk);
+            if (state.arena.isGuest) return;
+            const curP = state.arena.players[pk];
+            if (!curP || curP.status === 'left') return;
+            const curConn = curP.peerId ? state.arena.conns[curP.peerId] : null;
+            if (curConn && curConn.open) return; // Already back online!
+            if (curP.online === false) return;   // Already marked away
+            curP.online = false;
+            curP._awaySince = Date.now();
+            window.broadcastArena({ type: 'PLAYERS_SYNC', players: state.arena.players });
+            renderLobbyPlayers(); renderArenaScoreboard(); updateRoomClassroomViewerBadge();
+            toast(`📱 ${curP.name} away (can rejoin anytime).`, 'amber');
+          }, 4500));
+        }
+      });
+
+      conn.on('error', () => {
+        // Let close handler manage cleanup safely
+      });
+    });
+  };
+
+  // Fix 2: initHostPeer — NEVER destroy Host Peer on non-fatal peer-unavailable / webrtc errors!
+  window.initHostPeer = function (code, name, pKey, isRestore) {
+    clearTimeout(state.arena.reconnectTimer);
+    clearInterval(state.arena.signalingWatchInt);
+    try { state.arena.peer?.destroy(); } catch {}
+
+    const peer = new Peer(code, { config: FIXED_RTC_V20, pingInterval: 6000 });
+    state.arena.peer = peer;
+
+    peer.on('open', id => {
+      if (state.arena.peer !== peer) return;
+      state.arena.myId = id;
+      state.arena.backoffStep = 0;
+      if (!state.arena.players[pKey]) {
+        state.arena.players[pKey] = {
+          peerId: id, name, score: 0, status: 'lobby', answer: null, ready: false,
+          isHost: true, online: true,
+          perf: (typeof getPerformanceProfile === 'function' ? getPerformanceProfile() : { badge: '🌱 Fresh', acc: 0, xp: 0 })
+        };
+      } else {
+        state.arena.players[pKey].peerId = id;
+        state.arena.players[pKey].online = true;
+      }
+      state.arena.hostPeerId = id;
+      syncRoomHostClass();
+      setArenaConnStatus('🟢 Online', 'green');
+      setText('lobbyRoomBadge', 'ROOM: ' + code);
+      setText('lobbyShortCodeBig', shortCodeDisplay(code));
+      setText('lobbyTimeBadge', `⏱️ ${state.arena.timeFactor}s / Q`);
+      setText('btnEndLobby', '🛑 End / Leave');
+      setEndMatchDockBtn(false);
+      if (typeof buildRoomInviteUrl === 'function') setVal('inviteLinkField', buildRoomInviteUrl(code, id));
+      saveArenaSession();
+      publishLiveRoomPresence(false);
+      updateRoomClassroomViewerBadge();
+
+      if (isRestore && isRoomClassroomOpen()) {
+        showArenaPanel('classroom');
+        toast(`🔄 Host connection restored for ${code}!`, 'green');
+      } else if (isRestore && state.arena.status === 'live' && state.arena.queue.length) {
+        showArenaPanel('live');
+        if (typeof renderRestoredArenaQuestion === 'function') renderRestoredArenaQuestion();
+        toast(`🔄 Host connection restored for ${code}!`, 'green');
+      } else {
+        showArenaPanel('lobby');
+        renderLobbyPlayers();
+        if (!state.arena.localStream && typeof maybePromptRoomMedia === 'function') setTimeout(() => maybePromptRoomMedia(code), 650);
+        toast(isRestore ? `🔄 Re-hosted Room ${code}!` : `Room ${shortCodeDisplay(code)} is LIVE! Share 4-digit code.`, 'green');
+        if (!isRestore) logActivity('⚔️', `Created Live Study Room ${code}`);
+      }
+    });
+
+    peer.on('disconnected', () => {
+      if (state.arena.peer !== peer) return;
+      if (state.arena.status !== 'lobby' && state.arena.status !== 'live') return;
+      setArenaConnStatus('🟡 Signaling sync...', 'amber');
+      setTimeout(() => {
+        if (state.arena.peer === peer && !peer.destroyed && peer.disconnected) {
+          try { peer.reconnect(); } catch {}
+        }
+      }, 1500);
+    });
+
+    window.wireHostPeerListeners(peer);
+    if (typeof handleIncomingCall === 'function') peer.on('call', handleIncomingCall);
+
+    // CRITICAL FIX: Ignore peer-unavailable / webrtc errors so ONE guest/media hiccup NEVER kills the Host!
+    peer.on('error', e => {
+      if (state.arena.isGuest || state.arena.peer !== peer) return;
+      const t = e && e.type ? String(e.type) : '';
+      if (t === 'peer-unavailable' || t === 'webrtc' || t === 'invalid-id' || t === 'browser-incompatible') {
+        return; // Non-fatal — DO NOT destroy Host Peer!
+      }
+      if (t === 'unavailable-id') {
+        setArenaConnStatus('🟡 Reclaiming room...', 'amber');
+        scheduleHostBackoff(code, name, pKey);
+        return;
+      }
+      if (!peer.destroyed && peer.disconnected) {
+        try { peer.reconnect(); } catch {}
+      }
+    });
+
+    if (typeof startHostHeartbeat === 'function') startHostHeartbeat();
+
+    // Gentle signaling watchdog every 15s (only reconnects signaling socket, NEVER destroys DataChannels!)
+    state.arena.signalingWatchInt = setInterval(() => {
+      if (state.arena.isGuest || state.arena.peer !== peer || (state.arena.status !== 'lobby' && state.arena.status !== 'live')) {
+        clearInterval(state.arena.signalingWatchInt);
+        return;
+      }
+      if (!peer.destroyed && peer.disconnected) {
+        try { peer.reconnect(); } catch {}
+      }
+    }, 15000);
+  };
+
+  // Fix 3: probeLiveRoomsP2P — NEVER reuse active room Peer when user is inside a lobby/live room!
+  const _origProbeV19 = window.probeLiveRoomsP2P;
+  window.probeLiveRoomsP2P = async function (codes, peerTargets = {}) {
+    if (state.arena.status === 'lobby' || state.arena.status === 'live') {
+      // Only check our own room without touching active room peer!
+      const out = {};
+      if (!state.arena.isGuest && state.arena.roomCode && codes.includes(state.arena.roomCode)) {
+        const activeCount = Object.values(state.arena.players || {}).filter(p => p.status !== 'left' && (p.online !== false || p.isHost)).length;
+        out[state.arena.roomCode] = {
+          roomCode: state.arena.roomCode,
+          hostPeerId: state.arena.hostPeerId || state.arena.myId || state.arena.roomCode,
+          hostName: state.arena.myName || 'Host',
+          status: state.arena.status,
+          playerCount: Math.max(1, activeCount),
+          qIndex: state.arena.idx + 1, qTotal: state.arena.queue.length || 10,
+          timeFactor: state.arena.timeFactor, requireApproval: state.arena.requireApproval,
+          verifiedLive: true, offline: false
+        };
+      }
+      return out;
+    }
+    return _origProbeV19.apply(this, arguments);
+  };
+
+  // Fix 4: Non-Destructive handleHostData (Handles PROBE_ROOM cleanly, HEARTBEAT_ACK, SYNC_STATE_REQ, & Auto-Classroom Sync!)
+  const _prevHandleHostDataV19 = window.handleHostData;
+  window.handleHostData = function (conn, msg) {
+    if (!msg) return;
+
+    // 1. Probe check — mark probe-only so closing NEVER affects any real player!
+    if (msg.type === 'PROBE_ROOM') {
+      conn._isProbeOnly = true;
+      return _prevHandleHostDataV19(conn, msg);
+    }
+
+    // 2. Heartbeat ACK from Guest (keeps NAT binding warm & confirms online!)
+    if (msg.type === 'HEARTBEAT_ACK') {
+      conn._lastSeen = Date.now();
+      const pk = msg.playerKey;
+      if (pk && _awayGraceTimers.has(pk)) { clearTimeout(_awayGraceTimers.get(pk)); _awayGraceTimers.delete(pk); }
+      return;
+    }
+
+    // 3. Non-Destructive Sync Request from Guest (Sync button / tab wake-up -> ZERO disconnect!)
+    if (msg.type === 'SYNC_STATE_REQ') {
+      const pk = msg.playerKey || Object.keys(state.arena.players || {}).find(k => state.arena.players[k]?.peerId === conn.peer);
+      if (pk && state.arena.players[pk]) {
+        clearTimeout(_awayGraceTimers.get(pk)); _awayGraceTimers.delete(pk);
+        state.arena.players[pk].peerId = conn.peer;
+        state.arena.players[pk].online = true;
+      }
+      state.arena.conns[conn.peer] = conn;
+      const curQ = state.arena.queue[state.arena.idx];
+      const chatKey = 'arena_' + state.arena.roomCode + '_' + (curQ?.id || '');
+      const activePanel = isRoomClassroomOpen() ? 'classroom' : (state.arena.status === 'live' ? 'live' : 'lobby');
+      rawSendOrQueue(conn, {
+        type: 'SYNC_STATE_RES',
+        reqId: msg.reqId || '',
+        roomCode: state.arena.roomCode,
+        assignedKey: pk || '',
+        status: state.arena.status,
+        activePanel,
+        timeFactor: state.arena.timeFactor,
+        players: state.arena.players,
+        mediaMeta: state.arena.mediaMeta,
+        idx: state.arena.idx,
+        timer: state.arena.timer,
+        timerPaused: state.arena.timerPaused,
+        frozen: state.arena.frozen,
+        queue: state.arena.status === 'live' ? state.arena.queue : [],
+        chatThread: state.chat.threads[chatKey] || [],
+        squadMessages: state.arena.squadMessages,
+        peerDoubts: state.arena.peerDoubts,
+        ytState: state.arena.ytState
+      });
+      if (activePanel === 'classroom') {
+        setTimeout(() => sendClassroomSyncToConn(conn, true), 120);
+      }
+      updateRoomClassroomViewerBadge();
+      return;
+    }
+
+    // 4. Joining / Rejoining — register connection cleanly, cancel away grace timer, and sync Classroom if active!
+    if (msg.type === 'JOIN_REQ' || msg.type === 'REJOIN_REQ' || msg.type === 'JOIN_KNOCK') {
+      const pKey = msg.playerKey || conn.peer;
+      const existingEntry = state.arena.players[pKey]
+        ? [pKey, state.arena.players[pKey]]
+        : Object.entries(state.arena.players || {}).find(([, p]) => p && p.peerId === conn.peer);
+
+      if (existingEntry) {
+        const [exKey, exPlayer] = existingEntry;
+        clearTimeout(_awayGraceTimers.get(exKey));
+        _awayGraceTimers.delete(exKey);
+        const wasOfflineLong = (exPlayer.online === false && exPlayer._awaySince && (Date.now() - exPlayer._awaySince > 5000));
+        const oldPid = exPlayer.peerId;
+        exPlayer.peerId = conn.peer;
+        exPlayer.online = true;
+        exPlayer._awaySince = 0;
+        if (msg.perf) exPlayer.perf = msg.perf;
+        if (exPlayer.status === 'left') {
+          exPlayer.status = state.arena.status === 'live' ? (exPlayer.answer !== null ? 'answered' : 'thinking') : 'lobby';
+        }
+        state.arena.conns[conn.peer] = conn;
+        if (oldPid && oldPid !== conn.peer && state.arena.conns[oldPid]) {
+          try { state.arena.conns[oldPid].close(); } catch {}
+          delete state.arena.conns[oldPid];
+        }
+
+        const activePanel = isRoomClassroomOpen() ? 'classroom' : (state.arena.status === 'live' ? 'live' : 'lobby');
+        if (state.arena.status === 'live') {
+          const curQ = state.arena.queue[state.arena.idx];
+          const chatKey = 'arena_' + state.arena.roomCode + '_' + (curQ?.id || '');
+          rawSendOrQueue(conn, {
+            type: 'REJOIN_LIVE_SYNC', roomCode: state.arena.roomCode, assignedKey: exKey,
+            activePanel, timeFactor: state.arena.timeFactor,
+            queue: state.arena.queue, idx: state.arena.idx, timer: state.arena.timer, frozen: state.arena.frozen,
+            players: state.arena.players, chatThread: state.chat.threads[chatKey] || [],
+            squadMessages: state.arena.squadMessages, peerDoubts: state.arena.peerDoubts,
+            canvasStrokes: state.arena.canvasStrokes, canvasHeight: state.arena.canvasHeight,
+            ytState: state.arena.ytState, timerPaused: state.arena.timerPaused
+          });
+        } else {
+          rawSendOrQueue(conn, {
+            type: 'JOIN_OK', roomCode: state.arena.roomCode, assignedKey: exKey,
+            activePanel, timeFactor: state.arena.timeFactor,
+            players: state.arena.players, squadMessages: state.arena.squadMessages, peerDoubts: state.arena.peerDoubts,
+            canvasStrokes: state.arena.canvasStrokes, canvasHeight: state.arena.canvasHeight,
+            ytState: state.arena.ytState, timerPaused: state.arena.timerPaused
+          });
+        }
+        window.broadcastArena({ type: 'PLAYERS_SYNC', players: state.arena.players, mediaMeta: state.arena.mediaMeta });
+        if (wasOfflineLong) {
+          toast(`✅ ${exPlayer.name} is back online!`, 'green');
+        }
+        renderLobbyPlayers(); renderArenaScoreboard(); updateRoomClassroomViewerBadge();
+        if (activePanel === 'classroom') {
+          setTimeout(() => sendClassroomSyncToConn(conn, true), 180);
+        }
+        return;
+      }
+
+      // Brand-new participant -> let original admission flow run, then sync Classroom if admitted!
+      state.arena.conns[conn.peer] = conn;
+      const res = _prevHandleHostDataV19(conn, msg);
+      setTimeout(() => {
+        if (conn.open && isRoomClassroomOpen() && Object.values(state.arena.players || {}).some(p => p.peerId === conn.peer)) {
+          sendClassroomSyncToConn(conn, true);
+        }
+        updateRoomClassroomViewerBadge();
+      }, 280);
+      return res;
+    }
+
+    // 5. Screen share state relay
+    if (msg.type === 'SCREEN_SHARE_STATE') {
+      window.broadcastArena(msg);
+      handleScreenShareStateEvent(msg);
+      return;
+    }
+
+    return _prevHandleHostDataV19(conn, msg);
+  };
+
+  // Also ensure when Host manually clicks "✅ Allow" on a knocked Guest, Live AI Classroom syncs immediately!
+  const _origApproveKnock = window.approveKnock;
+  if (typeof _origApproveKnock === 'function') {
+    window.approveKnock = function (peerId) {
+      const k = state.arena.pendingKnocks?.[peerId];
+      const conn = k?.conn;
+      const r = _origApproveKnock.apply(this, arguments);
+      setTimeout(() => {
+        if (conn && conn.open && isRoomClassroomOpen()) sendClassroomSyncToConn(conn, true);
+        updateRoomClassroomViewerBadge();
+      }, 300);
+      return r;
+    };
+  }
+
+  // Fix 5: Guest Peer — NEVER disconnect healthy Host channel on non-fatal peer-unavailable (e.g., voice/video mesh hiccup)!
+  window.joinRoomAsGuest = async function (isRejoin = false, explicitKnock = false, keepBackoff = false) {
+    const name = getVal('guestNameInput').trim() || state.arena.myName || getSavedGuestName() || 'Candidate';
+    saveGuestName(name);
+    const code = normalizeRoomCode(state.arena.roomCode || state.arena.lastRoomCode);
+    if (!code) { toast('Enter a 4-digit Room Code first!', 'amber'); return; }
+    const pKey = state.arena.playerKey || getOrCreatePlayerKey();
+
+    clearTimeout(state.arena.reconnectTimer);
+    clearTimeout(state.arena.connectTimeout);
+    clearInterval(state.arena.joinHandshakeInt);
+    unmarkRoomClosedTombstone(code);
+    state.arena.roomCode = code;
+    state.arena.lastRoomCode = code;
+    state.arena.myName = name;
+    state.arena.playerKey = pKey;
+    if (!keepBackoff) state.arena.backoffStep = 0;
+    state.arena.voluntaryLeft = false;
+    if (state.arena.status === 'ended' || state.arena.status === 'finished') state.arena.status = 'idle';
+
+    setText('guestStatusMsg', `⏳ Connecting to Room ${shortCodeDisplay(code)}...`);
+    if (!isRejoin) toast(`⏳ Joining Room ${shortCodeDisplay(code)}...`, 'amber');
+
+    try {
+      await loadPeerJs();
+      if (state.arena.peer && !state.arena.peer.destroyed && !state.arena.peer.disconnected && state.arena.peer.open) {
+        window.connectGuestToHost(code, name, pKey, isRejoin, explicitKnock);
+        requestWakeLock();
+        return;
+      }
+      try { state.arena.hostConn?.close(); } catch {}
+      state.arena.hostConn = null;
+      try { state.arena.peer?.destroy(); } catch {}
+
+      const peer = new Peer({ config: FIXED_RTC_V20, pingInterval: 6000 });
+      state.arena.peer = peer;
+
+      peer.on('open', id => {
+        if (state.arena.peer !== peer) return;
+        state.arena.myId = id;
+        window.connectGuestToHost(code, name, pKey, isRejoin, explicitKnock);
+      });
+      peer.on('disconnected', () => {
+        if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
+        // Signaling dropped — DO NOT close working WebRTC DataChannel to Host; just reconnect signaling quietly!
+        setTimeout(() => {
+          if (state.arena.peer === peer && !peer.destroyed && peer.disconnected) {
+            try { peer.reconnect(); } catch {}
+          }
+        }, 1200);
+      });
+      if (typeof handleIncomingCall === 'function') peer.on('call', handleIncomingCall);
+      peer.on('error', err => {
+        if (state.arena.peer !== peer || state.arena.voluntaryLeft) return;
+        const t = err && err.type ? String(err.type) : '';
+        // CRITICAL FIX: If our DataChannel to Host is OPEN, ignore peer-unavailable/webrtc errors from other peers!
+        if (state.arena.hostConn && state.arena.hostConn.open && (t === 'peer-unavailable' || t === 'webrtc')) {
+          return;
+        }
+        scheduleGuestBackoff(code, name, pKey);
+      });
+      requestWakeLock();
+    } catch (e) {
+      setText('guestStatusMsg', '❌ ' + e.message);
+    }
+  };
+
+  window.connectGuestToHost = function (code, name, pKey, isRejoin, explicitKnock = false) {
+    if (state.arena.voluntaryLeft) return;
+    if (!state.arena.peer || state.arena.peer.destroyed) {
+      window.joinRoomAsGuest(isRejoin, explicitKnock, true);
+      return;
+    }
+    clearTimeout(state.arena.connectTimeout);
+    clearInterval(state.arena.joinHandshakeInt);
+
+    // If current hostConn is ALREADY open and we're already inside the room, use non-destructive SYNC instead of killing it!
+    if (isRejoin && state.arena.hostConn && state.arena.hostConn.open && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
+      requestGuestSoftSync(false);
+      return;
+    }
+
+    try { state.arena.hostConn?.close(); } catch {}
+
+    const targetHostId = (state.arena.backoffStep % 2 === 1 && state.arena.hostPeerId && state.arena.hostPeerId !== code)
+      ? code
+      : (state.arena.hostPeerId || code);
+
+    const conn = state.arena.peer.connect(targetHostId, { reliable: true, serialization: 'json' });
+    state.arena.hostConn = conn;
+
+    state.arena.connectTimeout = setTimeout(() => {
+      if (state.arena.hostConn !== conn || state.arena.voluntaryLeft) return;
+      if (state.arena.status === 'idle' && !state.arena.waitingApproval) {
+        clearInterval(state.arena.joinHandshakeInt);
+        try { conn.close(); } catch {}
+        scheduleGuestBackoff(code, name, pKey);
+      }
+    }, 10000);
+
+    conn.on('open', () => {
+      if (state.arena.hostConn !== conn) return;
+      state.arena.backoffStep = 0;
+      setArenaConnStatus('🟢 Connected', 'green');
+      const payload = {
+        type: isRejoin ? 'REJOIN_REQ' : (explicitKnock ? 'JOIN_KNOCK' : 'JOIN_REQ'),
+        name, playerKey: pKey, isRejoin: !!isRejoin, explicitKnock: !!explicitKnock,
+        perf: (typeof getPerformanceProfile === 'function' ? getPerformanceProfile() : null)
+      };
+      rawSendOrQueue(conn, payload);
+
+      let tries = 0;
+      state.arena.joinHandshakeInt = setInterval(() => {
+        if (state.arena.hostConn !== conn || !conn.open || state.arena.status !== 'idle' || state.arena.waitingApproval || ++tries >= 5) {
+          clearInterval(state.arena.joinHandshakeInt);
+          state.arena.joinHandshakeInt = null;
+          return;
+        }
+        rawSendOrQueue(conn, payload);
+      }, 1500);
+    });
+
+    conn.on('data', msg => {
+      if (state.arena.hostConn !== conn || !msg) return;
+      const { handled, fullMsg } = tryReassembleChunk(msg);
+      if (handled) {
+        if (fullMsg) window.handleGuestData(fullMsg);
+        return;
+      }
+      window.handleGuestData(msg);
+    });
+
+    conn.on('error', () => {
+      if (state.arena.hostConn !== conn || state.arena.voluntaryLeft) return;
+      if (!conn.open) {
+        clearTimeout(state.arena.connectTimeout);
+        clearInterval(state.arena.joinHandshakeInt);
+        scheduleGuestBackoff(code, name, pKey);
+      }
+    });
+
+    conn.on('close', () => {
+      if (state.arena.hostConn !== conn) return;
+      clearTimeout(state.arena.connectTimeout);
+      clearInterval(state.arena.joinHandshakeInt);
+      if (!state.arena.voluntaryLeft && (state.arena.status === 'lobby' || state.arena.status === 'live')) {
+        setArenaConnStatus('🟡 Reconnecting...', 'amber');
+        scheduleGuestBackoff(code, name, pKey);
+      }
+    });
+  };
+
+  function requestGuestSoftSync(showToast = false) {
+    if (!state.arena.isGuest) return;
+    if (state.arena.hostConn && state.arena.hostConn.open) {
+      const reqId = 'SR_' + Date.now();
+      _pendingSyncReqId = reqId;
+      clearTimeout(_pendingSyncAckTimer);
+      rawSendOrQueue(state.arena.hostConn, { type: 'SYNC_STATE_REQ', playerKey: state.arena.playerKey, reqId });
+      setArenaConnStatus('🔄 Syncing...', 'amber');
+      _pendingSyncAckTimer = setTimeout(() => {
+        if (_pendingSyncReqId !== reqId) return;
+        // Channel was actually half-open/stale -> now do a real clean reconnect!
+        _pendingSyncReqId = '';
+        try { state.arena.hostConn?.close(); } catch {}
+        state.arena.hostConn = null;
+        window.connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true, false);
+      }, 3200);
+      if (showToast) toast('🔄 Syncing room state cleanly...', 'green');
+    } else {
+      window.connectGuestToHost(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true, false);
+      if (showToast) toast('🔄 Reconnecting to Host...', 'amber');
+    }
+  }
+
+  // Fix 6: Non-Destructive reconnectArenaNow() (Used by 🔄 Sync button AND visibilitychange!)
+  window.reconnectArenaNow = function () {
+    if (state.arena.status === 'idle') { reenterSavedArenaRoom(); return; }
+    // Debounce rapid visibility/focus triggers (within 3.5s)
+    const now = Date.now();
+    if (now - _lastVisSyncAt < 2000) return;
+    _lastVisSyncAt = now;
+
+    state.arena.backoffStep = 0;
+    state.arena.voluntaryLeft = false;
+
+    if (state.arena.isGuest) {
+      if (state.arena.peer && state.arena.peer.disconnected && !state.arena.peer.destroyed) {
+        try { state.arena.peer.reconnect(); } catch {}
+      }
+      requestGuestSoftSync(true);
+    } else {
+      if (state.arena.peer && !state.arena.peer.destroyed && state.arena.peer.disconnected) {
+        try { state.arena.peer.reconnect(); } catch {}
+      } else if (!state.arena.peer || state.arena.peer.destroyed) {
+        window.initHostPeer(state.arena.roomCode, state.arena.myName, state.arena.playerKey, true);
+        return;
+      }
+      window.broadcastArena({ type: 'PLAYERS_SYNC', players: state.arena.players, mediaMeta: state.arena.mediaMeta });
+      if (isRoomClassroomOpen()) {
+        window.syncRoomClassroomToAll(false);
+      }
+      setArenaConnStatus('🟢 Online', 'green');
+      updateRoomClassroomViewerBadge();
+      toast('🔄 Room synced to all participants!', 'green');
+    }
+  };
+
+  /* ============================================================================
+     3. LIVE ROOM AI CLASSROOM SYNC (100% RELIABLE SCREEN + CHALK + PART-B SYNC!)
+     ============================================================================ */
+  window.syncRoomClassroomToAll = function (showToast = true) {
+    if (state.arena.isGuest) {
+      requestGuestSoftSync(showToast);
+      return;
+    }
+    const cs = window.__apfcClassState;
+    if (!cs || !cs.roomLesson) {
+      if (showToast) toast('Pehle koi AI Classroom topic load karein!', 'amber');
+      return;
+    }
+    const conns = Object.values(state.arena.conns || {}).filter(c => c && c.open && !c._isProbeOnly);
+    if (!conns.length) {
+      if (showToast) toast('ℹ️ Abhi koi opponent connected nahi hai — jaise hi koi join karega, board auto-sync ho jayega!', 'amber');
+      return;
+    }
+    conns.forEach(c => sendClassroomSyncToConn(c, true));
+    updateRoomClassroomViewerBadge();
+    if (showToast) toast(`📡 Live AI Classroom synced to ${conns.length} participant(s)!`, 'green');
+  };
+
+  // Upgrade hostLaunchRoomClassroom so Guests IMMEDIATELY see loading board + chunked Part A + chunked Part B!
+  const _origHostLaunchV19 = window.hostLaunchRoomClassroom;
+  window.hostLaunchRoomClassroom = async function (overrideTopic, overrideLang) {
+    if (state.arena.isGuest) return;
+    if (!getGemConfig().key) { toast('Set your Gemini API Key in Settings/DB Sync first!', 'amber'); return; }
+    const cs = window.__apfcClassState;
+    const topic = (overrideTopic || getVal('rcHostTopicInput') || '').trim();
+    if (!topic) { toast('Enter a topic to teach live!', 'amber'); return; }
+    const lang = overrideLang || cs.roomLang || 'hinglish';
+    cs.roomPreparingTopic = topic;
+    cs.roomLang = lang;
+    // Immediately tell ALL Guests to open the AI Classroom panel with loading blackboard!
+    window.broadcastArena({
+      type: 'CLASSROOM_PREPARING',
+      topic, lang,
+      hostName: state.arena.myName || 'Host'
+    });
+    updateRoomClassroomViewerBadge();
+    try {
+      await _origHostLaunchV19.call(this, topic, lang);
+      cs.roomPreparingTopic = '';
+      if (cs.roomLesson) {
+        cs.roomLesson._ver = 'LV_' + Date.now();
+        _lastClassroomVerSent.clear();
+        window.syncRoomClassroomToAll(false);
+      }
+    } finally {
+      cs.roomPreparingTopic = '';
+    }
+  };
+
+  // Upgrade selectRoomClassScene & playRoomClassroom so Host's live board transitions sync to Guests!
+  const _origSelectRoomScene = window.selectRoomClassScene;
+  window.selectRoomClassScene = function (idx) {
+    const r = _origSelectRoomScene.apply(this, arguments);
+    if (!state.arena.isGuest && window.__apfcClassState?.roomLesson) {
+      window.broadcastArena({ type: 'CLASSROOM_SCENE', sceneIdx: idx, playing: !!window.__apfcClassState.roomPlaying });
+    }
+    return r;
+  };
+
+  // Upgrade handleGuestData for HEARTBEAT_ACK, SYNC_STATE_RES, CLASSROOM_PREPARING, CLASSROOM_SYNC, SCREEN_SHARE_STATE
+  const _prevHandleGuestDataV19 = window.handleGuestData;
+  window.handleGuestData = function (msg) {
+    if (!msg) return;
+
+    if (msg.type === 'HEARTBEAT') {
+      setArenaConnStatus('🟢 Live', 'green');
+      // Reply lightweight ACK to keep mobile 4G NAT binding alive!
+      if (state.arena.hostConn && state.arena.hostConn.open) {
+        try { state.arena.hostConn.send({ type: 'HEARTBEAT_ACK', playerKey: state.arena.playerKey, ts: Date.now() }); } catch {}
+      }
+      return;
+    }
+
+    if (msg.type === 'SYNC_STATE_RES') {
+      clearTimeout(_pendingSyncAckTimer);
+      _pendingSyncReqId = '';
+      state.arena.backoffStep = 0;
+      setArenaConnStatus('🟢 Live', 'green');
+      if (msg.players) state.arena.players = msg.players;
+      if (msg.mediaMeta) Object.assign(state.arena.mediaMeta, msg.mediaMeta);
+      if (msg.squadMessages) state.arena.squadMessages = msg.squadMessages;
+      if (msg.peerDoubts) state.arena.peerDoubts = msg.peerDoubts;
+      if (msg.ytState) applyYtSyncEvent(msg.ytState, false);
+      state.arena.timerPaused = !!msg.timerPaused;
+      renderLobbyPlayers();
+      renderArenaScoreboard();
+      updateSquadBadges();
+      updateRoomClassroomViewerBadge();
+      if (msg.activePanel === 'classroom') {
+        showArenaPanel('classroom');
+      } else if (msg.status === 'live' && Array.isArray(msg.queue) && msg.queue.length) {
+        state.arena.status = 'live';
+        state.arena.queue = msg.queue;
+        state.arena.idx = msg.idx ?? state.arena.idx;
+        state.arena.timer = msg.timer ?? state.arena.timer;
+        state.arena.frozen = !!msg.frozen;
+        showArenaPanel('live');
+        updateArenaTimerDisplay();
+      }
+      return;
+    }
+
+    if (msg.type === 'CLASSROOM_PREPARING') {
+      const cs = window.__apfcClassState;
+      if (cs) { cs.roomLang = msg.lang || 'hinglish'; cs.roomPreparingTopic = msg.topic || ''; }
+      setText('rcTitle', msg.topic || 'Live AI Classroom');
+      setText('rcRoomCodeBadge', 'ROOM: ' + shortCodeDisplay(state.arena.roomCode));
+      const labels = { hinglish: '🇮🇳 Hinglish', hi: '🇮🇳 हिंदी', en: '🇬🇧 English' };
+      setText('rcLangBadge', labels[msg.lang] || '🇮🇳 Hinglish');
+      showArenaPanel('classroom');
+      updateRoomClassroomViewerBadge();
+      const body = document.getElementById('rcLessonBody');
+      if (body) {
+        body.innerHTML = `<div class="smart-blackboard" style="text-align:center;padding:28px;">
+          <div style="font-size:1.8rem;margin-bottom:8px;">👨‍🏫📡</div>
+          <div style="font-weight:800;font-size:1.02rem;color:#fef08a;margin-bottom:6px;">${esc(msg.hostName || 'Host')} is starting Live AI Classroom...</div>
+          <div style="font-size:0.84rem;color:#ccfbf1;margin-bottom:14px;">Topic: <b>${esc(msg.topic || 'APFC Lesson')}</b> • Blackboard will appear automatically in a few seconds!</div>
+          ${getInlineShimmerHTML(4)}
+        </div>`;
+      }
+      toast(`👨‍🏫 ${msg.hostName || 'Host'} is preparing Live AI Classroom: "${msg.topic}"`, 'green');
+      return;
+    }
+
+    if (msg.type === 'CLASSROOM_SYNC' && msg.lesson) {
+      const cs = window.__apfcClassState;
+      const hadSameLesson = !!(cs.roomLesson && cs.roomLesson.title === msg.lesson.title);
+      cs.roomLesson = msg.lesson;
+      cs.roomSceneIdx = Math.min(msg.sceneIdx || 0, Math.max(0, (msg.lesson.scenes || []).length - 1));
+      cs.roomLang = msg.lang || 'hinglish';
+      cs.roomPreparingTopic = '';
+      if (window.tutorState) window.tutorState.activeLesson = msg.lesson;
+      setText('rcTitle', msg.lesson.title || 'Live AI Classroom');
+      setText('rcRoomCodeBadge', 'ROOM: ' + shortCodeDisplay(state.arena.roomCode));
+      const labels = { hinglish: '🇮🇳 Hinglish', hi: '🇮🇳 हिंदी', en: '🇬🇧 English' };
+      setText('rcLangBadge', labels[cs.roomLang] || '🇮🇳 Hinglish');
+      showArenaPanel('classroom');
+      updateRoomClassroomViewerBadge();
+      // Pass to original handler which renders the blackboard cleanly
+      _prevHandleGuestDataV19({ ...msg, type: 'CLASSROOM_SYNC' });
+      if (!hadSameLesson && !msg.silent) {
+        // Original already toasted
+      }
+      return;
+    }
+
+    if (msg.type === 'JOIN_OK' || msg.type === 'REJOIN_LIVE_SYNC') {
+      const wantClassroom = (msg.activePanel === 'classroom');
+      const r = _prevHandleGuestDataV19(msg);
+      updateRoomClassroomViewerBadge();
+      if (wantClassroom) {
+        showArenaPanel('classroom');
+      }
+      return r;
+    }
+
+    if (msg.type === 'PLAYERS_SYNC') {
+      const r = _prevHandleGuestDataV19(msg);
+      updateRoomClassroomViewerBadge();
+      return r;
+    }
+
+    if (msg.type === 'SCREEN_SHARE_STATE') {
+      handleScreenShareStateEvent(msg);
+      return;
+    }
+
+    return _prevHandleGuestDataV19(msg);
+  };
+
+  /* ============================================================================
+     4. REAL LIVE SCREEN SHARING (getDisplayMedia + WebRTC Video Track Replacement)
+        + SMART MOBILE FALLBACK (LIVE AI BLACKBOARD + SHARED PAPER SYNC)
+     ============================================================================ */
+  let _screenStream = null;
+  let _savedCamTrack = null;
+
+  function updateScreenShareBtns(isSharing) {
+    ['btnRcShareScreen', 'btnCommsScreen'].forEach(id => {
+      const b = document.getElementById(id);
+      if (!b) return;
+      b.textContent = isSharing ? '🛑 Stop Screen' : '🖥️ Screen';
+      b.classList.toggle('btn-danger', isSharing);
+    });
+  }
+
+  function handleScreenShareStateEvent(msg) {
+    if (!msg || msg.peerId === state.arena.myId) return;
+    if (msg.active) {
+      toast(`🖥️ ${msg.name || 'Host'} started Live Screen Share!`, 'green');
+      // Auto-spotlight the screen share tile once stream arrives!
+      setTimeout(() => {
+        if (state.arena.remoteStreams && state.arena.remoteStreams[msg.peerId]) {
+          if (state.arena.spotlightPeerId !== msg.peerId && typeof toggleSpotlightTile === 'function') {
+            toggleSpotlightTile(msg.peerId);
+          }
+          const panel = document.getElementById('arenaCommsPanel');
+          if (panel && !panel.classList.contains('video-fit-contain')) {
+            panel.classList.add('video-fit-contain');
+          }
+        }
+      }, 900);
+    } else {
+      toast(`🖥️ ${msg.name || 'Host'} stopped Screen Share.`, 'amber');
+      if (state.arena.spotlightPeerId === msg.peerId && typeof exitSpotlightMode === 'function') {
+        exitSpotlightMode();
+      }
+    }
+  }
+
+  function replaceOutgoingVideoTrack(newTrack) {
+    const calls = Object.values(state.arena.mediaCalls || {});
+    let replacedAny = false;
+    calls.forEach(call => {
+      const pc = call && call.peerConnection;
+      if (!pc || typeof pc.getSenders !== 'function') return;
+      const vSender = pc.getSenders().find(s => s.track && s.track.kind === 'video');
+      if (vSender) {
+        vSender.replaceTrack(newTrack || null).catch(() => {});
+        replacedAny = true;
+      }
+    });
+    return replacedAny;
+  }
+
+  window.stopRoomScreenShare = function () {
+    if (_screenStream) {
+      _screenStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+      _screenStream = null;
+    }
+    if (state.arena.localStream) {
+      state.arena.localStream.getVideoTracks().forEach(t => {
+        try { state.arena.localStream.removeTrack(t); t.stop(); } catch {}
+      });
+      if (_savedCamTrack && _savedCamTrack.readyState === 'live') {
+        state.arena.localStream.addTrack(_savedCamTrack);
+        state.arena.camOn = true;
+        replaceOutgoingVideoTrack(_savedCamTrack);
+      } else {
+        state.arena.camOn = false;
+        replaceOutgoingVideoTrack(null);
+      }
+    }
+    _savedCamTrack = null;
+    updateScreenShareBtns(false);
+    updateLocalTileUI();
+    updateMediaButtons();
+    broadcastMyMediaState(!!state.arena.localStream);
+    const ev = { type: 'SCREEN_SHARE_STATE', peerId: state.arena.myId, name: state.arena.myName || 'Host', active: false };
+    if (state.arena.isGuest) rawSendOrQueue(state.arena.hostConn, ev);
+    else window.broadcastArena(ev);
+    toast('🛑 Screen sharing stopped.', 'amber');
+  };
+
+  const _origStopMediaV20 = window.stopMedia;
+  window.stopMedia = function () {
+    if (_screenStream) {
+      _screenStream.getTracks().forEach(t => { try { t.stop(); } catch {} });
+      _screenStream = null;
+      _savedCamTrack = null;
+      updateScreenShareBtns(false);
+    }
+    return _origStopMediaV20.apply(this, arguments);
+  };
+
+  window.toggleRoomScreenShare = async function () {
+    if (_screenStream) {
+      window.stopRoomScreenShare();
+      return;
+    }
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getDisplayMedia !== 'function') {
+      // Mobile browsers usually don't expose getDisplayMedia — sync AI Blackboard cleanly instead!
+      if (!state.arena.isGuest && isRoomClassroomOpen()) {
+        window.syncRoomClassroomToAll(true);
+        toast('📱 Mobile browser OS Screen-Capture support nahi karta — aapka Live AI Blackboard sabhi ko live sync ho gaya hai!', 'amber');
+      } else {
+        toast('📱 Screen capture PC Chrome/Edge par chalta hai. Mobile par Live AI Blackboard & 📝 Shared Paper live sync hote hain!', 'amber');
+      }
+      return;
+    }
+
+    try {
+      let dispStream;
+      try {
+        dispStream = await navigator.mediaDevices.getDisplayMedia({
+          video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 15 } },
+          audio: true
+        });
+      } catch {
+        dispStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      }
+      const screenTrack = dispStream.getVideoTracks()[0];
+      if (!screenTrack) throw new Error('No screen track selected');
+
+      _screenStream = dispStream;
+      if (state.arena.localStream) {
+        const oldVid = state.arena.localStream.getVideoTracks()[0];
+        if (oldVid && oldVid.readyState === 'live') {
+          _savedCamTrack = oldVid;
+          state.arena.localStream.removeTrack(oldVid);
+        }
+        state.arena.localStream.addTrack(screenTrack);
+      } else {
+        state.arena.localStream = dispStream;
+        state.arena.micOn = dispStream.getAudioTracks().length > 0;
+      }
+      state.arena.camOn = true;
+
+      const panel = document.getElementById('arenaCommsPanel');
+      if (panel) {
+        panel.classList.add('show', 'video-fit-contain');
+        setCommsLayout(state.arena.commsLayout || 'docked');
+      }
+      updateLocalTileUI();
+      updateMediaButtons();
+      updateScreenShareBtns(true);
+
+      const replaced = replaceOutgoingVideoTrack(screenTrack);
+      // If we didn't have existing video senders (e.g. voice-only or no call yet), renegotiate mesh calls cleanly!
+      if (!replaced) {
+        syncMediaMesh(true);
+      } else {
+        broadcastMyMediaState(true);
+      }
+
+      const ev = { type: 'SCREEN_SHARE_STATE', peerId: state.arena.myId, name: state.arena.myName || 'Host', active: true };
+      if (state.arena.isGuest) rawSendOrQueue(state.arena.hostConn, ev);
+      else window.broadcastArena(ev);
+
+      screenTrack.onended = () => {
+        if (_screenStream) window.stopRoomScreenShare();
+      };
+      toast('🖥️ Live Screen Share ON — sabhi participants ko dikh raha hai!', 'green');
+    } catch (e) {
+      if (e && e.name !== 'NotAllowedError') {
+        toast('Screen Share error: ' + (e.message || e.name), 'amber');
+      }
+    }
+  };
 })();
 </script>
 
