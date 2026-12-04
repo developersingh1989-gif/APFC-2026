@@ -3,7 +3,7 @@
   "subjectName": "Current Events & Govt Policies / Schemes",
   "shortName": "Schemes & CA",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "CS001",
@@ -5221,6 +5221,29 @@
     }
   ],
   "flashcards": [
+    {
+      "id": "FC_CA_1796356772816",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Antyodaya Anna Yojana (AAY)",
+      "back": "Core objective: Providing highly subsidized food grain to poorest of the poor. Numbers: 35 kg of food grains per family per month.",
+      "hint": "Antya (End/Last) + Uday (Rise) = Upliftment of the person standing at the very last rung of the socio-economic ladder.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Launched in December 2000, AAY identifies the poorest of the poor among Below Poverty Line (BPL) families in rural and urban areas. It forms a crucial pillar of India's targeted Public Distribution System (PDS) and statutory social safety net.",
+        "keyProvisions": [
+          "Initially covered 1 crore poorest families, later scaled up to cover 2.95 crore families.",
+          "Entitlement of 35 kg of food grains per family per month, irrespective of family size.",
+          "Highly subsidized rates: Rice at Rs. 3/kg, Wheat at Rs. 2/kg, and Coarse grains at Re. 1/kg.",
+          "Identification of beneficiaries entrusted to State Governments based on specific criteria like landless agricultural labourers, marginal farmers, and destitute persons."
+        ],
+        "apfcRelevance": "Directly linked to the UPSC EPFO syllabus under 'Population, Development and Globalisation' and 'Labour Laws/Social Security in India', focusing on poverty alleviation and statutory welfare measures.",
+        "examTrap": "UPSC often confuses the grain allocation (making it per capita instead of per family) or mixes up the AAY pricing with the National Food Security Act (NFSA) general subsidies."
+      }
+    },
     {
       "id": "FC_CA_1796289111066",
       "subjectId": "current_schemes",
