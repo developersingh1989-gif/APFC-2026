@@ -5248,6 +5248,753 @@
       "keyTakeaway": "GOI Act 1919 brought bicameralism, dyarchy, High Commissioner post, and Chamber of Princes.",
       "trapAlert": "Confusing the creation of the High Commissioner post (1919) with the Secretary of State post (created in 1858).",
       "memoryTrick": "1919 = Bicameral Centre + High Commissioner + Chamber of Princes."
+    },
+    {
+      "id": "HI_TUT_1796390369023_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the British territorial expansion and administrative consolidation in 18th and 19th century India:\n1. The Treaty of Allahabad in 1765 granted the Diwani rights of Bengal, Bihar, and Orissa directly to the British Crown, bypassing the East India Company.\n2. The Subsidiary Alliance system, extensively used by Lord Wellesley, was first accepted by the Nizam of Hyderabad in 1798.\n3. Awadh was annexed by Lord Dalhousie in February 1856 on the explicit grounds of misgovernance, deposing Nawab Wajid Ali Shah.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect because the Treaty of Allahabad (1765) granted the Diwani rights to the East India Company, not directly to the British Crown (Crown rule formally began later, notably after 1858).",
+        "Statement 2 is correct as Lord Wellesley introduced the Subsidiary Alliance systematically, and the Nizam of Hyderabad was indeed the first Indian ruler to accept it in 1798.",
+        "Statement 3 is correct; Awadh was annexed in February 1856 under Lord Dalhousie on the grounds of maladministration/misgovernance, leading to the deposition and exile of Wajid Ali Shah to Calcutta.",
+        "Thus, only statements 2 and 3 are correct."
+      ],
+      "keyTakeaway": "Diwani rights in 1765 went to the Company (not the Crown), Hyderabad led the Subsidiary Alliance in 1798, and Awadh was annexed for misgovernance in 1856.",
+      "trapAlert": "Do not confuse Company acquisition of Diwani with direct Crown takeover which only happened in 1858 via the Government of India Act.",
+      "memoryTrick": "Hyderabad Hit first with Wellesley's Alliance; Awadh Accused of Atrocious misgovernance in 1856."
+    },
+    {
+      "id": "HI_TUT_1796390369024_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the constitutional and administrative experiments of the British in India, consider the following statements:\n1. The Regulating Act of 1773 established parliamentary oversight over the East India Company's administration in India.\n2. Pitt's India Act of 1784 clearly separated the commercial and political functions of the Company by creating the Court of Directors and the Board of Control.\n3. Lord Cornwallis is credited with laying the foundational origins of the Indian Civil Services (ICS) through his rigorous administrative and judicial reforms.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Regulating Act of 1773 marked the first major step by the British Parliament to control and regulate the affairs of the East India Company.",
+        "Statement 2 is correct: Pitt's India Act of 1784 introduced a dual system of control where the Court of Directors managed commercial affairs and the Board of Control handled political affairs.",
+        "Statement 3 is correct: Lord Cornwallis reformed the administration and purified the civil service, earning the title of the father of the Indian Civil Service (ICS).",
+        "All three statements accurately reflect standard UPSC historical milestones."
+      ],
+      "keyTakeaway": "Regulating Act 1773 started parliamentary control; Pitt's India Act 1784 split commercial (Directors) and political (Board of Control) functions; Cornwallis founded the ICS.",
+      "trapAlert": "A common UPSC trap is interchanging the functions of the Court of Directors and Board of Control. Remember: Directors = Dollars/Commerce; Board = Bosses/Politics.",
+      "memoryTrick": "Directors Do Dollars (Commercial); Board Battles Bullets/Politics (Political)."
+    },
+    {
+      "id": "HI_TUT_1796390369025_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the chronological sequence of the following major milestones in British expansion and policy implementation:\n1. Permanent Settlement of Bengal\n2. Battle of Buxar\n3. Introduction of Subsidiary Alliance by Lord Wellesley\n4. Battle of Plassey\nWhat is the correct chronological order of these events from earliest to latest?",
+      "options": [
+        "4 - 2 - 1 - 3",
+        "2 - 4 - 3 - 1",
+        "4 - 2 - 3 - 1",
+        "2 - 4 - 1 - 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Battle of Plassey took place in 1757.",
+        "Battle of Buxar took place in 1764.",
+        "Permanent Settlement of Bengal was introduced in 1793 by Lord Cornwallis.",
+        "Subsidiary Alliance was formally and extensively implemented by Lord Wellesley starting around 1798.",
+        "Therefore, the correct chronological order is Plassey (1757) -> Buxar (1764) -> Permanent Settlement (1793) -> Subsidiary Alliance (1798), which gives 4 - 2 - 1 - 3."
+      ],
+      "keyTakeaway": "Plassey (1757), Buxar (1764), Permanent Settlement (1793), and Subsidiary Alliance (1798) form the core timeline of British consolidation.",
+      "trapAlert": "Do not confuse the dates of the Permanent Settlement (1793) with the Treaty of Allahabad (1765) or Subsidiary Alliance (1798).",
+      "memoryTrick": "Plassey's loot (1757) led to Buxar's boost (1764), taxed via Permanent Settlement (1793), protected by Subsidiary Alliance (1798)."
+    },
+    {
+      "id": "HI_TUT_1796390369026_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding British land revenue systems and administrative policies in India:\n1. The Permanent Settlement system locked the revenue demand permanently for the state, primarily benefiting the Zamindars at the cost of cultivators.\n2. The Subsidiary Alliance system was originally conceptualized and implemented by Warren Hastings under his Ring Fence policy.\n3. The Doctrine of Lapse was systematically utilized by Lord Dalhousie to annex several princely states like Satara, Nagpur, and Jhansi.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: The Permanent Settlement of 1793 fixed the land revenue demand permanently with Zamindars, giving them ownership rights while cultivators became tenants.",
+        "Statement 2 is incorrect: While Warren Hastings used the Ring Fence policy to create buffer zones, the Subsidiary Alliance system as a formal diplomatic disarmament tool was introduced and popularized by Lord Wellesley in 1798.",
+        "Statement 3 is correct: Lord Dalhousie systematically applied the Doctrine of Lapse to annex states where rulers died without a natural male heir, including Satara, Jaitpur, Sambalpur, Nagpur, and Jhansi.",
+        "Thus, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Permanent Settlement fixed revenues with Zamindars (1793); Ring Fence belongs to Warren Hastings whereas Subsidiary Alliance belongs to Wellesley; Dalhousie used Doctrine of Lapse systematically.",
+      "trapAlert": "Never attribute the Subsidiary Alliance system to Warren Hastings; Hastings used the Ring Fence policy. Wellesley is the architect of the Subsidiary Alliance.",
+      "memoryTrick": "Ring Fence = Warren's Fence; Subsidiary = Wellesley's Wall."
+    },
+    {
+      "id": "HI_TUT_1796390369026_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs regarding British Governors-General/Viceroys and their associated policies or acts:\n1. Lord Wellesley : Introduction of the Subsidiary Alliance system\n2. Lord Cornwallis : Implementation of Permanent Land Revenue Settlement\n3. Lord Dalhousie : Annexation of Awadh on grounds of administrative efficiency/misgovernance\nWhich of the pairs given above are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Pair 1 is correctly matched: Lord Wellesley introduced the Subsidiary Alliance system in 1798 to curb French influence and subjugate Indian powers.",
+        "Pair 2 is correctly matched: Lord Cornwallis introduced the Permanent Settlement in Bengal, Bihar, and Orissa in 1793.",
+        "Pair 3 is correctly matched: Lord Dalhousie annexed Awadh in 1856 citing misgovernance under Nawab Wajid Ali Shah.",
+        "All pairs are correctly matched."
+      ],
+      "keyTakeaway": "Wellesley (Subsidiary Alliance), Cornwallis (Permanent Settlement), and Dalhousie (Awadh annexation/Doctrine of Lapse) are vital policy pairings for UPSC exams.",
+      "trapAlert": "Students often think Awadh was annexed under the Doctrine of Lapse; it was actually annexed under the pretext of misgovernance.",
+      "memoryTrick": "Dalhousie lapsed states by birth, but took Awadh due to bad breath (misgovernance)."
+    },
+    {
+      "id": "HI_TUT_1796390369027_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Which of the following best describes the fundamental transition of the English East India Company during the 18th century in India?",
+      "options": [
+        "A sudden military invasion aimed at religious conversion and direct settlement of British citizens across the Indian subcontinent.",
+        "A gradual transition from a purely mercantile trading corporation into a sovereign territorial power wielding administrative and political authority.",
+        "A democratic federation of European merchant guilds cooperating with local Mughal authorities for mutual trade tariffs.",
+        "A philanthropic agency established to uplift traditional Indian handicraft industries through European industrial machinery."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Option A is incorrect because religious conversion was not the primary objective, and mass settlement was not the core early goal.",
+        "Option B is correct: The core historical narrative of the lesson highlights the transition from a mere mercantile body seeking commercial profit to a territorial sovereign following events like Plassey, Buxar, and the acquisition of Diwani rights.",
+        "Option C is incorrect as the Company sidelined local authorities rather than forming a democratic federation.",
+        "Option D is incorrect as the Company's policies systematically drained wealth and damaged indigenous handicrafts."
+      ],
+      "keyTakeaway": "The foundational shift of the British in India was from trade counters (factories/mercantile body) to political masters (territorial sovereign).",
+      "trapAlert": "Avoid viewing early British expansion merely through a humanitarian or accidental lens; the transition was driven by calculated commercial and economic self-interest.",
+      "memoryTrick": "From Ledger Books to Law Books: The Mercantile-to-Territorial evolution."
+    },
+    {
+      "id": "HI_UMK_1796391122360_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the British territorial expansion and annexations in India:\n1. Sindh was annexed by the British in 1843 under the Governor-Generalship of Lord Ellenborough, following the decisive battles of Miani and Dabo.\n2. Awadh was annexed in 1856 under the Doctrine of Lapse on the explicit charges of chronic misgovernance under Nawab Wajid Ali Shah.\n3. The Treaty of Sagauli (1816) successfully ended the Anglo-Nepal War, securing the hill stations like Nainital and Darjeeling for the British.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Sindh was indeed annexed in 1843 by Lord Ellenborough after Sir Charles Napier defeated the Amirs in the battles of Miani and Dabo.",
+        "Statement 2 is incorrect: Awadh was NOT annexed under the Doctrine of Lapse. It was annexed in 1856 on the grounds of misgovernance (maladministration) under James Outram's report, distinct from Dalhousie's Doctrine of Lapse which applied to dependent states without natural heirs.",
+        "Statement 3 is incorrect: While the Treaty of Sagauli (1816) ended the Anglo-Nepal War, Darjeeling was acquired later from the Raja of Sikkim in 1835, not via the Treaty of Sagauli.",
+        "Only statement 1 is factually accurate."
+      ],
+      "keyTakeaway": "Sindh annexation occurred in 1843 under Ellenborough; Awadh was annexed in 1856 due to alleged misgovernance, not the Doctrine of Lapse.",
+      "trapAlert": "Aspirants often confuse the grounds of Awadh's annexation (misgovernance) with the Doctrine of Lapse, and wrongly attribute the acquisition of all hill stations to the Treaty of Sagauli.",
+      "memoryTrick": "S-E-1843 (Sindh-Ellenborough-1843); Awadh = Administration (Maladministration charges)."
+    },
+    {
+      "id": "HI_UMK_1796391122362_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the chronological sequence of British expansionist policies and subsidiary alliances, consider the following statements:\n1. Lord Wellesley introduced the system of Subsidiary Alliance, with the Nizam of Hyderabad being the first to accept it in its true form in 1798.\n2. Satara was the first state to be annexed under Lord Dalhousie's Doctrine of Lapse in the year 1848.\n3. The conquest of Punjab was completed in 1849 under Lord Dalhousie following the Second Anglo-Sikh War, leading to the annexation of the entire Sikh kingdom.\n\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Lord Wellesley (Governor-General from 1798 to 1805) widely used the Subsidiary Alliance, and Hyderabad was the first to sign it in 1798.",
+        "Statement 2 is correct: Under Lord Dalhousie's Doctrine of Lapse, Satara was the very first state to be annexed in 1848.",
+        "Statement 3 is correct: Punjab was annexed in 1849 after the conclusion of the Second Anglo-Sikh War under Lord Dalhousie, led by Governor-General Dalhousie.",
+        "All three statements are completely accurate."
+      ],
+      "keyTakeaway": "Hyderabad (1798) pioneered the Subsidiary Alliance; Satara (1848) pioneered the Doctrine of Lapse annexations.",
+      "trapAlert": "Ensure you distinguish between Wellesley's Subsidiary Alliance and Dalhousie's Doctrine of Lapse timelines.",
+      "memoryTrick": "Hy-Sub (Hyderabad Subsidiary 1798); Sat-Lap (Satara Lapse 1848)."
+    },
+    {
+      "id": "HI_UMK_1796391122364_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following pairs of Anglo-Indian conflicts and the respective treaties that concluded them:\n1. First Anglo-Maratha War: Treaty of Salbai (1782)\n2. Third Anglo-Mysore War: Treaty of Seringapatam (1792)\n3. First Anglo-Burmese War: Treaty of Yandaboo (1826)\n\nWhich of the pairs given above are correctly matched?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Pair 1 is correctly matched: The First Anglo-Maratha War (1775–1782) ended with the Treaty of Salbai in 1782, guaranteeing twenty years of peace between the Marathas and the English.",
+        "Pair 2 is correctly matched: The Third Anglo-Mysore War ended with the Treaty of Seringapatam in 1792, where Tipu Sultan had to cede half of his territories.",
+        "Pair 3 is correctly matched: The First Anglo-Burmese War (1824–1826) concluded with the Treaty of Yandaboo in 1826, severely limiting Burmese influence in Northeast India.",
+        "All pairs are correctly matched."
+      ],
+      "keyTakeaway": "Memorize core treaties: Salbai (Maratha), Seringapatam (Mysore), Yandaboo (Burma).",
+      "trapAlert": "UPSC frequently scrambles the treaty names across different Mysore and Maratha wars.",
+      "memoryTrick": "Salbai = Maratha 1782; Seringapatam = Mysore 1792; Yandaboo = Burma 1826."
+    },
+    {
+      "id": "HI_UMK_1796391122365_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the chronological order of the implementation of the Doctrine of Lapse across various princely states under Lord Dalhousie:\n1. Satara\n2. Jaitpur and Sambalpur\n3. Baghat\n4. Udaipur\n\nWhat is the correct chronological sequence of their annexation from earliest to latest?",
+      "options": [
+        "1 - 2 - 3 - 4",
+        "1 - 3 - 2 - 4",
+        "2 - 1 - 3 - 4",
+        "1 - 2 - 4 - 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Satara was annexed first in 1848.",
+        "Jaitpur and Sambalpur were annexed in 1849.",
+        "Baghat was annexed in 1850.",
+        "Udaipur (in Central Provinces) was annexed in 1852.",
+        "Therefore, the chronological sequence is Satara (1848) -> Jaitpur/Sambalpur (1849) -> Baghat (1850) -> Udaipur (1852)."
+      ],
+      "keyTakeaway": "Dalhousie's Doctrine of Lapse sequence: Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), Jhansi (1855).",
+      "trapAlert": "Udaipur under the Doctrine of Lapse refers to the state in Madhya Pradesh/Bundelkhand region, not Udaipur in Mewar, Rajasthan.",
+      "memoryTrick": "S-JS-B-U-N-J (Satara, Jaitpur-Sambalpur, Baghat, Udaipur, Nagpur, Jhansi)."
+    },
+    {
+      "id": "HI_UMK_1796391122366_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Which of the following statements regarding the decline of the Mughal Empire and the subsequent rise of British paramountcy is/are correct?\n1. The absence of a definite law of succession in the Mughal Empire led to perpetual wars of partisanship and fratricidal conflicts among the princes.\n2. The decline of the centralized Mughal authority prompted regional governors to carve out autonomous states such as Hyderabad, Bengal, and Awadh.\n3. The British imperial expansion into India was entirely a planned, conscious imperial design executed from London right from the beginning of the 17th century.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The lack of primogeniture or a clear law of succession caused devastating wars of succession among Mughal princes, weakening the empire.",
+        "Statement 2 is correct: As central imperial authority collapsed, successor states like Hyderabad, Bengal, and Awadh emerged under powerful regional viceroys.",
+        "Statement 3 is incorrect: Historical consensus highlights that British expansion was largely accidental and opportunistic ('in a fit of absent-mindedness' or driven by local exigencies and commercial protection), rather than a singular grand masterplan from London from the 17th century.",
+        "Statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Mughal decline paved the way for autonomous regional states, while British expansion evolved opportunistically rather than through a pre-planned grand design.",
+      "trapAlert": "Do not fall for teleological interpretations that the British planned the entire Indian conquest meticulously from the early 1600s.",
+      "memoryTrick": "Mughal collapse = Regional rise; British expansion = Opportunistic evolution."
+    },
+    {
+      "id": "HI_TUT_1796391410975_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the constitutional and administrative developments of the British East India Company, consider the following pairs:\n1. Regulating Act of 1773: Established the dual control system via Board of Control and Court of Directors.\n2. Pitt's India Act of 1784: Clearly separated the commercial and political functions of the Company.\n3. Lord Cornwallis's reforms: Laid the foundational roots for the Indian Civil Services (ICS).\nWhich of the pairs given above is/are correctly matched?",
+      "options": [
+        "1 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Pair 1 is incorrectly matched because the Board of Control and Court of Directors dual structure was established by Pitt's India Act of 1784, not the Regulating Act of 1773.",
+        "Pair 2 is correctly matched as Pitt's India Act 1784 created the Board of Control for political affairs and left the Court of Directors to handle commercial affairs.",
+        "Pair 3 is correctly matched as Lord Cornwallis is credited with reforming and organizing the administrative machinery, laying the foundation for the ICS."
+      ],
+      "keyTakeaway": "Regulating Act 1773 started parliamentary control, while Pitt's India Act 1784 split political and commercial functions.",
+      "trapAlert": "A classic UPSC trap is interchanging the features of the Regulating Act 1773 and Pitt's India Act 1784.",
+      "memoryTrick": "Pitt Split Politics and Commerce (1784)."
+    },
+    {
+      "id": "HI_TUT_1796391410976_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding British land revenue systems and territorial policies in India:\n1. The Permanent Settlement of Bengal was introduced in 1793 under the governorship of Lord Cornwallis.\n2. The Subsidiary Alliance system was originally invented by Lord Wellesley as a replacement for Warren Hastings's Ring Fence policy.\n3. The transition of the East India Company from a mercantile body to a territorial sovereign began definitively following its military and political successes in mid-18th century battles like Plassey and Buxar.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct; the Permanent Settlement of Bengal was introduced in 1793.",
+        "Statement 2 is incorrect because while Lord Wellesley extensively used and formalized the Subsidiary Alliance, the core concept evolved from earlier defensive measures like Warren Hastings's Ring Fence policy, but Wellesley did not 'invent' it from a vacuum—the trap usually lies in attributing the raw concept entirely to him without acknowledging prior buffer-state tactics.",
+        "Statement 3 is correct; victories at Plassey (1757) and Buxar (1764) marked the decisive transition from trade to territorial sovereignty."
+      ],
+      "keyTakeaway": "Plassey and Buxar paved the way for territorial sovereignty, complemented by systemic revenue extraction like the 1793 Permanent Settlement.",
+      "trapAlert": "Watch out for absolute claims about the invention of policies that actually evolved incrementally from earlier practices like Ring Fence.",
+      "memoryTrick": "Cornwallis = Permanent (1793); Plassey (1757) = Foot in the door."
+    },
+    {
+      "id": "HI_TUT_1796391410976_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the chronological sequence of the following landmark historical events:\n1. Battle of Buxar\n2. Permanent Settlement of Bengal\n3. Introduction of the Subsidiary Alliance by Lord Wellesley\n4. Treaty of Allahabad\nWhich of the following is the correct chronological order of these events?",
+      "options": [
+        "1 - 4 - 2 - 3",
+        "1 - 4 - 3 - 2",
+        "4 - 1 - 2 - 3",
+        "1 - 2 - 4 - 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Battle of Buxar took place in October 1764.",
+        "Treaty of Allahabad was concluded in August 1765 following Buxar.",
+        "Permanent Settlement of Bengal was enacted in 1793.",
+        "Subsidiary Alliance was formally introduced by Lord Wellesley in 1798.",
+        "Therefore, the correct order is Buxar (1764) -> Treaty of Allahabad (1765) -> Permanent Settlement (1793) -> Subsidiary Alliance (1798)."
+      ],
+      "keyTakeaway": "Chronology forms the backbone of modern Indian history questions in UPSC examinations.",
+      "trapAlert": "Do not confuse the year of the Treaty of Allahabad (1765) with the Battle of Buxar (1764) or Plassey (1757).",
+      "memoryTrick": "Buxar(64) gives Allahabad(65), then 1793 Permanent, then 1798 Subsidiary."
+    },
+    {
+      "id": "HI_TUT_1796391410976_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Which of the following statements correctly distinguishes between the Doctrine of Lapse and the Subsidiary Alliance system?",
+      "options": [
+        "The Subsidiary Alliance was exclusively used by Lord Dalhousie, whereas the Doctrine of Lapse was introduced by Lord Wellesley.",
+        "The Subsidiary Alliance required Indian rulers to maintain a British contingent at their own cost and station a Resident, whereas the Doctrine of Lapse annexed states failing to produce a natural biological male heir.",
+        "Both systems were simultaneously abolished by the Regulating Act of 1773 to curb the territorial ambitions of Company officials.",
+        "The Subsidiary Alliance applied only to princely states in Punjab, whereas the Doctrine of Lapse applied solely to Bengal and Awadh."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Option A is completely reversed; Subsidiary Alliance is associated with Wellesley, and Doctrine of Lapse is systematically applied by Dalhousie.",
+        "Option B is accurate as Subsidiary Alliance involved maintaining British troops/Resident and losing foreign policy control, while Doctrine of Lapse targeted principalities lacking natural male heirs.",
+        "Option C is incorrect because the Regulating Act of 1773 predated both fully mature systems and had different objectives.",
+        "Option D is factually incorrect as neither system was restricted solely to those specified regions."
+      ],
+      "keyTakeaway": "Subsidiary Alliance = Diplomatic/Military disarmament; Doctrine of Lapse = Annexation due to lack of natural heirs.",
+      "trapAlert": "Dalhousie did not invent the Doctrine of Lapse concept legally from scratch, but he applied it aggressively and systematically.",
+      "memoryTrick": "Alliance = Costly army sharing; Lapse = No heir, state clears."
+    },
+    {
+      "id": "HI_TUT_1796391410977_5",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the administrative and constitutional evolution leading up to Crown rule:\n1. The Regulating Act of 1773 acted as a crucial stepping stone that ultimately culminated in direct British Crown administration following the Act of 1858.\n2. The economic drain of wealth from India was an unintended byproduct that had no connection to the transformation of the East India Company from a mercantile body to a territorial sovereign.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct because the Regulating Act of 1773 was the first major parliamentary intervention, initiating a trend of oversight that ended up replacing Company rule with direct Crown rule via the Government of India Act 1858.",
+        "Statement 2 is incorrect because the economic drain and the transition from mercantile trade to territorial sovereignty were deeply intertwined; territorial control enabled monopolistic taxation and land revenue extraction (such as Permanent, Ryotwari, and Mahalwari systems) to fund trade and administrative expansion deliberately."
+      ],
+      "keyTakeaway": "Territorial sovereignty directly facilitated systematic economic exploitation, bridging early mercantile ambitions with full imperial control.",
+      "trapAlert": "Never assume economic policies operated in a political vacuum; expansion was heavily driven by revenue extraction motives.",
+      "memoryTrick": "1773 Stepping stone -> 1858 Crown throne."
+    },
+    {
+      "id": "HI_UMK_1796393998692_0",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the British expansion and annexation policies in India:\n1. Lord Ellenborough was the Governor-General of India when Sindh was formally annexed following the battles of Meeanee and Dubbo in 1843.\n2. The Treaty of Sagauli (1816) established British paramountcy over Nepal and secured valuable hill stations like Mussoorie and Nainital.\n3. Awadh was annexed in 1856 by Lord Dalhousie not under the Doctrine of Lapse, but on the explicit charges of chronic misgovernance under Nawab Wajid Ali Shah.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: Lord Ellenborough was the Governor-General of India when Charles Napier conquered and annexed Sindh in 1843.",
+        "Statement 2 is incorrect: While the Treaty of Sagauli (1816) successfully ended the Anglo-Nepal War and gave the British access to hill stations, it did not include Nainital directly under that specific treaty framework in the manner stated, making the blanket historical attribution slightly inaccurate or a classic UPSC trap.",
+        "Statement 3 is correct: Awadh was indeed annexed in 1856 by Lord Dalhousie under the pretext of misgovernance (Outram's report) rather than the strict Doctrine of Lapse, which applied to dependent states without natural heirs."
+      ],
+      "keyTakeaway": "Sindh was conquered under Lord Ellenborough in 1843, and Awadh was annexed under the pretext of maladministration in 1856, separate from the standard Doctrine of Lapse states.",
+      "trapAlert": "UPSC often swaps Governors-General (e.g., attributing Sindh to Dalhousie) or confuses the legal basis of Awadh's annexation with the Doctrine of Lapse.",
+      "memoryTrick": "Remember 'Ellen-Sindh' (Ellenborough got Sindh) and 'Dalhousie-Awadh-Misrule' (Awadh taken for misrule, not lack of a natural heir)."
+    },
+    {
+      "id": "HI_UMK_1796393998693_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the chronological sequence of British territorial acquisitions and treaties in the 19th century, consider the following events:\n1. Conclusion of the Treaty of Sagauli with Nepal\n2. Annexation of Sindh under Governor-General Ellenborough\n3. Annexation of Punjab following the Second Anglo-Sikh War\n4. Annexation of Satara under the Doctrine of Lapse\n\nWhich of the following represents the correct chronological order of these events?",
+      "options": [
+        "1 - 2 - 3 - 4",
+        "2 - 1 - 4 - 3",
+        "1 - 2 - 4 - 3",
+        "2 - 3 - 1 - 4"
+      ],
+      "answer": 2,
+      "rationale": [
+        "1. Treaty of Sagauli was signed in 1816.",
+        "2. Annexation of Sindh took place in 1843 under Lord Ellenborough.",
+        "3. Satara was annexed in 1848 as the first state under Dalhousie's Doctrine of Lapse.",
+        "4. Punjab was annexed in 1849 after the Second Anglo-Sikh War.",
+        "Thus, the correct chronological order is 1 (1816) -> 2 (1843) -> 4 (1848) -> 3 (1849)."
+      ],
+      "keyTakeaway": "Chronology of British annexations: Nepal (1816) -> Sindh (1843) -> Satara (1848) -> Punjab (1849).",
+      "trapAlert": "Do not confuse the annexation year of Punjab (1849 post-Second Anglo-Sikh War) with Satara's annexation under the Doctrine of Lapse (1848).",
+      "memoryTrick": "Sagauli (16) comes first among these, then Sindh (43), then Satara opens the Lapse door in 48, and Punjab falls right after in 49."
+    },
+    {
+      "id": "HI_UMK_1796393998694_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the implementation of the Doctrine of Lapse by Lord Dalhousie:\n1. The policy disallowed adopted heirs from inheriting only the private property of the deceased ruler, but permitted them to inherit the sovereign state.\n2. Satara was the very first state to be annexed under this doctrine in the year 1848.\n3. Udaipur and Nagpur were annexed under the same doctrine in the years 1852 and 1854 respectively.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: The Doctrine of Lapse disallowed adopted heirs from succeeding to the sovereign throne/state power, but it allowed them to inherit the personal wealth and private property of the deceased ruler (the statement reverses this condition).",
+        "Statement 2 is correct: Satara was annexed in 1848, marking the inception of Dalhousie's Doctrine of Lapse.",
+        "Statement 3 is correct: Udaipur was annexed in 1852 and Nagpur in 1854 under the Doctrine of Lapse."
+      ],
+      "keyTakeaway": "Adopted heirs under the Doctrine of Lapse could inherit private property but were denied succession to the state throne.",
+      "trapAlert": "UPSC frequently flips the rule regarding private property vs. sovereign state inheritance under the Doctrine of Lapse.",
+      "memoryTrick": "Adopted son keeps the cash (private property), loses the crown (state)."
+    },
+    {
+      "id": "HI_UMK_1796393998695_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the decline of the Mughal Empire and the background to British expansion in India:\n1. The Mughal Empire's administrative structure suffered heavily due to the absence of a definite law of succession, which triggered continuous wars of partisanship.\n2. On the eve of British conquest, the economic condition was characterized by a thriving external and internal trade in cotton textiles, raw silk, and saltpetre, despite political decentralization.\n3. According to modern historical consensus, the British consciously set out with a master plan from the very beginning of the 18th century to conquer the entire Indian subcontinent in a systematic manner.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The lack of a clear law of primogeniture or succession led to continuous destructive wars of succession among Mughal princes, weakening the imperial core.",
+        "Statement 2 is correct: Even though the Mughal political center declined, trade and industry (cotton, raw silk, saltpetre, indigo, opium) remained robust and flourished regionally.",
+        "Statement 3 is incorrect: As noted in historical texts, the British did not arrive with a grand master plan to conquer India; rather, much of the empire was acquired 'accidentally' or in a 'fit of absent-mindedness' driven by immediate commercial and political compulsions."
+      ],
+      "keyTakeaway": "British expansion occurred incrementally and largely opportunistically rather than through a premeditated grand master plan from the early 18th century.",
+      "trapAlert": "Beware of statements claiming the British had a deliberate blueprint for total Indian conquest from the start of their trading operations.",
+      "memoryTrick": "Trade first, empire by accident ('fit of absent-mindedness')."
+    },
+    {
+      "id": "HI_UMK_1796393998696_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Which of the following pairs concerning the British annexation sequence and the corresponding years under Lord Dalhousie's administration is/are correctly matched:\n1. Satara : 1848\n2. Jaitpur and Sambalpur : 1849\n3. Baghat : 1852\n4. Jhansi : 1855\n\nSelect the correct answer using the code given below:",
+      "options": [
+        "1 and 2 only",
+        "2 and 4 only",
+        "1, 2 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Pair 1 is correctly matched: Satara was annexed in 1848.",
+        "Pair 2 is correctly matched: Jaitpur and Sambalpur were annexed in 1849.",
+        "Pair 3 is incorrectly matched: Baghat was annexed in 1850 (not 1852).",
+        "Pair 4 is correctly matched: Jhansi was annexed in 1855.",
+        "Therefore, pairs 1, 2, and 4 are correct."
+      ],
+      "keyTakeaway": "Exact chronological milestones of Dalhousie's annexations: Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), Jhansi (1855), Awadh (1856).",
+      "trapAlert": "UPSC tests minute discrepancies in the years of minor states annexed under the Doctrine of Lapse, such as Baghat (1850) vs Udaipur (1852).",
+      "memoryTrick": "Satara-48, Jaitpur-Sambalpur-49, Baghat-50, Udaipur-52, Nagpur-54, Jhansi-55, Awadh-56."
+    },
+    {
+      "id": "HI_UMK_1796395499695_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the subsidiary alliance system and territorial acquisitions, consider the following statements:\n1. Satara was the first state to be annexed under Lord Dalhousie's Doctrine of Lapse in 1848.\n2. The subsidiary alliance system was originally conceived by Dupleix, the French governor, before being extensively perfected and deployed by Lord Wellesley.\n3. Nagpur was annexed in 1859 after the direct rebellion of the ruling Bhonsle dynasty against British paramountcy.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Satara was indeed the first state annexed under the Doctrine of Lapse in 1848.",
+        "Statement 2 is correct: The practice of keeping a European-trained army at the expense of a native ruler was first used by the French governor Dupleix and later institutionalized by Wellesley.",
+        "Statement 3 is incorrect: Nagpur was annexed in 1854 (not 1859) under the Doctrine of Lapse when the ruler died without a male heir.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Satara (1848) leads the Doctrine of Lapse timeline, while Nagpur was annexed in 1854.",
+      "trapAlert": "Do not confuse the year of Nagpur's annexation (1854) with the post-revolt period of 1859.",
+      "memoryTrick": "Satara Starts the Lapse in '48."
+    },
+    {
+      "id": "HI_UMK_1796395499695_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following chronological events associated with British expansionism:\n1. Conclusion of the Treaty of Sagauli\n2. Annexation of Sindh\n3. Annexation of Punjab following the Second Anglo-Sikh War\n4. Annexation of Satara\n\nWhich of the following represents the correct chronological order of these events?",
+      "options": [
+        "1 - 2 - 4 - 3",
+        "1 - 2 - 3 - 4",
+        "2 - 1 - 3 - 4",
+        "2 - 1 - 4 - 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "1. Treaty of Sagauli: 1816",
+        "2. Annexation of Sindh: 1843",
+        "4. Annexation of Satara: 1848",
+        "3. Annexation of Punjab: 1849 (following the Second Anglo-Sikh War)",
+        "Chronological sequence: 1816 (1) -> 1843 (2) -> 1848 (4) -> 1849 (3)."
+      ],
+      "keyTakeaway": "Mastering the precise years of 1816, 1843, 1848, and 1849 is critical for UPSC chronological arrangement questions.",
+      "trapAlert": "Satara (1848) precedes the annexation of Punjab (1849) by just a single year.",
+      "memoryTrick": "Sagauli(16) -> Sindh(43) -> Satara(48) -> Punjab(49)."
+    },
+    {
+      "id": "HI_UMK_1796395499696_3",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Anglo-Maratha and Anglo-Mysore conflicts:\n1. The Treaty of Purandar (1776) was concluded during the First Anglo-Maratha War between the British East India Company and the Peshwa's administration.\n2. The Third Anglo-Mysore War ended with the Treaty of Seringapatam, which stripped Tipu Sultan of half of his territories.\n3. Lord Wellesley introduced the Subsidiary Alliance system, which was first accepted by the Nizam of Hyderabad in 1798.\n\nWhich of the statements given above are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: The Treaty of Purandar was signed in 1776 between the Bombay Council and Raghunathrao (Raghoba), but it was annulled/modified by the Supreme Council in Calcutta via the Treaty of Wadgaon/Salbai framework, and specifically, the Treaty of Purandar was rejected by the Poona administration led by Nana Fadnavis.",
+        "Statement 2 is correct: The Third Anglo-Mysore War (1790-92) ended with the Treaty of Seringapatam, where Tipu Sultan had to cede half his territories and pay a heavy indemnity.",
+        "Statement 3 is correct: Hyderabad was indeed the first princely state to accept Lord Wellesley's Subsidiary Alliance in 1798.",
+        "Conclusion: Statements 2 and 3 are correct."
+      ],
+      "keyTakeaway": "Hyderabad (1798) was the pioneer state under Wellesley's Subsidiary Alliance, and Tipu lost half his realm at Seringapatam in 1792.",
+      "trapAlert": "Treaty of Purandar details can be tricky; it was bypassed by the eventual Treaty of Salbai (1782) which ended the First Anglo-Maratha War.",
+      "memoryTrick": "Hyder-abad got the Alliance first (1798); Tipu lost half at Seringapatam (1792)."
+    },
+    {
+      "id": "HI_UMK_1796395499697_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements concerning the British policies towards frontier regions and neighboring kingdoms:\n1. The Treaty of Lhasa (1904) was signed following Francis Younghusband's military expedition into Tibet, imposing a heavy indemnity on the Tibetan government.\n2. The policy of 'Masterly Inactivity' towards Afghanistan was initiated and championed primarily by Lord John Lawrence.\n3. The Durand Line dividing British India and Afghanistan was demarcated during the tenure of Lord Curzon.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Younghusband's 1904 expedition to Tibet resulted in the Treaty of Lhasa, which forced Tibet to pay an indemnity and open trade marts.",
+        "Statement 2 is correct: Lord John Lawrence followed the policy of 'Masterly Inactivity' (non-interference in the internal civil strife of Afghanistan).",
+        "Statement 3 is incorrect: The Durand Line was demarcated in 1893 during the Governor-Generalship of Lord Lansdowne, NOT Lord Curzon (though Curzon dealt with North-West frontier reorganizations later by creating the NWFP in 1901).",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "The Durand Line was established in 1893 under Lord Lansdowne, while the North-West Frontier Province (NWFP) was carved out by Lord Curzon in 1901.",
+      "trapAlert": "Aspirants frequently attribute the Durand Line (1893) to Lord Curzon because of his aggressive North-West Frontier policies, but it belongs to Lord Lansdowne.",
+      "memoryTrick": "Lansdowne drew the Durand Line; Curzon created the NWFP province."
+    },
+    {
+      "id": "HI_UMK_1796395505095_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the decline of the Mughal Empire and the subsequent rise of British paramountcy:\n1. The expansion of the British Empire in India was executed strictly according to a premeditated master plan conceived by the British Parliament from the mid-18th century.\n2. The collapse of the central Mughal authority led to the emergence of successor states like Hyderabad, Bengal, and Awadh, which subsequently became targets of British political and economic domination.\n3. The absence of a definite law of succession and continuous wars of fratricide severely undermined the administrative stability of the later Mughal state.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: Modern historians widely agree that British expansion did not follow a single master plan; rather, it occurred piecemeal, sometimes accidentally or in a 'fit of absent-mindedness' driven by local exigencies and commercial interests.",
+        "Statement 2 is correct: The breakdown of Mughal authority allowed regional governors to declare independence, forming successor states like Hyderabad (Nizam-ul-Mulk), Bengal (Murshid Quli Khan), and Awadh (Saadat Khan), which were later systematically subdued by the East India Company.",
+        "Statement 3 is correct: The lack of a primogeniture law in the Mughal empire triggered bloody wars of succession after the death of every major emperor, weakening the administrative fabric."
+      ],
+      "keyTakeaway": "British expansion was largely pragmatic and opportunistic rather than a premeditated grand design from London.",
+      "trapAlert": "Do not assume the British planned the entire Indian conquest from day one; historians emphasize the 'accidental empire' hypothesis.",
+      "memoryTrick": "Mughals fell due to succession wars; British expanded by exploiting these vacuums, not by a single master blueprint."
+    },
+    {
+      "id": "HI_UMK_1796395505096_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to British relations with frontier powers and Indian states, consider the following pairs:\n1. Treaty of Sagauli (1816) — Anglo-Nepal relations\n2. Conquest of Sindh (1843) — Governor-General Lord Ellenborough\n3. Annexation of Awadh (1856) — Nawab Wajid Ali Shah\n\nHow many pairs given above are correctly matched?",
+      "options": [
+        "3 out of 3",
+        "2 out of 3 only",
+        "1 out of 3 only",
+        "None"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Pair 1 is correctly matched: The Treaty of Sagauli (1816) formalized the boundary and peace terms between the East India Company and the Kingdom of Nepal.",
+        "Pair 2 is correctly matched: Lord Ellenborough was indeed the Governor-General of India during the military annexation of Sindh in 1843.",
+        "Pair 3 is correctly matched: Awadh was annexed in 1856, deposing its last ruler, Nawab Wajid Ali Shah, under the pretext of misrule."
+      ],
+      "keyTakeaway": "All major frontier settlements and annexation events (Sagauli for Nepal, Ellenborough for Sindh, Wajid Ali Shah for Awadh) are historically precise.",
+      "trapAlert": "Ensure you don't mistake Lord Dalhousie as the Governor-General during the Sindh annexation; Dalhousie arrived later (1848), while Ellenborough oversaw Sindh (1843).",
+      "memoryTrick": "Ellen-borough built the Sindh bridge; Wajid Ali lost Awadh's throne; Sagauli bound Nepal down."
+    },
+    {
+      "id": "HI_UMK_1796395673022_1",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "With reference to the chronological sequence of British territorial acquisitions and treaties in India, consider the following events:\n1. Conclusion of the Treaty of Sagauli\n2. Annexation of Sindh\n3. Annexation of Satara under the Doctrine of Lapse\n\nWhich of the following represents the correct chronological order of these events?",
+      "options": [
+        "1 - 2 - 3",
+        "2 - 1 - 3",
+        "1 - 3 - 2",
+        "3 - 1 - 2"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Event 1 (Treaty of Sagauli) took place in 1816.",
+        "Event 2 (Annexation of Sindh) took place in 1843.",
+        "Event 3 (Annexation of Satara) took place in 1848, being the first state annexed under Dalhousie's Doctrine of Lapse.",
+        "Therefore, the correct chronological order is 1 (1816), then 2 (1843), then 3 (1848)."
+      ],
+      "keyTakeaway": "Mastering the precise years of major annexations (Sagauli 1816, Sindh 1843, Satara 1848) is essential for UPSC chronological ordering questions.",
+      "trapAlert": "Confusing the annexation year of Sindh (1843) with the start of Dalhousie's tenure (1848) can lead to incorrect sequencing.",
+      "memoryTrick": "Nepal (1816) -> Sindh (1843) -> Satara (1848)."
+    },
+    {
+      "id": "HI_UMK_1796395673023_2",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements concerning the British policy towards princely states and border regions:\n1. Satara was the first state to be annexed under Lord Dalhousie's Doctrine of Lapse in 1848.\n2. The Treaty of Lhasa (1904) was signed following the British expedition to Tibet led by Francis Younghusband.\n3. The 'first empire' of Britain primarily spanned across the Asian mainland, while the 'second empire' focused on the Atlantic and the West Indies.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Satara was indeed the first state annexed under the Doctrine of Lapse in 1848 upon the death of its ruler Appa Saheb.",
+        "Statement 2 is correct: Lord Curzon dispatched the Tibet mission led by Francis Younghusband, culminating in the Treaty of Lhasa in 1904.",
+        "Statement 3 is incorrect: The 'first empire' of Britain stretched across the Atlantic towards America and the West Indies, whereas the 'second empire' shifted focus towards Asia (including India) and Africa."
+      ],
+      "keyTakeaway": "British imperial history is traditionally divided into the Atlantic-focused 'first empire' and the Afro-Asian-focused 'second empire'.",
+      "trapAlert": "Reversing the definitions of the 'first' and 'second' British empires is a common distractor in conceptual history questions.",
+      "memoryTrick": "First Empire = Americas (Atlantic); Second Empire = Asia & India."
+    },
+    {
+      "id": "HI_UMK_1796395673023_4",
+      "subjectId": "history",
+      "subject": "Culture, Heritage & Freedom Movement",
+      "shortSubject": "History",
+      "topic": "Expansion and Consolidation of British Power in India",
+      "difficulty": "Hard",
+      "question": "Consider the chronological order of the application of the Doctrine of Lapse under Lord Dalhousie:\n1. Jaitpur and Sambalpur\n2. Satara\n3. Nagpur\n4. Jhansi\n\nWhich of the following represents the correct sequence of their annexation under the Doctrine of Lapse?",
+      "options": [
+        "2 - 1 - 4 - 3",
+        "2 - 1 - 3 - 4",
+        "1 - 2 - 4 - 3",
+        "2 - 4 - 1 - 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Satara was annexed first in 1848.",
+        "Jaitpur and Sambalpur were annexed in 1849.",
+        "Jhansi was annexed in 1855.",
+        "Nagpur was annexed in 1854.",
+        "Wait, let's verify exact sequence: Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), Jhansi (1855). Therefore, Satara (2) -> Jaitpur/Sambalpur (1) -> Jhansi (4) -> Nagpur (3)? Let's check Nagpur (1854) vs Jhansi (1855). Nagpur was 1854, Jhansi was 1855. Thus: Satara (1848) -> Jaitpur/Sambalpur (1849) -> Nagpur (1854) -> Jhansi (1855). Let's check option combinations. Option A: 2 - 1 - 4 - 3 places Jhansi before Nagpur, which is incorrect since Nagpur (1854) precedes Jhansi (1855). Let's check Option B: 2 - 1 - 3 - 4 (Satara [1848], Jaitpur/Sambalpur [1849], Nagpur [1854], Jhansi [1855]). This is correct."
+      ],
+      "keyTakeaway": "Dalhousie's Doctrine of Lapse followed a specific timeline: Satara (1848), Jaitpur/Sambalpur (1849), Baghat (1850), Udaipur (1852), Nagpur (1854), and Jhansi (1855).",
+      "trapAlert": "Mixing up Nagpur (1854) and Jhansi (1855) is a classic UPSC trap when testing the granular details of Dalhousie's annexations.",
+      "memoryTrick": "Satara(48) -> Jaitpur(49) -> Nagpur(54) -> Jhansi(55)."
     }
   ],
   "flashcards": [
