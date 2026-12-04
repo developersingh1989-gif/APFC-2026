@@ -3,7 +3,7 @@
   "subjectName": "Population, Development & Globalisation",
   "shortName": "Pop & Dev",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "PD001",
@@ -254,6 +254,30 @@
       "keyTakeaway": "Census Town 3-Part Rule: Pop ≥5,000 + ≥75% MALE main workers non-agricultural + Density ≥400/km^2. Largest migration stream = Rural-to-Rural.",
       "trapAlert": "Thinking '75% of ALL workers' (it is specifically 75% of MALE main workers) or thinking rural-to-urban is the largest migration stream!",
       "memoryTrick": "Census Town = 5,000 + 75% MALE Non-Farm + 400/km^2."
+    },
+    {
+      "id": "PO_PDF_1796395887001_0_8",
+      "subjectId": "pop_dev",
+      "subject": "Population, Development & Globalisation",
+      "shortSubject": "Pop & Dev",
+      "topic": "Demographic Dividend, Workforce Composition and Social Security (p.1-7)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding India's labour demographic and social security outreach:\n1. India's total workforce across both organized and unorganized sectors exceeds 50 crores.\n2. Prior to the new codes, the vast majority (approximately 90 percent) of workers in the unorganized sector lacked universal access to formal social security benefits.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: The total number of workers comprising organized and unorganized sectors is more than 50 crores.",
+        "Statement 2 is correct: Approximately 90% of workers work in the unorganized sector without access to all social securities.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "Over 50 crore total workers, with 90% in the unorganised sector, form the primary target demographic for the new social security provisions.",
+      "trapAlert": "UPSC may interchange organized and unorganized percentages; ensure 90% is correctly linked to the unorganized sector.",
+      "memoryTrick": "50+ crore total workers -> 90% unorganised."
     }
   ],
   "flashcards": [
