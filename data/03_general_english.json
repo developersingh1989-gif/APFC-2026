@@ -3,7 +3,7 @@
   "subjectName": "General English & Comprehension",
   "shortName": "English",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "EN001",
@@ -757,6 +757,82 @@
     }
   ],
   "flashcards": [
+    {
+      "id": "FC_AI_english_1796356964574_3",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What is a 'Cacophony'? Provide its antonym.",
+      "back": "'Cacophony' means a harsh, unpleasant mixture of sounds. Its primary antonym is 'Euphony' (pleasing sound).",
+      "hint": "Prefix 'Caco-' means bad (as in cacography), while 'Eu-' means good (as in eulogy).",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Vocabulary testing often relies on Greek/Latin root words to assess advanced English proficiency.",
+        "keyProvisions": [
+          "Cacophony (Noun): Harsh discordancy of sound.",
+          "Euphony (Noun): Pleasing, sweet-sounding harmony."
+        ],
+        "apfcRelevance": "Synonym-Antonym pairings derived from roots are a recurring pattern in UPSC English comprehension tests.",
+        "examTrap": "Confusing 'cacophony' (harsh sound) with 'cacography' (bad handwriting) due to the shared prefix."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796356964574_2",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "Identify the error in the sentence: 'Neither of the two candidates have submitted their reports.'",
+      "back": "Replace 'have' with 'has' and 'their' with 'his/her' (or restructure for gender neutrality). 'Neither' is singular.",
+      "hint": "Look closely at indefinite pronouns like 'Neither', 'Either', 'Each'—are they singular or plural?",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Subject-verb agreement is a high-yield grammar topic in the UPSC EPFO APFC English section.",
+        "keyProvisions": [
+          "'Neither' is a singular distributive pronoun requiring a singular verb ('has').",
+          "Possessive pronoun must also align with the singular antecedent ('his/her' instead of 'their')."
+        ],
+        "apfcRelevance": "Directly evaluates grammatical precision required for drafting official notes and correspondence.",
+        "examTrap": "Proximity error: Candidates incorrectly match the verb to 'candidates' (plural) instead of the true subject 'Neither' (singular)."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796356964574_1",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What does the idiom 'To burn the candle at both ends' mean?",
+      "back": "To overwork oneself physically or mentally, leading to exhaustion by working excessive hours or sleeping too little.",
+      "hint": "Visualize a candle being lit from both top and bottom, burning out twice as fast.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "Idioms and phrases form a core component of the General English syllabus for UPSC administrative exams like EPFO APFC.",
+        "keyProvisions": [
+          "Literal meaning: Consuming a resource from both extremities simultaneously.",
+          "Figurative meaning: Exhausting one's energy or resources prematurely through overexertion."
+        ],
+        "apfcRelevance": "Tests the candidate's ability to interpret metaphorical expressions commonly used in official and journalistic contexts.",
+        "examTrap": "Do not confuse it with wasting money or destroying evidence; it strictly pertains to overworking and exhaustion."
+      }
+    },
+    {
+      "id": "FC_AI_english_1796356964574_0",
+      "subjectId": "english",
+      "subject": "English",
+      "front": "What is the difference between 'Compliment' and 'Complement'?",
+      "back": "'Compliment' is an expression of praise or respect, while 'Complement' refers to something that completes or brings to perfection.",
+      "hint": "Think of 'i' in complIment for 'I like it' (praise), and 'e' in complEment for 'complEte'.",
+      "tag": "AI Core",
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "These are classic homophones frequently tested in UPSC competitive exams to check vocabulary precision and contextual usage.",
+        "keyProvisions": [
+          "Compliment (Noun/Verb): Polite expression of praise (e.g., She paid him a compliment).",
+          "Complement (Noun/Verb): To enhance or complete something else (e.g., The wine complemented the meal)."
+        ],
+        "apfcRelevance": "UPSC EPFO frequently includes error-spotting or fill-in-the-blank questions utilizing easily confusable words.",
+        "examTrap": "Candidates often swap the spellings assuming they are interchangeable variants, losing easy marks in English Comprehension."
+      }
+    },
     {
       "id": "FC_W_EN007",
       "subjectId": "english",
