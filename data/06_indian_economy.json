@@ -524,6 +524,104 @@
       "keyTakeaway": "GST required the 101st Constitutional Amendment and Article 246A to overcome federal taxation barriers.",
       "trapAlert": "Thinking GST could be implemented without changing the Constitution.",
       "memoryTrick": "GST = 101st Amendment & Article 246A (Concurrent tax power)."
+    },
+    {
+      "id": "EC_PDF_1796395886998_0_4",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Economic Growth, Ease of Doing Business, and Labour Reforms (p.1-7)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the economic rationale behind the new Labour Codes:\n1. The reforms aim to promote 'Ease of Doing Business' by reducing compliance burdens, red-tapism, and 'Inspector Raj'.\n2. The codification of laws universalises minimum wages, ensures timely payment of wages, and prioritizes worker occupational safety.\n3. Labour reforms were comprehensively addressed and integrated during the major economic structural reforms of 1991.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The codes empower enterprises by lowering compliance, red-tapism, and Inspector Raj, facilitating 'Ease of Doing Business'.",
+        "Statement 2 is correct: The reforms universalize minimum wages, mandate timely wage payments, and prioritize occupational safety.",
+        "Statement 3 is incorrect: The text explicitly states that labour reforms remained untouched during the economic reforms carried out in 1991.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Labour codes balance worker security (minimum wages, safety) with corporate ease of doing business (less compliance).",
+      "trapAlert": "A classic trap is assuming 1991 LPG reforms included major labour reforms; the text explicitly notes labour reforms were left untouched then.",
+      "memoryTrick": "1991 = LPG (no labour reforms); 2020 = 4 Labour Codes."
+    },
+    {
+      "id": "EC_PDF_1796395904718_1_6",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Ease of Doing Business and Economic Impacts of Labour Reforms (p.8-14)",
+      "difficulty": "Medium",
+      "question": "How do comprehensive labour reforms and the introduction of the 4 Labour Codes impact the broader macroeconomic framework of India? Consider the following:\n1. They enhance the Ease of Doing Business by simplifying compliance and return filing through portals like the Shram Suvidha Portal.\n2. They exclusively restrict wage negotiations to large multinational corporations, bypassing domestic micro-enterprises.\n3. They aim to boost employment creation and worker output while securing basic wage and social security rights for both organized and unorganized workers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Shram Suvidha Portal and labour code streamlining improve Ease of Doing Business and return filing.",
+        "Statement 2 is incorrect: Reforms and wage codes apply universally across sectors, covering both organized and unorganized workers, not just MNCs.",
+        "Statement 3 is correct: Labour reforms are designed to boost employment creation, output, and secure worker rights across sectors."
+      ],
+      "keyTakeaway": "Macro-benefits of labour reforms include enhanced Ease of Doing Business, formalization, and improved output.",
+      "trapAlert": "Assuming labour codes exclude domestic or small enterprises.",
+      "memoryTrick": "Shram Suvidha + Ease of Doing Business = Universal coverage for employment growth."
+    },
+    {
+      "id": "EC_PDF_1796395932531_2_8",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Macroeconomic Impact of Labour Reforms and Worker Database (p.15-21)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the economic implications of the new Labour Codes and national worker registries:\n1. Creating a national database of unorganized sector workers via portal registration helps in targeted delivery of welfare benefits and fiscal resource allocation.\n2. Extending formal social security to 50 crore workers across organized and unorganized sectors helps mitigate economic vulnerability and smoothen consumption.\n3. Formalization of the workforce through universal registration decreases the documentation requirements for employers completely.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: A national database for unorganized workers facilitates accurate identification, tracking, and targeted delivery of financial and social security benefits.",
+        "Statement 2 is correct: Expanding social security to 50 crore unorganized, organized, and self-employed workers bolsters macroeconomic resilience and domestic demand stability.",
+        "Statement 3 is incorrect: While formalization simplifies compliance and brings transparency, it introduces specific mandatory reporting requirements for employers (such as online vacancy reporting and safety audits), rather than decreasing documentation completely.",
+        "Thus, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "National worker databases improve fiscal targeting and welfare delivery for 50 crore workers, enhancing macroeconomic stability.",
+      "trapAlert": "Watch for extreme words like 'decreases documentation completely'—regulatory frameworks require structured compliance.",
+      "memoryTrick": "Database = Better fiscal targeting. Formalization = Compliance transparency."
+    },
+    {
+      "id": "EC_PDF_1796396052324_4_5",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Socio-Economic Impact of Labour Code Implementation on Unorganised Sector (p.29-36)",
+      "difficulty": "Hard",
+      "question": "With reference to the socio-economic implications of extending formal social security to the unorganised workforce under national labour reforms, consider the following statements:\n1. Formalizing unorganised sector workers through unique identification databases helps bridge coverage gaps in health, maternity, and old-age security.\n2. Expanding social security contributions to include informal and platform workers reduces economic vulnerability and enhances consumption stability during macroeconomic shocks.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: National databases and registration frameworks integrate unorganised workers, allowing structured access to health and retirement benefits.",
+        "Statement 2 is correct: Providing social security nets to informal and platform workers cushions them against income shocks, thereby stabilizing aggregate demand and consumption.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "Extending social security to the unorganised sector is a vital fiscal and welfare instrument for equitable economic growth.",
+      "trapAlert": "Treating the unorganised sector as entirely outside the purview of fiscal and monetary stabilization policies.",
+      "memoryTrick": "Unorganised formalization = Vulnerability reduction + Consumption stability."
     }
   ],
   "flashcards": [
