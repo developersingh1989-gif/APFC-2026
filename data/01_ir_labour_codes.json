@@ -5889,6 +5889,472 @@
       "keyTakeaway": "Early military grievances combined religious sensitivities with socio-economic peasant realities, reflecting deeply shared rural-military discontent.",
       "trapAlert": "Never assume sepoys were alienated from rural peasants; historians emphasize the 'peasant in uniform' concept.",
       "memoryTrick": "Vellore = Leather cockade; Barrackpore = Burma sea-crossing; Sepoy = Peasant in uniform."
+    },
+    {
+      "id": "IR_PDF_1796395886995_0_0",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Codification of Labour Laws and Unorganised Sector Coverage (p.1-7)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the new Labour Codes and the structure of India's workforce:\n1. Approximately 90% of India's total workforce operates within the unorganized sector lacking comprehensive social security coverage prior to these codes.\n2. The Central Government codified 29 central labour legislations into 4 comprehensive Labour Codes to ensure ease of compliance and reduce 'Inspector Raj'.\n3. The Second National Commission on Labour submitted its report recommending the codification of central labour laws into 4 or 5 codes in the year 1991.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: As per the text, approximately 90% of workers work in the unorganized sector that do not have access to all the social securities, out of a total workforce of more than 50 crores.",
+        "Statement 2 is correct: The Central Government took a step to codify 29 laws into 4 Codes to reduce compliance, red-tapism, and 'Inspector Raj' while ensuring ease of doing business.",
+        "Statement 3 is incorrect: The Second National Commission on Labour submitted its report in 2002, not in 1991. Labour reforms were left untouched during the 1991 economic reforms.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Codification of 29 laws into 4 codes targets the unorganised sector constituting 90% of the 50+ crore workforce.",
+      "trapAlert": "UPSC often mixes up the chronological timeline of the Second National Commission on Labour (2002) with the 1991 economic reforms.",
+      "memoryTrick": "Second National Commission = 22 (2002); 90% unorganised out of 50 crore workers."
+    },
+    {
+      "id": "IR_PDF_1796395886995_0_1",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Recommendations of the Second National Commission on Labour (p.1-7)",
+      "difficulty": "Medium",
+      "question": "With reference to the evolution of Labour Reforms in India, consider the following statements:\n1. The Second National Commission on Labour recommended that multiple labour laws at the Central level should be codified into 4 or 5 Labour Codes.\n2. Following the submission of the Second National Commission's report, extensive legislative codification and implementation were immediately finalized between 2004 and 2014.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Second National Commission of Labour submitted its report in 2002 recommending that multiple labour laws at the Central level be codified into 4 or 5 Labour Codes.",
+        "Statement 2 is incorrect: Although discussions were held, no serious initiative or speedy implementation was taken in this direction during the period from 2004 to 2014.",
+        "Conclusion: Only statement 1 is correct."
+      ],
+      "keyTakeaway": "Second National Commission on Labour (2002) laid the conceptual foundation for codifying multiple laws into 4-5 codes.",
+      "trapAlert": "Watch out for statements claiming immediate or continuous legislative follow-up across successive governments without gaps.",
+      "memoryTrick": "2002 Commission report -> 2004-2014 stagnation -> post-2014 fast-tracking."
+    },
+    {
+      "id": "IR_PDF_1796395886997_0_2",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Pre-legislative Consultative Policy and Tripartite Discussions (p.1-7)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the consultative process adopted for the formulation of the new Labour Codes:\n1. The Ministry of Labour and Employment uploaded all draft Labour Codes on its website as part of the Government's pre-legislative consultative policy.\n2. Between 2015 and 2019, the Ministry organized 9 tripartite discussions involving Central Trade Unions, Employers' Associations, and State Government representatives.\n3. All four Labour Code Bills were examined by the Parliamentary Standing Committee before final enactment.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Ministry uploaded all draft codes on its website for public and stakeholder consultation under pre-legislative policy.",
+        "Statement 2 is correct: 9 tripartite discussions were organized between 2015 and 2019 inviting Central Trade Unions, Employers' Associations, and State Government representatives.",
+        "Statement 3 is correct: All four Bills were examined by the Parliamentary Standing Committee which gave its recommendations.",
+        "Conclusion: All three statements are correct."
+      ],
+      "keyTakeaway": "Extensive tripartite dialogue (9 sessions, 2015-2019) and Parliamentary Standing Committee review preceded the labour codes.",
+      "trapAlert": "UPSC frequently falsely claims that major labour bills are passed bypassing tripartite consultations or parliamentary committees.",
+      "memoryTrick": "9 Tripartite meets (2015-19) + Web draft upload + Standing Committee review."
+    },
+    {
+      "id": "IR_PDF_1796395886998_0_3",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Shramev Jayate Scheme and Universal Account Number (UAN) (p.1-7)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the 'Shramev Jayate' scheme launched in October 2014:\n1. The scheme aimed to accord national importance to workers, equating the power of 'Shramev Jayate' with 'Satyamev Jayate'.\n2. It introduced the Universal Account Number (UAN) to provide portability, enabling workers to securely withdraw their provident fund from anywhere.\n3. It completely abolished the inspector system, replacing the role of an inspector with that of an advisor and facilitator for workers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Launched on 16th October 2014, workers were termed 'Nation Builders' and 'Shramev Jayate' was equated in power to 'Satyamev Jayate'.",
+        "Statement 2 is correct: Workers were given the benefit of portability through UAN for secure PF withdrawals from anywhere.",
+        "Statement 3 is correct: The role of the inspector was transformed from a punitive enforcer to an advisor and facilitator, removing traditional 'inspector raj'.",
+        "Conclusion: All statements are correct."
+      ],
+      "keyTakeaway": "Shramev Jayate (Oct 2014) introduced UAN portability and transformed inspectors into facilitators.",
+      "trapAlert": "Do not confuse inspector reform with complete abolition of labor inspection; the role was redefined to 'advisor and facilitator'.",
+      "memoryTrick": "October 2014 = Shramev Jayate + UAN portability + Facilitator Inspector."
+    },
+    {
+      "id": "IR_PDF_1796395904713_1_0",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Pradhan Mantri Shram Yogi Man Dhan Yojana and Social Security (p.8-14)",
+      "difficulty": "Medium",
+      "question": "With reference to the social security initiatives for unorganized workers as highlighted in recent labour reforms, consider the following statements:\n1. The Pradhan Mantri Shram Yogi Man Dhan Yojana provides for a guaranteed pension benefit of Rs 3,000 per month upon the worker reaching the age of 60.\n2. The benefits of the four new Labour Codes are exclusively restricted to workers registered in the organized industrial sector.\n3. The overarching vision includes extending Employees' Provident Fund (EPF), Employees' Pension Scheme (EPS), and medical benefits to workers across sectors.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: The Pradhan Mantri Shram Yogi Man Dhan Yojana provides a pension benefit of Rs 3,000 per month after reaching the age of 60 for old age workers of the unorganized sector.",
+        "Statement 2 is incorrect: The benefits of the four new Labour Codes are explicitly designed to be available to workers of both organized and unorganized sectors.",
+        "Statement 3 is correct: EPF, EPS, and medical coverage under Employees' Insurance are intended to be accessible broadly, integrating unorganized and organized workers into formal social security nets."
+      ],
+      "keyTakeaway": "Extension of social security safety nets like EPF, EPS, and pension schemes (PMSYM) to unorganized sector workers.",
+      "trapAlert": "Assuming modern labour codes only apply to factories and the organized sector.",
+      "memoryTrick": "PMSYM: Pensioner at 60 gets 3K; Codes cover both organized and unorganized."
+    },
+    {
+      "id": "IR_PDF_1796395904713_1_1",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Statutory Amendments in Gratuity, Wages, and Maternity Benefits (p.8-14)",
+      "difficulty": "Hard",
+      "question": "Consider the following milestones and statutory amendments regarding labour welfare in India:\n1. The ceiling limit of gratuity was increased from Rs 10 Lakhs to Rs 20 Lakhs with effect from 29.03.2018.\n2. The Payment of Wages Act was amended on 16.02.2017 to enable the payment of wages to employees strictly via cheques or direct bank account credit.\n3. The Maternity Benefit Amendment Act, 2017 increased paid maternity leave from 12 weeks to 26 weeks, effective from 01.04.2017.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The ceiling limit of gratuity was enhanced to Rs 20 Lakhs on 29.03.2018.",
+        "Statement 2 is correct: Amendments to the Payment of Wages Act on 16.02.2017 legally enabled digital and bank/cheque-based wage disbursements.",
+        "Statement 3 is correct: The Maternity Benefit Amendment Act, 2017 (effective 01.04.2017) extended paid maternity leave from 12 to 26 weeks."
+      ],
+      "keyTakeaway": "Familiarity with exact dates and statutory limits for gratuity ceiling, digital wage payments, and maternity leave enhancements.",
+      "trapAlert": "Confusing the effective dates of the Maternity Benefit Amendment or Gratuity ceiling revision.",
+      "memoryTrick": "Gratuity doubled to 20L in 2018; Maternity leave more than doubled to 26 weeks in 2017."
+    },
+    {
+      "id": "IR_PDF_1796395904714_1_2",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Codification of Labour Laws and Amalgamation Framework (p.8-14)",
+      "difficulty": "Hard",
+      "question": "Regarding the historical codification of 29 central labour laws into 4 distinct Labour Codes, consider the following statements:\n1. The Code on Wages amalgamates 4 separate labour laws to secure the universal right to minimum wages.\n2. The Social Security Code amalgamates 13 labour laws, focusing exclusively on occupational safety.\n3. The Occupational Safety, Health and Working Conditions Code, 2020 consolidates 13 laws relating to factory and workplace safety.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: The Wage Code amalgamates 4 laws to ensure minimum wage rights for workers.",
+        "Statement 2 is incorrect: The Social Security Code amalgamates 9 laws (not 13), and focuses on social security rather than exclusively on occupational safety.",
+        "Statement 3 is correct: The Occupational Safety, Health and Working Conditions Code, 2020 amalgamates 13 laws."
+      ],
+      "keyTakeaway": "Exact amalgamation counts: Wage Code (4 laws), Social Security Code (9 laws), OSH Code (13 laws), IR Code (3 laws). Total = 29 laws into 4 codes.",
+      "trapAlert": "Swapping the number of laws amalgamated under the Social Security Code and OSH Code.",
+      "memoryTrick": "Wage-4, Social Security-9, OSH-13, IR-3 (Sum = 29)."
+    },
+    {
+      "id": "IR_PDF_1796395904715_1_3",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Floor Wage, Minimum Wage Criteria, and Regional Disparity (p.8-14)",
+      "difficulty": "Medium",
+      "question": "Consider the following provisions related to the Minimum Wages framework under the recent labour code reforms:\n1. The concept of 'floor wage' has been introduced to address and remove regional disparities in minimum wages across the country.\n2. The determination of minimum wages is structured around objective criteria such as the skill level of workers and the geographical area.\n3. Minimum wages are statutorily mandated to be reviewed and revised in every 3 years.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Floor wage is introduced to curb regional disparities in wage fixation.",
+        "Statement 2 is correct: Skill level and geographical area form the core criteria for determining minimum wages.",
+        "Statement 3 is incorrect: Minimum wages are mandated to be reviewed in every 5 years, not 3 years."
+      ],
+      "keyTakeaway": "Floor wage mechanism prevents wage racing-to-the-bottom; minimum wage review period is 5 years.",
+      "trapAlert": "Confusing the 5-year review cycle with a 3-year cycle.",
+      "memoryTrick": "Review cycle = 5 fingers (5 years); Floor wage fights regional gaps."
+    },
+    {
+      "id": "IR_PDF_1796395904716_1_4",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Shift from Inspector Raj to Facilitator and Web-based Inspection (p.8-14)",
+      "difficulty": "Medium",
+      "question": "With a view to transforming the compliance environment and promoting Ease of Doing Business, the Government introduced key changes to enforcement mechanisms. Consider the following statements:\n1. Traditional 'Inspector Raj' has been overhauled by designating inspectors as 'inspector-cum-facilitators'.\n2. Inspections are conducted through a transparent, random web-based inspection system utilizing IT-enabled infrastructure.\n3. Physical discretionary inspections by local inspectors without digital tracking have been mandated for all establishments.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Inspectors are reoriented as 'inspector-cum-facilitator' to build trust rather than harassment.",
+        "Statement 2 is correct: Transparency and accountability are ensured via random web-based IT-enabled inspection systems.",
+        "Statement 3 is incorrect: Discretionary physical inspections are discouraged in favor of transparent, algorithmic, and web-based randomized inspections."
+      ],
+      "keyTakeaway": "Inspector-cum-facilitator model and random web-based IT inspections replace the punitive Inspector Raj.",
+      "trapAlert": "Assuming traditional discretionary physical inspections remain the primary inspection mode.",
+      "memoryTrick": "Inspector + Facilitator + Web-based = Transparent Ease of Doing Business."
+    },
+    {
+      "id": "IR_PDF_1796395904719_1_8",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Wage Act Thresholds and Equal Remuneration (p.8-14)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding wage ceilings and remuneration rights under recent Indian labour amendments:\n1. The wage ceiling under the Payment of Wages Act was increased to Rs. 24,000 per month effective from 28.08.2017.\n2. The principle of equal remuneration for male and female workers has been statutorily extended for the first time to approximately 40 crore unorganized sector workers.\n3. The statutory right to minimum wages under the Wage Code covers around 50 crore workers across both organized and unorganized sectors.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Payment of Wages Act wage ceiling was raised from Rs. 18,000 to Rs. 24,000 on 28.08.2017.",
+        "Statement 2 is correct: Equal remuneration rights were explicitly extended to cover ~40 crore unorganized workers for the first time.",
+        "Statement 3 is correct: Wage security, social security, and minimum wage guarantees extend to ~50 crore workers across organized and unorganized sectors."
+      ],
+      "keyTakeaway": "Key labour statistics: Wage ceiling at Rs 24,000 (from 28.08.2017); 50 crore total workers covered; 40 crore unorganized workers given equal remuneration rights.",
+      "trapAlert": "Confusing the 40 crore unorganized worker figure for equal pay with the 50 crore total worker coverage figure.",
+      "memoryTrick": "Ceiling 24K; 50 crore total protected; 40 crore unorganized equal pay."
+    },
+    {
+      "id": "IR_PDF_1796395932523_2_0",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Social Security Code, 2020 and ESIC Expansion (p.15-21)",
+      "difficulty": "Hard",
+      "question": "With reference to the expansion of the Employees' State Insurance Corporation (ESIC) framework under the Social Security Code, 2020, consider the following statements:\n1. The ESIC coverage has been expanded from the existing 566 districts to cover all 740 districts across the country.\n2. Mandatory registration with ESIC has been extended to all institutions working in hazardous areas, even if a single worker is engaged.\n3. The statutory provisions exclude platform and gig workers engaged in new technologies from availing ESIC benefits.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The text explicitly mentions the expansion of ESIC hospitals, dispensaries, and branches from 566 districts to all 740 districts.",
+        "Statement 2 is correct: Under the new provisions, even if a single worker is engaged in hazardous work, he would be given ESIC benefits, and institutions working in hazardous areas must compulsorily register with ESIC.",
+        "Statement 3 is incorrect: Platform and gig workers engaged in new technology have specifically been provided the opportunity to join ESIC under the new provisions.",
+        "Therefore, only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "ESIC coverage under the Social Security Code, 2020 covers all 740 districts and includes platform/gig workers and single workers in hazardous units.",
+      "trapAlert": "UPSC often uses absolute terms or exclusions (like excluding gig workers) to trick aspirants regarding progressive social security extensions.",
+      "memoryTrick": "ESIC 740 districts: All districts covered, single hazardous worker included, gig workers welcomed."
+    },
+    {
+      "id": "IR_PDF_1796395932524_2_1",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Fixed Term Employment and Gratuity Provisions (p.15-21)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding the provisions for Fixed Term Employees under the new labour framework:\n1. Fixed-term employees are entitled to the same social security benefits as permanent employees.\n2. The requirement of minimum service duration has been completely removed for the payment of gratuity in the case of fixed term employees.\n3. Employers employing more than 10 workers are mandatorily required to report vacancies online.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Employees engaged on a fixed term are legally entitled to receive the same social security benefits as permanent employees.",
+        "Statement 2 is correct: The requirement of minimum service has been explicitly removed for the payment of gratuity in case of fixed term employees.",
+        "Statement 3 is incorrect: The text states that employers employing more than 20 workers (not 10) are mandatorily required to report vacancies online.",
+        "Thus, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Fixed-term employees enjoy parity with permanent staff on social security and have zero minimum service criteria for gratuity.",
+      "trapAlert": "Numerical thresholds like '20 workers' are frequently altered to '10 workers' in UPSC exams.",
+      "memoryTrick": "Fixed-term gratuity: NO minimum service. Vacancy reporting: >20 workers."
+    },
+    {
+      "id": "IR_PDF_1796395932525_2_2",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Occupational Safety, Health and Working Conditions Code, 2020 (Inter-State Migrant Workers) (p.15-21)",
+      "difficulty": "Hard",
+      "question": "Regarding the reforms introduced for Inter-State Migrant Workers under the Occupational Safety, Health and Working Conditions Code, 2020, consider the following statements:\n1. Only workers appointed directly through a licensed contractor are legally recognized as Inter-State Migrant Workers under the new Code.\n2. Workers are now empowered to self-register as Inter-State Migrant Workers on the national portal to acquire a legal identity.\n3. Employers are mandated to provide an annual travelling allowance to an Inter-State Migrant Worker for a to-and-fro journey to their native place.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is incorrect: Under older acts (like the 1979 Act), only workers appointed by a contractor were recognized. The new Code comprehensively addresses this anomaly, allowing self-registration.",
+        "Statement 2 is correct: Workers can now register themselves as Inter-State Migrant Workers on the national portal to attain a legal identity for social security schemes.",
+        "Statement 3 is correct: A statutory provision mandates employers to provide travelling allowance annually to an Inter-State Migrant Worker for to-and-fro travel.",
+        "Therefore, statements 2 and 3 are correct."
+      ],
+      "keyTakeaway": "Inter-State Migrant Workers can now self-register on national portals and are entitled to annual travel allowance by employers.",
+      "trapAlert": "Failing to note the historical shift from contractor-only dependency to self-registration is a major trap.",
+      "memoryTrick": "Migrant workers: Self-register on portal + Annual travel allowance."
+    },
+    {
+      "id": "IR_PDF_1796395932526_2_3",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "OSH Code, 2020: Leave Entitlement and Welfare Provisions (p.15-21)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements concerning welfare and leave provisions under the Occupational Safety, Health and Working Conditions Code, 2020:\n1. The threshold for earned leave eligibility has been reduced from 240 days to 180 days of work in a year.\n2. Employers are mandated to provide free annual health check-ups for workers.\n3. Female workers are restricted from working during night shifts across all establishments to ensure their absolute safety.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Instead of 240 days, now if a worker has worked for 180 days, they are entitled to one-day leave for every 20 days of work done.",
+        "Statement 2 is correct: Providing mandatory, free annual health check-ups of workers by employers is a statutory feature of the OSH Code.",
+        "Statement 3 is incorrect: Women have been given the right to work at night with their consent, accompanied by adequate safety and facility arrangements by the employer, rather than being blanketly restricted.",
+        "Thus, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Earned leave threshold is lowered to 180 days, annual health checkups are mandatory, and night shifts for women are permissible with consent and security.",
+      "trapAlert": "UPSC often tests paternalistic bans versus empowering provisions (like voluntary night shifts for women with safety measures).",
+      "memoryTrick": "Leave: 180 days threshold. Women: Night work allowed with consent."
+    },
+    {
+      "id": "IR_PDF_1796395932527_2_4",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Universal Account Number and Database Integration (p.15-21)",
+      "difficulty": "Moderate",
+      "question": "With respect to the administrative mechanisms and portability features introduced under the new Labour Codes, consider the following statements:\n1. An Aadhaar-based Universal Account Number (UAN) is established to ensure seamless portability across ESIC, EPFO, and unorganized sector schemes.\n2. A national database for unorganized sector workers is mandated through registration on a designated portal.\n3. The statutory framework abolishes the construction cess fund for migrant building workers moving between States.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: An Aadhaar-based Universal Account Number (UAN) is instituted to ensure seamless portability for ESIC, EPFO, and unorganized sector workers.",
+        "Statement 2 is correct: A national database of unorganized sector workers is created via registration on the portal.",
+        "Statement 3 is incorrect: For building and construction workers moving from one State to another, benefits from the Building and other Construction Workers' Cess fund continue to be provided, not abolished.",
+        "Therefore, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Aadhaar-based UAN ensures portability across ESIC, EPFO, and unorganized databases while maintaining construction cess worker benefits across States.",
+      "trapAlert": "Watch out for statements claiming abolition of welfare cess funds; they are preserved and made portable.",
+      "memoryTrick": "UAN = Aadhaar-based portability for ESIC, EPFO & Unorganized workers."
+    },
+    {
+      "id": "IR_PDF_1796395932528_2_5",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Amalgamation of Labour Laws and Maternity Benefits (p.15-21)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the amalgamation of labour laws and statutory amendments concerning women workers:\n1. The Social Security Code has amalgamated 9 distinct labour laws to provide comprehensive coverage including insurance, pension, and gratuity.\n2. The Maternity Benefit Act was amended in 2017 to increase paid maternity leave from 12 weeks to 26 weeks.\n3. Crèche facilities have been made mandatory in all establishments having 20 or more workers under the amended statutory framework.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Central Government has amalgamated 9 labour laws into the Social Security Code to secure workers' rights.",
+        "Statement 2 is correct: The Maternity Benefit Act was indeed amended in 2017, increasing paid maternity leave from 12 to 26 weeks.",
+        "Statement 3 is incorrect: Mandatory crèche facility is required in all establishments having 50 or more workers (not 20 or more).",
+        "Thus, statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Social Security Code amalgamates 9 laws; 2017 Maternity amendment provides 26 weeks leave and mandatory crèche for establishments with 50+ workers.",
+      "trapAlert": "Confusing the crèche threshold of 50 workers with other industrial act thresholds (like 20 workers) is a standard trap.",
+      "memoryTrick": "Maternity: 26 weeks leave, 50+ workers trigger mandatory crèche."
+    },
+    {
+      "id": "IR_PDF_1796396052319_4_0",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Universalization of Social Security and EPFO/ESIC Expansion under Labour Codes (p.29-36)",
+      "difficulty": "Hard",
+      "question": "With reference to the structural changes introduced under the Labour Codes regarding social security institutions, consider the following statements:\n1. The Employees' Provident Fund Organisation (EPFO) coverage framework under the new provisions extends mandatory applicability to establishments employing 20 or more workers, while incorporating schemes directed at gig and platform workers.\n2. The Employees' State Insurance Corporation (ESIC) scheme applicability has been progressively expanded across all districts nationwide (741 districts), moving beyond its historical presence in select notified districts.\n3. Voluntary coverage under ESIC is strictly restricted to hazardous or life-threatening occupations and excludes plantation workers and their employers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: EPFO frameworks under the codes maintain threshold norms for standard establishments (typically 20 or more workers) while incorporating social security provisions for gig and platform workers.",
+        "Statement 2 is correct: ESIC geographical coverage has expanded across all 741 districts of India, extending social security benefits nationwide.",
+        "Statement 3 is incorrect: Voluntary coverage under ESIC includes provisions for agreement of employers and workers below worker thresholds, and plantation owners have specific options rather than being restricted solely to hazardous occupations.",
+        "Conclusion: Only statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "The new Labour Codes emphasize the universalization of social security by extending EPFO and ESIC networks pan-India and incorporating gig, platform, and unorganised sector workers.",
+      "trapAlert": "Aspirants often assume voluntary coverage under social security statutes is completely abolished, missing out on provisions for voluntary registration and unorganised/platform worker inclusions.",
+      "memoryTrick": "EPFO/ESIC expansion: Pan-India (741 districts) + Gig/Platform inclusion."
+    },
+    {
+      "id": "IR_PDF_1796396052321_4_2",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Skill Upgradation and Reskilling Frameworks under Labour Reforms (p.29-36)",
+      "difficulty": "Moderate",
+      "question": "Regarding the modern workforce development and skill enhancement initiatives highlighted in the context of recent Indian labour reforms, which of the following mechanisms is explicitly integrated to support displaced or transitioning workers?\n1. Institutionalized re-skilling and up-skilling programs to re-align worker competencies with emerging industrial requirements.\n2. Mandatory severance packages entirely financed by central budgetary allocations without employer liabilities.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Re-skilling and up-skilling frameworks are emphasized to ensure that workers rendered vulnerable due to technological shifts or market changes are equipped with modern competencies.",
+        "Statement 2 is incorrect: Severance and re-skilling funds (such as reskilling funds linked to retrenchment) involve employer contributions (like a specified multiple of wages) rather than being entirely financed by central budgetary allocations.",
+        "Conclusion: Only statement 1 is correct."
+      ],
+      "keyTakeaway": "Labour reforms couple social security with structured re-skilling and continuous capability building for workers.",
+      "trapAlert": "Assuming state funding covers all private sector worker transitions without employer liability.",
+      "memoryTrick": "Reskilling + Up-skilling = Industry-aligned workforce agility."
+    },
+    {
+      "id": "IR_PDF_1796396052327_4_8",
+      "subjectId": "ir_labour",
+      "subject": "Industrial Relations, Labour Codes & Social Security",
+      "shortSubject": "IR & Labour",
+      "topic": "Administrative Reach and District-Level Implementation of ESIC (p.29-36)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the geographical and institutional expansion of the Employees' State Insurance (ESI) scheme:\n1. The expansion targets implementation across all districts of India, transforming the scheme from a localized industrial urban benefit into a nationwide social security safety net.\n2. Voluntary registration provisions allow employers and workers in establishments falling below statutory thresholds to opt into the ESI scheme.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 only",
+        "Both 1 and 2",
+        "Neither 1 nor 2"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: The ESI scheme's administrative outreach has been scaled to cover all districts across India (reaching all 741 districts).",
+        "Statement 2 is correct: Voluntary coverage frameworks allow smaller establishments below the mandatory employee threshold to participate upon mutual agreement of employers and employees.",
+        "Conclusion: Both statements are correct."
+      ],
+      "keyTakeaway": "ESIC expansion combines pan-India geographical coverage with flexible voluntary enrollment provisions for smaller enterprises.",
+      "trapAlert": "Assuming ESIC is strictly mandatory and leaves no scope for voluntary adoption by small enterprises.",
+      "memoryTrick": "ESIC = Pan-India (All Districts) + Voluntary options for small units."
     }
   ],
   "flashcards": [
