@@ -3,7 +3,7 @@
   "subjectName": "Accounting, Auditing & Insurance",
   "shortName": "Accounts & Ins",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "AA001",
@@ -804,6 +804,30 @@
       "keyTakeaway": "Ind AS = IFRS-converged (notified by MCA for listed & ≥₹250 Cr net worth firms); NFRA (Sec 132, Companies Act 2013) oversees audit quality.",
       "trapAlert": "Thinking ICAI alone notifies Ind AS legally—ICAI drafts them, NFRA reviews, and MCA notifies them under the Companies Act.",
       "memoryTrick": "Draft=ICAI | Oversee=NFRA (Sec 132) | Notify=MCA | Threshold=Listed / ≥₹250 Cr."
+    },
+    {
+      "id": "AC_PDF_1796388315388_16_8",
+      "subjectId": "accounts_audit",
+      "subject": "Accounting, Auditing & Insurance",
+      "shortSubject": "Accounts & Ins",
+      "topic": "Comptroller and Auditor General (CAG) Functions (p.500-530)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Comptroller and Auditor General (CAG) of India:\n1. The CAG audits and submits reports relating to the accounts of the Union to the President, who shall cause them to be laid before each House of Parliament.\n2. The CAG's duties and powers flow directly and exclusively from the Constitution of India without any parliamentary legislation.\n3. The CAG is eligible for further office under the Government of India or of any State after retirement from office.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Under Article 151, CAG submits Union audit reports to the President, who lays them before Parliament.",
+        "Statement 2 is incorrect: While Article 149 outlines general duties, CAG powers and detailed functions are largely governed and regulated by Parliament through the CAG (Duties, Powers and Conditions of Service) Act, 1971, not solely from constitutional text.",
+        "Statement 3 is incorrect: Under Article 148(4), the CAG is barred from holding any further office under the Government of India or any State after retirement."
+      ],
+      "keyTakeaway": "CAG cannot hold any government office post-retirement, and statutory powers flow from the 1971 Parliamentary Act.",
+      "trapAlert": "UPSC often states that all CAG powers flow directly from the Constitution, ignoring the 1971 Act.",
+      "memoryTrick": "CAG is retired permanently—no post-retirement government jobs allowed!"
     }
   ],
   "flashcards": [
