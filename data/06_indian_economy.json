@@ -3,7 +3,7 @@
   "subjectName": "Indian Economy & Fiscal Policy",
   "shortName": "Economy",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "EC001",
@@ -404,6 +404,79 @@
       "keyTakeaway": "1st FYP = Harrod-Domar (Agri); 2nd FYP = Mahalanobis (Heavy Industry); NITI Aayog (Jan 2015) = Executive think-tank, NO fund allocation power (Finance Ministry allocates funds).",
       "trapAlert": "Calling NITI Aayog a constitutional/statutory body or giving it fund-allocation authority.",
       "memoryTrick": "1st=Harrod-Domar | 2nd=Mahalanobis | NITI Aayog = Executive Think-Tank (No Funds)."
+    },
+    {
+      "id": "EC_PDF_1796383877103_2_9",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Economic History and Stagnation in Pre-Colonial India (p.81-120)",
+      "difficulty": "Hard",
+      "question": "Which of the following best characterizes the structural economic conditions of 18th-century India prior to complete British consolidation, as highlighted in modern historical economic analyses?\n1. A thriving internal and foreign trade coexisted alongside an overall agrarian and technological stagnation in the broader economy.\n2. The fiscal crisis of the state was exacerbated by the 'jagirdari crisis', where agricultural surplus was insufficient to meet the demands of a proliferating class of mansabdars.\n3. Massive inflows of bullion from European traders completely modernized and industrialized traditional Indian manufacturing sectors.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: While trade (both internal and foreign) continued and prospered, the wider economy suffered from technological stagnation and backwardness.",
+        "Statement 2 is correct: The jagirdari crisis was fundamentally an economic and administrative crisis caused by declining agricultural revenues and an over-expansion of office-holders (mansabdars) chasing a shrinking surplus.",
+        "Statement 3 is incorrect: European trade did not modernize or industrialize traditional Indian manufacturing; instead, it drained wealth and perpetuated traditional handicraft structures until colonial de-industrialization set in."
+      ],
+      "keyTakeaway": "Dual nature of 18th-century Indian economy (active trade vs. agrarian stagnation) and the mechanics of the jagirdari crisis.",
+      "trapAlert": "Avoid assuming European trade inflow led to indigenous industrial modernization; it acted as a precursor to economic subordination.",
+      "memoryTrick": "Trade prospered + Economy stagnated = 18th Century paradox."
+    },
+    {
+      "id": "EC_PDF_1796384267697_12_8",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Planning and Economic Development Models in Nationalist Thought (p.483-522)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding economic planning and industrialization perspectives within the Indian national movement:\n1. Subhas Chandra Bose was deeply impressed by Soviet economic development and strongly advocated for state-owned, state-controlled comprehensive industrialization and a national planning commission.\n2. Mahatma Gandhi advocated for the revival of the rural economy, cottage industries, and the abolition of large-scale labor-saving machinery where labor is abundant.\n3. Both Jawaharlal Nehru and Mahatma Gandhi shared identical views on the supremacy of the modern industrial State as the primary instrument for human elevation and reform.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Bose was impressed by Soviet rapid industrialization and advocated a comprehensive scheme of industrial development under state ownership and control, including a planning commission.",
+        "Statement 2 is correct: Gandhi called for reviving the rural economy and opposed large-scale mechanization that threw thousands out of work into starvation.",
+        "Statement 3 is incorrect: Nehru believed in the powers of the modern State to reform society, whereas Gandhi was sceptical of State power, trusting individual conscience and village self-sufficiency.",
+        "Conclusion: Statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "Bose and Nehru favored state-led industrial planning, whereas Gandhi stood for decentralised rural cottage economies and moral self-regulation.",
+      "trapAlert": "Do not confuse Gandhi's economic philosophy with state socialism or rapid heavy industrialization.",
+      "memoryTrick": "Bose/Nehru = State planning & industrialization; Gandhi = Village self-sufficiency & cottage industries."
+    },
+    {
+      "id": "EC_PDF_1796384511905_18_4",
+      "subjectId": "economy",
+      "subject": "Indian Economy & Fiscal Policy",
+      "shortSubject": "Economy",
+      "topic": "Nehruvian Economic Planning and Mixed Economy Model (p.724-764)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the economic philosophy and planning framework under Jawaharlal Nehru:\n1. Nehru firmly championed a 'mixed economy' model that combined elements of capitalist and socialist systems, keeping agriculture and trade largely in private hands.\n2. The State exclusively took direct control of key heavy industries, provided industrial infrastructure, and regulated trade.\n3. Critics and subsequent analysts pointed out that Nehruvian planning displayed an unmistakable 'urban bias' and wrongly prioritized heavy industry over agriculture.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Nehru opted for a mixed economy blending capitalism and socialism, leaving most agriculture and trade in private hands.",
+        "Statement 2 is correct: The State assumed control of key heavy industries, built infrastructure, and regulated trade.",
+        "Statement 3 is correct: Economic critiques highlight that the strategy possessed an urban bias and subordinated agricultural priority to industrialization."
+      ],
+      "keyTakeaway": "Nehru's mixed economy, state control of heavy industries, and the urban/industrial bias critique.",
+      "trapAlert": "Do not think mixed economy meant state control of all sectors; agriculture and trade remained mostly private.",
+      "memoryTrick": "Mixed Economy = Private Agri/Trade + State Heavy Industry + Urban Industrial Bias."
     }
   ],
   "flashcards": [
