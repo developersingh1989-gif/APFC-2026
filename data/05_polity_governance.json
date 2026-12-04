@@ -3,7 +3,7 @@
   "subjectName": "Governance & Constitution of India",
   "shortName": "Polity",
   "version": "2026.1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "questions": [
     {
       "id": "PO001",
@@ -656,6 +656,177 @@
       "keyTakeaway": "Tenth Schedule distinguishes between Independents (disqualified immediately upon joining a party) and Nominated members (allowed 6 months to join a party). Splits are no longer protected post-91st Amendment.",
       "trapAlert": "Do not confuse the 6-month rule: it applies to *nominated* members joining a party, NOT to independent members.",
       "memoryTrick": "Independent = Zero days to join a party. Nominated = 6 months window. Split = Deleted by 91st Amendment."
+    },
+    {
+      "id": "PO_PDF_1796383877098_2_8",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Evolution and Company Rule Transition (p.81-120)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the evolution of British paramountcy and administrative transitions in India:\n1. The Mughal Emperor Shah Alam II granted the Diwani of Bengal, Bihar, and Orissa to the East India Company in perpetuity following the Treaty of Allahabad (1765).\n2. By 1803, after the defeat of Daulat Rao Scindia, the Mughal emperor accepted the protection of the English, effectively reducing the imperial throne to a pensioned institution.\n3. The British imperial expansion shifted decisively toward Asia and Africa (the 'second empire') following the Peace of Paris in 1783.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Shah Alam II issued a farman granting the Diwani of Bengal, Bihar, and Orissa in perpetuity to the Company in August 1765.",
+        "Statement 2 is correct: In 1803, after Scindia's defeat, the Mughal emperor accepted British protection, becoming pensioners of the English.",
+        "Statement 3 is correct: British imperial history periodisation marks the 'second empire' beginning around 1783 (Peace of Paris) with a eastward swing toward Asia and Africa."
+      ],
+      "keyTakeaway": "Key milestones in British imperial transition, the Diwani grant, and Mughal dependency.",
+      "trapAlert": "UPSC tests chronological anchors like the Peace of Paris (1783) and Treaty of Allahabad (1765) as turning points.",
+      "memoryTrick": "Allahabad (1765) = Diwani granted; 1803 = Emperor becomes pensioner; 1783 = Second Empire begins."
+    },
+    {
+      "id": "PO_PDF_1796384012579_5_9",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Evolution and Proclamations (p.202-241)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Queen’s Proclamation of 1858:\n1. It formally ended the East India Company's rule and transferred the governance of India directly to the British Crown.\n2. It explicitly reaffirmed the policy of aggressive territorial expansion and doctrine of lapse to consolidate British administrative control.\n3. It promised equal and impartial protection under the law to all Indians, alongside equal opportunities in government services irrespective of race or creed.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Government of India Act 1858, accompanied by the Queen's Proclamation, ended Company rule and vested governance directly in the British Crown.",
+        "Statement 2 is incorrect: The Proclamation categorically declared the end of the era of annexations and expansion, promising respect for the rights of native princes.",
+        "Statement 3 is correct: The Proclamation promised equal and impartial legal protection and equal opportunities in public services without discrimination of race or creed.",
+        "Thus, statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "The Queen's Proclamation (1858) signaled a shift from aggressive annexation to Crown paramountcy and formal legal equality promises.",
+      "trapAlert": "Statement 2 directly contradicts the text: the era of annexations officially ended with the Queen's Proclamation.",
+      "memoryTrick": "1858 Proclamation = Crown rule + No more annexations + Equal opportunity promise."
+    },
+    {
+      "id": "PO_PDF_1796384049694_7_9",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Reforms & Legislative Councils (p.282-321)",
+      "difficulty": "Hard",
+      "question": "Consider the following features regarding the evolution of legislative councils up to the early 20th century as evaluated by Indian nationalists:\n1. The Charter Act of 1853 provided for the addition of six members to the Governor-General's council for legislative purposes, partially meeting early reform demands.\n2. Early nationalists consistently demanded a majority of elected Indians in the councils and effective control over the budget, including the power to vote upon and amend it.\n3. The British intended the councils to incorporate vocal Indian leaders to let off 'political steam' while keeping the councils structurally impotent against official control.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The Charter Act of 1853 did indeed add six members for legislative purposes, partially conceding early nationalist/merchant demands for council expansion.",
+        "Statement 2 is correct: Nationalists fiercely criticized the 1892 Act and subsequently raised their demands to insist on an elected Indian majority and real budgetary control.",
+        "Statement 3 is correct: Historical analysis confirms that the British viewed expanded councils as a 'safety valve' or a means to let off political steam while retaining absolute ultimate authority.",
+        "Conclusion: All three statements are correct."
+      ],
+      "keyTakeaway": "Legislative councils under colonial rule were designed as safety valves, which Indian nationalists continually sought to transform into sovereign representative bodies.",
+      "trapAlert": "UPSC multi-statement questions combining legal history and nationalist critique require verifying both structural acts and political intent.",
+      "memoryTrick": "1853 Charter = First legislative addition; Councils = Safety valve vs Nationalists' budget control demand."
+    },
+    {
+      "id": "PO_PDF_1796384181895_11_8",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Provisions & Emergency/Governor Powers (GoI Act 1935) (p.443-482)",
+      "difficulty": "Hard",
+      "question": "With reference to the distribution of legislative powers and executive controls under the Government of India Act, 1935, consider the following statements:\n1. The Act introduced three legislative lists: Federal, Provincial, and Concurrent.\n2. Residuary legislative powers under the 1935 Act were automatically vested exclusively in the Provincial legislatures.\n3. The Governor-General retained overarching emergency powers, including the authority to restore budget cuts made by the federal legislature and promulgate ordinances independently.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The 1935 Act formalized a tripartite division of legislative powers into Federal, Provincial, and Concurrent lists.",
+        "Statement 2 is incorrect: Unlike modern Indian federal design where residuary powers lie with the Centre, under the 1935 Act, residuary powers did not belong to provinces; they were vested entirely in the Governor-General.",
+        "Statement 3 is correct: The Governor-General held expansive residuary and emergency powers, including restoring legislative budget cuts and enacting ordinances."
+      ],
+      "keyTakeaway": "Under the GoI Act 1935, residuary powers rested with the Governor-General, unlike the present Indian Constitution where they rest with Parliament.",
+      "trapAlert": "A common trap is assuming residuary powers under colonial Acts were given to local elected provinces or federal assemblies. They were retained by the British Governor-General.",
+      "memoryTrick": "1935 Act Residuary Powers = Governor-General (not provinces or assembly)."
+    },
+    {
+      "id": "PO_PDF_1796384267686_12_6",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Gandhian Political Philosophy and Local Self-Government (p.483-522)",
+      "difficulty": "Moderate",
+      "question": "Consider the following statements regarding Mahatma Gandhi's vision of governance and the State:\n1. Gandhi envisaged a stateless society or a decentralised order composed of ever-widening, never-ascending village republics operating as self-sufficient panchayats.\n2. Gandhi strongly favored large-scale mechanization and capital-intensive heavy industries across all sectors to eliminate rural poverty rapidly.\n3. According to Gandhi, economic issues and basic tenets of truth and non-violence should form the bedrock of community life, rendering massive standing police and military forces unnecessary.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Gandhi's political ideal was an oceanic circle of ever-widening, never-ascending village republics where the basic unit is an autonomous village panchayat.",
+        "Statement 2 is incorrect: Gandhi was explicitly against large-scale industrialization and labor-saving heavy mechanization where hands were abundant, warning it causes mass unemployment.",
+        "Statement 3 is correct: Gandhi believed a society based on non-violence and self-regulation would be peaceful and not require grandiose armies or repressive police forces.",
+        "Conclusion: Statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Gandhi's model of decentralized village self-sufficiency stands in contrast to centralized state-led industrialization.",
+      "trapAlert": "Aspirants often assume national leaders like Gandhi and Nehru shared identical views on heavy industrialization; Gandhi opposed large-scale mechanization.",
+      "memoryTrick": "Gandhi = Village republics + Anti-heavy mechanization + Self-regulation; Nehru = Heavy industry + Modern State power."
+    },
+    {
+      "id": "PO_PDF_1796384511875_18_1",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Evolution of India's Foreign Policy and Non-Alignment (p.724-764)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the origins of India's Non-Aligned Movement (NAM) and foreign policy:\n1. The term 'non-alignment' gained currency in the post-Bandung Conference period following the 1955 Afro-Asian conference.\n2. The Panchsheel principles were formally incorporated into the Ten Principles of International Peace and Cooperation at the Bandung Conference.\n3. The first official Non-Aligned Movement (NAM) summit was held in Belgrade in 1961 with 36 participating powers.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: The term 'non-alignment' got currency in the post-Bandung Conference (1955) era.",
+        "Statement 2 is correct: Panchsheel was incorporated into the Ten Principles of International Peace and Cooperation at the April 1955 Bandung Conference.",
+        "Statement 3 is correct: The first NAM summit was held in Belgrade in 1961, attended by 36 Mediterranean and Afro-Asian powers."
+      ],
+      "keyTakeaway": "Key milestones of India's foreign policy: Panchsheel (Bandung 1955) and NAM Summit (Belgrade 1961).",
+      "trapAlert": "Watch out for chronological mix-ups between the Bandung Conference (1955) and the Belgrade Summit (1961).",
+      "memoryTrick": "Bandung (1955) planted Panchsheel; Belgrade (1961) hosted the first NAM."
+    },
+    {
+      "id": "PO_PDF_1796384511885_18_2",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Official Language and Language Policy post-Independence (p.724-764)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the evolution of India's official language policy in the post-independence era:\n1. The Official Languages Act passed by Parliament in 1963 stipulated that Hindi was to become the official language of India starting from 1965.\n2. English was accorded the statutory status of 'associate additional official language' as a concession to non-Hindi speaking regions.\n3. The language transition in 1965 proceeded entirely smoothly without any major public protests or political friction in southern India.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Official Languages Act of 1963 declared that Hindi would become the official language from 1965.",
+        "Statement 2 is correct: English was retained as an 'associate additional official language' to appease non-Hindi speakers.",
+        "Statement 3 is incorrect: Late 1964 and early 1965 witnessed severe resentment and violent demonstrations in south India against the language implementation."
+      ],
+      "keyTakeaway": "Official Languages Act (1963), Hindi as official language, English as associate, and southern protests.",
+      "trapAlert": "Do not assume linguistic transitions were peaceful; southern India saw intense anti-Hindi demonstrations.",
+      "memoryTrick": "1963 Act -> Hindi 1965 -> English Associate -> South India Protests."
     }
   ],
   "flashcards": [
