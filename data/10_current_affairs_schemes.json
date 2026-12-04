@@ -5218,6 +5218,31 @@
       "keyTakeaway": "Project O2 ensures medical oxygen security via the Office of the Principal Scientific Adviser, while I-STEM serves as a broad R&D resource-sharing web portal.",
       "trapAlert": "Confusing specialized sub-components (like WEST for women on I-STEM) with the entire scope of the main portal.",
       "memoryTrick": "Project O2 = Medical Oxygen & Zeolites; I-STEM = General R&D Portal with WEST for women."
+    },
+    {
+      "id": "CU_PDF_1796388371512_19_8",
+      "subjectId": "current_schemes",
+      "subject": "Current Events & Govt Policies / Schemes",
+      "shortSubject": "Schemes & CA",
+      "topic": "Member of Parliament Local Area Development Scheme (MPLADS) (p.593-624)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Member of Parliament Local Area Development Scheme (MPLADS):\n1. It is a Central Sector Scheme fully funded by the Government of India.\n2. The scheme was launched in December 1993.\n3. Funds released under MPLADS are non-lapsable in nature.\n4. The per MP annual fund entitlement under the scheme stands at Rs. 5 crore.\n\nWhich of the statements given above are correct?\n1 and 2 only\n1, 2 and 3 only\n2, 3 and 4 only\n1, 2, 3 and 4",
+      "options": [
+        "1 and 2 only",
+        "1, 2 and 3 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "answer": 3,
+      "rationale": [
+        "MPLADS is entirely funded by the Central Government as a Central Sector Scheme.",
+        "It was launched in December 1993 to enable MPs to recommend developmental works.",
+        "Funds under MPLADS are non-lapsable, meaning unspent balances carry forward.",
+        "The annual entitlement per MP is Rs. 5 crores (released in installments)."
+      ],
+      "keyTakeaway": "MPLADS is a 100% centrally funded scheme providing non-lapsable funds of Rs. 5 crore annually per MP for community assets.",
+      "trapAlert": "Thinking MPLADS funds lapse at the end of the financial year like regular budgetary allocations.",
+      "memoryTrick": "MPLADS = December 1993, 5 Crores, Non-lapsable Central Sector."
     }
   ],
   "flashcards": [
