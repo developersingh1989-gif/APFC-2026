@@ -754,6 +754,159 @@
       "keyTakeaway": "Pay close attention to double letters in common trap words like committee, millennium, and spelling endings like -ant vs -ent.",
       "trapAlert": "Lieutenant is frequently misspelled with an 'e' in the final syllable instead of 'a'.",
       "memoryTrick": "Lie-u-tenant: A tenant who lies in lieu of paying rent helps remember the vowels of Lieutenant!"
+    },
+    {
+      "id": "EN_PDF_1796383857892_1_4",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary and Formal Usage (p.41-80)",
+      "difficulty": "Moderate",
+      "passage": "Newspapers and journals of the nineteenth and twentieth centuries... form an important and authentic source of information for the construction of the history of modern India. The British pictures offer images that were meant to provoke a range of different emotions and reactions.",
+      "question": "In the context of historical research and colonial archives, which of the following sentences uses the word 'indispensable' most accurately according to standard formal English?",
+      "options": [
+        "Travel accounts written by European visitors are considered indispensable because modern historians rely heavily on them to cross-verify official documents.",
+        "The colonial authorities found the nationalist newspapers to be indispensable tools for promoting anti-imperialist propaganda.",
+        "An indispensable policy was implemented by the British to intentionally suppress vernacular printing presses.",
+        "Financial resources were treated as indispensable and therefore completely discarded by the East India Company."
+      ],
+      "answer": 0,
+      "rationale": [
+        "Option A correctly uses 'indispensable' (meaning absolutely necessary or essential) in relation to historical sources relied upon by historians.",
+        "Option B incorrectly pairs 'indispensable' with colonial authorities using nationalist newspapers (which they actually sought to curb).",
+        "Option C contradicts the meaning by implying an indispensable policy was discarded.",
+        "Option D creates a contradiction between being essential and discarded."
+      ],
+      "keyTakeaway": "Mastery of formal vocabulary such as 'indispensable', 'authentic', and 'corroborative' in historical contexts.",
+      "trapAlert": "Matching words with contradictory outcomes in the sentence structure.",
+      "memoryTrick": "Indispensable = Cannot be dispensed with / Absolutely essential."
+    },
+    {
+      "id": "EN_PDF_1796383877083_2_6",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary and Formal Usage (p.81-120)",
+      "difficulty": "Medium",
+      "question": "Which of the following sentences uses the word 'licentious' correctly according to its standard historical and formal context?",
+      "options": [
+        "The licentious treaty signed between the two rival trading companies ensured a permanent and peaceful resolution.",
+        "The decline of the empire was hastened by monarchs who became licentious, abandoning administrative duties for unbridled personal luxury.",
+        "She displayed licentious attention to detail while auditing the intricate financial accounts of the enterprise.",
+        "The licentious architecture of the monuments reflected the rigid and disciplined spiritual values of the era."
+      ],
+      "answer": 1,
+      "rationale": [
+        "Option A is incorrect: A treaty cannot be 'licentious' (which means promiscuous or lawless in morals).",
+        "Option B is correct: 'Licentious' means lacking moral discipline or legal restraint, especially in sexual or personal conduct, fitting the description of corrupt, decadent monarchs.",
+        "Option C is incorrect: Meticulous or scrupulous should be used for attention to detail, not licentious.",
+        "Option D is incorrect: Architecture cannot be licentious in a moral sense to mean disciplined."
+      ],
+      "keyTakeaway": "Mastery of formal vocabulary ('licentious') in socio-political historical contexts.",
+      "trapAlert": "Do not confuse 'licentious' with 'ambitious', 'meticulous', or 'lucrative'.",
+      "memoryTrick": "Licentious = Loose morals / debauchery (like declining monarchs)."
+    },
+    {
+      "id": "EN_PDF_1796384012563_5_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Comprehension & Analytical Inference (p.202-241)",
+      "difficulty": "Medium",
+      "passage": "During the nineteenth century, the socio-cultural regeneration of India was occasioned by the colonial presence, but not created by it. What gave these reform movements an ideological unity were rationalism, religious universalism, and humanism. Rationalism was brought to judge social relevance, asserting causality and demonstrability as the sole criteria of truth.",
+      "question": "Based on the passage, which of the following inferences is most logically and critically correct?",
+      "options": [
+        "Colonial rule directly created and single-handedly inspired the reform movements through its enlightened policies.",
+        "Indian socio-cultural regeneration was merely a localized reaction against foreign rule without any universal ideological basis.",
+        "The reform movements derived their core ideological strength from indigenous rational and universal human values rather than being mere artifacts of colonial governance.",
+        "Rationalism in the 19th century completely discarded religion and advocated absolute atheism across Indian society."
+      ],
+      "answer": 2,
+      "rationale": [
+        "Option A is incorrect because the text explicitly states the regeneration was 'occasioned by the colonial presence, but not created by it'.",
+        "Option B is incorrect because movements possessed ideological unity through rationalism and universalism.",
+        "Option C is correct: The text emphasizes rationalism, humanism, and universalism as ideological unities, showing regeneration was internally driven by enlightened criteria.",
+        "Option D is incorrect: Reformers used rationalism to judge social relevance and purify religion, not to advocate absolute atheism."
+      ],
+      "keyTakeaway": "UPSC English/GS passages require precise distinction between contextual triggers ('occasioned by') and ultimate causal origins.",
+      "trapAlert": "Be wary of extreme options that distort nuanced historical phrasing in passages.",
+      "memoryTrick": "Occasioned by colonial presence, but not created by it = Catalyst, not root creator."
+    },
+    {
+      "id": "EN_PDF_1796384049686_7_8",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary & Formal Sentence Usage (p.282-321)",
+      "difficulty": "Moderate",
+      "question": "Which of the following sentences uses the italicized/underlined word *mendicancy* correctly and in proper context according to modern English usage?",
+      "options": [
+        "The young reformers dismissed the old guard's strategy of constant appeals and petitions as mere political mendicancy.",
+        "Modern financial institutions rely on fiscal mendicancy to boost international trade surpluses.",
+        "The scientist demonstrated remarkable mendicancy when publishing her groundbreaking quantum mechanics theorem.",
+        "Engineers practice mendicancy to ensure bridges withstand severe seismic stress and seismic tremors."
+      ],
+      "answer": 0,
+      "rationale": [
+        "Option A is correct: 'Mendicancy' refers to the practice of begging. In the freedom struggle context, militant nationalists used 'political mendicancy' to criticize the Moderates' begging-bowl approach of prayer and petition.",
+        "Option B is incorrect: Fiscal mendicancy does not relate to trade surpluses.",
+        "Option C is incorrect: Mendicancy has nothing to do with scientific theorem publication.",
+        "Option D is incorrect: Engineering structural integrity has no connection to begging or mendicancy.",
+        "Conclusion: Option A accurately applies the word's metaphorical political meaning."
+      ],
+      "keyTakeaway": "'Political mendicancy' was a key historical term used by Extremists to denounce the Moderates' petitioning tactics.",
+      "trapAlert": "Ensure vocabulary questions test both literal definition and accepted historical/literary usage.",
+      "memoryTrick": "Mendicant = Beggar; Political mendicancy = Begging the British for rights."
+    },
+    {
+      "id": "EN_PDF_1796384181889_11_7",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary & Formal Sentence Structure (p.443-482)",
+      "difficulty": "Moderate",
+      "question": "Choose the most appropriate word to fill in the blank in the following formal sentence:\n\n\"Despite the Viceroy's uncompromising stance and the imposition of emergency ordinances, the nationalist leaders refused to ______ their core demands for dominion status and complete independence.\"",
+      "options": [
+        "retract",
+        "relinquish",
+        "repudiate",
+        "relegate"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Option 1 ('retract') typically applies to statements, allegations, or offers rather than abstract political rights or goals.",
+        "Option 2 ('relinquish') means to voluntarily cease to keep or claim (something); to give up, which perfectly fits refusing to give up core demands or rights.",
+        "Option 3 ('repudiate') means to refuse to accept or be associated with (e.g., repudiating a debt or treaty), which does not fit the grammatical object 'demands'.",
+        "Option 4 ('relegate') means to dismiss to a lower rank or position, which is contextually incorrect."
+      ],
+      "keyTakeaway": "In formal English comprehension and UPSC-style vocabulary, 'relinquish' is the standard verb used when political actors refuse to give up rights or demands.",
+      "trapAlert": "Distinguish between 'retract a statement' and 'relinquish a right/demand'.",
+      "memoryTrick": "Relinquish = Give up rights/demands."
+    },
+    {
+      "id": "EN_PDF_1796384287288_13_9",
+      "subjectId": "english",
+      "subject": "General English & Comprehension",
+      "shortSubject": "English",
+      "topic": "Contextual Vocabulary in Formal Sentences (p.523-562)",
+      "difficulty": "Hard",
+      "question": "Read the following formal sentence and identify the word that best fills the blank:\n\"Despite exhaustive constitutional deliberations and numerous rounds of high-level negotiations, the intractable deadlock remained ________, frustrating all attempts by the Cabinet Mission to forge a unified interim settlement.\"\n\nChoose the most appropriate contextual synonym:",
+      "options": [
+        "ameliorated",
+        "unresolved",
+        "expedited",
+        "sanctioned"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Option 1 ('ameliorated') means made better or improved, which contradicts the frustration of all attempts.",
+        "Option 2 ('unresolved') fits perfectly because an 'intractable deadlock' remaining unresolved explains why negotiations failed and settlements could not be forged.",
+        "Option 3 ('expedited') means hastened or accelerated, which makes no logical sense in context.",
+        "Option 4 ('sanctioned') means officially approved or permitted, which is contextually irrelevant."
+      ],
+      "keyTakeaway": "In UPSC English testing, vocabulary must be evaluated strictly based on the logical flow and tone of formal administrative or historical discourse.",
+      "trapAlert": "Aspirants might pick complex-sounding words without checking if they reverse or destroy the sentence's intended meaning.",
+      "memoryTrick": "Intractable deadlock = hard to manage/solve = unresolved."
     }
   ],
   "flashcards": [
