@@ -3,7 +3,7 @@
   "subjectName": "Governance & Constitution of India",
   "shortName": "Polity",
   "version": "2026.1",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "questions": [
     {
       "id": "PO001",
@@ -5141,6 +5141,852 @@
       "keyTakeaway": "Codification of labour laws aims to balance ease of compliance for enterprises with robust legal protection and welfare guarantees for workers.",
       "trapAlert": "Assuming simplification of compliance implies a dilution of statutory worker protections.",
       "memoryTrick": "Codification = Harmonized definitions + Transparent accountability."
+    },
+    {
+      "id": "PO_AI_1796392707956_0",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Governance & Constitution of India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the ordinance-making power of the President under Article 123 of the Constitution:\n1. The satisfaction of the President while promulgating an ordinance is not subject to judicial review under any circumstances.\n2. An ordinance promulgated under this article must be laid before both Houses of Parliament when it reassembles, and it ceases to operate at the expiration of six weeks from the date of reassembly.\n3. The power of the President to legislate by ordinance is co-extensive with the legislative power of Parliament with respect to all matters, including constitutional amendments.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: Post the landmark DC Wadhwa case and Cooper case, the Supreme Court held that the President's satisfaction is justiciable if it is proven that the power was abused or mala fide.",
+        "Statement 2 is correct: As per Article 123(2)(a), an ordinance ceases to operate at the expiration of six weeks from the reassembly of Parliament, or earlier if disapproved by both Houses.",
+        "Statement 3 is incorrect: The ordinance-making power is co-extensive with the legislative power of Parliament, but it explicitly CANNOT be used to amend the Constitution.",
+        "Conclusion: Only statement 2 is correct."
+      ],
+      "keyTakeaway": "Ordinance power is co-extensive with legislative power EXCEPT it cannot amend the Constitution, and it is subject to judicial review.",
+      "trapAlert": "Confusing 'co-extensive with legislative power' to mean it includes the power to amend the Constitution.",
+      "memoryTrick": "Ordinance = Ordinary laws only (No Constitution amendment)."
+    },
+    {
+      "id": "PO_AI_1796392707956_1",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Governance & Constitution of India",
+      "difficulty": "Hard",
+      "question": "With reference to the doctrine of 'Basic Structure' and the amending power of Parliament under Article 368, consider the following statements:\n1. The constituent power of Parliament under Article 368 includes the power to alter the 'Basic Structure' of the Constitution by way of a special majority.\n2. The Supreme Court in the Minerva Mills case ruled that harmony and balance between Fundamental Rights and Directive Principles constitute an essential feature of the basic structure.\n3. Judicial review has been explicitly designated as a part of the basic structure of the Constitution.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: Parliament does NOT have the power to alter or destroy the 'Basic Structure' of the Constitution, even with a special majority under Article 368.",
+        "Statement 2 is correct: In Minerva Mills (1980), the Supreme Court held that the Indian Constitution is founded on the bedrock of the balance between Part III and Part IV, and this balance is a basic feature.",
+        "Statement 3 is correct: In the L. Chandra Kumar case and Kesavananda Bharati case, judicial review was unequivocally held to be an integral part of the basic structure.",
+        "Conclusion: Statements 2 and 3 are correct."
+      ],
+      "keyTakeaway": "Parliament's amending power is limited by the Basic Structure doctrine, which includes judicial review and DPSP-FR harmony.",
+      "trapAlert": "Thinking special majority under Article 368 overrides the Basic Structure limitation.",
+      "memoryTrick": "Article 368 can amend anything *except* the Foundation (Basic Structure)."
+    },
+    {
+      "id": "PO_AI_1796392707956_2",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Governance & Constitution of India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Pardoning Power of the President under Article 72:\n1. The President can grant a pardon, reprieve, respite, remission, or commutation in all cases where the punishment or sentence is by a Court Martial.\n2. The advice tendered by the Council of Ministers is binding on the President while deciding mercy petitions under Article 72.\n3. The power of the Governor under Article 161 to grant pardons is wider than that of the President in respect of death sentences.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 72 explicitly covers cases where punishment is by a Court Martial.",
+        "Statement 2 is correct: The President exercises this power on the aid and advice of the Union Cabinet (Article 74), which is constitutionally binding.",
+        "Statement 3 is incorrect: The Governor's pardoning power does NOT extend to death sentences (only the President can pardon a death sentence); thus, the President's power is wider.",
+        "Conclusion: Statements 1 and 2 are correct."
+      ],
+      "keyTakeaway": "President can pardon death sentences and Court Martial punishments; Governor cannot touch death sentences.",
+      "trapAlert": "Assuming state governors have equal or wider executive clemency powers compared to the President.",
+      "memoryTrick": "Governor = Government (State laws, No Death, No Martial)."
+    },
+    {
+      "id": "PO_AI_1796392707956_3",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Governance & Constitution of India",
+      "difficulty": "Hard",
+      "question": "Regarding the financial control and mechanisms of Parliamentary Committees, consider the following statements:\n1. The Estimates Committee examines whether the estimates are consistent with the policy underlying them and suggests economies in public expenditure.\n2. A minister is eligible for election as a member of both the Public Accounts Committee and the Estimates Committee.\n3. The Public Accounts Committee examines the report of the Comptroller and Auditor General (CAG) relating to the appropriation accounts of the Union Government.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Estimates Committee assesses the economy, efficiency, and administrative reform in public expenditure.",
+        "Statement 2 is incorrect: A minister cannot be elected as a member of either the Public Accounts Committee or the Estimates Committee (as they are part of the executive being scrutinized).",
+        "Statement 3 is correct: PAC examines CAG reports on Appropriation Accounts and Finance Accounts of the Union Government.",
+        "Conclusion: Statements 1 and 3 are correct."
+      ],
+      "keyTakeaway": "Ministers are barred from joining financial oversight committees (PAC, Estimates, Public Undertakings).",
+      "trapAlert": "Confusing Parliamentary committee memberships; assuming ministers can join any committee.",
+      "memoryTrick": "Executive cannot audit itself: No Ministers in PAC/Estimates."
+    },
+    {
+      "id": "PO_AI_1796392707956_4",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Governance & Constitution of India",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Tenth Schedule (Anti-Defection Law) of the Constitution:\n1. A legislator is disqualified if they voluntarily give up membership of the political party on whose ticket they were elected, even without resigning from the party.\n2. Any question regarding disqualification arising out of defection is decided by the Chairman or Speaker of the House, whose decision is final and immune from judicial review.\n3. The 91st Constitutional Amendment Act (2003) made 'split' in a political party a valid defense against disqualification under the Tenth Schedule.\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 only",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: 'Voluntarily giving up membership' triggers disqualification even if a formal resignation letter is not submitted (as interpreted by courts).",
+        "Statement 2 is incorrect: In Kihoto Hollohan case (1992), the Supreme Court held that the Speaker's decision is subject to judicial review (though it ruled that initial stage reference to courts is barred).",
+        "Statement 3 is incorrect: The 91st Amendment ACT (2003) *DELETED* the exception relating to 'splits' (previously one-third members splitting was allowed). Now, only a 'merger' of at least two-thirds is allowed.",
+        "Conclusion: Only statement 1 is correct."
+      ],
+      "keyTakeaway": "Speaker's decision under anti-defection is judicially reviewable; 'split' defense was abolished by the 91st Amendment.",
+      "trapAlert": "Believing Speaker's decision is final and completely outside judicial review.",
+      "memoryTrick": "91st Amendment: Split is SHIT (abolished), Merger requires Two-Thirds."
+    },
+    {
+      "id": "PO_PDF_1796479659311_0_0",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Development - Charter Act of 1833 (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Charter Act of 1833:\n1. It stripped the East India Company of its commercial functions completely, converting it into a purely administrative body.\n2. It designated the Governor-General of Bengal as the Governor-General of India, making Lord William Bentinck the first to hold this office.\n3. It restored the legislative powers of the Governors of Bombay and Madras which were previously centralized.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The Charter Act of 1833 ended the commercial activities of the East India Company, making it exclusively an administrative body.",
+        "Statement 2 is correct: The Act created the office of Governor-General of India and Lord William Bentinck became the first holder.",
+        "Statement 3 is incorrect: The Charter Act of 1833 actually deprived the Governors of Bombay and Madras of their legislative powers. Their powers were restored later by the Indian Councils Act of 1861."
+      ],
+      "keyTakeaway": "Charter Act 1833 centralized administration and stripped EIC of trade; legislative powers of provinces were centralized and later restored in 1861.",
+      "trapAlert": "Confusing centralization (1833) with decentralization/restoration (1861).",
+      "memoryTrick": "1833 took away provincial legislative powers; 1861 gave them back."
+    },
+    {
+      "id": "PO_PDF_1796479659323_0_1",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Government of India Act, 1919 and 1935 (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the constitutional milestones under British rule:\n1. The Government of India Act, 1919 introduced bicameralism at the Centre and dyarchy at the provincial level.\n2. The Government of India Act, 1935 abolished dyarchy at the provinces and introduced dyarchy at the Centre.\n3. The August Offer of 1940 for the first time explicitly recognized the right of Indians to frame their own constitution through a constitution-making body.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: GoI Act 1919 introduced provincial dyarchy and bicameral legislature at the Centre (Council of State and Centre Legislative Council).",
+        "Statement 2 is correct: GoI Act 1935 abolished provincial dyarchy and introduced dyarchy at the federal level.",
+        "Statement 3 is correct: The August Offer issued by Lord Linlithgow in 1940 recognized the right of Indians to frame their constitution for the first time."
+      ],
+      "keyTakeaway": "1919: Provincial dyarchy & Centre bicameralism. 1935: Centre dyarchy & Provincial autonomy. 1940: First explicit promise of constituent body.",
+      "trapAlert": "Students often invert where dyarchy was introduced and abolished between 1919 and 1935 acts.",
+      "memoryTrick": "1919 brought dyarchy to provinces; 1935 shifted it to the Centre."
+    },
+    {
+      "id": "PO_PDF_1796479659331_0_2",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constituent Assembly and Committees (p.1-43)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the making of the Indian Constitution:\n1. Dr. Sachchidanand Sinha was elected as the permanent President of the Constituent Assembly on December 9, 1946.\n2. The Objective Resolution was introduced by Pt. Jawaharlal Nehru on December 13, 1946.\n3. B.N. Rau was appointed as the Constitutional adviser to the Constituent Assembly.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: Dr. Sachchidanand Sinha was the interim (temporary) President of the Constituent Assembly. Dr. Rajendra Prasad was elected as the permanent President on December 11, 1946.",
+        "Statement 2 is correct: Pt. Jawaharlal Nehru introduced the historic Objective Resolution on December 13, 1946.",
+        "Statement 3 is correct: Sir B.N. Rau was appointed as the Constitutional Adviser to the Constituent Assembly."
+      ],
+      "keyTakeaway": "Sinha was interim, Rajendra Prasad permanent. Nehru moved Objective Resolution. B.N. Rau was Constitutional Advisor.",
+      "trapAlert": "Assuming Sachchidanand Sinha was the permanent President rather than interim/temporary.",
+      "memoryTrick": "Sinha = Starter/Temporary; Prasad = Permanent."
+    },
+    {
+      "id": "PO_PDF_1796479659340_0_3",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Salient Features & Sources of Constitution (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Match the borrowed provisions of the Indian Constitution with their respective source countries:\n1. Office of Governor: Government of India Act, 1935\n2. Judicial Review: USA Constitution\n3. Method of election of President: Irish Constitution\n4. Procedure for Amendment of Constitution: Australian Constitution\n\nWhich of the pairs given above are correctly matched?",
+      "options": [
+        "1, 2 and 3 only",
+        "1, 3 and 4 only",
+        "2, 3 and 4 only",
+        "1, 2, 3 and 4"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Pair 1 is correctly matched: Office of the Governor was borrowed from the Government of India Act, 1935.",
+        "Pair 2 is correctly matched: Judicial Review and Fundamental Rights were borrowed from the US Constitution.",
+        "Pair 3 is correctly matched: The method of election of the President is borrowed from the Irish Constitution.",
+        "Pair 4 is incorrect: The amendment of the Constitution (Article 368) was borrowed from the South African Constitution, not Australia."
+      ],
+      "keyTakeaway": "Constitution sources: GoI 1935 (Governor, Federalism, Emergency), USA (FR, Judicial Review), Ireland (President election), South Africa (Amendment).",
+      "trapAlert": "Confusing South African Constitution (Amendment) with Australian Constitution (Concurrent list, Joint sitting).",
+      "memoryTrick": "South Africa = Long distance travel for Constitutional Amendments."
+    },
+    {
+      "id": "PO_PDF_1796479659347_0_4",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Preamble and Supreme Court Judgments (p.1-43)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the evolution of the Preamble of the Indian Constitution:\n1. The terms 'Socialist' and 'Secular' were added to the Preamble by the 42nd Constitutional Amendment Act, 1976.\n2. In the Berubari Union case (1960), the Supreme Court held that the Preamble is not a part of the Indian Constitution.\n3. In the Kesavananda Bharati case (1973), the Supreme Court held that the Preamble is an integral part of the Constitution.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: 42nd Amendment Act 1976 inserted Socialist, Secular, and Integrity into the Preamble.",
+        "Statement 2 is correct: In Berubari Union (1960), the Supreme Court opined that the Preamble is not a part of the Constitution.",
+        "Statement 3 is correct: In Kesavananda Bharati (1973), the Supreme Court reversed its earlier stance and declared the Preamble an integral part of the Constitution."
+      ],
+      "keyTakeaway": "Berubari (1960) = Not a part; Kesavananda (1973) & LIC of India (1995) = Integral part. 42nd Amendment added Socialist and Secular.",
+      "trapAlert": "Forgetting that Berubari excluded the Preamble while Kesavananda included it.",
+      "memoryTrick": "Berubari = Barely a part (No); Kesavanada = Key part (Yes)."
+    },
+    {
+      "id": "PO_PDF_1796479659356_0_5",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Union and its Territories & Article 3 (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Union and its Territories under Article 1 to 4 of the Indian Constitution:\n1. The expression 'Union of States' implies that Indian Federation is the result of an agreement among the states.\n2. Parliament can alter the boundaries, areas, or names of existing States by a simple majority under Article 3.\n3. A bill for the formation of new states can be introduced in Parliament only on the recommendation of the President, and the President must obtain the state legislature's views within a specified timeframe.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 only",
+        "2 and 3 only",
+        "1, 3 only"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is incorrect: The expression 'Union of States' indicates that India is NOT the result of an agreement among states and states have no right to secede from the Union.",
+        "Statement 2 is correct: Parliament can change boundaries, names, or form new states by a simple majority.",
+        "Statement 3 is correct: Article 3 bills require prior recommendation of the President, who must refer it to the concerned state legislature for expressing its views within a specified period."
+      ],
+      "keyTakeaway": "India is an indestructible Union of destructible States. States cannot secede. Changes need simple majority and presidential recommendation.",
+      "trapAlert": "Believing that state consent is binding on Parliament under Article 3.",
+      "memoryTrick": "Union = No agreement/no secession; Simple majority = Easy reorganisation."
+    },
+    {
+      "id": "PO_PDF_1796479659365_0_6",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Citizenship Provisions (p.1-43)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding Citizenship in India:\n1. Provisions relating to Citizenship (Articles 5 to 11) came into force on November 26, 1949, when the Constitution was adopted.\n2. Article 9 explicitly states that no person who voluntarily acquires the citizenship of any foreign state shall continue to be a citizen of India.\n3. The Citizenship Act of 1955 prescribes termination of citizenship if a citizen acquires citizenship of another country by naturalization or registration.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Citizenship provisions (Articles 5-9, 60, 324 etc.) came into force on Nov 26, 1949 itself.",
+        "Statement 2 is correct: Article 9 prescribes single citizenship by barring dual citizenship through voluntary acquisition of foreign nationality.",
+        "Statement 3 is correct: Under the Citizenship Act 1955, voluntary acquisition of foreign citizenship results in automatic termination of Indian citizenship."
+      ],
+      "keyTakeaway": "India follows single citizenship. Article 9 enforces termination upon acquiring foreign citizenship. Part II applies from Nov 26, 1949.",
+      "trapAlert": "Assuming all parts of the Constitution commenced uniformly on January 26, 1950.",
+      "memoryTrick": "Nov 26, 1949: Citizenship & Elections started early."
+    },
+    {
+      "id": "PO_PDF_1796479659373_0_7",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Fundamental Rights - Article 15, 17, 19 (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Fundamental Rights in Part III of the Constitution:\n1. Article 15 prohibits discrimination by both the State and private individuals against any citizen on specified grounds.\n2. The term 'Untouchability' under Article 17 has been explicitly defined in the Constitution to prevent legal ambiguity.\n3. The Right to Property under Article 19(1)(f) was deleted by the 44th Constitutional Amendment Act, 1978 and converted into a legal right under Article 300A.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "1 and 3 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is correct: Article 15 contains prohibitions against discrimination by the state as well as private individuals (horizontal application).",
+        "Statement 2 is incorrect: The word 'Untouchability' is neither defined in the Constitution nor in the Protection of Civil Rights Act, 1955.",
+        "Statement 3 is correct: 44th Amendment Act 1978 removed Right to Property from Part III and placed it as Article 300A in Part XII."
+      ],
+      "keyTakeaway": "Article 15 binds state and individuals. 'Untouchability' is not defined. Property right moved to Article 300A in 1978.",
+      "trapAlert": "Assuming technical legal terms like 'Untouchability' are explicitly defined in the constitutional text.",
+      "memoryTrick": "Untouchability = Not defined anywhere; Property = Moved to 300A."
+    },
+    {
+      "id": "PO_PDF_1796479659381_0_8",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Writs Jurisdiction (Article 32) (p.1-43)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Prerogative Writs issued under the Indian Constitution:\n1. 'Habeas Corpus' literally means 'to have the body' and can be issued against both public authorities and private individuals.\n2. 'Mandamus' means 'we command' and can be issued against any public official, including the President of India for official acts.\n3. 'Prohibition' is issued by a higher court to a lower court or quasi-judicial body to prevent them from exceeding their jurisdiction.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Habeas Corpus ('to have the body') protects personal liberty and lies against both public authorities and private individuals.",
+        "Statement 2 is incorrect: Mandamus cannot be issued against the President of India or Governors for the performance of their official duties and powers.",
+        "Statement 3 is correct: Prohibition is issued exclusively against judicial and quasi-judicial bodies to stop them from exceeding jurisdiction."
+      ],
+      "keyTakeaway": "Habeas Corpus applies to private & public detention. Mandamus excludes President/Governor. Prohibition applies to judicial/quasi-judicial bodies.",
+      "trapAlert": "Assuming Mandamus is available against the highest constitutional heads like the President.",
+      "memoryTrick": "Mandamus = We Command (but not the President/Governor)."
+    },
+    {
+      "id": "PO_PDF_1796479659389_0_9",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Freedom of Religion (Articles 25-28) (p.1-43)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Freedom of Religion under Article 25 of the Indian Constitution:\n1. The right to 'propagate' under Article 25 includes the right to convert another person to one's own religion through coercion or force.\n2. The freedom of religion guaranteed under Article 25 is subject to public order, morality, and health.\n3. Article 25 grants inner freedom to an individual to mould their relation with their creator or conscience in whatever manner they choose.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: The right to 'propagate' means transmission and dissemination of one's religious beliefs, but it does NOT include the right to force or coerce someone to convert to another religion.",
+        "Statement 2 is correct: All fundamental rights under Article 25 are explicitly subject to public order, morality, and health, as well as other provisions of Part III.",
+        "Statement 3 is correct: Article 25 covers freedom of conscience, which is the inner freedom of an individual to shape their relationship with the creator or universe."
+      ],
+      "keyTakeaway": "Propagate means spreading tenets, NOT forced conversion. Article 25 is subject to public order, morality, and health.",
+      "trapAlert": "Equating 'propagate' with forcible proselytization.",
+      "memoryTrick": "Propagate = Share ideas, not force conversions."
+    },
+    {
+      "id": "PO_PDF_1796479679024_1_0",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Directive Principles of State Policy (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Directive Principles of State Policy (DPSPs):\n1. DPSPs are borrowed from the Irish Constitution, which had in turn copied it from the Instrument of Instructions contained in the Government of India Act, 1935.\n2. Under Article 31C, a law cannot be declared unconstitutional merely because it violates Article 14 or Article 19, provided it gives effect to any of the Directive Principles contained in Part IV.\n3. Unlike Fundamental Rights, DPSPs require implementing legislation by the State in the absence of which they remain non-enforceable.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 2,
+      "rationale": [
+        "Statement 1 is correct: DPSPs are contained in Part IV (Articles 36-51), borrowed from Ireland, and are analogous to the Instrument of Instructions under the GoI Act, 1935.",
+        "Statement 2 is incorrect: Article 31C (as amended by the 25th Amendment Act) protects laws that implement Article 39(b) or (c) only, not *all* Directive Principles, from challenge under Articles 14 and 19.",
+        "Statement 3 is correct: DPSPs are non-justiciable and require legislative action by the State to be executed."
+      ],
+      "keyTakeaway": "DPSPs are non-enforceable instruments of instruction; under Article 31C, only laws implementing Article 39(b) and (c) receive protection against Articles 14 and 19.",
+      "trapAlert": "Aspirants often confuse Article 31C protection as applying to *all* DPSPs instead of specifically Article 39(b) and (c).",
+      "memoryTrick": "Irish DPSP: Instruction for Welfare, but Article 31C strictly protects only 39b & 39c."
+    },
+    {
+      "id": "PO_PDF_1796479679038_1_1",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Parliamentary Committees and Special Powers (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the special powers of Rajya Sabha under the Indian Constitution:\n1. Rajya Sabha can pass a resolution to empower Parliament to legislate on a State subject under Article 249, which remains in force indefinitely until rescinded.\n2. A resolution for the creation of an All-India Service under Article 312 must be passed by the Rajya Sabha by a special majority of not less than two-thirds of the members present and voting.\n3. Rajya Sabha has equal powers with Lok Sabha in the impeachment of the President and the removal of Supreme Court and High Court judges.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: A resolution under Article 249 empowering Parliament to legislate on a State subject remains in force for a maximum period of one year (though it can be renewed indefinitely year after year).",
+        "Statement 2 is correct: Under Article 312, Rajya Sabha can pass a resolution for creating All-India Services in national interest by a 2/3rd majority of members present and voting.",
+        "Statement 3 is correct: Rajya Sabha shares co-equal powers with Lok Sabha in processes like Presidential impeachment and removal of SC/HC judges, CEC, and CAG."
+      ],
+      "keyTakeaway": "Article 249 resolutions last for 1 year at a time; Article 312 requires 2/3rd majority in Rajya Sabha.",
+      "trapAlert": "Watch out for the duration of Article 249 resolutions—they are not permanent upon a single passing, unlike popular belief.",
+      "memoryTrick": "Rajya Sabha Special Powers: Article 249 (1-year State law) and Article 312 (2/3rd All-India Services)."
+    },
+    {
+      "id": "PO_PDF_1796479679048_1_2",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Disqualification and Defection of MPs (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the disqualification of Members of Parliament (MPs):\n1. Holding an office of profit under the Government of India or a State Government is a constitutional disqualification under Article 102, though being a Minister for the Union or State is explicitly exempted.\n2. Under the Tenth Schedule (52nd Amendment Act), if an elected member voluntarily gives up membership of their political party, they become liable for disqualification.\n3. The final authority to decide on questions of disqualification of an MP under the Tenth Schedule rests solely with the Election Commission of India.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 102(1)(a) disqualifies for holding an office of profit, but excludes Union or State ministers.",
+        "Statement 2 is correct: Voluntary giving up of political party membership is a classic ground for anti-defection under Schedule 10.",
+        "Statement 3 is incorrect: Under the Tenth Schedule, the decision on disqualification rests with the Chairman of Rajya Sabha or Speaker of Lok Sabha, not the Election Commission (though the EC gives advice under Article 103 for regular Article 102 disqualifications)."
+      ],
+      "keyTakeaway": "Tenth Schedule disqualification disputes are decided by the Speaker/Chairman, while ordinary Article 102 disqualifications are decided by the President on EC advice.",
+      "trapAlert": "Aspirants frequently confuse Speaker's jurisdiction under the Anti-Defection Law with the Election Commission's role in regular disqualifications.",
+      "memoryTrick": "Speaker decides Defection; President on EC advice decides regular Article 102 disqualifications."
+    },
+    {
+      "id": "PO_PDF_1796479679058_1_3",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Legislative Procedure and Money Bills (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Money Bills and Financial Bills:\n1. A Money Bill under Article 110 can be introduced in either House of Parliament upon the prior recommendation of the President.\n2. Rajya Sabha has no power to reject or amend a Money Bill and must return it within 14 days with or without recommendations.\n3. A joint sitting of both Houses under Article 108 can be convened to resolve a deadlock over a Finance Bill Type-1, but not for a Constitutional Amendment Bill or a Money Bill.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 1,
+      "rationale": [
+        "Statement 1 is incorrect: A Money Bill can be introduced ONLY in the Lok Sabha, not in either House.",
+        "Statement 2 is correct: Rajya Sabha cannot amend or reject a Money Bill; it can only make recommendations within 14 days.",
+        "Statement 3 is correct: Joint sitting (Article 108) is applicable to ordinary bills and Finance Bill Type-1, but strictly prohibited for Money Bills and Constitutional Amendment Bills."
+      ],
+      "keyTakeaway": "Money Bills are exclusive to Lok Sabha; joint sittings are barred for Money Bills and Constitutional Amendment Bills.",
+      "trapAlert": "Never assume Money Bills can originate in Rajya Sabha; introduction is strictly restricted to Lok Sabha.",
+      "memoryTrick": "Money Bill = Lok Sabha exclusive + No Joint Sitting + 14-day RS limit."
+    },
+    {
+      "id": "PO_PDF_1796479679067_1_4",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Funds of Indian Exchequer (p.44-87)",
+      "difficulty": "Hard",
+      "question": "With reference to the Funds of the Indian Exchequer under the Constitution, consider the following statements:\n1. All revenues received by the Government of India, all loans raised, and all moneys received in repayment of loans form part of the Consolidated Fund of India under Article 266(1).\n2. The Contingency Fund of India established under Article 267 is placed at the disposal of the Parliament to meet unforeseen expenditures pending legislative authorization.\n3. All other public moneys received by or on behalf of the Government of India, such as post office savings and judicial deposits, are credited to the Public Account of India under Article 284.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 266(1) defines the Consolidated Fund of India comprising all revenues, borrowings, and loan repayments.",
+        "Statement 2 is incorrect: The Contingency Fund of India is placed at the disposal of the Executive (President), not Parliament, to enable advances for urgent unforeseen expenditures.",
+        "Statement 3 is correct: Public Account of India (Article 284) handles all other public moneys like provident funds, postal savings, and judicial deposits."
+      ],
+      "keyTakeaway": "Contingency Fund is operated by the Executive, Consolidated Fund requires parliamentary appropriation, and Public Account does not require parliamentary vote.",
+      "trapAlert": "Aspirants often mistake the Contingency Fund as being at the disposal of Parliament rather than the President/Executive.",
+      "memoryTrick": "Contingency = Executive's emergency purse; Consolidated = Parliament's main vault."
+    },
+    {
+      "id": "PO_PDF_1796479679077_1_5",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Presidential Powers and Vetoes (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Veto powers of the President of India:\n1. Absolute Veto refers to the power of the President to withhold assent to a bill passed by the legislature, which is typically exercised in the case of Private Member bills.\n2. The President can exercise Suspensive Veto by returning a Money Bill for reconsideration to Parliament if he deems the financial provisions inadequate.\n3. Pocket Veto involves the President keeping a bill pending for an indefinite period without ratifying or rejecting it, as no time limit is prescribed in the Constitution.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Absolute veto is exercised when the President withholds assent, notably on Private Member bills or when the cabinet resigns between passage and assent.",
+        "Statement 2 is incorrect: The President *cannot* return a Money Bill for reconsideration; Money Bills require prior recommendation of the President before introduction.",
+        "Statement 3 is correct: Pocket veto arises because the Constitution does not prescribe any time frame for the President to give assent to an ordinary bill."
+      ],
+      "keyTakeaway": "Money Bills cannot be returned using Suspensive Veto; Pocket Veto stems from the lack of a constitutional time limit for assent.",
+      "trapAlert": "Remember that Money Bills cannot be subjected to Suspensive Veto since they receive prior presidential recommendation.",
+      "memoryTrick": "Money Bill = No Suspensive Veto. Pocket Veto = No time limit."
+    },
+    {
+      "id": "PO_PDF_1796479679086_1_6",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Executive and Legislative Powers of Governor (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the powers of the Governor under the Indian Constitution:\n1. A Governor can promulgate ordinances under Article 213 only when the State Legislature is not in session, and such ordinances must be approved by the state legislature within six weeks from its reassembly.\n2. Unlike the President, the Governor possesses concurrent constitutional power to grant pardons, remissions, or commutations in cases involving death sentences.\n3. The Governor may reserve any State bill for the consideration of the President, and reservation is compulsory in cases where a bill derogates from the powers of the High Court.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 213 empowers the Governor to issue ordinances during recess of state legislature, requiring approval within 6 weeks of reassembly.",
+        "Statement 2 is incorrect: The President has exclusive power to grant pardons in cases of death sentence and court-martial; the Governor *cannot* pardon a death sentence under Article 161.",
+        "Statement 3 is correct: Under Article 201, reservation is discretionary generally, but compulsory if the bill affects the constitutional position/powers of the High Court."
+      ],
+      "keyTakeaway": "Governors lack the power to pardon death sentences or court-martial sentences, which are exclusive to the President.",
+      "trapAlert": "Aspirants frequently confuse Article 161 (Governor's pardon) with Article 72 (President's pardon) regarding death sentences.",
+      "memoryTrick": "Governor = No death-sentence pardon. High Court threat = Mandatory bill reservation for President."
+    },
+    {
+      "id": "PO_PDF_1796479679093_1_7",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Emergency Provisions (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Emergency provisions in the Indian Constitution:\n1. National Emergency under Article 352 can be proclaimed by the President only after receiving a written recommendation from the Union Cabinet.\n2. President's Rule under Article 356 can be imposed in a State if the President is satisfied that the governance of the State cannot be carried on in accordance with the provisions of the Constitution.\n3. Financial Emergency under Article 360 requires parliamentary approval within two months of its proclamation, failing which it ceases to operate.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Per the 44th Amendment Act, National Emergency requires a written recommendation from the Union Cabinet.",
+        "Statement 2 is correct: Article 356 governs President's Rule due to the failure of constitutional machinery in states.",
+        "Statement 3 is correct: Financial Emergency (Article 360) must be approved by both Houses of Parliament within two months."
+      ],
+      "keyTakeaway": "National Emergency requires written cabinet approval; Financial emergency requires parliamentary approval within 2 months.",
+      "trapAlert": "Remember that the 44th Amendment introduced the safeguard of 'written' cabinet advice for National Emergency proclamations.",
+      "memoryTrick": "Emergency rules: National (Written Cabinet + 1 month approval), Financial (2 months approval)."
+    },
+    {
+      "id": "PO_PDF_1796479679101_1_8",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "State Legislature and Bicameralism (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding State Legislatures in India:\n1. Under Article 169, Parliament can create or abolish a State Legislative Council if the concerned State Legislative Assembly passes a resolution to that effect by a special majority.\n2. Unlike Parliament, the Indian Constitution makes no provision for a joint sitting of the two houses of a State Legislature in case of a deadlock.\n3. The maximum strength of a State Legislative Assembly is fixed at 500 and the minimum at 60, with no constitutional exceptions allowed for smaller states.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 169 empowers Parliament to create/abolish Legislative Councils upon a special majority resolution by the State Assembly.",
+        "Statement 2 is correct: There is no provision for a joint sitting in State Legislatures; the will of the Legislative Assembly ultimately prevails over the Legislative Council.",
+        "Statement 3 is incorrect: While 500 is maximum and 60 is minimum generally, exceptions exist for smaller states like Sikkim (30), Goa (30), Arunachal Pradesh (30), Mizoram (40), and Nagaland (46)."
+      ],
+      "keyTakeaway": "Article 169 governs Legislative Council creation/abolition; State legislatures lack joint-sitting provisions and have specific lower thresholds for small states.",
+      "trapAlert": "Do not assume the minimum strength of 60 applies uniformly to all states without exception.",
+      "memoryTrick": "State Legislative Council = Article 169. No joint sittings in states. Small states have lower assembly limits."
+    },
+    {
+      "id": "PO_PDF_1796479679109_1_9",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Amendment and Legislative Process (p.44-87)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding Constitutional Amendment Bills under Article 368:\n1. A Constitutional Amendment Bill can be introduced in either House of Parliament by a minister or a private member without requiring prior permission of the President.\n2. Joint sitting of Parliament can be invoked under Article 108 if there is a deadlock between the two Houses regarding a Constitutional Amendment Bill.\n3. When a Constitutional Amendment Bill seeking to amend federal provisions is passed by Parliament, it must also be ratified by the legislatures of not less than half of the states by a simple majority before receiving presidential assent.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 only",
+        "1 and 2 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 368 bills can be introduced by either a minister or private member, and do not require prior presidential recommendation.",
+        "Statement 2 is incorrect: Joint sittings under Article 108 are strictly prohibited for Constitutional Amendment Bills.",
+        "Statement 3 is correct: Federal provisions require ratification by at least half of the state legislatures by a simple majority."
+      ],
+      "keyTakeaway": "Article 368 bills need no prior presidential permission, cannot use joint sittings, and federal amendments require state ratification.",
+      "trapAlert": "Aspirants often get tricked into thinking Constitutional Amendment Bills can go to a joint sitting during a deadlock.",
+      "memoryTrick": "Article 368 = No joint sitting ever; Private members allowed; Federal changes need half-state ratification."
+    },
+    {
+      "id": "PO_PDF_1796479695663_2_0",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Local Self Government & 73rd Amendment (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Panchayati Raj Institutions as per the 73rd Constitutional Amendment Act:\n1. All members at the village, intermediate, and district levels are directly elected by the people.\n2. The minimum age prescribed for contesting elections to Panchayats is 21 years.\n3. If a Panchayat is dissolved prematurely, fresh elections must be completed within one year from the date of dissolution.\n\nWhich of_ the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: All members at all three levels of Panchayats are elected directly by the people.",
+        "Statement 2 is correct: No person who is below the age of 21 years can become a member of Panchayats (Article 243F).",
+        "Statement 3 is incorrect: If a Panchayat is dissolved earlier, fresh elections must be completed before the expiry of six months from its dissolution, not one year."
+      ],
+      "keyTakeaway": "Panchayat duration is 5 years; post-dissolution elections must occur within 6 months. Minimum age is 21.",
+      "trapAlert": "UPSC often swaps the 6-month post-dissolution window with 1 year.",
+      "memoryTrick": "Panchayat age is 21 (half of 42); election after dissolution must happen quickly within 6 months."
+    },
+    {
+      "id": "PO_PDF_1796479695674_2_1",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Supreme Court Composition and Judges (p.88-132)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the Supreme Court of India:\n1. The original strength of the Supreme Court at its inception in 1950 was one Chief Justice and seven other judges.\n2. The Constitution of India prescribes a minimum age of 35 years for the appointment of a Supreme Court judge.\n3. An ad-hoc judge of the Supreme Court can be appointed by the Chief Justice of India with the previous consent of the President from among judges qualified to be Supreme Court judges.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "1 only",
+        "2 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Originally, there was a strength of 8 judges (one CJI and seven other judges) in the Supreme Court.",
+        "Statement 2 is incorrect: No minimum age is prescribed in the Constitution for appointment as a judge of the Supreme Court.",
+        "Statement 3 is correct: Under Article 127, the CJI with the previous consent of the President can appoint a High Court judge as an ad-hoc judge after consulting the concerned High Court CJ."
+      ],
+      "keyTakeaway": "No minimum age for SC judges; original strength was 8; ad-hoc judges require Presidential consent and High Court CJ consultation.",
+      "trapAlert": "Aspirants often assume a minimum age like 35 or 40 is mandated for constitutional courts.",
+      "memoryTrick": "SC Judge: No age floor, retire at 65. Ad-hoc needs President's nod."
+    },
+    {
+      "id": "PO_PDF_1796479695681_2_2",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "High Courts & Territorial Jurisdictions (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Match the Union Territories with their respective jurisdictional High Courts as mentioned in the constitutional framework:\n1. Andaman and Nicobar Islands — Calcutta High Court\n2. Lakshadweep — Kerala High Court\n3. Puducherry — Andhra Pradesh High Court\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Andaman and Nicobar Islands fall under the territorial jurisdiction of the Calcutta High Court.",
+        "Statement 2 is correct: Lakshadweep falls under the jurisdiction of the Kerala High Court.",
+        "Statement 3 is incorrect: Puducherry falls under the jurisdiction of the Madras High Court, not the Andhra Pradesh High Court."
+      ],
+      "keyTakeaway": "UT jurisdictions: Andaman -> Calcutta; Lakshadweep -> Kerala; Puducherry -> Madras.",
+      "trapAlert": "Confusing southern UT jurisdictions like Puducherry with newly created AP High Court.",
+      "memoryTrick": "Puducherry is near Tamil Nadu, hence Madras High Court."
+    },
+    {
+      "id": "PO_PDF_1796479695692_2_3",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Amendments - 42nd & 44th (p.88-132)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding major Constitutional Amendment Acts:\n1. The 42nd Amendment Act of 1976 added Fundamental Duties to the Constitution under Part IV-A.\n2. The 43rd Amendment Act of 1977 was enacted to restore the jurisdiction of the Supreme Court and High Courts regarding judicial review and writs, reversing some 42nd Amendment distortions.\n3. The 44th Amendment Act made the President bound by the advice of the Cabinet in all circumstances.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The 42nd Amendment Act (Mini-Constitution) added Part IV-A containing Fundamental Duties.",
+        "Statement 2 is correct: The 43rd Amendment Act restored the pre-emergency jurisdiction of SC and HCs regarding judicial review and writs.",
+        "Statement 3 is incorrect: It was actually the 42nd Amendment Act that explicitly made the President bound by the advice of the Cabinet (though the 44th allowed the President to require reconsideration once)."
+      ],
+      "keyTakeaway": "42nd Amendment added Fundamental Duties and bound President to cabinet advice; 43rd restored judicial review powers.",
+      "trapAlert": "Attributing cabinet advice rule solely to the 44th amendment instead of recognizing 42nd introduced it and 44th added a reconsideration proviso.",
+      "memoryTrick": "42nd = Mini Constitution (added duties, cabinet binding). 43rd/44th = Repair work."
+    },
+    {
+      "id": "PO_PDF_1796479695700_2_4",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Panchayat Extension to Scheduled Areas (PESA) Act, 1996 (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the PESA (Panchayat Extension of Scheduled Areas) Act, 1996:\n1. It extends the provisions of the 73rd Constitutional Amendment to the Schedule V areas of the country.\n2. Schedule V currently covers areas across 10 states in India.\n3. Under PESA, minor forest produce management is vested exclusively with the district administration rather than the Gram Sabha.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: PESA extends Part IX provisions to Schedule V areas with required modifications.",
+        "Statement 2 is correct: Schedule V contains areas of 10 states (AP, HP, Jharkhand, Telangana, Chhattisgarh, Gujarat, MP, Maharashtra, Rajasthan, Odisha).",
+        "Statement 3 is incorrect: Under PESA, significant self-rule and ownership/management rights over minor forest produce are given to the Gram Sabha, not the district administration."
+      ],
+      "keyTakeaway": "PESA 1996 empowers Gram Sabhas in Schedule V areas (10 states) with tribal self-rule and resource control.",
+      "trapAlert": "UPSC tests whether powers are given to Gram Sabha or bureaucratic district administration.",
+      "memoryTrick": "PESA puts power in the grassroots (Gram Sabha), not babus."
+    },
+    {
+      "id": "PO_PDF_1796479695708_2_5",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Council of Ministers Size & 91st Amendment (p.88-132)",
+      "difficulty": "Hard",
+      "question": "Consider the following constitutional provisions regarding the size of the Council of Ministers:\n1. The total number of ministers, including the Prime Minister, in the Central Council of Ministers shall not exceed 15% of the total strength of the Lok Sabha.\n2. The total number of ministers, including the Chief Minister, in a State Council of Ministers shall not exceed 15% of the total strength of the Legislative Assembly of that state.\n3. There is a constitutional provision stipulating that the size of the State Council of Ministers in smaller states cannot be less than a minimum of 12 ministers.\n\nWhich of the statements given above are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: Central Council of Ministers cannot exceed 15% of Lok Sabha strength.",
+        "Statement 2 is correct: State Council of Ministers cannot exceed 15% of Legislative Assembly strength.",
+        "Statement 3 is correct: The state council must have at least 12 ministers (including the Chief Minister)."
+      ],
+      "keyTakeaway": "15% ceiling for Union and States; absolute floor of 12 ministers for States (added by 91st Amendment 2003).",
+      "trapAlert": "Forgetting the minimum floor of 12 ministers for state cabinets.",
+      "memoryTrick": "15% cap everywhere, but state floor is a dozen (12)."
+    },
+    {
+      "id": "PO_PDF_1796479695716_2_6",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Land Reforms & Ninth Schedule (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding the Ninth Schedule of the Indian Constitution:\n1. The Ninth Schedule was added to the Constitution by the First Constitutional Amendment Act of 1951.\n2. Laws placed within the Ninth Schedule are completely immune from judicial review under all circumstances as per original constitutional design.\n3. Amendments like the 34th and 66th Amendment Acts added various state land tenure and land reform acts to the Ninth Schedule.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 3 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: The First Amendment 1951 added the Ninth Schedule and Article 31-B to protect land reform laws.",
+        "Statement 2 is incorrect: In the landmark I.R. Coelho case (2007), the Supreme Court ruled that laws placed in the Ninth Schedule after April 24, 1973, are open to judicial review if they violate the basic structure of the Constitution.",
+        "Statement 3 is correct: Various amendment acts, such as the 34th and 66th, added numerous land reform acts to the Ninth Schedule."
+      ],
+      "keyTakeaway": "Ninth Schedule laws post-1973 are subject to the basic structure test via judicial review.",
+      "trapAlert": "Absolute immunity of Ninth Schedule is a myth post-I.R. Coelho (2007) judgment.",
+      "memoryTrick": "Ninth Schedule protects land laws, but Basic Structure check applies after April 1973."
+    },
+    {
+      "id": "PO_PDF_1796479695724_2_7",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Constitutional Amendments - Recent Major Acts (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding recent landmark Constitutional Amendments:\n1. The 103rd Amendment introduced reservation for Economically Weaker Sections (EWS).\n2. The 105th Amendment Act restored the power of State Governments and UTs to identify and specify Socially and Economically Backward Classes (SEBCs).\n3. The 104th Amendment Act extended the reservation of seats for SCs and STs in the Lok Sabha and State Assemblies until 2030.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "2 and 3 only",
+        "1 and 2 only",
+        "1 and 3 only",
+        "1, 2 and 3"
+      ],
+      "answer": 3,
+      "rationale": [
+        "Statement 1 is correct: 103rd Amendment enabled EWS reservations.",
+        "Statement 2 is correct: 105th Amendment restored state powers to identify SEBCs following ambiguities from the 102nd Amendment.",
+        "Statement 3 is correct: 104th Amendment (2020) extended SC/ST reservations for another ten years till 2030."
+      ],
+      "keyTakeaway": "103rd (EWS), 104th (SC/ST extension to 2030), and 105th (State SEBC list power) are critical recent amendments.",
+      "trapAlert": "Confusing the 102nd Amendment (giving constitutional status to NCBC) with 105th (restoring state power to notify SEBC lists).",
+      "memoryTrick": "102 = NCBC, 103 = EWS, 104 = SC/ST till 2030, 105 = States back in charge of SEBC lists."
+    },
+    {
+      "id": "PO_PDF_1796479695733_2_8",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "Sikkim Integration & Amendments (p.88-132)",
+      "difficulty": "Hard",
+      "question": "Consider the following statements regarding the integration of Sikkim into the Indian Union:\n1. The 35th Constitutional Amendment Act of 1974 terminated Sikkim's protectorate status and conferred upon it the status of an 'associate state' of India.\n2. The 36th Constitutional Amendment Act of 1975 made Sikkim a full-fledged constituent State of the Indian Union and omitted the Tenth Schedule which had laid down terms of its association.\n3. The 36th Amendment Act was passed pursuant to a referendum where the people of Sikkim voted overwhelmingly for abolition of the institution of Chogyal and merger with India.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1, 2 and 3",
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 and 3 only"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: 35th Amendment Act 1974 made Sikkim an associate state.",
+        "Statement 2 is correct: 36th Amendment Act 1975 made Sikkim a full state and removed the Tenth Schedule.",
+        "Statement 3 is correct: The merger was preceded by a special referendum/opinion poll where people voted for full integration."
+      ],
+      "keyTakeaway": "Sikkim: 35th Amendment (Associate State), 36th Amendment (Full State, dropped 10th Schedule). Note: Today's 10th Schedule is anti-defection.",
+      "trapAlert": "Confusing the old Tenth Schedule (Sikkim terms) with the current Tenth Schedule (Anti-Defection Law).",
+      "memoryTrick": "Sikkim came in two steps: 35 (Associate) and 36 (Full State)."
+    },
+    {
+      "id": "PO_PDF_1796479695740_2_9",
+      "subjectId": "polity",
+      "subject": "Governance & Constitution of India",
+      "shortSubject": "Polity",
+      "topic": "District Planning Committee & Local Bodies (p.88-132)",
+      "difficulty": "Medium",
+      "question": "Consider the following statements regarding Urban Local Bodies and District Planning Committees under the 74th Constitutional Amendment Act:\n1. Every State must constitute a District Planning Committee under Article 243ZD to consolidate plans prepared by Panchayats and Municipalities.\n2. The Twelfth Schedule of the Constitution contains functional items placed within the purview of Municipalities, numbering 18 items.\n3. Municipalities and urban local bodies are subject matters under the Union List of the Seventh Schedule.\n\nWhich of the statements given above is/are correct?",
+      "options": [
+        "1 and 2 only",
+        "2 and 3 only",
+        "1 only",
+        "1, 2 and 3"
+      ],
+      "answer": 0,
+      "rationale": [
+        "Statement 1 is correct: Article 243ZD mandates a District Planning Committee in every state to consolidate rural and urban district plans.",
+        "Statement 2 is correct: The Twelfth Schedule contains 18 items for Municipalities (compared to 29 items in the Eleventh Schedule for Panchayats).",
+        "Statement 3 is incorrect: Local government including self-government institutions in urban and rural areas is an exclusive State Subject under Entry 5 of List II (State List) of the Seventh Schedule."
+      ],
+      "keyTakeaway": "74th Amendment introduced DPC (Art 243ZD) and 12th Schedule (18 items). Local government is a State List subject.",
+      "trapAlert": "Treating local governance as a central or concurrent subject; it belongs exclusively to the State List.",
+      "memoryTrick": "11th Schedule = 29 items (Panchayat). 12th Schedule = 18 items (Municipalities)."
     }
   ],
   "flashcards": [
