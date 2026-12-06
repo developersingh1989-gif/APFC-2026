@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T15:24:46.783Z",
+  "updatedAt": "2026-12-06T15:25:38.109Z",
   "rooms": {
     "APFC-5350": {
       "roomCode": "APFC-5350",
@@ -7,11 +7,11 @@
       "hostName": "D Singh",
       "status": "live",
       "playerCount": 2,
-      "qIndex": 9,
+      "qIndex": 10,
       "qTotal": 10,
       "timeFactor": 90,
       "requireApproval": false,
-      "updatedAt": 1796570686783
+      "updatedAt": 1796570738109
     }
   }
 }
