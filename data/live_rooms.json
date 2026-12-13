@@ -1,17 +1,4 @@
 {
-  "updatedAt": "2026-12-13T14:24:44.200Z",
-  "rooms": {
-    "APFC-8374": {
-      "roomCode": "APFC-8374",
-      "hostPeerId": "APFC-8374",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 10,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1797171884200
-    }
-  }
+  "updatedAt": "2026-12-13T14:26:47.841Z",
+  "rooms": {}
 }
