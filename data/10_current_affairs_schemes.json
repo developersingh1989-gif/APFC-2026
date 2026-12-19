@@ -3,7 +3,7 @@
   "subjectName": "Current Events & Govt Policies / Schemes",
   "shortName": "Schemes & CA",
   "version": "2026.1",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-19",
   "questions": [
     {
       "id": "CS001",
@@ -5345,6 +5345,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1797667048457",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Social Security Coverage Expansion (PM Modi)",
+      "back": "Universalizing social security for formal & informal workforce via EPFO, ESIC, and e-Shram integration.",
+      "hint": "Think EPFO + ESIC + e-Shram = Comprehensive Safety Net.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "Prime Minister highlighted the government's aggressive push to extend social security nets to unorganized, gig, and platform workers. This aligns with the implementation of the new Labour Codes, aiming to formalize the economy and guarantee basic rights like provident fund, health insurance, and pension.",
+        "keyProvisions": [
+          "Integration of e-Shram portal with various welfare schemes for seamless benefit delivery.",
+          "Extension of ESIC (Employees' State Insurance Corporation) coverage to hazardous and unorganized sector units.",
+          "Simplification and digitalization of EPFO registration for micro, small, and medium enterprises (MSMEs).",
+          "Special focus on gig and platform workers through dedicated welfare funds and schemes."
+        ],
+        "apfcRelevance": "Directly hits UPSC EPFO APFC Syllabus: 'Labour Laws', 'Social Security in India', and 'Industrial Relations'. Essential for current affairs integration in descriptive and objective questions regarding social security schemes.",
+        "examTrap": "Assuming social security measures only apply to the organized manufacturing sector, overlooking the recent policy shifts toward gig workers, platform workers, and the informal economy."
+      }
+    },
+    {
       "id": "FC_CA_1796356772816",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
@@ -5641,6 +5664,52 @@
         ],
         "apfcRelevance": "Directly tests candidate knowledge of the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, social security administration, and payroll accounting relevant to the APFC exam syllabus.",
         "examTrap": "Confusing voluntary contributions above the ceiling with mandatory statutory liability, or assuming the ceiling change automatically amends the Gratuity or ESI limits without separate notifications."
+      }
+    },
+    {
+      "id": "FC_CA_1796392886981",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "परिसीमन विधेयक (Delimitation Bill) - गहरी समझ",
+      "back": "Core Objective: लोकसभा और विधानसभा सीटों के पुनर्निर्धारण (Redrawing boundaries) के लिए राज्यों के बीच सीटों का न्यायसंगत वितरण।\nNumbers: आखिरी परिसीमन 2002 में (2001 की जनगणना पर आधारित)। इसे 2026 के बाद होने वाली पहली जनगणना तक स्थगित किया गया है (84वें संशोधन अधिनियम 2001 द्वारा)।",
+      "hint": "संविधान का अनुच्छेद 82 - प्रत्येक जनगणना के बाद संसद एक परिसीमन अधिनियम बनाएगी।",
+      "tag": "UPSC Polity",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "परिसीमन का अर्थ है देश में लोकसभा और विधानसभा निर्वाचन क्षेत्र की सीमाओं का निर्धारण करना। इसका मुख्य उद्देश्य जनसंख्या में बदलाव के बावजूद सभी निर्वाचन क्षेत्रों में लगभग समान मतदाताओं का प्रतिनिधित्व सुनिश्चित करना है।",
+        "keyProvisions": [
+          "परिसीमन आयोग (Delimitation Commission) का गठन राष्ट्रपति द्वारा किया जाता है और यह चुनाव आयोग के साथ मिलकर काम करता है।",
+          "इसके आदेशों को किसी भी अदालत में चुनौती नहीं दी जा सकती (Final and binding)।",
+          "जनसंख्या नियंत्रण करने वाले दक्षिण भारत के राज्यों को डर है कि निष्पक्ष परिसीमन से उनकी लोकसभा सीटें कम हो जाएंगी और उत्तर भारत (जहाँ जनसंख्या अधिक है) का वर्चस्व बढ़ेगा।",
+          "संविधान के अनुच्छेद 81 के तहत राज्यों को लोकसभा में सीटें उनकी जनसंख्या के अनुपात में आवंटित की जाती हैं।"
+        ],
+        "apfcRelevance": "UPSC EPFO APFC परीक्षा के 'Indian Polity and Labour Laws' खंड के अंतर्गत संवैधानिक निकायों (Constitutional Bodies) और विधायी प्रक्रियाओं को समझने के लिए अति महत्वपूर्ण।",
+        "examTrap": "छात्र अक्सर सोचते हैं कि परिसीमन आयोग के फैसलों के खिलाफ उच्च न्यायालय (High Court) में अपील की जा सकती है, जबकि इसके आदेश कानून का बल रखते हैं और इन्हें अदालत में चुनौती नहीं दी जा सकती।"
+      }
+    },
+    {
+      "id": "FC_CA_1796392776971",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Parisiman Bill / Delimitation Commission",
+      "back": "Redrawing of Lok Sabha and Assembly constituencies based on the latest census to ensure equal representation. Historically held in 1952, 1963, 1973, and 2002.",
+      "hint": "PARISIman = Boundary setting (Siman = boundary in Hindi). Next due post-2026 census.",
+      "tag": "Indian Polity & Governance",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-04",
+      "detailedAnalysis": {
+        "overview": "The Delimitation Commission (Parisiman Ayog) is a high-powered body empowered by an Act of Parliament to redraw boundaries of electoral constituencies. Its orders have the force of law and cannot be challenged in any court.",
+        "keyProvisions": [
+          "Appointed by the President of India and works in collaboration with the Election Commission of India.",
+          "Constituency readjustment is currently frozen until the first census after 2026 (per the 84th Amendment Act, 2001) to incentivize population control.",
+          "Reserved seats for SCs and STs are determined based on their proportion in the population as per the latest census.",
+          "Decisions are final, and draft proposals are published in the Gazette for public feedback before finalization."
+        ],
+        "apfcRelevance": "Directly linked to 'Indian Polity and Governance' and 'Current Events of National Importance' in the UPSC EPFO APFC syllabus, focusing on federalism and representation.",
+        "examTrap": "UPSC often traps aspirants by stating that Delimitation orders can be challenged in a High Court or Supreme Court, or that the commission is a permanent constitutional body (it is an ad-hoc statutory body)."
       }
     }
   ]
