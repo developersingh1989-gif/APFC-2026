@@ -1,17 +1,4 @@
 {
-  "updatedAt": "2026-12-19T07:49:05.043Z",
-  "rooms": {
-    "APFC-5839": {
-      "roomCode": "APFC-5839",
-      "hostPeerId": "APFC-5839",
-      "hostName": "D Singh",
-      "status": "live",
-      "playerCount": 2,
-      "qIndex": 6,
-      "qTotal": 10,
-      "timeFactor": 120,
-      "requireApproval": false,
-      "updatedAt": 1797666545042
-    }
-  }
+  "updatedAt": "2026-12-19T07:49:15.103Z",
+  "rooms": {}
 }
