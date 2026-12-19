@@ -5345,6 +5345,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1797667343601",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Pradhan Mantri Shram Yogi Maan-dhan (PM-SYM)",
+      "back": "Voluntary and contributory pension scheme for unorganized workers providing a minimum assured pension of Rs 3,000/- per month after attaining the age of 60 years.",
+      "hint": "Age 18-40 entry, Rs 55-200 matching monthly contribution, unorganized sector safety net.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "PM-SYM is a central sector scheme administered by the Ministry of Labour and Employment, targeted at providing social security to unorganized workers whose monthly income is Rs 15,000 or less and who are not covered under EPFO, ESPS, or NPS.",
+        "keyProvisions": [
+          "Eligibility: Entry age group of 18 to 40 years with monthly income <= Rs 15,000.",
+          "Matching Contribution: 50% monthly contribution by the beneficiary and 50% matching contribution by the Central Government.",
+          "Pension Amount: Assured minimum pension of Rs 3,000/- per month after the age of 60.",
+          "Family Pension: 50% of the pension is payable to the spouse as family pension upon the death of the beneficiary."
+        ],
+        "apfcRelevance": "Directly links to 'Labour Laws' and 'Social Security in India' sections of the UPSC EPFO APFC syllabus, focusing on state-backed social security for the informal workforce.",
+        "examTrap": "Confusing it with EPS-95 (organized sector/EPFO managed) or assuming the government contributes 100% instead of a 50:50 matching contribution model."
+      }
+    },
+    {
       "id": "FC_CA_1797667282388",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
