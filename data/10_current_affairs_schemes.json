@@ -5345,6 +5345,29 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1797667209983",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "Expansion of Social Security Coverage in India",
+      "back": "Core objective: Universalization of social security net for formal and informal workforce.\nKey data: Significant rise in EPFO/ESIC registrations, unorganized workers on e-Shram portal exceeding 28+ crores.",
+      "hint": "Think 'e-Shram + EPFO + ESIC = Complete Labour Safety Net'",
+      "tag": "Social Security",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "The Prime Minister highlighted India's paradigm shift towards formalizing the economy and extending social safety nets to the marginalized and unorganized workforce through targeted digital public infrastructure and legislative reforms.",
+        "keyProvisions": [
+          "Integration of unorganized workers via the e-Shram national database for seamless delivery of welfare benefits.",
+          "Extension of EPFO (Employees' Provident Fund Organisation) coverage to new sectors and MSMEs.",
+          "Reforms in ESIC (Employees' State Insurance Corporation) for pan-India medical and monetary benefits.",
+          "Consolidation of 29 central labor laws into 4 Labour Codes focusing on occupational safety, social security, and industrial relations."
+        ],
+        "apfcRelevance": "Directly hits UPSC EPFO APFC Syllabus: 'General Accounting Principles', 'Industrial Relations', 'Labour Laws', and 'Social Security in India' (Article 41 & 42 of DPSP).",
+        "examTrap": "Aspirants often confuse e-Shram as a direct credit benefit scheme rather than a comprehensive national database meant for mapping and delivering social security entitlements."
+      }
+    },
+    {
       "id": "FC_CA_1797667048457",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
