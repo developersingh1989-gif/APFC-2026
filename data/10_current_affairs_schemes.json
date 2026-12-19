@@ -5345,6 +5345,75 @@
   ],
   "flashcards": [
     {
+      "id": "FC_CA_1797667282388",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "New Social Security Schemes For Employees In India (Legal 500 Context)",
+      "back": "Extension of social safety nets to unorganized, gig, and platform workers under the Code on Social Security, 2020, aiming for universal coverage.",
+      "hint": "Think 4 Codes: Wages, IR, Social Security, OHS.",
+      "tag": "Govt Scheme",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "India's labor law consolidation replaced 29 central labor laws with 4 comprehensive codes. The Social Security Code, 2020, introduces mandatory schemes for gig and platform workers, creation of a National Social Security Board, and universalization of EPFO/ESIC benefits.",
+        "keyProvisions": [
+          "Statutory recognition and welfare funds for gig and platform workers financed by aggregators (1-2% of annual turnover).",
+          "Universal Account Number (UAN) seeding with Aadhaar for portability of benefits.",
+          "Mandatory ESIC coverage expansion to all districts and hazardous sectors.",
+          "National Social Security Board to formulate policies for unorganized sector workers."
+        ],
+        "apfcRelevance": "Directly hits the UPSC EPFO APFC syllabus under 'Labour Laws' and 'Social Security in India', requiring analytical understanding of administrative changes.",
+        "examTrap": "Confusing the Social Security Code 2020 provisions with older Acts like the Unorganised Workers' Social Security Act, 2008."
+      }
+    },
+    {
+      "id": "FC_CA_1797667233865",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "India's Elderly Women: Social Security Deficit",
+      "back": "Universalizing old-age pensions with gender-disaggregated data and higher outlays to address the 'feminization of aging'.",
+      "hint": "Graying of the workforce + Feminization of poverty",
+      "tag": "Social Security",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "India is witnessing a rapid feminization of aging, where elderly women face severe economic vulnerability due to lifetime informality, lack of independent asset ownership, and lower widowhood support. Existing social security architectures fail to provide adequate universal coverage, leaving millions dependent on familial goodwill.",
+        "keyProvisions": [
+          "Inadequate central contribution under NSAP (Indira Gandhi National Old Age Pension Scheme) stuck at meager amounts for decades.",
+          "High gender disparity in property and land ownership restricting institutional credit and collateral security.",
+          "Disproportionate burden of unremunerated care work leading to zero formal pension accumulation.",
+          "Need for gender-responsive budgeting and universal pension indexing linked to inflation."
+        ],
+        "apfcRelevance": "Directly links to UPSC EPFO APFC syllabus under 'Population, Development and Employment', 'Social Security in India', and Labour/Welfare legislation.",
+        "examTrap": "Assuming existing schemes like EPF/NPS cover informal sector elderly women; remember that the vast majority of elderly women never entered the formal labor market."
+      }
+    },
+    {
+      "id": "FC_CA_1797667231716",
+      "subjectId": "current_schemes",
+      "subject": "Schemes & CA",
+      "front": "India’s Elderly Women: Social Security Cover",
+      "back": "To highlight the 'feminization of aging' in India and advocate for gender-sensitive pension reforms, given that over 70% of elderly women are economically dependent and face severe vulnerability due to the gender wage gap, lower workforce participation, and lack of contributory pensions.",
+      "hint": "Feminization of aging + lack of contributory pensions = social security deficit for elderly women.",
+      "tag": "Social Security",
+      "isScheme": true,
+      "isCurrentAffairs": true,
+      "date": "2026-12-19",
+      "detailedAnalysis": {
+        "overview": "India is experiencing a rapid demographic transition towards an aging population, with elderly women disproportionately affected by poverty and lack of social security. Socio-cultural norms, lifelong informal employment, and lower financial literacy restrict their access to formal contributory pension schemes like the EPFO.",
+        "keyProvisions": [
+          "Universalization of non-contributory old-age pensions under the National Social Assistance Programme (NSAP) with enhanced outlays.",
+          "Integration of gender-disaggregated data in labor and social welfare policymaking.",
+          "Targeted financial inclusion and digital literacy campaigns for rural and informal sector women.",
+          "Expansion of coverage under Atal Pension Yojana (APY) and PM-SYM with special incentives for female workers."
+        ],
+        "apfcRelevance": "Directly links to UPSC EPFO APFC Syllabus under 'Population, Developmental and Employment Issues' and 'Labour Laws & Social Security in India'. Essential for answers on vulnerable demographics and adequacy of social security schemes.",
+        "examTrap": "Assuming existing universal schemes like IGNOAPS provide adequate financial support; in reality, the current central contribution of ₹200-₹500 per month is meager and has remained stagnant for years, failing to meet inflation."
+      }
+    },
+    {
       "id": "FC_CA_1797667209983",
       "subjectId": "current_schemes",
       "subject": "Schemes & CA",
